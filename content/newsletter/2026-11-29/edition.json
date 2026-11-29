@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T18:42:00.000+00:00",
+  "publishedAt": "2026-11-29T18:41:01Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre comment une bactérie, lâchée avec des moustiques, a fait reculer de près de 70 % les infections par la dengue chez des écoliers de Belo Horizonte, au Brésil. Ensuite, la Suisse qui assouplit par référendum ses règles d'exportation d'armes, et un essai qui demande qui a le droit de se dire autochtone. Côté technique, un plaidoyer pour des illustrations d'IA écrites en code. Et quatre trouvailles : un aéroport miniature en direct, un convertisseur de jeux Windows pour Mac, les zones invisibles des logiciels de dessin et tout Monet sur un seul site.",
+    "en": "Tonight, we take the time to understand how a bacterium, released with mosquitoes, cut dengue infections by nearly 70% among schoolchildren in Belo Horizonte, Brazil. Then Switzerland loosens its arms-export rules by referendum, and an essay asks who has the right to call themselves Indigenous. On the technical side, a case for AI illustrations written as code. And four finds: a miniature airport running live, a converter that turns Windows games into Mac apps, the invisible zones of drawing tools and all of Monet on a single site."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 10
+  },
+  "wordCount": {
+    "fr": 2030,
+    "en": 1895
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre comment une bactérie, lâchée avec des moustiques, a fait reculer de près de 70 % les infections par la dengue chez des écoliers de Belo Horizonte, au Brésil. Ensuite, la Suisse qui assouplit par référendum ses règles d'exportation d'armes, et un essai qui demande qui a le droit de se dire autochtone. Côté technique, un plaidoyer pour des illustrations d'IA écrites en code. Et quatre trouvailles : un aéroport miniature en direct, un convertisseur de jeux Windows pour Mac, les zones invisibles des logiciels de dessin et tout Monet sur un seul site.",
+      "en": "Tonight, we take the time to understand how a bacterium, released with mosquitoes, cut dengue infections by nearly 70% among schoolchildren in Belo Horizonte, Brazil. Then Switzerland loosens its arms-export rules by referendum, and an essay asks who has the right to call themselves Indigenous. On the technical side, a case for AI illustrations written as code. And four finds: a miniature airport running live, a converter that turns Windows games into Mac apps, the invisible zones of drawing tools and all of Monet on a single site."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "04"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "05",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "09"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "SANTÉ PUBLIQUE",
+        "en": "PUBLIC HEALTH"
+      },
+      "title": {
+        "fr": "Dengue : des moustiques porteurs d'une bactérie protègent des écoliers brésiliens",
+        "en": "Dengue: bacteria-carrying mosquitoes protect Brazilian schoolchildren"
+      },
+      "summary": {
+        "fr": "La dengue est une maladie virale transmise surtout par le moustique Aedes aegypti, qui propage aussi le chikungunya et le Zika. Le 21 novembre, au congrès annuel de la Société américaine de médecine tropicale et d'hygiène (ASTMH), une équipe brésilienne et américaine a présenté les résultats d'un essai qui teste une méthode de lutte originale avec la rigueur d'un essai clinique : ajouter, dans certains quartiers, des moustiques porteurs de la bactérie Wolbachia.",
+        "en": "Dengue is a viral disease spread mainly by the Aedes aegypti mosquito, which also carries chikungunya and Zika. On 21 November, at the annual meeting of the American Society of Tropical Medicine and Hygiene (ASTMH), a Brazilian and American team presented results from a trial that put an unusual control method to the test with the rigour of a clinical trial: adding mosquitoes carrying the bacterium Wolbachia to some neighbourhoods."
+      },
+      "sources": [
+        {
+          "url": "https://www.wsls.com/health/2026/11/21/scientists-report-strong-new-evidence-that-specially-bred-mosquitoes-can-fend-off-dengue/",
+          "label": {
+            "fr": "Associated Press",
+            "en": "Associated Press"
+          }
+        },
+        {
+          "url": "https://abori.com.br/saude/mosquitos-wolbachia-dengue-belo-horizonte/",
+          "label": {
+            "fr": "Bori",
+            "en": "Bori"
+          }
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8889395/",
+          "label": {
+            "fr": "Trials · protocole de l'essai EVITA Dengue",
+            "en": "Trials · EVITA Dengue trial protocol"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "SUISSE",
+        "en": "SWITZERLAND"
+      },
+      "title": {
+        "fr": "Les Suisses assouplissent leurs règles d'exportation d'armes, Ukraine exceptée",
+        "en": "Swiss voters loosen arms-export rules, Ukraine excepted"
+      },
+      "summary": {
+        "fr": "Les électeurs suisses ont approuvé dimanche 29 novembre, par 54,3 % des voix (1 439 715 oui contre 1 212 223 non), la révision de la loi sur le matériel de guerre votée par le Parlement en décembre 2025 et contestée par référendum par la gauche et des associations. La participation a atteint 48 %, selon Guy Parmelin, qui préside la Confédération cette année. Les exportations vers des pays partenaires au contrôle comparable (les États de l'Union européenne et de l'Association européenne de libre-échange, le Royaume-Uni, les États-Unis, le Canada, le Japon, l'Australie, la Nouvelle-Zélande et l'Argentine) seront en principe autorisées, même si ces pays sont en guerre. Ils n'auront plus à s'engager systématiquement à ne rien réexporter sans l'accord de Berne ; le Conseil fédéral, le gouvernement suisse, garde un droit de veto et pourra déroger aux critères « dans des circonstances exceptionnelles ». L'Ukraine ne figure pas sur la liste et, selon le site public suisse swissinfo, la réforme ne lui ouvre pas les livraisons suisses. Depuis 2022, Berne a refusé que l'Allemagne, l'Espagne, les Pays-Bas ou le Danemark transfèrent à Kiev du matériel suisse ; selon les partisans, ces règles ont fait fuir des clients, même si les exportations ont progressé de 43 % en 2025, à près de 950 millions de francs. Le non l'a emporté dans cinq cantons : Bâle-Ville, Genève, le Jura, le Tessin et Neuchâtel. Pour les opposants, la tradition humanitaire et la neutralité en sortent affaiblies ; pour les partisans, une neutralité armée suppose une industrie viable.",
+        "en": "Swiss voters on Sunday 29 November approved, with 54.3% of the vote (1,439,715 yes to 1,212,223 no), the revision of the War Materiel Act passed by parliament in December 2025 and challenged by referendum by the left and civil-society groups. Turnout was 48%, according to Guy Parmelin, this year's president of the Confederation. Exports to partner countries with comparable controls (the member states of the European Union and of the European Free Trade Association, the United Kingdom, the United States, Canada, Japan, Australia, New Zealand and Argentina) will in principle be allowed, even if those countries are at war. They will no longer routinely have to promise not to re-export anything without Bern's consent; the Federal Council, Switzerland's government, keeps a veto and may depart from the criteria \"in exceptional circumstances\". Ukraine is not on the list and, according to the Swiss public broadcaster's swissinfo service, the reform does not open Swiss deliveries to it. Since 2022, Bern has refused to let Germany, Spain, the Netherlands or Denmark pass Swiss-made materiel on to Kyiv; supporters say those rules drove customers away, even though exports rose 43% in 2025, to nearly CHF950 million. The no vote won in five cantons: Basel-City, Geneva, Jura, Ticino and Neuchâtel. For opponents, the humanitarian tradition and neutrality come out weakened; for supporters, armed neutrality needs a viable industry."
+      },
+      "sources": [
+        {
+          "url": "https://www.rts.ch/info/suisse/2026/article/loi-sur-le-materiel-de-guerre-les-suisses-disent-oui-a-54-29431780.html",
+          "label": {
+            "fr": "RTS",
+            "en": "RTS"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/neutral-switzerland-narrowly-votes-to-ease-weapons-export-rules/a-80089598",
+          "label": {
+            "fr": "DW",
+            "en": "DW"
+          }
+        },
+        {
+          "url": "https://www.swissinfo.ch/eng/swiss-democracy/swiss-voters-agree-to-loosen-arms-export-rules/92443538",
+          "label": {
+            "fr": "swissinfo.ch · résultat",
+            "en": "swissinfo.ch · result"
+          }
+        },
+        {
+          "url": "https://www.swissinfo.ch/eng/votes/swiss-to-vote-on-loosening-arms-export-restrictions/92174364",
+          "label": {
+            "fr": "swissinfo.ch · avant le vote",
+            "en": "swissinfo.ch · before the vote"
+          }
+        },
+        {
+          "url": "https://www.admin.ch/en/amendment-to-the-war-materiel-act",
+          "label": {
+            "fr": "Confédération suisse · modification de la loi sur le matériel de guerre",
+            "en": "Swiss Confederation · amendment to the War Materiel Act"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "PHILOSOPHIE",
+        "en": "PHILOSOPHY"
+      },
+      "title": {
+        "fr": "Qui a le droit de se dire autochtone ?",
+        "en": "Who gets to say they are Indigenous?"
+      },
+      "summary": {
+        "fr": "Dans un essai publié le 26 novembre par Aeon, Dina Gilio-Whitaker, qui enseigne les études amérindiennes à l'université d'État de Californie à San Marcos et signe le livre Who Gets to Be Indian?, s'attaque au « prétendianisme » : le fait de se dire autochtone sans l'être. La thèse : ce n'est pas un simple mensonge individuel, mais un tort aux effets matériels, qui détourne des emplois, des subventions, des marchés publics et une reconnaissance destinés aux Amérindiens. L'essai en retrace l'histoire : des spectacles du Far West à Hollywood puis au marché New Age, « jouer l'Indien » a longtemps rapporté ; le Britannique Archie Belaney, devenu « Grey Owl » au Canada, en est un exemple ancien. Le cœur philosophique du texte est ailleurs : qu'est-ce qui fonde une identité ? Pour Gilio-Whitaker, ni un récit familial ni un test ADN, mais des liens de parenté et d'appartenance à une communauté. Le texte propose de traiter la vérification comme une question d'appartenance politique et non de race, comme on prouve un service militaire pour toucher une pension d'ancien combattant. Il discute aussi les objections : l'ONU retient l'auto-identification parmi ses critères de l'autochtonie, les cultures changent, et l'exigence d'« authenticité » peut devenir un piège. Reste une tension qui dépasse les États-Unis : une identité appartient-elle à celui qui la revendique, ou à la communauté qui le reconnaît ?",
+        "en": "In an essay published by Aeon on 26 November, Dina Gilio-Whitaker, a scholar of American Indian studies at California State University San Marcos and author of Who Gets to Be Indian?, takes on \"pretendianism\": claiming to be Indigenous without being so. The thesis is that this is not merely an individual lie but a wrong with material effects, diverting jobs, grants, public contracts and recognition meant for Native Americans. The essay traces its history: from Wild West shows to Hollywood and then the New Age market, \"playing Indian\" long paid; Archie Belaney, the British man who became \"Grey Owl\" in Canada, is an early example. The philosophical core of the essay lies elsewhere: what grounds an identity? For Gilio-Whitaker, neither family lore nor a DNA test, but ties of kinship and belonging to a community. The essay proposes treating verification as a question of political membership rather than race, much as proof of military service is required for a veteran's pension. It also weighs the objections: the UN counts self-identification among its criteria for indigeneity, cultures change, and the demand for \"authenticity\" can become a trap. What remains is a tension that reaches well beyond the United States: does an identity belong to the person who claims it, or to the community that recognises them?"
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/falsely-claiming-indigenous-identity-is-a-grave-form-of-theft",
+          "label": {
+            "fr": "Aeon · The pretendian wars",
+            "en": "Aeon · The pretendian wars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA & DESIGN",
+        "en": "AI & DESIGN"
+      },
+      "title": {
+        "fr": "Pour illustrer, demander du code plutôt qu'une image",
+        "en": "To illustrate, ask for code rather than an image"
+      },
+      "summary": {
+        "fr": "Le développeur Simon Willison, qui documente depuis des années ses expériences avec les modèles de langage, défend dans un billet du 28 novembre une idée pratique : pour un schéma explicatif, une affiche, une visualisation ou des éléments d'interface, mieux vaut demander à un modèle de texte d'écrire l'image en code (du SVG, le format vectoriel du web, ou du HTML et du CSS) que de passer par un générateur d'images. L'argument tient à la retouche : un SVG se corrige à la main ou dans un logiciel comme Inkscape, son texte reste du vrai texte dans une vraie police, chaque élément se déplace, alors qu'une image générée est plate et que ses lettres ne sont pas de vrais caractères. Willison l'illustre avec une affiche sur la sauvegarde du kakapo, un perroquet de Nouvelle-Zélande, obtenue avec Gemini 4 Neon de Google au fil d'itérations où les défauts étaient signalés par captures d'écran, et dit avoir vérifié les chiffres trouvés par le modèle. Selon le billet, les modèles sortis au second semestre 2026 ont nettement progressé en raisonnement visuel. Les limites figurent dans le billet lui-même : l'outil utilisé n'affichait pas le SVG, si bien que le modèle ne voyait pas ses erreurs sans aide humaine, et pour le photoréalisme, les générateurs d'images gardent l'avantage. C'est un retour d'expérience, pas une comparaison systématique.",
+        "en": "The developer Simon Willison, a long-time chronicler of experiments with language models, argues in a post on 28 November for a practical idea: for an explanatory diagram, a poster, a visualisation or interface elements, it is better to ask a text model to write the image as code (SVG, the web's vector format, or HTML and CSS) than to go through an image generator. The argument is about editing: an SVG can be fixed by hand or in software such as Inkscape, its text stays real text in a real font, and every element can be moved, whereas a generated image is flat and its lettering is not made of real characters. Willison illustrates it with a poster on saving the kakapo, a New Zealand parrot, produced with Google's Gemini 4 Neon over several rounds in which flaws were pointed out with screenshots, and says the figures the model found were checked. According to the post, models released in the second half of 2026 have improved markedly at visual reasoning. The post names its own limits: the tool used did not render the SVG, so the model could not see its mistakes without human help, and for photorealism, image generators keep the edge. It is one person's experience, not a systematic comparison."
+      },
+      "sources": [
+        {
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "label": {
+            "fr": "Simon Willison",
+            "en": "Simon Willison"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Un aéroport de poche, en direct",
+        "en": "A pocket-sized airport, live"
+      },
+      "summary": {
+        "fr": "Tiny SFO est une maquette en ligne de l'aéroport international de San Francisco où presque tout bouge pour de vrai : les avions suivent les signaux de position qu'ils diffusent (ADS-B), les échanges de la tour de contrôle sont retranscrits, les rames du métro régional BART circulent d'après ses données. Un clic sur un avion donne son modèle, son immatriculation et son âge. Le tout est signé Eliot Hertenstein et assemblé à partir de données ouvertes, d'OpenStreetMap au balisage des pistes publié par la FAA, l'administration fédérale de l'aviation américaine. Petite tricherie avouée : les trains Caltrain sont placés d'après leurs horaires, pas suivis en direct.",
+        "en": "Tiny SFO is an online model of San Francisco International Airport in which almost everything moves for real: the planes follow the position signals they broadcast (ADS-B), the control tower's exchanges are transcribed, and the trains of BART, the regional metro, run on its data. Click a plane to see its model, registration and age. It is the work of Eliot Hertenstein, assembled from open data, from OpenStreetMap to the runway lighting published by the FAA, the US Federal Aviation Administration. One admitted cheat: the Caltrain trains are placed from their timetable, not tracked live."
+      },
+      "sources": [
+        {
+          "url": "https://tinysfo.com/",
+          "label": {
+            "fr": "Tiny SFO",
+            "en": "Tiny SFO"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des jeux Windows qui deviennent des applis Mac",
+        "en": "Windows games, reborn as Mac apps"
+      },
+      "summary": {
+        "fr": "DAISY, dont la version 1.0 est sortie le 28 novembre, promet de convertir un jeu ou un programme Windows, une vieille application Mac 32 bits que macOS n'ouvre plus, ou un plug-in audio VST, en application Mac 64 bits avec sa propre icône. Selon sa documentation, il s'appuie sur ses propres implémentations, pour le Mac, des fonctions de Windows dont ces programmes ont besoin. Les limites sont écrites noir sur blanc : macOS 13 minimum, passage par Rosetta sur les Mac à puce Apple, application non signée, pas de jeux protégés par un anti-triche au niveau du noyau, ni pour l'instant de jeux DirectDraw ou OpenGL, fréquents avant 2005. Le code est public, mais sous licence non commerciale (PolyForm Noncommercial), et le projet a deux jours : à essayer par curiosité, sans en attendre de miracle.",
+        "en": "DAISY, whose version 1.0 came out on 28 November, promises to convert a Windows game or program, an old 32-bit Mac app that macOS no longer opens, or a VST audio plug-in, into a 64-bit Mac app with its own icon. According to its documentation, it relies on its own Mac implementations of the Windows functions these programs use. The limits are spelt out: macOS 13 or later, Rosetta on Apple silicon Macs, an unsigned app, no games protected by kernel-level anti-cheat, and for now no DirectDraw or OpenGL games, common before 2005. The code is public but under a non-commercial licence (PolyForm Noncommercial), and the project is two days old: one to try out of curiosity, without expecting miracles."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/nullmoth/daisy",
+          "label": {
+            "fr": "GitHub · nullmoth/daisy",
+            "en": "GitHub · nullmoth/daisy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Où commence une poignée ?",
+        "en": "Where does a handle begin?"
+      },
+      "summary": {
+        "fr": "Quand on survole le coin d'une forme dans un logiciel de dessin, le curseur change : redimensionner, ou faire pivoter ? Steve Ruiz, le créateur de l'outil tldraw, a fait balayer l'écran par la souris, point par point, pour cartographier ces zones invisibles dans une quinzaine d'applications, de Figma à Excalidraw en passant par Illustrator et un clone de Paint. Résultat : presque chacune a sa géométrie, en carrés, cercles, arcs ou gouttes. Le billet date d'avril, mais il reste une belle enquête sur un détail d'interface que tout le monde utilise sans jamais le voir.",
+        "en": "Hover over the corner of a shape in a drawing tool and the cursor changes: resize, or rotate? Steve Ruiz, the creator of tldraw, had the mouse sweep the screen point by point to map these invisible zones in around fifteen apps, from Figma to Excalidraw by way of Illustrator and a clone of Paint. The upshot: almost every one has its own geometry, in squares, circles, arcs or teardrops. The post dates from April, but it remains a lovely investigation into an interface detail everyone uses without ever seeing it."
+      },
+      "sources": [
+        {
+          "url": "https://tldraw.dev/blog/a-review-of-design-tool-hover-areas",
+          "label": {
+            "fr": "tldraw · A review of design tool hover areas",
+            "en": "tldraw · A review of design tool hover areas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Tout Monet, sans changer d'onglet",
+        "en": "All of Monet, in one tab"
+      },
+      "summary": {
+        "fr": "Ce répertoire en ligne rassemble 1 003 tableaux de Claude Monet, selon le décompte du site, glanés sur les sites de musées, avec une recherche, des tris et un filtre par année, de sa naissance à Paris en 1840 à sa mort à Giverny en 1926. On peut même tout télécharger d'un coup. Le site présente ces œuvres comme relevant du domaine public, mais rappelle que chaque image reste soumise aux conditions de sa collection d'origine, et il ne détaille pas ses sources tableau par tableau : à vérifier avant toute réutilisation.",
+        "en": "This online directory gathers 1,003 paintings by Claude Monet, by the site's own count, collected from museum websites, with search, sorting and a filter by year, from his birth in Paris in 1840 to his death at Giverny in 1926. You can even download the lot in one go. The site presents the works as public domain, but notes that each image remains subject to the terms of its original collection, and it does not list its sources painting by painting: worth checking before any reuse."
+      },
+      "sources": [
+        {
+          "url": "https://monet.directory/",
+          "label": {
+            "fr": "Monet.directory",
+            "en": "Monet.directory"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "Salaires : nouvelle journée de mobilisation le 1er décembre",
+        "en": "Wages: another day of action in France on 1 December"
+      },
+      "summary": {
+        "fr": "Mardi 1er décembre, les 5,8 millions d'agents publics sont appelés à se mobiliser et à faire grève pour leurs salaires, et deux des principaux syndicats invitent le privé à les rejoindre, après l'annonce d'une hausse du smic de 1,6 % au 1er décembre. La SNCF et la RATP n'attendent pas d'impact sur leurs trains et leurs métros.",
+        "en": "On Tuesday 1 December, France's 5.8 million public-sector workers are called to demonstrate and strike over pay, and two of the main unions are inviting private-sector employees to join them, after the government announced a 1.6% rise in the minimum wage from 1 December. SNCF and RATP, the rail and Paris transport operators, expect no impact on their trains and metro lines."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/economie/greve/la-mobilisation-sociale-du-1er-decembre-n-aura-pas-d-impact-sur-les-transports-selon-la-sncf-et-la-ratp_8305848.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Les Suisses ont aussi refusé, à 55,2 %, de relever la TVA de 8,1 à 8,5 % pour financer la 13e rente AVS, leur pension de vieillesse, approuvée en 2024 : elle sera versée pour la première fois en décembre, mais son financement durable reste à trouver ([RTS](https://www.rts.ch/info/suisse/2026/article/13e-rente-avs-le-peuple-rejette-la-hausse-de-tva-a-55-2-29431778.html), [swissinfo.ch](https://www.swissinfo.ch/eng/votes/voters-have-rejected-a-vat-hike-for-pensions-five-takeaways/92457801)).",
+        "en": "Swiss voters also rejected, by 55.2%, raising VAT from 8.1% to 8.5% to fund the 13th AHV payment, their state old-age pension, approved in 2024: it will be paid for the first time in December, but its long-term funding is still to be found ([RTS](https://www.rts.ch/info/suisse/2026/article/13e-rente-avs-le-peuple-rejette-la-hausse-de-tva-a-55-2-29431778.html), [swissinfo.ch](https://www.swissinfo.ch/eng/votes/voters-have-rejected-a-vat-hike-for-pensions-five-takeaways/92457801))."
+      },
+      "urls": [
+        "https://www.rts.ch/info/suisse/2026/article/13e-rente-avs-le-peuple-rejette-la-hausse-de-tva-a-55-2-29431778.html",
+        "https://www.swissinfo.ch/eng/votes/voters-have-rejected-a-vat-hike-for-pensions-five-takeaways/92457801"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Le même jour, ils ont approuvé à 59,8 % une initiative populaire qui interdit les feux d'artifice privés ([RTS](https://www.rts.ch/info/suisse/2026/article/feux-d-artifice-les-suisses-approuvent-l-interdiction-a-59-8-29431837.html)).",
+        "en": "On the same day, they approved by 59.8% a popular initiative banning private fireworks ([RTS](https://www.rts.ch/info/suisse/2026/article/feux-d-artifice-les-suisses-approuvent-l-interdiction-a-59-8-29431837.html))."
+      },
+      "urls": [
+        "https://www.rts.ch/info/suisse/2026/article/feux-d-artifice-les-suisses-approuvent-l-interdiction-a-59-8-29431837.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Anthropic a annoncé le 23 novembre que Claude Opus 4.5 sera retiré de son API le 22 janvier 2027, et conseille de migrer vers Claude Opus 5.5 ([Claude Platform · notes de version](https://platform.claude.com/docs/en/release-notes/overview)).",
+        "en": "Anthropic announced on 23 November that Claude Opus 4.5 will be retired from its API on 22 January 2027, and recommends moving to Claude Opus 5.5 ([Claude Platform · release notes](https://platform.claude.com/docs/en/release-notes/overview))."
+      },
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "text": {
+        "fr": "À partir du 30 novembre, les catalogues de plugins qu'une organisation déclare dans les réglages gérés de Claude Code, l'agent de programmation d'Anthropic, se mettront à jour automatiquement par défaut, sauf désactivation entrée par entrée ([Claude Code · versions](https://github.com/anthropics/claude-code/releases)).",
+        "en": "From 30 November, plugin marketplaces that an organisation lists in Claude Code's managed settings will update automatically by default, unless switched off entry by entry; Claude Code is Anthropic's coding agent ([Claude Code · releases](https://github.com/anthropics/claude-code/releases))."
+      },
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases"
+      ]
+    }
+  ]
+}
