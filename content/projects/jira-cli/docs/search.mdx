@@ -41,9 +41,11 @@ Anything not covered goes through `jira api`:
 ```sh
 jira api /rest/api/3/myself
 jira api /rest/api/3/issue/ABC-123/watchers -X POST -d '{"accountId":"..."}'
+jira api /rest/api/3/issue/ABC-123 -X PUT --input body.json
+build-body | jira api /rest/api/3/issue/ABC-123 -X PUT --input -
 ```
 
-`-X, --method` defaults to `GET`, and `-d, --data` takes a JSON body. A 2xx response with an empty body prints nothing and exits 0, so `null` only ever means Jira really answered null. A non-2xx response is an error and shows the body.
+`-X, --method` defaults to `GET`, and `-d, --data` takes a JSON body. For a body too large for the command line, `--input <file>` reads it from a file and `--input -` from stdin; it is checked as JSON before anything is sent, and it cannot be combined with `--data`. A 2xx response with an empty body prints nothing and exits 0, so `null` only ever means Jira really answered null. A non-2xx response is an error and shows the body.
 
 ## Scripting
 
