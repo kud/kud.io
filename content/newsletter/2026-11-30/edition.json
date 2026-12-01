@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T18:37:00.000+00:00",
+  "publishedAt": "2026-12-01T08:45:54Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre ce que change en Espagne la victoire de la droite et de l’extrême droite, au lendemain des législatives anticipées. Puis la condamnation en appel de Nicolas Sarkozy dans l’affaire libyenne, l’ouverture du procès de Rodrigo Duterte à la Cour pénale internationale et un essai qui refuse de réduire la schizophrénie au cerveau. Côté technologie, Anthropic retarde l’entraînement de son prochain modèle. Et trois trouvailles : une règle cachée du sudoku, un langage de programmation enfin numéroté et un outil qui montre ce que consomme chaque composant d’un Mac.",
+    "en": "Tonight, we take the time to understand what the victory of the right and the far right changes in Spain, the day after its snap general election. Then Nicolas Sarkozy’s appeal conviction in the Libya case, the opening of Rodrigo Duterte’s trial at the International Criminal Court and an essay that refuses to reduce schizophrenia to the brain. On the technology side, Anthropic delays training its next model. And three finds: a hidden rule of sudoku, a programming language that finally has a version number and a tool that shows what each part of a Mac’s chip is drawing."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1916,
+    "en": 1826
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre ce que change en Espagne la victoire de la droite et de l’extrême droite, au lendemain des législatives anticipées. Puis la condamnation en appel de Nicolas Sarkozy dans l’affaire libyenne, l’ouverture du procès de Rodrigo Duterte à la Cour pénale internationale et un essai qui refuse de réduire la schizophrénie au cerveau. Côté technologie, Anthropic retarde l’entraînement de son prochain modèle. Et trois trouvailles : une règle cachée du sudoku, un langage de programmation enfin numéroté et un outil qui montre ce que consomme chaque composant d’un Mac.",
+      "en": "Tonight, we take the time to understand what the victory of the right and the far right changes in Spain, the day after its snap general election. Then Nicolas Sarkozy’s appeal conviction in the Libya case, the opening of Rodrigo Duterte’s trial at the International Criminal Court and an essay that refuses to reduce schizophrenia to the brain. On the technology side, Anthropic delays training its next model. And three finds: a hidden rule of sudoku, a programming language that finally has a version number and a tool that shows what each part of a Mac’s chip is drawing."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "ESPAGNE",
+        "en": "SPAIN"
+      },
+      "title": {
+        "fr": "La droite majoritaire, Vox aux portes du gouvernement",
+        "en": "The right wins a majority, and Vox is at the door of government"
+      },
+      "summary": {
+        "fr": "Les Espagnols ont voté dimanche 29 novembre lors de législatives anticipées, et le résultat redessine le pays. Selon le dépouillement provisoire du ministère de l’Intérieur, relayé par El Español à 99,99 % des bulletins comptés, le Parti populaire (PP, droite) obtient 134 sièges sur 350, en comptant sa liste commune en Navarre, le Parti socialiste (PSOE) de Pedro Sánchez 116 et Vox, le parti d’extrême droite de Santiago Abascal, 52. Ensemble, PP et Vox dépassent la majorité absolue de 176 sièges. La participation atteint 79,52 %, près de 13 points de plus qu’en 2023.",
+        "en": "Spaniards voted in a snap general election on Sunday 29 November, and the result redraws the country. According to the interior ministry’s provisional count, as reported by El Español with 99.99% of ballots counted, the conservative Popular Party (PP) won 134 of the 350 seats, counting its joint list in Navarre, Pedro Sánchez’s Socialists (PSOE) 116 and Vox, Santiago Abascal’s far-right party, 52. Together, the PP and Vox clear the absolute majority of 176. Turnout reached 79.52%, nearly 13 points higher than in 2023."
+      },
+      "sources": [
+        {
+          "url": "https://www.elespanol.com/elecciones/generales/",
+          "label": {
+            "fr": "El Español · résultats",
+            "en": "El Español · results"
+          }
+        },
+        {
+          "url": "https://www.euronews.com/2026/11/29/spains-popular-party-wins-election-secures-majority-with-far-right-vox",
+          "label": {
+            "fr": "Euronews",
+            "en": "Euronews"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/11/30/spains-pm-sanchez-resigns-as-socialist-leader-following-election-defeat",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "JUSTICE",
+        "en": "JUSTICE"
+      },
+      "title": {
+        "fr": "Financement libyen : Nicolas Sarkozy condamné en appel à cinq ans de prison ferme",
+        "en": "Libya funding: Nicolas Sarkozy’s five-year prison sentence upheld on appeal"
+      },
+      "summary": {
+        "fr": "La cour d’appel de Paris a condamné lundi 30 novembre Nicolas Sarkozy à cinq ans de prison ferme pour association de malfaiteurs, la même peine qu’en première instance en septembre 2025, dans l’affaire des soupçons de financement libyen de sa campagne présidentielle de 2007. L’accusation lui reprochait d’avoir scellé un « pacte » avec le régime de Mouammar Kadhafi pour obtenir des fonds occultes ; la cour juge qu’il a joué un rôle de premier plan en envoyant ses proches collaborateurs solliciter un soutien financier en Libye. Comme en première instance, il est relaxé des chefs de financement illégal de campagne, de recel de détournement de fonds publics libyens et de corruption. La cour confirme l’amende de 100 000 euros et cinq ans d’inéligibilité, et prononce cinq ans de privation du droit de vote avec exécution immédiate, ce qui l’empêche de voter à la présidentielle de 2027, selon franceinfo. Elle n’a pas ordonné son incarcération immédiate : il avait déjà passé 20 jours à la prison de la Santé fin 2025. Ses avocats ont annoncé un pourvoi en cassation ; Nicolas Sarkozy conteste toute faute. Claude Guéant, son ancien directeur de campagne, est condamné à cinq ans de prison, et Brice Hortefeux à deux ans, aménageables sous bracelet électronique.",
+        "en": "The Paris Court of Appeal on Monday 30 November sentenced Nicolas Sarkozy to five years in prison for criminal conspiracy, the same sentence as at first instance in September 2025, in the case over suspected Libyan funding of his 2007 presidential campaign. The prosecution accused him of sealing a “pact” with Muammar Gaddafi’s regime to obtain secret funds; the court found that he played a leading role in sending close aides to Libya to seek financial support. As at first instance, he was acquitted of illegal campaign financing, receiving embezzled Libyan public funds and corruption. The court upheld the €100,000 fine and five years’ ineligibility for office, and stripped him of the right to vote for five years with immediate effect, which bars him from voting in the 2027 presidential election, according to franceinfo. It did not order him back to prison at once: he had already spent 20 days in La Santé prison in late 2025. His lawyers have announced an appeal to the Court of Cassation, France’s highest court; Nicolas Sarkozy denies any wrongdoing. Claude Guéant, his former campaign director, was sentenced to five years in prison, and Brice Hortefeux to two years, which can be served under electronic tag."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/politique/affaire/financement-de-la-campagne-de-sarkozy/soupcons-de-financement-libyen-tout-comprendre-a-l-affaire/nicolas-sarkozy-claude-gueant-brice-hortefeux-eric-woerth-decouvrez-toutes-les-condamnations-en-appel-dans-l-affaire-des-soupcons-de-financement-libyen_8306877.html",
+          "label": {
+            "fr": "franceinfo · toutes les condamnations",
+            "en": "franceinfo · all the sentences"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/politique/affaire/financement-de-la-campagne-de-sarkozy/prive-de-droit-de-vote-pour-cinq-ans-apres-sa-condamnation-nicolas-sarkozy-ne-pourra-pas-voter-a-l-election-presidentielle-de-2027_8307231.html",
+          "label": {
+            "fr": "franceinfo · droit de vote",
+            "en": "franceinfo · right to vote"
+          }
+        },
+        {
+          "url": "https://www.france24.com/en/france/20261130-former-french-president-sarkozy-loses-appeal-against-conspiracy-conviction-will-go-to-top-court",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "JUSTICE INTERNATIONALE",
+        "en": "INTERNATIONAL JUSTICE"
+      },
+      "title": {
+        "fr": "Rodrigo Duterte jugé à La Haye pour sa « guerre contre la drogue »",
+        "en": "Rodrigo Duterte on trial in The Hague over his “war on drugs”"
+      },
+      "summary": {
+        "fr": "Le procès de Rodrigo Duterte, président des Philippines de 2016 à 2022, s’est ouvert lundi 30 novembre devant la Cour pénale internationale (CPI), la juridiction de La Haye chargée de juger les crimes les plus graves quand les États ne le font pas. L’ancien dirigeant, âgé de 81 ans, a plaidé non coupable. Il est poursuivi pour crimes contre l’humanité de meurtre et de tentative de meurtre, commis selon l’accusation entre novembre 2011 et mars 2019, quand il était maire de Davao puis président, dans le cadre de sa campagne antidrogue. Selon Al Jazeera, l’accusation porte sur plus de 80 meurtres présumés ; la police philippine a reconnu environ 6 200 morts lors d’opérations antidrogue pendant son mandat, et des organisations de défense des droits humains avancent le chiffre de 20 000 à 30 000. La CPI reste compétente bien que Rodrigo Duterte ait retiré son pays du traité fondateur de la Cour, effectif en 2019, parce que les faits visés sont antérieurs à ce retrait. Arrêté à Manille en mars 2025 et détenu depuis à La Haye, il avait fait plaider, en vain, des troubles de la mémoire le rendant inapte à être jugé. Le procès doit durer des mois ; un verdict n’est pas attendu avant 2028, selon Al Jazeera.",
+        "en": "The trial of Rodrigo Duterte, president of the Philippines from 2016 to 2022, opened on Monday 30 November at the International Criminal Court (ICC), the court in The Hague that tries the gravest crimes when states do not. The 81-year-old former leader pleaded not guilty. He is charged with the crimes against humanity of murder and attempted murder, allegedly committed between November 2011 and March 2019, when he was mayor of Davao and then president, as part of his anti-drug campaign. According to Al Jazeera, the prosecution’s case covers more than 80 alleged murders; the Philippine police acknowledged about 6,200 deaths in anti-drug operations during his presidency, and human rights groups put the figure at 20,000 to 30,000. The ICC keeps jurisdiction even though Rodrigo Duterte withdrew his country from the court’s founding treaty, effective in 2019, because the alleged crimes predate the withdrawal. Arrested in Manila in March 2025 and held in The Hague since, he argued, without success, that memory problems left him unfit to stand trial. The trial is expected to last months; a verdict is not expected before 2028, according to Al Jazeera."
+      },
+      "sources": [
+        {
+          "url": "https://www.icc-cpi.int/philippines/duterte",
+          "label": {
+            "fr": "CPI · affaire Duterte",
+            "en": "ICC · Duterte case"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-rodrigo-duterte-on-icc-trial-what-should-we-expect",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "PSYCHIATRIE",
+        "en": "PSYCHIATRY"
+      },
+      "title": {
+        "fr": "La schizophrénie n’a jamais été qu’une maladie du cerveau",
+        "en": "Schizophrenia was never just a brain disease"
+      },
+      "summary": {
+        "fr": "Dans un essai publié par Psyche, Orna Ophir, psychanalyste et historienne de la psychiatrie à New York, autrice de Schizophrenia: An Unfinished History, défend une thèse simple à énoncer et difficile à appliquer : la schizophrénie n’a jamais été seulement une affaire de neurones. Elle rappelle qu’aucun psychiatre ne peut la confirmer par une prise de sang, une imagerie ou un autre marqueur biologique objectif, malgré des milliards investis dans la recherche du côté du cerveau. L’histoire qu’elle retrace montre une oscillation : Emil Kraepelin y voyait une démence dégénérative ; Eugen Bleuler, qui lui donne son nom en 1908, observe des patients qui guérissent et parle de « schizophrénies » au pluriel ; dans les années 1930, deux sociologues de Chicago constatent des taux de diagnostic plus élevés dans les quartiers pauvres et désorganisés ; puis, à partir des années 1970, le modèle biologique reprend le dessus. Elle ne tranche pas pour autant la question centrale, qu’elle laisse ouverte : la précarité contribue-t-elle à la psychose, ou la maladie fait-elle tomber dans la précarité ? Sa conclusion porte sur la prévention : à côté de la détection des vulnérabilités individuelles, agir sur le logement, la pauvreté, l’isolement et le racisme. C’est un plaidoyer argumenté plutôt qu’une démonstration, mais il pose une vraie question : où s’arrête un trouble individuel, et où commence ce que le monde fait aux gens ?",
+        "en": "In an essay for Psyche, Orna Ophir, a New York psychoanalyst, historian of psychiatry and author of Schizophrenia: An Unfinished History, makes a case that is simple to state and hard to act on: schizophrenia has never been only a matter of neurons. She points out that no psychiatrist can confirm it with a blood test, a brain scan or any other objective biological marker, despite billions spent on brain-focused research. The history she traces is a pendulum: Emil Kraepelin saw a degenerative dementia; Eugen Bleuler, who gave it its name in 1908, watched patients recover and spoke of “schizophrenias” in the plural; in the 1930s, two Chicago sociologists found higher rates of diagnosis in poor, disorganised neighbourhoods; then, from the 1970s, the biological model regained the upper hand. She does not settle the central question, which she leaves open: does hardship contribute to psychosis, or does the illness push people into hardship? Her conclusion is about prevention: alongside detecting individual vulnerability, act on housing, poverty, isolation and racism. It is an argued case rather than a proof, but it asks a real question: where does an individual disorder end, and where does what the world does to people begin?"
+      },
+      "sources": [
+        {
+          "url": "https://psyche.co/ideas/schizophrenia-was-never-just-a-brain-disease",
+          "label": {
+            "fr": "Psyche · Schizophrenia was never just a brain disease",
+            "en": "Psyche · Schizophrenia was never just a brain disease"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Anthropic repousse l’entraînement de son prochain modèle",
+        "en": "Anthropic pushes back training its next model"
+      },
+      "summary": {
+        "fr": "Dario Amodei, le patron d’Anthropic, l’entreprise qui développe les modèles Claude, annonce dans un essai intitulé « We Must Pace the Frontier, Part 2 » que le préentraînement de son prochain modèle, la phase où il apprend sur d’immenses quantités de textes, est repoussé d’au moins six semaines, de novembre à janvier. Le but affiché : renforcer la sécurité des poids du modèle, c’est-à-dire les paramètres qui le constituent, et améliorer son alignement, sa conformité aux comportements voulus. L’essai précise que ce report ne fait suite à aucun incident de sécurité. Plus de 100 ingénieurs supplémentaires passent des équipes de développement à la sécurité et à l’alignement. Anthropic lance aussi une « expérience » : pendant 14 jours après l’entraînement d’un modèle qui repousse la frontière des capacités, elle ne l’utilisera pas pour accélérer la recherche sur les modèles suivants, afin de freiner ce qu’on appelle l’auto-amélioration récursive. Dario Amodei réclame en outre une loi imposant un délai de 60 à 90 jours. TechCrunch souligne le contraste entre ces 14 jours et le délai réclamé au législateur, et rapporte les critiques d’un responsable de l’institut LawAI, pour qui le lobbying d’Anthropic contre des lois de sécurité contraignantes raconte une autre histoire. Ce sont les engagements d’une entreprise, non vérifiés de l’extérieur.",
+        "en": "Dario Amodei, chief executive of Anthropic, the company behind the Claude models, announces in an essay titled “We Must Pace the Frontier, Part 2” that pre-training of its next model, the phase in which it learns from vast amounts of text, has been pushed back by at least six weeks, from November to January. The stated aim is to strengthen the security of the model’s weights, the parameters that make it up, and to improve its alignment, meaning how closely it behaves as intended. The essay says the delay does not follow any security incident. More than 100 further engineers are moving from development teams to safety and alignment work. Anthropic is also running an “experiment”: for 14 days after training a model that advances the frontier of capabilities, it will not use it to speed up research on later models, to slow what is known as recursive self-improvement. Dario Amodei also calls for a law imposing a waiting period of 60 to 90 days. TechCrunch points out the gap between those 14 days and the period he asks lawmakers for, and reports criticism from a policy director at the LawAI institute, for whom Anthropic’s lobbying against binding safety laws tells a different story. These are a company’s commitments, not verified from outside."
+      },
+      "sources": [
+        {
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "label": {
+            "fr": "Dario Amodei · We Must Pace the Frontier, Part 2",
+            "en": "Dario Amodei · We Must Pace the Frontier, Part 2"
+          }
+        },
+        {
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+          "label": {
+            "fr": "TechCrunch",
+            "en": "TechCrunch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le sudoku a une règle qu’on n’écrit jamais",
+        "en": "The sudoku rule nobody writes down"
+      },
+      "summary": {
+        "fr": "Un sudoku bien fait n’a qu’une seule solution, et cette promesse peut servir d’outil. Cyrus Javan explique comment : si quatre cases formant un rectangle ne pouvaient contenir que les deux mêmes chiffres, on pourrait les permuter et obtenir deux solutions, ce qui est impossible ; l’une des cases doit donc porter un autre chiffre. Le billet, illustré pas à pas, présente aussi le « BUG », une variante sur toute la grille. Et il pose une jolie question de logique : a-t-on le droit de déduire à partir d’une prémisse qui n’est pas imprimée sur la grille ?",
+        "en": "A well-made sudoku has exactly one solution, and that promise can be used as a tool. Cyrus Javan shows how: if four cells forming a rectangle could only hold the same two digits, you could swap them and get two solutions, which cannot be; so one of those cells must hold another digit. The post, illustrated step by step, also covers the “BUG”, a grid-wide variant. And it raises a neat question of logic: is it fair to reason from a premise that is not printed on the grid?"
+      },
+      "sources": [
+        {
+          "url": "https://cyrusjavan.com/posts/solving-with-uniqueness/",
+          "label": {
+            "fr": "Cyrus Javan · Solving with uniqueness",
+            "en": "Cyrus Javan · Solving with uniqueness"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Roc, huit ans pour atteindre 0.1",
+        "en": "Roc: eight years to reach 0.1"
+      },
+      "summary": {
+        "fr": "Roc, un langage de programmation fonctionnel qui vise à compiler plus vite que Go et à s’exécuter presque aussi vite que Rust, publie sa première version numérotée après huit ans de développement. Ses particularités : l’inférence de types, des fonctions à effets dont le nom doit finir par un point d’exclamation, des messages d’erreur inspirés d’Elm et des « plateformes » qui le relient à des langages de plus bas niveau. Le billet d’annonce prévient que « 0.1 n’est pas 1.0 » : tous les objectifs ne sont pas atteints, et les mesures de performance citées viennent de la communauté. À explorer pour la conception, pas encore pour la production.",
+        "en": "Roc, a functional programming language that aims to compile faster than Go and run nearly as fast as Rust, has published its first numbered release after eight years of development. Its distinctive features: type inference, effectful functions whose names must end in an exclamation mark, error messages inspired by Elm, and “platforms” that connect it to lower-level languages. The announcement warns that “0.1 is not 1.0”: not every goal has been met, and the benchmarks it cites come from the community. One to explore for its design, not yet for production."
+      },
+      "sources": [
+        {
+          "url": "https://rtfeldman.com/roc-0.1.0",
+          "label": {
+            "fr": "Roc 0.1.0",
+            "en": "Roc 0.1.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Ce que consomme vraiment votre Mac",
+        "en": "What your Mac really draws"
+      },
+      "summary": {
+        "fr": "macpow est un petit outil en ligne de commande, sous licence MIT, qui affiche en temps réel la consommation électrique d’un Mac à puce Apple sous forme d’arbre : processeur, puce graphique, moteur neuronal, mémoire, et l’énergie dépensée par chaque application. Il fonctionne sans droits administrateur et peut produire ses mesures en JSON pour des scripts. La documentation est honnête sur ses limites : certaines valeurs, comme les ventilateurs ou le SSD, sont des estimations, et sur macOS 27 et suivants, Apple restreint une partie des mesures.",
+        "en": "macpow is a small MIT-licensed command-line tool that shows, live and as a tree, the power drawn by an Apple silicon Mac: processor, graphics, neural engine, memory, and the energy used by each app. It runs without administrator rights and can stream its readings as JSON for scripts. Its documentation is candid about the limits: some values, such as fans or the SSD, are estimates, and from macOS 27 onwards Apple restricts some of the measurements."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/k06a/macpow",
+          "label": {
+            "fr": "GitHub · k06a/macpow",
+            "en": "GitHub · k06a/macpow"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "L’Estonie ferme pour au moins six mois ses postes-frontières routiers et piétons avec la Russie, dont celui de Narva, invoquant une tentative de sabotage attribuée à Moscou contre une usine de drones, ce que la Russie dément ([Al Jazeera](https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift)).",
+        "en": "Estonia is closing its road and pedestrian border crossings with Russia, including the one at Narva, for at least six months, citing an attempted sabotage of a drone factory that it attributes to Moscow, which Russia denies ([Al Jazeera](https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Nvidia annonce de nouveaux programmes de contrôle des exportations de ses puces, dont une vérification de l’identité et de la localisation des clients finaux, avant les auditions de Jensen Huang, son fondateur, au Congrès américain cette semaine ([Al Jazeera](https://www.aljazeera.com/news/2026/11/30/nvidia-touts-new-export-control-as-huang-readies-for-us-congress-hearings)).",
+        "en": "Nvidia announced new export-control compliance programmes for its chips, including checks on the identity and location of end users, ahead of hearings this week at which its founder, Jensen Huang, appears before the US Congress ([Al Jazeera](https://www.aljazeera.com/news/2026/11/30/nvidia-touts-new-export-control-as-huang-readies-for-us-congress-hearings))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/11/30/nvidia-touts-new-export-control-as-huang-readies-for-us-congress-hearings"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Mistral publie sous licence Apache 2.0 Multimodal Embed, un modèle ouvert de 1,2 milliard de paramètres qui place textes, images et vidéos dans un même espace pour la recherche et la classification ; les performances annoncées sont celles de Mistral ([Mistral AI](https://mistral.ai/news/mistral-multimodal-embed/)).",
+        "en": "Mistral released Multimodal Embed under the Apache 2.0 licence, a 1.2-billion-parameter open model that places text, images and video in a single space for search and classification; the performance figures are Mistral’s own ([Mistral AI](https://mistral.ai/news/mistral-multimodal-embed/))."
+      },
+      "urls": [
+        "https://mistral.ai/news/mistral-multimodal-embed/"
+      ]
+    }
+  ]
+}
