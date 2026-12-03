@@ -476,7 +476,7 @@
 }
 
 .prose p {
-  margin: 0 0 1em;
+  margin: 0 0 1.35em;
   text-wrap: pretty;
 }
 
@@ -691,19 +691,50 @@
   }
 }
 
-/* Today's focus: its bold sub-labels read as quiet section labels, and its
- * key dates as a timeline down a hairline. */
-.section[id="section-depth"] .prose p:has(> strong:only-child),
+/* Today's focus. A bold label alone in its paragraph (editions until
+ * 2026-11-18) reads as a quiet section label. A paragraph that opens on its
+ * label (since 2026-11-19) is a callout: a ground and a hairline, the label on
+ * its own line, the text at full contrast. Prominence comes from the ground,
+ * the border and the label's case, never from hue. `data-lead` is set by
+ * `rehypeLead`, since CSS cannot tell the two forms apart. The key dates read
+ * as a timeline down a hairline. */
+.section[id="section-depth"] .prose p[data-lead="label"],
 .section[id="section-explainer"] .prose p > strong:first-child {
   font-family: var(--sans);
 }
 
-.section[id="section-depth"] .prose p:has(> strong:only-child) {
+.section[id="section-depth"] .prose p[data-lead="label"] {
   margin: 1.6em 0 0.5em;
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-3);
+}
+
+.section[id="section-depth"] .prose p[data-lead="runin"] {
+  margin: 1.9em -4px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  font-size: calc(var(--body-size) - 1px);
+  line-height: 1.65;
+  color: var(--fg);
+}
+
+.section[id="section-depth"] .prose p[data-lead="runin"] > strong:first-child {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.section[id="section-depth"] .prose > p[data-lead="runin"]:last-child {
+  margin-bottom: 0;
 }
 
 .section[id="section-depth"] .prose ul {

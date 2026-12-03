@@ -133,7 +133,8 @@ carries provenance that no selectable item carries.
     **Le concept** / **The idea**, **Les dates clés** / **Key dates** (then a
     bulleted list, each bullet starting with a bold year or date),
     **Le saviez-vous ?** / **Did you know?**, **Pour aller plus loin** /
-    **Further reading**.
+    **Further reading**. A label may stand alone in its paragraph or open it,
+    with the text following on the same line; both render.
   - An `explainer` item opens two paragraphs with bold lead-ins:
     **Pourquoi on en parle.** / **Why it's in the news.** and
     **En quoi ça consiste.** / **What it is.**
