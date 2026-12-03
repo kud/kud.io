@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T18:37:00.000+00:00",
+  "publishedAt": "2026-12-03T20:00:46Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre un chiffre qui fait le tour des rédactions : pour la première fois, un mois entier a dépassé de plus de 2 °C les températures préindustrielles. Puis une loi votée définitivement pour les victimes des essais nucléaires français, un philosophe qui défend l’hospitalité contre les « politiques anti-empathie », et un problème de partage équitable que les mathématiciens croyaient résoluble. Côté technique, Amazon publie un grand modèle aux poids ouverts. Et trois trouvailles : la France en carte de jeu de stratégie, un carrefour à l’envers et un jeu sur la mémoire qui s’efface.",
+    "en": "Tonight, we take a careful look at a figure that has travelled fast today: for the first time, a whole month ran more than 2°C above pre-industrial temperatures. Then a law finally passed for the victims of France’s nuclear tests, a philosopher defending hospitality against “anti-empathy” politics, and a fair-division problem mathematicians thought they could solve. On the technical side, Amazon releases a very large open-weights model. And three finds: France as a strategy-game map, a junction that turns you the wrong way, and a game about memory slipping away."
+  },
+  "readingMinutes": {
+    "fr": 9,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1826,
+    "en": 1699
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre un chiffre qui fait le tour des rédactions : pour la première fois, un mois entier a dépassé de plus de 2 °C les températures préindustrielles. Puis une loi votée définitivement pour les victimes des essais nucléaires français, un philosophe qui défend l’hospitalité contre les « politiques anti-empathie », et un problème de partage équitable que les mathématiciens croyaient résoluble. Côté technique, Amazon publie un grand modèle aux poids ouverts. Et trois trouvailles : la France en carte de jeu de stratégie, un carrefour à l’envers et un jeu sur la mémoire qui s’efface.",
+      "en": "Tonight, we take a careful look at a figure that has travelled fast today: for the first time, a whole month ran more than 2°C above pre-industrial temperatures. Then a law finally passed for the victims of France’s nuclear tests, a philosopher defending hospitality against “anti-empathy” politics, and a fair-division problem mathematicians thought they could solve. On the technical side, Amazon releases a very large open-weights model. And three finds: France as a strategy-game map, a junction that turns you the wrong way, and a game about memory slipping away."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "06",
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "CLIMAT",
+        "en": "CLIMATE"
+      },
+      "title": {
+        "fr": "Novembre 2026, premier mois au-delà de 2 °C : ce que ce chiffre dit, et ce qu’il ne dit pas",
+        "en": "November 2026, the first month past 2°C: what the figure says, and what it doesn’t"
+      },
+      "summary": {
+        "fr": "Novembre 2026 a été en moyenne 2,05 °C plus chaud que la période 1850-1900, qui sert de référence « préindustrielle », selon un calcul de l’AFP repris par franceinfo à partir des données quotidiennes de Copernicus, le service européen de surveillance du climat. C’est le premier mois de l’histoire des mesures à franchir ce seuil. Le record mensuel précédent, décembre 2023, s’établissait à +1,78 °C ; octobre 2026 l’avait presque égalé (+1,75 °C, selon le bulletin officiel de Copernicus). Le bulletin officiel de novembre n’est pas encore paru : ces chiffres sont provisoires, mais les données brutes publiées par Copernicus vont dans le même sens.",
+        "en": "November 2026 was on average 2.05°C warmer than 1850–1900, the period used as the “pre-industrial” baseline, according to an AFP calculation reported by franceinfo from the daily data of Copernicus, the EU’s climate monitoring service. It is the first month on record to cross that line. The previous monthly record, December 2023, stood at +1.78°C; October 2026 had come close (+1.75°C, according to Copernicus’s official bulletin). The official November bulletin is not out yet, so the figures are provisional, but the raw data Copernicus publishes point the same way."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/environnement/crise-climatique/le-monde-s-est-rechauffe-de-plus-de-2-c-en-novembre-2026-par-rapport-a-l-ere-preindustrielle-une-premiere_8311164.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        },
+        {
+          "url": "https://pulse.climate.copernicus.eu/",
+          "label": {
+            "fr": "Copernicus · Climate Pulse",
+            "en": "Copernicus · Climate Pulse"
+          }
+        },
+        {
+          "url": "https://climate.copernicus.eu/surface-air-temperature-october-2026",
+          "label": {
+            "fr": "Copernicus · bulletin d’octobre 2026",
+            "en": "Copernicus · October 2026 bulletin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "NUCLÉAIRE",
+        "en": "NUCLEAR TESTS"
+      },
+      "title": {
+        "fr": "Essais nucléaires : la loi qui retourne la charge de la preuve est définitivement adoptée",
+        "en": "France shifts the burden of proof for its nuclear-test victims"
+      },
+      "summary": {
+        "fr": "L’Assemblée nationale a adopté sans modification, mardi 1er décembre, en deuxième lecture, la proposition de loi de la députée polynésienne Mereana Reid Arbelot visant à reconnaître les victimes des essais nucléaires français et à améliorer leur indemnisation ; le texte, déjà voté par le Sénat en mai, est donc définitif. La France a mené des essais au Sahara algérien à partir de 1960, puis 193 en Polynésie française entre 1966 et 1996, dont 46 atmosphériques, rappelle Reporterre. Depuis la loi Morin de 2010, une personne atteinte d’une maladie radio-induite reconnue et ayant séjourné dans les zones concernées pouvait être indemnisée, mais le comité d’indemnisation (Civen) pouvait renverser cette présomption, notamment en appliquant un seuil de dose d’un millisievert, que le texte supprime selon le dossier parlementaire. Le nouveau texte rend la présomption d’exposition « irréfragable » : elle ne peut plus être contestée. Les demandes déjà rejetées pourront être redéposées dans un délai de six ans, les ayants droit sont mieux couverts, et l’État devra rembourser aux organismes d’assurance maladie les soins de ces pathologies. Selon Reporterre, le vote a été acquis à l’unanimité des suffrages exprimés, et les députés ont rejeté six amendements du gouvernement qui, selon le site, auraient vidé le texte de sa substance.",
+        "en": "France’s National Assembly on Tuesday 1 December passed unamended, at second reading, a private member’s bill by the Polynesian MP Mereana Reid Arbelot to recognise the victims of French nuclear tests and improve their compensation; as the Senate had already approved the same text in May, it is now final. France tested in the Algerian Sahara from 1960, then carried out 193 tests in French Polynesia between 1966 and 1996, 46 of them in the atmosphere, Reporterre notes. Under the 2010 Morin law, anyone with a recognised radiation-induced illness who had lived in the affected areas could be compensated, but the compensation committee (Civen) could rebut that presumption, notably by applying a one-millisievert dose threshold, which the new law removes according to the parliamentary record. The new law makes the presumption of exposure “irrebuttable”: it can no longer be challenged. Rejected claims may be resubmitted within six years, survivors’ heirs are better covered, and the state must reimburse the health insurance funds for treating these illnesses. According to Reporterre, the vote was unanimous among those cast, and MPs rejected six government amendments that, the site says, would have emptied the text of substance."
+      },
+      "sources": [
+        {
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53276",
+          "label": {
+            "fr": "Assemblée nationale · dossier législatif",
+            "en": "National Assembly · legislative file"
+          }
+        },
+        {
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0382_texte-adopte-provisoire",
+          "label": {
+            "fr": "Assemblée nationale · texte adopté n° 382",
+            "en": "National Assembly · adopted text no. 382"
+          }
+        },
+        {
+          "url": "https://reporterre.net/Victoire-pour-les-victimes-des-essais-nucleaires-en-Polynesie-et-en-Algerie-les-deputes-elargissent-les-indemnisations",
+          "label": {
+            "fr": "Reporterre",
+            "en": "Reporterre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "PHILOSOPHIE",
+        "en": "PHILOSOPHY"
+      },
+      "title": {
+        "fr": "Souleymane Bachir Diagne : l’hospitalité contre les « politiques anti-empathie »",
+        "en": "Souleymane Bachir Diagne: hospitality against “anti-empathy” politics"
+      },
+      "summary": {
+        "fr": "Dans un court essai, L’Hospitalité : affirmer l’humanité (Autrement), le philosophe sénégalais Souleymane Bachir Diagne part d’un constat : aux États-Unis surtout, des livres de psychologie évolutionniste ou de rhétorique religieuse présentent désormais l’empathie comme un danger pour la civilisation, voire comme une « féminisation » de la société. Sa thèse, résumée par La Vie des idées, est que l’empathie est la condition de l’hospitalité, et que l’hospitalité est constitutive de l’humanité plutôt qu’une vertu facultative. Il convoque Kant, pour qui la Terre étant ronde, les humains sont contraints de l’habiter ensemble ; Levinas et le « visage de l’autre » ; la teranga, mot wolof pour l’hospitalité dont Senghor avait fait un emblème du Sénégal ; et même Le Livre de la jungle, où « Nous sommes du même sang, toi et moi » fait passer de l’hostilité à l’hospitalité, deux mots de même racine. La question qu’il pose dépasse la politique migratoire : une société peut-elle rester humaine en faisant de la méfiance une règle ? Reste une objection : invoquer une « nature humaine » ne tranche pas, à elle seule, les arbitrages concrets de l’accueil.",
+        "en": "In a short essay, L’Hospitalité : affirmer l’humanité (Autrement), the Senegalese philosopher Souleymane Bachir Diagne starts from an observation: mainly in the United States, books from evolutionary psychology or religious rhetoric now present empathy as a danger to civilisation, even as a “feminisation” of society. His thesis, as summarised by La Vie des idées, is that empathy is the condition of hospitality, and that hospitality is part of what makes us human rather than an optional virtue. He calls on Kant, for whom a round Earth forces humans to share it; Levinas and the “face of the other”; teranga, the Wolof word for hospitality that Senghor made an emblem of Senegal; and even The Jungle Book, where “We be of one blood, ye and I” turns hostility into hospitality, two words with a common root. His question goes beyond migration policy: can a society stay humane once suspicion becomes the rule? One objection remains: appealing to “human nature” does not, on its own, settle the concrete trade-offs of welcoming people."
+      },
+      "sources": [
+        {
+          "url": "https://laviedesidees.fr/Souleymane-Bachir-Diagne-L-hospitalite",
+          "label": {
+            "fr": "La Vie des idées",
+            "en": "La Vie des idées"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "Le partage « sans envie, à un objet près »",
+        "en": "Envy-free “up to any one item”"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. Des chercheurs de l’institut Max-Planck d’informatique, à Sarrebruck, ont montré à l’aide d’un solveur logique qu’un critère d’équité réputé le plus exigeant, baptisé EFX, ne peut pas toujours être satisfait, raconte Quanta Magazine. Pendant dix ans, presque toute la communauté pensait le contraire.",
+        "en": "Why it's in the news. Researchers at the Max Planck Institute for Informatics in Saarbrücken have used a logic solver to show that a fairness criterion considered the strongest available, known as EFX, cannot always be met, Quanta Magazine reports. For a decade, almost the whole field had assumed the opposite."
+      },
+      "sources": [
+        {
+          "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+          "label": {
+            "fr": "Quanta Magazine",
+            "en": "Quanta Magazine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Amazon publie Ergo, un modèle géant aux poids ouverts",
+        "en": "Amazon releases Ergo, a giant open-weights model"
+      },
+      "summary": {
+        "fr": "Amazon a présenté le 1er décembre Ergo, un modèle de langage conçu pour la programmation et les « agents », ces systèmes qui enchaînent des actions de façon autonome. Ses « poids », les milliards de paramètres qui constituent le modèle, sont téléchargeables : on peut l’exécuter sur ses propres machines, l’adapter et le redistribuer, y compris commercialement, sous une licence maison gratuite assortie d’une politique d’usage acceptable, et non sous une licence open source classique. Selon Amazon, il s’agit d’un « mélange d’experts » de 1 100 milliards de paramètres dont 55 milliards seulement servent pour chaque mot généré, avec une fenêtre de contexte d’un million de jetons ; sur son service Bedrock, il est facturé 1 dollar par million de jetons en entrée et 3 dollars en sortie. Amazon affirme qu’il est le meilleur modèle ouvert américain sur ses sept tests de programmation, mais ses propres graphiques le placent derrière le modèle chinois Kimi K3.1 Pro sur plusieurs d’entre eux ; la plupart de ces résultats sont mesurés par Amazon lui-même. L’intérêt tient moins au classement qu’au signal : un géant américain du cloud rejoint les laboratoires chinois et européens sur le terrain des modèles ouverts de très grande taille.",
+        "en": "On 1 December Amazon unveiled Ergo, a language model built for programming and “agents”, systems that carry out chains of actions on their own. Its “weights”, the billions of parameters that make up the model, can be downloaded: you can run it on your own hardware, adapt it and redistribute it, commercially too, under a free in-house licence with an acceptable-use policy rather than a standard open-source licence. According to Amazon, it is a “mixture of experts” with 1.1 trillion parameters, of which only 55 billion are used for each token generated, and a one-million-token context window; on its Bedrock service it costs $1 per million input tokens and $3 per million output tokens. Amazon claims it is the best American open model on all seven coding benchmarks it reports, but its own charts put it behind China’s Kimi K3.1 Pro on several of them, and most results were measured by Amazon itself. The interest lies less in the ranking than in the signal: a US cloud giant joining Chinese and European labs in releasing very large open models."
+      },
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "label": {
+            "fr": "Amazon · Introducing Amazon Ergo",
+            "en": "Amazon · Introducing Amazon Ergo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "La France, en partie de stratégie",
+        "en": "France, as a strategy game"
+      },
+      "summary": {
+        "fr": "Mathieu Astruc a redessiné la France réelle comme la carte d’un jeu de stratégie « 4X », dans l’esprit de Civilization : relief en hexagones, villes avec leurs « rendements », ressources et filtres thématiques. Tout est tiré de données publiques (Insee, Eurostat, Urssaf, IGN, NOAA, ODRÉ), et l’on peut chercher sa commune, consulter des « conseillers » ou relever un défi du jour. C’est une façon ludique de voir l’économie d’un territoire d’un coup d’œil ; le cadre du jeu simplifie forcément, et c’est à prendre comme une porte d’entrée plutôt qu’un atlas.",
+        "en": "Mathieu Astruc has redrawn real-world France as the map of a “4X” strategy game in the spirit of Civilization: hexagonal terrain, towns with their “yields”, resources and thematic lenses. Everything is built from public data (INSEE, Eurostat, URSSAF, IGN, NOAA, ODRÉ), and you can look up your town, consult the “advisers” or take a daily challenge. It is a playful way to take in a region’s economy at a glance; the game frame inevitably simplifies, so treat it as a way in rather than an atlas."
+      },
+      "sources": [
+        {
+          "url": "https://mathieuastruc.com/franceciv/",
+          "label": {
+            "fr": "franceciv",
+            "en": "franceciv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Tourner à droite pour aller à gauche",
+        "en": "Turn right to go left"
+      },
+      "summary": {
+        "fr": "Le « Michigan left » interdit de tourner à gauche au croisement d’une grande route à terre-plein central : on tourne à droite, puis on fait demi-tour par une brèche aménagée dans le terre-plein. Déroutant pour les visiteurs, mais efficace : selon l’administration fédérale des routes américaine, citée par Jalopnik, ces aménagements réduisent de 54 % les accidents mortels et corporels, et le département des transports du Michigan avance 30 à 60 %. Une jolie leçon d’urbanisme : supprimer un geste dangereux plutôt que demander aux conducteurs d’être plus prudents.",
+        "en": "The “Michigan left” bans left turns where a road crosses a divided highway: you turn right, then U-turn through a dedicated gap in the median. Baffling for visitors, but it works: according to the US Federal Highway Administration, cited by Jalopnik, these layouts cut fatal and injury crashes by 54%, and Michigan’s transport department puts the gain at 30 to 60%. A neat lesson in street design: remove a dangerous manoeuvre rather than ask drivers to be more careful."
+      },
+      "sources": [
+        {
+          "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
+          "label": {
+            "fr": "Jalopnik",
+            "en": "Jalopnik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une maison qui change sous vos yeux",
+        "en": "A house that shifts as you watch"
+      },
+      "summary": {
+        "fr": "Dans As Long As You’re Here, jeu narratif indépendant, on incarne Annie, une femme âgée atteinte de la maladie d’Alzheimer. Une liste de tâches sur des post-it organise la journée, mais le monde se déplace pendant qu’on agit : des objets bougent, des pièces inconnues apparaissent, un dîner de famille se fragmente, le présent glisse vers les souvenirs d’un frère disparu. Indie Games Plus le décrit comme « extrêmement émouvant » ; le jeu commence lentement. Il est disponible sur Steam.",
+        "en": "In As Long As You’re Here, an independent narrative game, you play Annie, an older woman living with Alzheimer’s disease. A board of sticky notes sets out the day’s tasks, but the world moves while you act: objects shift, unfamiliar rooms appear, a family dinner fragments, and the present slides into memories of a brother who has died. Indie Games Plus calls it “extremely emotional”; it starts slowly. It is out on Steam."
+      },
+      "sources": [
+        {
+          "url": "https://indiegamesplus.com/as-long-as-youre-here-preview/",
+          "label": {
+            "fr": "Indie Games Plus",
+            "en": "Indie Games Plus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Vérifier un protocole en trois secondes",
+        "en": "Checking a protocol in three seconds"
+      },
+      "summary": {
+        "fr": "Les spécifications TLA+ décrivent des protocoles distribués que l’outil TLC vérifie en explorant tous leurs états possibles, parfois pendant des heures. Praveen Perera a écrit warpspec, sous licence Apache 2.0, qui compile une spécification en code Rust compact exécuté sur une carte graphique : le protocole PaxosCommit, 1,36 milliard d’états, passe selon ses mesures de 4 h 40 avec TLC à 3,65 secondes sur une RTX 5090, avec exactement les mêmes nombres d’états. Limite honnête, précisée par l’auteur : 39 des 191 exemples officiels ne sont pas encore pris en charge.",
+        "en": "TLA+ specifications describe distributed protocols, which the TLC tool checks by exploring every reachable state, sometimes for hours. Praveen Perera has written warpspec, under the Apache 2.0 licence, which compiles a spec into compact Rust run on a graphics card: by his measurements, the PaxosCommit protocol, 1.36 billion states, drops from 4 h 40 min under TLC to 3.65 seconds on an RTX 5090, with exactly the same state counts. An honest limit, which the author states: 39 of the 191 official examples are not supported yet."
+      },
+      "sources": [
+        {
+          "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+          "label": {
+            "fr": "Praveen Perera",
+            "en": "Praveen Perera"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Des frappes de drones russes ont tué au moins huit personnes à Kyiv et dans sa région mercredi et endommagé la façade de l’ambassade d’Allemagne, selon les autorités ukrainiennes et le ministre allemand des Affaires étrangères ([BBC News](https://www.bbc.co.uk/news/articles/cx7v2m90p87qo)).",
+        "en": "Russian drone strikes killed at least eight people in Kyiv and the surrounding region on Wednesday and damaged the facade of the German embassy, according to Ukrainian officials and Germany’s foreign minister ([BBC News](https://www.bbc.co.uk/news/articles/cx7v2m90p87qo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "La force navale de l’UE a abordé dans la mer d’Arabie un pétrolier sans pavillon soupçonné d’appartenir à la « flotte fantôme » russe, une première dans la région selon l’UE ([BBC News](https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo)).",
+        "en": "The EU naval force boarded a flagless tanker in the Arabian Sea suspected of belonging to Russia’s “shadow fleet”, the first such operation in the region according to the EU ([BBC News](https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Emmanuel Macron a déclaré dans un entretien à Politico qu’il annoncerait « dans quelques jours » huit nouveaux réacteurs EPR2 en plus des six prévus, sans préciser calendrier, coût ni sites, rapporte Reporterre ([Reporterre](https://reporterre.net/8-nouveaux-reacteurs-nucleaires-EPR2-annonces-par-Macron)).",
+        "en": "Emmanuel Macron told Politico he would announce “in a few days” eight new EPR2 reactors on top of the six already planned, without giving a timetable, cost or sites, Reporterre reports ([Reporterre](https://reporterre.net/8-nouveaux-reacteurs-nucleaires-EPR2-annonces-par-Macron))."
+      },
+      "urls": [
+        "https://reporterre.net/8-nouveaux-reacteurs-nucleaires-EPR2-annonces-par-Macron"
+      ]
+    },
+    {
+      "text": {
+        "fr": "L’investisseur Warren Buffett, ancien patron de Berkshire Hathaway, est mort mardi à 96 ans, a annoncé son groupe ([BBC News](https://www.bbc.co.uk/news/articles/cm1dvznyq7eko)).",
+        "en": "The investor Warren Buffett, former head of Berkshire Hathaway, died on Tuesday aged 96, his company said ([BBC News](https://www.bbc.co.uk/news/articles/cm1dvznyq7eko))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm1dvznyq7eko"
+      ]
+    }
+  ]
+}
