@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { getAllPosts, postPath } from "@/lib/blog"
+import { dossierPath, getAllDossiers } from "@/lib/dossiers"
 import { getProjects } from "@/lib/projects"
 import { getListedRecords } from "@/lib/listed-apps"
 import { source } from "@/lib/source"
@@ -43,8 +44,10 @@ const newsletterRoutes = (dates: string[]) => [
 ]
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
-  const [posts, projects, editions] = await Promise.all([
+  const [posts, dossiers, projects, editions] = await Promise.all([
     getAllPosts(),
+    // A draft placeholder is noindexed, so it is not advertised either.
+    getAllDossiers().then((all) => all.filter((dossier) => !dossier.draft)),
     getProjects(),
     listEditionDates(),
   ])
@@ -62,6 +65,20 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
       url: `${SITE}/projects`,
       lastModified: newest(projects.map((project) => project.pushedAt)),
     },
+    ...(dossiers.length > 0
+      ? [
+          {
+            url: `${SITE}/dossiers`,
+            lastModified: newest(
+              dossiers.map((dossier) => dossier.updated || dossier.date),
+            ),
+          },
+        ]
+      : []),
+    ...dossiers.map((dossier) => ({
+      url: `${SITE}${dossierPath(dossier)}`,
+      lastModified: dossier.updated || dossier.date || undefined,
+    })),
     ...posts.map((post) => ({
       url: `${SITE}${postPath(post)}`,
       lastModified: post.updated || post.date || undefined,

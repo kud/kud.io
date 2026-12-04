@@ -1,0 +1,354 @@
+/* A dossier. The page is the blog post's own (its measure, its headings, its
+ * code cards, its tables), so this file holds only what a post does not have:
+ * the chart ramp, the figures, the footnotes, the rail and the draft notice.
+ * Colours are tokens on #blog-root, as in blog.module.css, and for the same
+ * reason are wrapped in :global().
+ *
+ * The map's ramp is one hue in five lightness steps, so a step reads by its
+ * lightness and not its colour (Erwann is partly colour-blind, and the map
+ * must also read in greyscale). Each step clears 3:1 against the page ground
+ * in its own theme: lib/dossiers/ramp.test.ts reads these lines and fails the
+ * build if one slips. Light runs pale to dark, dark runs dim to bright, so
+ * "more" is always the stronger mark. */
+:global(#blog-root) {
+  --seq-1: #538dc8;
+  --seq-2: #4075aa;
+  --seq-3: #2e5e8c;
+  --seq-4: #184269;
+  --seq-5: #032748;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(#blog-root:not([data-theme="light"])) {
+    --seq-1: #396c9e;
+    --seq-2: #518ac4;
+    --seq-3: #69aaeb;
+    --seq-4: #82caff;
+    --seq-5: #a0ebff;
+  }
+}
+
+:global(#blog-root[data-theme="dark"]) {
+  --seq-1: #396c9e;
+  --seq-2: #518ac4;
+  --seq-3: #69aaeb;
+  --seq-4: #82caff;
+  --seq-5: #a0ebff;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.asOf {
+  color: var(--fg-2);
+}
+
+/* A placeholder, not a piece: said plainly above the text, with a hatched edge
+ * (a texture, not a colour) that matches the map's "No data". */
+.draft {
+  margin: 0 0 40px;
+  padding: 14px 18px 14px 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(135deg, var(--fg-3) 0 2px, transparent 2px 5px)
+      left / 8px 100% no-repeat,
+    var(--bg-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+/* Sources and method ------------------------------------------------------- */
+
+.body sup a[data-footnote-ref] {
+  display: inline-block;
+  padding: 0 2px;
+  font-family: var(--mono);
+  font-size: 0.68em;
+  text-decoration: none;
+  color: var(--fg-2);
+}
+
+.body section[data-footnotes] {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.body section[data-footnotes] h2 {
+  color: var(--fg);
+}
+
+.body section[data-footnotes] ol {
+  padding-left: 1.6em;
+}
+
+.body section[data-footnotes] li p {
+  margin: 0;
+}
+
+.body section[data-footnotes] li:target {
+  background: var(--bg-2);
+}
+
+.body a[data-footnote-backref] {
+  margin-left: 0.4em;
+  text-decoration: none;
+}
+
+/* Figures ------------------------------------------------------------------ */
+
+/* Above the rail: a wide figure passes over it rather than under it, because
+ * the rail is fixed and a 1120px map reaches the right gutter. */
+.body figure[data-chart] {
+  position: relative;
+  z-index: 2;
+  margin: 3rem 0;
+  padding: 0;
+  color: var(--fg-2);
+  background: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .body figure[data-chart][data-width="embed"] {
+    width: var(--embed);
+    margin-left: calc(50% - var(--lead) / 2 - var(--embed) / 2);
+  }
+
+  .body figure[data-chart][data-width="full"] {
+    --frame: min(1120px, 100vw - 36px);
+    width: var(--frame);
+    margin-left: calc(50% - var(--lead) / 2 - var(--frame) / 2);
+  }
+}
+
+/* A phone has no gutter to give: the map goes edge to edge. */
+@media (max-width: 580px) {
+  .body figure[data-chart][data-width="full"] {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 0 18px;
+    box-sizing: border-box;
+  }
+}
+
+.body figure[data-chart] [data-role="headline"] {
+  max-width: 34em;
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+.body figure[data-chart] [data-role="empty"] {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+/* The key: swatches carry the band, the label carries the number. */
+.body figure[data-chart] [data-role="key"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-role="key"] li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.body figure[data-chart] [data-swatch] {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--bg);
+}
+
+.body figure[data-chart] [data-bin="1"] {
+  background: var(--seq-1);
+}
+.body figure[data-chart] [data-bin="2"] {
+  background: var(--seq-2);
+}
+.body figure[data-chart] [data-bin="3"] {
+  background: var(--seq-3);
+}
+.body figure[data-chart] [data-bin="4"] {
+  background: var(--seq-4);
+}
+.body figure[data-chart] [data-bin="5"] {
+  background: var(--seq-5);
+}
+
+/* "No data" is a hatch, the same pattern the map fills with. */
+.body figure[data-chart] [data-swatch][data-hatch] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 2px,
+    var(--fg-3) 2px 3px
+  );
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.body figure[data-chart] [data-role="plots"] {
+  display: grid;
+  gap: 18px 28px;
+}
+
+.body figure[data-chart] [data-plot] {
+  min-width: 0;
+}
+
+.body figure[data-chart] [data-role="panel"] {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The map and its ranked twin, side by side while there is room, then stacked.
+ * The twin is two small plots, one above the other, beside the map. */
+@media (min-width: 1000px) {
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]:has([data-plot]:nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]:has([data-plot]:nth-child(2))
+    [data-plot]:first-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 999px) {
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]:has([data-plot]:nth-child(2)) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]
+    [data-plot]:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.body figure[data-chart] figcaption[data-role="source"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  max-width: none;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] figcaption[data-role="source"] a {
+  text-decoration-color: var(--line-2);
+}
+
+.body figure[data-chart] details[data-role="table"] {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.body figure[data-chart] details[data-role="table"] summary {
+  display: inline-block;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] details[data-role="table"] summary span {
+  color: var(--fg-3);
+}
+
+/* A long table scrolls inside its box rather than pushing the page down. */
+.body figure[data-chart] details[data-role="table"] > div {
+  max-height: 360px;
+  margin-top: 8px;
+  overflow: auto;
+}
+
+.body figure[data-chart] [data-role="download"] {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+/* Rail ---------------------------------------------------------------------- */
+
+/* RailToc (components/rail-toc.tsx) reads the project pages' token names, so
+ * the blog's are lent to it here, on the wrapper, so nothing leaks. */
+.rail {
+  --muted: var(--fg-3);
+  --border: var(--line);
+  --text: var(--fg);
+  --primary: var(--c-gold);
+  display: none;
+}
+
+/* Fixed in the right gutter beside the 790px column, 32px clear, once the gutter
+ * can hold it; below 1280px it is not there, and the numbered headings are the
+ * map of the page. */
+@media (min-width: 1280px) {
+  .rail {
+    position: fixed;
+    top: 104px;
+    left: calc(50% + 395px + 32px);
+    z-index: 1;
+    display: block;
+    width: min(208px, calc(50vw - 395px - 56px));
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+  }
+}
+
+.railNumber {
+  display: inline-block;
+  width: 2.2em;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}
