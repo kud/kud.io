@@ -2,10 +2,12 @@ import { describe, it } from "node:test"
 import assert from "node:assert/strict"
 import {
   CITY_COLUMNS,
+  COVERAGE_COLUMNS,
   WORLD_COLUMNS,
   isIso3,
   numericToIso3,
   validateCities,
+  validateCoverage,
   validateSources,
   validateWorld,
   type Source,
@@ -30,6 +32,16 @@ const world = (over: Record<string, string> = {}) => ({
   year: "2020",
   kg_per_person_per_year: "500",
   source_id: "ok",
+  ...over,
+})
+const coverage = (over: Record<string, string> = {}) => ({
+  iso3: "FRA",
+  country: "France",
+  total_pct_population: "98.5",
+  urban_pct_population: "",
+  rural_pct_population: "",
+  source_id: "ok",
+  note: "The workbook gives no year for coverage values.",
   ...over,
 })
 const city = (over: Record<string, string> = {}) => ({
@@ -169,5 +181,43 @@ describe("validateSources", () => {
 
   it("requires the provenance fields", () => {
     assert.match(validateSources(file({ licence: "" })).join(), /licence is missing/)
+  })
+})
+
+describe("validateCoverage", () => {
+  const header = [...COVERAGE_COLUMNS]
+
+  it("accepts a row with one figure and empty others", () => {
+    assert.deepEqual(validateCoverage(header, [coverage(), coverage({ iso3: "ALB", urban_pct_population: "100" })], sources), [])
+  })
+
+  it("rejects out-of-range figures, a row with none, and a duplicate", () => {
+    const problems = validateCoverage(
+      header,
+      [
+        coverage({ total_pct_population: "120" }),
+        coverage({ iso3: "ALB", total_pct_population: "" }),
+        coverage({ iso3: "ALB", total_pct_population: "50" }),
+      ],
+      sources,
+    )
+    assert.equal(problems.length, 3)
+    assert.match(problems[0], /percentage from 0 to 100/)
+    assert.match(problems[1], /no coverage figure/)
+    assert.match(problems[2], /appears twice/)
+  })
+
+  it("rejects a non-country code, a wrong header and an unretrieved source", () => {
+    assert.equal(validateCoverage(header, [coverage({ iso3: "CHI" })], sources).length, 1)
+    assert.equal(validateCoverage(["iso3"], [], sources).length, 1)
+    assert.equal(validateCoverage(header, [coverage({ source_id: "wait" })], sources).length, 1)
+  })
+})
+
+describe("validateSources, superseded", () => {
+  it("needs the replacing source named and present", () => {
+    const old: Source = { ...pending, status: "superseded", superseded_by: "ok" }
+    assert.deepEqual(validateSources({ dossier: "d", sources: { old, ok: retrieved } }), [])
+    assert.equal(validateSources({ dossier: "d", sources: { old: { ...old, superseded_by: "nope" }, ok: retrieved } }).length, 1)
   })
 })

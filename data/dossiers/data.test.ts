@@ -11,6 +11,7 @@ import { parse } from "yaml"
 import { parseCsv } from "../../lib/dossiers/csv.ts"
 import {
   validateCities,
+  validateCoverage,
   validateSources,
   validateWorld,
   type SourcesFile,
@@ -23,6 +24,7 @@ const slugs = (await readdir(ROOT, { withFileTypes: true }))
 
 const VALIDATORS = {
   "waste-per-capita.csv": validateWorld,
+  "collection-coverage.csv": validateCoverage,
   "cities.csv": validateCities,
 } as const
 

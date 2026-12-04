@@ -16,11 +16,12 @@ sources:
     licence: To be confirmed at the first fetch (see issue 50, open items)
     retrieved: null
     sha256: null
-    status: pending
+    status: superseded
+    superseded_by: wb-what-a-waste-3-country
     notes: >
-      Not yet fetched: the sandbox this was built in cannot reach
-      datacatalog.worldbank.org or api.worldbank.org (egress policy, 403), so
-      waste-per-capita.csv ships with its header and no rows.
+      Superseded by wb-what-a-waste-3-country, which records the file actually
+      read (the catalogue's country workbook) with its hash. This entry was
+      written before the first fetch and named no file.
     fetch:
       kind: wb-indicator-api
       indicator: null
@@ -47,3 +48,11 @@ sources:
       2023, 365 kg), which has no ISO 3166-1 alpha-3 code and so cannot be
       placed on the map. The workbook was not committed; the hash above
       identifies the file read.
+
+      collection-coverage.csv comes from the same sheet: "Collection coverage -
+      total / urban / rural (% population)". The sheet stores them as
+      proportions shown as percentages (0.892 is shown as 89.20%); the CSV holds
+      the displayed percentage (89.2). The % households and % weight MSW
+      variants are not used. The sheet gives no year per coverage value. Only
+      countries with at least one of the three values have a row; an empty cell
+      means the sheet has none.
