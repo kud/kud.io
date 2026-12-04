@@ -12,6 +12,7 @@ import { parseCsv } from "../../lib/dossiers/csv.ts"
 import {
   validateCities,
   validateCoverage,
+  validateFleet,
   resolveSources,
   validateSources,
   validateWorld,
@@ -27,6 +28,7 @@ const VALIDATORS = {
   "waste-per-capita.csv": validateWorld,
   "collection-coverage.csv": validateCoverage,
   "cities.csv": validateCities,
+  "fleet.csv": validateFleet,
 } as const
 
 for (const slug of slugs) {

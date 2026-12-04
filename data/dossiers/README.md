@@ -40,6 +40,24 @@ lightness ramp in five bands (each 3:1 against the ground in both themes, tested
 in `lib/dossiers/ramp.test.ts`) with a hatch for "No data", and the schedule
 strip tells systems apart by shape.
 
+## Files in `waste-collection`
+
+| File                      | What it holds                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `waste-per-capita.csv`    | Waste generated per person per year, by country (World Bank, What a Waste 3.0)                         |
+| `collection-coverage.csv` | Collection coverage by country, same dataset                                                           |
+| `cities.csv`              | Collection schedules by city and stream, as the cities publish them                                     |
+| `fleet.csv`               | One row per published fleet figure, or per published gap (`not published`, never an estimate)           |
+| `sources.yml`             | Downloaded datasets under `sources:` (with sha256); pages read by hand under `pages:` (cited, no hash) |
+
+`cities.csv` keeps what the sources publish: `days` is one pattern, alternatives
+joined by `|` (a sector tag such as `N:Wed;Sat` is allowed), or a sentence;
+`time_window` is a range, ranges joined by `|`, or a sentence; `frequency_per_week`
+is a number, a range (`2-3`), a fraction, or empty (not published); `as_of` is
+`YYYY`, `YYYY-MM`, `YYYY-MM-DD` (each with an optional note) or `undated (acc.
+YYYY-MM-DD)`; `source_id` may join several ids with `;`. The one strict rule is the
+source: every id must resolve to a source that has been read.
+
 ## Adding data
 
 1. Add or update the source in `sources.yml` (publisher, URL, indicator, licence).

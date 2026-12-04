@@ -116,6 +116,16 @@ export const COVERAGE_COLUMNS = [
   "note",
 ] as const
 
+export const FLEET_COLUMNS = [
+  "city",
+  "item",
+  "value",
+  "unit",
+  "as_of",
+  "source_id",
+  "note",
+] as const
+
 export const CITY_COLUMNS = [
   "city",
   "country_iso3",
@@ -319,6 +329,45 @@ export const validateCities = (
     ] as const)
       if (parsed.kind === "invalid") problems.push(`${at}: ${field}: ${parsed.reason}`)
     problems.push(...checkSource(row.source_id, sources, at))
+  })
+  return problems
+}
+
+// One row per published figure, or per published gap. A figure needs a number
+// (or a range "7-22"), a unit and a source that has been read. A gap has no
+// value and says "not published" in its note, so the chart can label it; it may
+// cite the source that was searched, and never carries an estimate.
+const FLEET_VALUE = /^\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?$/
+
+export const validateFleet = (
+  header: readonly string[],
+  rows: Record<string, string>[],
+  sources: Record<string, Source>,
+) => {
+  const file = "fleet.csv"
+  const problems = checkHeader(header, FLEET_COLUMNS, file)
+  const seen = new Set<string>()
+  rows.forEach((row, i) => {
+    const at = `${file} row ${i + 2}`
+    if (!row.city) problems.push(`${at}: city is empty`)
+    if (!row.item) problems.push(`${at}: item is empty`)
+    const key = [...FLEET_COLUMNS].map((column) => row[column]).join("\u0000")
+    if (seen.has(key)) problems.push(`${at}: an identical row already exists`)
+    seen.add(key)
+    const asOf = parseAsOf(row.as_of)
+    if (asOf.kind === "invalid") problems.push(`${at}: as_of: ${asOf.reason}`)
+    if (row.value === "") {
+      if (!row.note.startsWith("not published"))
+        problems.push(`${at}: a row with no value must have a note starting "not published"`)
+      if (row.unit !== "") problems.push(`${at}: a gap has no unit`)
+      // A gap may name the source that was searched; if it does, it must resolve.
+      if (row.source_id !== "") problems.push(...checkSource(row.source_id, sources, at))
+    } else {
+      if (!FLEET_VALUE.test(row.value))
+        problems.push(`${at}: value "${row.value}" must be a number or a range like 7-22`)
+      if (row.unit === "") problems.push(`${at}: a figure needs a unit`)
+      problems.push(...checkSource(row.source_id, sources, at))
+    }
   })
   return problems
 }

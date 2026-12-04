@@ -2,11 +2,13 @@ import { describe, it } from "node:test"
 import assert from "node:assert/strict"
 import {
   CITY_COLUMNS,
+  FLEET_COLUMNS,
   COVERAGE_COLUMNS,
   WORLD_COLUMNS,
   isIso3,
   numericToIso3,
   validateCities,
+  validateFleet,
   validateCoverage,
   validateSources,
   validateWorld,
@@ -237,5 +239,46 @@ describe("validateSources, superseded", () => {
     const old: Source = { ...pending, status: "superseded", superseded_by: "ok" }
     assert.deepEqual(validateSources({ dossier: "d", sources: { old, ok: retrieved } }), [])
     assert.equal(validateSources({ dossier: "d", sources: { old: { ...old, superseded_by: "nope" }, ok: retrieved } }).length, 1)
+  })
+})
+
+describe("validateFleet", () => {
+  const fleet = (over: Record<string, string> = {}) => ({
+    city: "Paris (citywide)",
+    item: "Bennes",
+    value: "540",
+    unit: "vehicles",
+    as_of: "2019-12-31",
+    source_id: "ok",
+    note: "",
+    ...over,
+  })
+  const gap = (over: Record<string, string> = {}) =>
+    fleet({ value: "", unit: "", note: "not published", source_id: "", ...over })
+
+  it("accepts a sourced figure, a range and a decimal", () => {
+    assert.deepEqual(validateFleet(FLEET_COLUMNS, [fleet(), fleet({ item: "Load", value: "6-7", unit: "t" }), fleet({ item: "Age", value: "7.5", unit: "years" })], sources), [])
+  })
+
+  it("accepts a gap labelled not published, with or without the source searched", () => {
+    assert.deepEqual(validateFleet(FLEET_COLUMNS, [gap(), gap({ item: "Crew", source_id: "ok", note: "not published (on the pages opened)" })], sources), [])
+  })
+
+  it("fails an unsourced figure, a figure citing an unresolved or pending source", () => {
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet({ source_id: "" })], sources).join(), /source_id is empty/)
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet({ source_id: "ghost" })], sources).join(), /not in sources.yml/)
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet({ source_id: "wait" })], sources).join(), /cannot back a figure/)
+  })
+
+  it("fails a gap that does not say so, or that carries an estimate in disguise", () => {
+    assert.match(validateFleet(FLEET_COLUMNS, [gap({ note: "" })], sources).join(), /not published/)
+    assert.match(validateFleet(FLEET_COLUMNS, [gap({ unit: "vehicles" })], sources).join(), /gap has no unit/)
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet({ value: "about 500" })], sources).join(), /must be a number/)
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet({ unit: "" })], sources).join(), /needs a unit/)
+  })
+
+  it("fails a bad date and a duplicate", () => {
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet({ as_of: "recently" })], sources).join(), /as_of/)
+    assert.match(validateFleet(FLEET_COLUMNS, [fleet(), fleet()], sources).join(), /identical row/)
   })
 })
