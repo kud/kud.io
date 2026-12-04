@@ -5,7 +5,7 @@ date: "2026-09-04"
 slug: "three-fences-around-a-secret"
 tags: ["engineering","tools"]
 cover: "/blog/three-fences-around-a-secret/749ddbc7e3ad.jpg"
-updated: "2026-09-04T12:47:00.000Z"
+updated: "2026-12-04T19:45:00.000Z"
 ---
 
 You're three hours into an auth bug. Something's clearing the session and you can't work out what, so you do the obvious thing and sweep the repo:

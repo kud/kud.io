@@ -5,7 +5,7 @@ date: "2020-05-15"
 slug: "git-contrib"
 tags: ["tools"]
 cover: "/blog/git-contrib/6379eda86f32.jpg"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:45:00.000Z"
 ---
 
 You probably don't know me so much but I love when something is perfect, shiny, well designed. Yes, some people could say I'm a maniac. Anyway. 😜
