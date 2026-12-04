@@ -181,3 +181,1920 @@ pages:
   - {id: SAO-13, publisher: "Prefeitura de Sao Paulo, SMDET, with FESPSP / Editora Sociologia e Politica", url: "https://prefeitura.sp.gov.br/documents/d/desenvolvimento/sp-coopera-digital-final-pdf", title: "Programa Municipal de Apoio ao Cooperativismo, SP Coopera", date: "2025 (PDF created 2025-06-13)", licence: "not stated"}
   - {id: SAO-14, secondary: true, publisher: "Camara Municipal de Sao Paulo (reports an NGO survey)", url: "https://www.saopaulo.sp.leg.br/blog/apos-apresentacao-de-pesquisa-sobre-catadores-de-reciclaveis-comissao-de-direitos-humanos-aprova-audiencia-publica/", title: "Pesquisa sobre catadores, Comissao de Direitos Humanos", date: "2022-11-10", licence: "not stated"}
   - {id: SAO-15, secondary: true, publisher: "ABC do ABC (regional press, republishes a Prefeitura item)", url: "https://www.abcdoabc.com.br/capital-paulista-coleta-seletiva-e-reciclagem/", title: "Capital paulista se torna referencia em coleta seletiva e reciclagem", date: "2025-08-13 per search result; the page text gave no date", licence: "not stated"}
+
+# Sources for mechanics.csv: how bins, bags and containers are lifted, emptied and
+# left, city by city, then the standards and manufacturer pages that apply to
+# any city. They are read-and-cited pages, as in pages: above (no file was
+# downloaded, so no sha256), but they keep their OWN id namespace: mechanics.csv
+# resolves its source_id against this block only. The ids PAR-, LON-, TPE-, BCN-,
+# STO-, AMS-, NYC- and SAO- were numbered independently of the ones in pages:
+# above, so the same id names two different pages in the two files; the
+# prefix STD- is only here. Every id is cited with the date the page states, or
+# "undated (acc. 2026-12-04)" where it states none. secondary: true marks press,
+# trade, aggregator or manufacturer-summary pages that a row does not rest on
+# alone. "not stated" under licence means the page states none. A page whose
+# licence restricts reproduction (for example the VConsyst drawings AMS-03 to
+# AMS-05) is cited and never reproduced here.
+mechanics_accessed: 2026-12-04
+
+mechanics:
+  # PAR (Paris) sources. All fetched and read 2026-12-04 unless stated. secondary: true marks non-primary sources.
+  - id: PAR-01
+    publisher: Ville de Paris (Direction de la Propreté et de l'Eau)
+    url: https://cdn.paris.fr/paris/2025/12/22/rpqs-dechets-2024-03-10-25-bd-qHlT.pdf
+    title: "Rapport annuel sur le prix et la qualité du service public de gestion des déchets (RPQS) - exercice 2024"
+    date: "2025-12-22 (upload path date; reporting year 2024)"
+    licence: "not stated"
+  - id: PAR-02
+    publisher: Ville de Paris (Direction de la Propreté et de l'Eau)
+    url: https://cdn.paris.fr/paris/2026/09/22/rpqs-dechets-2025-27-05-26-LJxU.pdf
+    title: "RPQS déchets - exercice 2025"
+    date: "2026-09-22 (upload path date; file name 27-05-26; reporting year 2025)"
+    licence: "not stated"
+  - id: PAR-03
+    publisher: Ville de Paris (Maire de Paris, arrêté signed by adjoint Antoine Guillou)
+    url: https://cdn.paris.fr/paris/2025/03/14/reglement-de-collecte-vdp-07-03-2025-portail-pub-adm-12-03-2025-njyw.pdf
+    title: "Règlement de réduction, prévention et collecte des déchets ménagers et assimilés parisiens (arrêté du 7 mars 2025, mis en ligne 12 mars 2025)"
+    date: "2025-03-07"
+    licence: "not stated"
+  - id: PAR-04
+    publisher: Ville de Paris (paris.fr)
+    url: https://www.paris.fr/pages/la-collecte-44
+    title: "La collecte des déchets ménagers (page 'Mise à jour le 22/09/2026')"
+    date: "2026-09-22"
+    licence: "not stated"
+  - id: PAR-05
+    publisher: Ville de Paris (paris.fr)
+    url: https://www.paris.fr/pages/commandes-et-reparations-de-bacs-7846
+    title: "Commande et réparation des bacs à ordures (page 'Mise à jour le 18/04/2025')"
+    date: "2025-04-18"
+    licence: "not stated"
+  - id: PAR-06
+    publisher: Ville de Paris (paris.fr)
+    url: https://www.paris.fr/pages/la-proprete-239
+    title: "Propreté : comment la Ville de Paris entretient l'espace public (page 'Mise à jour le 20/11/2026')"
+    date: "2026-11-20"
+    licence: "not stated"
+  - id: PAR-07
+    publisher: Ville de Paris (paris.fr, reportage)
+    url: https://www.paris.fr/pages/a-l-ecole-de-la-proprete-on-forme-les-futurs-eboueurs-7257
+    title: "À l'école de la propreté, on forme les futurs éboueurs (page 'Mise à jour le 26/06/2020')"
+    date: "2020-06-26"
+    licence: "not stated"
+  - id: PAR-08
+    publisher: Ville de Paris (Direction des ressources humaines)
+    url: https://cdn.paris.fr/paris/2024/04/26/fiche-fonctions-des-eboueurs-bzit.pdf
+    title: "Fiche emploi ÉBOUEUR·E"
+    date: "2024-04-26 (upload path date)"
+    licence: "not stated"
+  - id: PAR-09
+    publisher: BOAMP (Ville de Paris DFA-SDA, buyer)
+    url: https://www.boamp.fr/telechargements/FILES/PDF/2024/07/24-84604.pdf
+    title: "Avis d'attribution 24-84604 - Maintenance des équipements de bennes à ordures ménagères et de bennes à objets encombrants (3 lots: FAUN, SEMAT, TERBERG)"
+    date: "2024-07 (winners chosen 2024-06-13; contracts concluded 2024-07-05/08)"
+    licence: "not stated"
+  - id: PAR-10
+    publisher: BOAMP (Ville de Paris, buyer)
+    url: https://www.boamp.fr/telechargements/FILES/PDF/2024/03/24-26036.pdf
+    title: "Avis de marché 24-26036 - Maintenance des équipements de bennes à ordures ménagères et de bennes à objets encombrants (3 lots)"
+    date: "2024-03 (tender deadline 2024-04-02)"
+    licence: "not stated"
+  - id: PAR-11
+    publisher: BOAMP (Ville de Paris, buyer)
+    url: https://www.boamp.fr/telechargements/FILES/PDF/2024/07/24-86516.pdf
+    title: "Avis de marché 24-86516 - Maintenance, gestion informatisée et fourniture de conteneurs roulants destinés à la collecte des déchets et fourniture et maintenance d'abris-bacs"
+    date: "2024-07 (offers due 2024-09-24)"
+    licence: "not stated"
+  - id: PAR-12
+    publisher: BOAMP (Ville de Paris DFA-SDA, buyer)
+    url: https://www.boamp.fr/telechargements/FILES/PDF/2024/10/24-111722.pdf
+    title: "Avis de marché 24-111722 - Fourniture, pose, collecte, maintenance et entretien de stations de tri sur l'espace public parisien (TRILIB)"
+    date: "2024-10 (offers due 2024-11-26)"
+    licence: "not stated"
+  - id: PAR-13
+    publisher: centraledesmarches.com (aggregator copy of JOUE/TED notice 228279-2025, buyer Ville de Paris)
+    url: https://centraledesmarches.com/marches-publics/Paris-13-Ville-de-paris-Collecte-et-maintenance-des-colonnes-a-verre-aeriennes-et-enterrees-de-Paris/389164
+    title: "Collecte et maintenance des colonnes à verre aériennes et enterrées de Paris (avis de marché)"
+    date: "2025-04-09"
+    licence: "not stated"
+    secondary: true
+  - id: PAR-14
+    publisher: Ville de Paris, Direction de la Propreté et de l'Eau (Paris Data)
+    url: https://opendata.paris.fr/explore/dataset/dechets-menagers-points-dapport-volontaire-colonnes-a-verre/
+    title: "Déchets ménagers - points d'apport volontaire - Colonnes à verre (API query of type_mobilier, metadata modified 2025-08-06)"
+    date: "2025-08-06 (dataset modified); queried 2026-12-04"
+    licence: "Licence Ouverte (Etalab)"
+  - id: PAR-15
+    publisher: CONTENUR France (manufacturer)
+    url: https://www.contenur.fr/actualites/contenur-implante-des-conteneurs-enterres-specifiques-pour-le-verre-sur-la-ville-de-paris
+    title: "CONTENUR implante des conteneurs enterrés spécifiques pour le verre sur la ville de Paris"
+    date: "2023-11-14"
+    licence: "© 2015-2026 CONTENUR. Tous droits réservés"
+  - id: PAR-16
+    publisher: Renault Trucks (manufacturer, Volvo Group)
+    url: https://www.renault-trucks.com/en/newsroom/press-releases/paris-13th-district-opts-100-carbon-free-waste-collection-using-18-electric
+    title: "Paris 13th district opts for 100% carbon-free waste collection using 18 electric Renault Trucks vehicles (press release)"
+    date: "2023-02-07"
+    licence: "not stated"
+  - id: PAR-17
+    publisher: Écho Bruit (magazine de l'environnement sonore), n° 159, 'Écho des villes' (reproducing a Derichebourg Environnement announcement)
+    url: https://www.bruit.fr/images/initiatives-locales/pdf/EB159_flotte-camions-responsables_paris.pdf
+    title: "Une flotte de camions responsables pour collecter les déchets des Parisiens"
+    date: "undated (acc. 2026-12-04); text refers to 'à compter du mois de juin 2019'"
+    licence: "not stated"
+    secondary: true
+  - id: PAR-18
+    publisher: Conseil de Paris (Mission d'information et d'évaluation, rapporteur Éric Lejoindre)
+    url: https://cdn.paris.fr/paris/2020/11/26/8073af5e1e5fbd50d24cee71f5e819bf.pdf
+    title: "Rapport 'La politique parisienne en matière de propreté' (Mission d'information et d'évaluation)"
+    date: "2017-12 (cover date; hearings 2017; uploaded 2020-11-26)"
+    licence: "not stated"
+  - id: PAR-19
+    publisher: Ville de Paris (Service technique de la propreté de Paris), presentation to Conseil de quartier Citroën/Boucicaut, 15e
+    url: https://cdn.paris.fr/paris/2025/11/10/ppt-entretien-de-l-espace-public-cq-citroen-5-11-2025-0cbV.pdf
+    title: "Organisation du service local de propreté et de collecte des déchets du 15ème arrondissement"
+    date: "2025-11 (slide footer 'Novembre 2025')"
+    licence: "not stated"
+  - id: PAR-20
+    publisher: Ville de Paris (podcast transcript 'ENJEUX - Épisode 6', Nathalie Dessyn, cheffe de la circonscription fonctionnelle)
+    url: https://cdn.paris.fr/paris/2024/05/15/enjeux-episode-6-comment-garder-paris-propre-pendant-les-jeux-Ka3p.pdf
+    title: "ENJEUX - Épisode 6: Comment garder Paris propre pendant les Jeux ?"
+    date: "2024-05-15 (upload path date)"
+    licence: "not stated"
+  - id: PAR-21
+    publisher: Ville de Paris (DPE, division territoriale du 17e), letter to residents
+    url: https://cdn.paris.fr/paris/2024/04/22/courrier-habitants-17e-fin-de-collecte-pneumatique-Bjd6.pdf
+    title: "Changement de système de collecte des déchets dans votre quartier (fin de la collecte pneumatique, Clichy-Batignolles)"
+    date: "2024-03-25"
+    licence: "not stated"
+  - id: PAR-22
+    publisher: Mairie de Paris / Paris & Métropole Aménagement archive site (layout by VPIDF, Veolia)
+    url: https://archive-clichy-batignolles.parisetmetropole-amenagement.fr/sites/default/files/pages_de_guide_tri_pneumatique.pdf
+    title: "Guide du tri pneumatique - quartier Clichy-Batignolles (pages)"
+    date: "2014-09 (footer 'septembre 2014')"
+    licence: "© Mairie de Paris (footer)"
+  - id: PAR-23
+    publisher: Paris & Métropole Aménagement (Clichy-Batignolles archive site)
+    url: https://archive-clichy-batignolles.parisetmetropole-amenagement.fr/sites/default/files/schema_collecte.pdf
+    title: "Schéma: le fonctionnement du système de la collecte pneumatique des déchets"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: PAR-24
+    publisher: Mairie du 17e arrondissement (press release by the mayor, Geoffroy Boulard; political statement)
+    url: https://cdn.paris.fr/paris/2024/04/08/communique-de-presse-collecte-pneumatique-4-Lh6D.pdf
+    title: "Geoffroy Boulard demande à la Maire de Paris de sauver la collecte pneumatique des déchets dans le quartier Martin Luther King"
+    date: "2024-04-08"
+    licence: "not stated"
+    secondary: true
+  - id: PAR-25
+    publisher: Cramif (Assurance Maladie - Risques professionnels, Île-de-France)
+    url: https://www.cramif.fr/sites/default/files/inline-files/DTE-292-collecte-dechets-securite-risques-professionnels-cramif_2.pdf
+    title: "DTE 292 - Conception ou rénovation des espaces urbains pour la collecte des déchets ménagers"
+    date: "2025-03 (colophon 'Mars 2025'; statistics source Cnam 2021)"
+    licence: "© Cramif / iStock (colophon)"
+  - id: PAR-26
+    publisher: Cramif, CARSAT Normandie, CNRACL, FNADE
+    url: https://cramif.fr:443/sites/default/files/inline-files/dte-249-collecte-dechets-livre-blanc.pdf
+    title: "Collecte des déchets ménagers et assimilés - Intégrons la R437 dès la phase d'appel d'offres (Livre blanc 2015)"
+    date: "2015"
+    licence: "not stated"
+  - id: PAR-27
+    publisher: INRS (Jennifer Shettle, pôle juridique), for Cramif round table
+    url: https://www.cramif.fr/sites/default/files/inline-files/table-ronde-collecte-dechets-26012023-intervention-INRS.pdf
+    title: "Collecte des déchets en sécurité et aménagement des territoires - Table ronde (enjeux juridiques, R 437)"
+    date: "2023-01-26"
+    licence: "not stated"
+  - id: PAR-28
+    publisher: INRS
+    url: https://www.inrs.fr/dechets-collecte
+    title: "Collecte des déchets. Les risques du métier (page 'Mis à jour le 15/11/2021')"
+    date: "2021-11-15"
+    licence: "not stated"
+  - id: PAR-29
+    publisher: AFNOR (Norm'Info)
+    url: https://norminfo.afnor.org/norme/nf-en-840-1/conteneurs-roulants-a-dechets-et-de-recyclage-partie-1-conteneurs-a-2-roues-de-capacite-inferieure-ou-egale-a-400-l-pour/114777
+    title: "NF EN 840-1 - Conteneurs roulants à déchets et de recyclage - Partie 1 : conteneurs à 2 roues de capacité inférieure ou égale à 400 l pour lève-conteneurs à peigne - Dimensions et conception"
+    date: "2020-06-24 (stated 'Publiée le')"
+    licence: "not stated"
+  - id: PAR-30
+    publisher: FAUN Umwelttechnik (manufacturer)
+    url: https://www.faun.com/wordpress/wp-content/uploads/2025/02/FAUN-ROTOPRESS-EN-2502.pdf
+    title: "ROTOPRESS - The original (brochure, edition 25/02)"
+    date: "2025-02"
+    licence: "not stated"
+  - id: PAR-31
+    publisher: FAUN Group (manufacturer web page)
+    url: https://www.faun.com/en/rotopress/
+    title: "FAUN ROTOPRESS (product page)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: PAR-32
+    publisher: Mairie de Paris Centre (paris.fr)
+    url: https://mairiepariscentre.paris.fr/pages/la-collecte-et-le-tri-des-dechets-menagers-a-paris-centre-18327
+    title: "Le point sur la collecte des déchets à Paris Centre (page 'Mise à jour le 07/04/2023')"
+    date: "2023-04-07"
+    licence: "not stated"
+  - id: PAR-33
+    publisher: achatpublic.info (generic model CCTP 'Collecte du verre en colonnes d'apport volontaire'; NOT a Paris document, blanks left as '...')
+    url: https://www.achatpublic.info/sites/default/files/document/documents/CCTPcollectedeverre_1.pdf
+    title: "Collecte du verre en colonnes d'apport volontaire - Cahier des Clauses Techniques Particulières (template)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+    secondary: true
+  - id: PAR-34
+    publisher: Ville de Paris (DPE), presentation to Conseil de quartier 15e (file name '25-11-24')
+    url: https://cdn.paris.fr/paris/2025/02/03/ppt-presentation-de-la-collecte-des-dechets-alimentaires-cq-violet-25-11-24-qPCf.pdf
+    title: "Présentation de la collecte des déchets alimentaires (CQ Violet)"
+    date: "2024-11-25 (from file name; uploaded 2025-02-03)"
+    licence: "not stated"
+  - id: LON-01
+    publisher: "HSE"
+    url: "https://www.hse.gov.uk/waste/collection.htm"
+    title: "Collecting waste and recyclables"
+    date: "2026-01-26"
+    licence: "not stated"
+  - id: LON-02
+    publisher: "WISH Forum (HSE consulted)"
+    url: "https://www.wishforum.org.uk/wp-content/uploads/2021/10/WISH-WASTE-04-Safe-operation-of-waste-and-recycling-collection-vehicles-v3-Oct-2021.pdf"
+    title: "WISH WASTE 04 Safe operation of waste and recycling collection vehicles, v3"
+    date: "2021-10"
+    licence: "not stated"
+  - id: LON-03
+    publisher: "WISH Forum (HSE support)"
+    url: "https://www.wishforum.org.uk/wp-content/uploads/2020/05/INFO-10.pdf"
+    title: "WISH INFO 10 Safe use of refuse collection vehicle bin lifters and bins"
+    date: "2019-09"
+    licence: "not stated"
+  - id: LON-04
+    publisher: "WISH Forum (HSE support)"
+    url: "https://www.wishforum.org.uk/wp-content/uploads/2024/10/WISH-INFO-26-Safety-in-the-operation-of-automatic-bin-lifting-equipment-on-RCVs-v2-Sep-2024.pdf"
+    title: "WISH INFO 26 Safety in the operation of automatic bin lifting equipment on RCVs, v2"
+    date: "2024-09"
+    licence: "not stated"
+  - id: LON-05
+    publisher: "WISH Forum (HSE consulted)"
+    url: "https://www.wishforum.org.uk/wp-content/uploads/2024/05/WISH-WASTE-23-Safe-waste-recycling-collection-services-V2-April-2024.pdf"
+    title: "WISH WASTE 23 Safe waste and recycling collection services, Issue 2"
+    date: "2024-04"
+    licence: "not stated"
+  - id: LON-06
+    publisher: "HSE"
+    url: "https://www.hse.gov.uk/statistics/assets/docs/waste-recycling.pdf"
+    title: "Waste collection, treatment and disposal activities; materials recovery statistics in Great Britain, 2026"
+    date: "2026-11-19"
+    licence: "not stated"
+  - id: LON-07
+    publisher: "HSE"
+    url: "https://www.hse.gov.uk/waste/transport.htm"
+    title: "Transport safety in waste and recycling"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-08
+    publisher: "City of Westminster Council"
+    url: "https://www.westminster.gov.uk/recycling-and-rubbish/recycling-and-rubbish-collections/new-mixed-recycling-and-rubbish-bins"
+    title: "New mixed recycling and rubbish bins"
+    date: "2026-12-04"
+    licence: "not stated; page footer 'Last updated: 4 December 2026' (same day as access, may be a rolling stamp)"
+  - id: LON-09
+    publisher: "City of Westminster Council"
+    url: "https://www.westminster.gov.uk/recycling-and-rubbish/recycling-and-rubbish-collections/how-we-collect-your-mixed-rubbish-and-recycling"
+    title: "How we collect your mixed rubbish and recycling"
+    date: "2026-09-29"
+    licence: "not stated"
+  - id: LON-10
+    publisher: "City of Westminster Council"
+    url: "https://www.westminster.gov.uk/recycling-and-rubbish/recycling-and-rubbish-collections/recycling-and-waste-services-estates"
+    title: "Recycling and waste services on estates"
+    date: "2026-03-24"
+    licence: "not stated"
+  - id: LON-11
+    publisher: "City of Westminster Council"
+    url: "https://www.westminster.gov.uk/recycling-and-rubbish/recycling-and-rubbish-collections/where-does-your-recycling-and-rubbish-go"
+    title: "Where does your recycling and rubbish go?"
+    date: "2026-08-18"
+    licence: "not stated"
+  - id: LON-12
+    publisher: "City of Westminster Council (Development Planning)"
+    url: "https://www.westminster.gov.uk/sites/default/files/media/documents/635_1%20-%20WCC%20Waste%20Storage%20online%20brochure%20Apr23_AW_web.pdf"
+    title: "Recycling and waste storage requirements (62 pp)"
+    date: "2023 (cover; file name 'Apr23')"
+    licence: "not stated"
+  - id: LON-13
+    publisher: "City of Westminster Council via London Datastore (Mayor of London/Reconomy RRP programme)"
+    url: "https://data.london.gov.uk/download/epo3y/10cc3dc7-a7c1-46d9-973f-05bacfee6e32/RRP%20Part%201%202023-2025%20WCC%20March%202023%20FINAL.docx"
+    title: "Part 1 Reduction and Recycling Plan (RRP) April 2023 to March 2025 (Westminster)"
+    date: "2023-03"
+    licence: "not stated"
+  - id: LON-14
+    publisher: "APSE with Westminster City Council and Veolia (presentation)"
+    url: "https://apse.org.uk/sites/apse/assets/File/2024-03-19%20WES%20APSE%20Landmann%20Way%20Presentation.pdf"
+    title: "Landmann Way energy from waste electric depot (slides)"
+    date: "2024-03-19"
+    licence: "not stated"
+  - id: LON-15
+    publisher: "Veolia UK"
+    url: "https://www.veolia.co.uk/press-releases/EVIE-Fleet-Electrification-Strategy-of-the-Year-award"
+    title: "Westminster City Council and Veolia Win the EVIE Fleet Electrification Strategy of the Year Award"
+    date: "2023-12-11"
+    licence: "not stated"
+  - id: LON-16
+    publisher: "Dennis Eagle (Royal Terberg Group)"
+    url: "https://www.dennis-eagle.co.uk/products/product-template-og/"
+    title: "eCollect: 100% electric eRCV (specification and FAQ)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-17
+    publisher: "Dennis Eagle (Royal Terberg Group)"
+    url: "https://www.dennis-eagle.co.uk/products/olympus-body/olympus/"
+    title: "The Olympus (RCV body)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-18
+    publisher: "Dennis Eagle (Royal Terberg Group)"
+    url: "https://www.dennis-eagle.co.uk/products/bin-lift-solutions/binliftsolutions/Low-level-auto/"
+    title: "Bin Lift Systems: Low Level Automatic (OmniDEL range)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-19
+    publisher: "Dennis Eagle (Royal Terberg Group)"
+    url: "https://www.dennis-eagle.co.uk/products/bin-lift-solutions/binliftsolutions/High-level-auto/"
+    title: "Bin Lift Systems: High Level Automatic (OmniDEKA)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-20
+    publisher: "Dennis Eagle (Royal Terberg Group)"
+    url: "https://www.dennis-eagle.co.uk/products/bin-lift-solutions/binliftsolutions/Beta-lift/"
+    title: "BETA Lift"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-21
+    publisher: "London Borough of Ealing"
+    url: "https://www.ealing.gov.uk/your-collection-service"
+    title: "Your rubbish and recycling service"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-22
+    publisher: "London Borough of Ealing"
+    url: "https://www.ealing.gov.uk/info/201167/rubbish_and_recycling/2014/order_a_bin_box_or_bags"
+    title: "Order a bin, box or bags"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-23
+    publisher: "London Borough of Ealing"
+    url: "https://www.ealing.gov.uk/info/201171/recycling_services/277/clear_sack_recycling_service"
+    title: "Clear sack recycling service"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-24
+    publisher: "London Borough of Ealing"
+    url: "https://www.ealing.gov.uk/info/201167/rubbish_and_recycling/2854/request_help_moving_your_bins/1"
+    title: "Request help moving your bins"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-25
+    publisher: "London Borough of Ealing"
+    url: "https://www.ealing.gov.uk/download/downloads/id/14028/waste_management_guidelines.pdf"
+    title: "Waste management guidelines for architects and developers (24 pp)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-26
+    publisher: "Mercedes-Benz Trucks (Daimler Truck), manufacturer case study"
+    url: "https://special.mercedes-benz-trucks.com/en/econic/waste-management/the-west-is-getting-greener.html"
+    title: "The West is getting greener (Greener Ealing Econic fleet)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-27
+    publisher: "FAUN Group"
+    url: "https://www.faun.com/en/products/variopress"
+    title: "FAUN VARIOPRESS"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-28
+    publisher: "FAUN Group"
+    url: "https://www.faun.com/wordpress/wp-content/uploads/2025/02/FAUN-VARIOPRESS-EN-25-02.pdf"
+    title: "FAUN VARIOPRESS brochure (EN)"
+    date: "2025-02"
+    licence: "not stated"
+  - id: LON-29
+    publisher: "FAUN Group"
+    url: "https://www.faun.com/en/rotopress-wirtschaftlicher-hecklader-faun/"
+    title: "FAUN ROTOPRESS"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-30
+    publisher: "en-standard.eu (reseller abstract of BSI standard)"
+    url: "https://www.en-standard.eu/bs-en-840-1-2020-mobile-waste-and-recycling-containers-containers-with-2-wheels-with-a-capacity-up-to-400-l-for-comb-lifting-devices-dimensions-and-design/"
+    title: "BS EN 840-1:2020 Mobile waste and recycling containers: 2 wheels up to 400 l, comb lifting devices (abstract)"
+    date: "2020-12-11"
+    licence: "standard text paywalled; abstract only"
+    secondary: true
+  - id: LON-31
+    publisher: "en-standard.eu (reseller abstract of BSI standard)"
+    url: "https://www.en-standard.eu/bs-en-840-2-2020-mobile-waste-and-recycling-containers-containers-with-4-wheels-with-a-capacity-up-to-1-300-l-with-flat-lid-s-for-trunnion-and-or-comb-lifting-devices-dimensions-and-design/"
+    title: "BS EN 840-2:2020 Mobile waste and recycling containers: 4 wheels up to 1 300 l, trunnion and/or comb (abstract)"
+    date: "2020-04-17"
+    licence: "standard text paywalled; abstract only"
+    secondary: true
+  - id: LON-32
+    publisher: "BSI Knowledge"
+    url: "https://knowledge.bsigroup.com/products/refuse-collection-vehicles-general-requirements-and-safety-requirements-rear-loaded-refuse-collection-vehicles"
+    title: "BS EN 1501-1:2011+A1:2015 Refuse collection vehicles: rear loaded (scope abstract; status Withdrawn 7 Apr 2021)"
+    date: "2011-12-31 (withdrawn 2021-04-07)"
+    licence: "not stated; standard paywalled"
+  - id: LON-33
+    publisher: "en-standard.eu (reseller abstract of BSI standard); BSI Knowledge title page"
+    url: "https://www.en-standard.eu/bs-en-1501-1-2021-refuse-collection-vehicles-general-requirements-and-safety-requirements-rear-loaded-refuse-collection-vehicles/"
+    title: "BS EN 1501-1:2021 Refuse collection vehicles: rear loaded (abstract)"
+    date: "2021-12-13 (reseller); BSI Knowledge page headed 30 Apr 2021"
+    licence: "standard text paywalled; abstract only"
+    secondary: true
+  - id: LON-34
+    publisher: "London Borough of Bexley"
+    url: "https://www.bexley.gov.uk/services/rubbish-and-recycling/rubbish-and-recycling-policies/household-waste-and-recycling-collection-policy"
+    title: "Household waste and recycling collection policy"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-35
+    publisher: "London Borough of Bexley"
+    url: "https://www.bexley.gov.uk/services/rubbish-and-recycling/find-your-collection-day-and-report-missed-bin/replace-damaged-or-missing-bins"
+    title: "Replace damaged or missing bins"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-36
+    publisher: "London Borough of Bexley"
+    url: "https://www.bexley.gov.uk/services/rubbish-and-recycling/assisted-collections/help-putting-bins-out"
+    title: "Assisted collections: help putting the bins out"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-37
+    publisher: "London Borough of Bexley"
+    url: "https://www.bexley.gov.uk/services/rubbish-and-recycling/food-waste"
+    title: "Food waste (FAQ)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-38
+    publisher: "London Borough of Bexley via London Datastore (Mayor of London/Reconomy RRP programme)"
+    url: "https://data.london.gov.uk/download/46145c99-bb87-4c4a-a6b5-56fa4dcb1894/2a5a5b06-d8c5-4259-afc1-d23ad58fc14c/03.%2520Bexley%2520RRP.docx"
+    title: "Part 1 Reduction and Recycling Plan (RRP) April 2023 to March 2025 (Bexley)"
+    date: "2023 (plan period 2023-04 to 2025-03)"
+    licence: "not stated"
+  - id: LON-39
+    publisher: "letsrecycle.com (trade press)"
+    url: "https://www.letsrecycle.com/news/westminster-and-veolia-unveil-uks-largest-electric-fleet/"
+    title: "Westminster and Veolia unveil UK's largest electric fleet"
+    date: "2021-10-04"
+    licence: "not stated"
+    secondary: true
+  - id: LON-40
+    publisher: "electrive.com (trade press)"
+    url: "https://www.electrive.com/2023/07/20/westminster-city-to-launch-45-electric-refuse-trucks/"
+    title: "Westminster City to launch 45 electric refuse trucks"
+    date: "2023-07-20"
+    licence: "not stated"
+    secondary: true
+  - id: LON-41
+    publisher: "City of Westminster Council"
+    url: "https://www.westminster.gov.uk/recycling-and-rubbish/reusing-and-other-recycling-services/micro-recycling-centres"
+    title: "Micro-recycling centres"
+    date: "2026-09-15"
+    licence: "not stated"
+  - id: LON-42
+    publisher: "City of Westminster Council"
+    url: "https://www.westminster.gov.uk/recycling-and-rubbish/waste-storage-planning-advice"
+    title: "Waste storage planning advice"
+    date: "2026-05-21"
+    licence: "not stated"
+  - id: LON-43
+    publisher: "Westminster commercial waste service (cleanstreets.westminster.gov.uk)"
+    url: "https://cleanstreets.westminster.gov.uk/blog/putting-westminster-rubbish-bags-out"
+    title: "Putting your rubbish out correctly in Westminster"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: LON-44
+    publisher: "Circular Online (trade press)"
+    url: "https://www.circularonline.co.uk/news/veolia-and-westminster-city-council-unveil-fully-electric-fleet-for-the-west-end/"
+    title: "Veolia and Westminster City Council unveil fully electric fleet for the West End"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+    secondary: true
+  - id: LON-45
+    publisher: "Transport Operator (trade press)"
+    url: "https://transportoperator.co.uk/?p=33341"
+    title: "Westminster waste powers Dennis Eagle RCVs"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+    secondary: true
+  - id: LON-46
+    publisher: "FORS (Fleet Operator Recognition Scheme)"
+    url: "https://www.fors-online.org.uk/cms/fors-standard/"
+    title: "FORS Standard (landing page, version 7.2 noted)"
+    date: "2026 (copyright line)"
+    licence: "(c) 2026 FORS, all rights reserved"
+  - id: LON-47
+    publisher: "London Borough of Ealing"
+    url: "https://www.ealing.gov.uk/info/201167/rubbish_and_recycling/2016/reporting_a_missed_bin_collection"
+    title: "Reporting a missed bin collection"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  # Sources actually fetched and read, 2026-12-04.
+  - id: TPE-01
+    publisher: "臺北市政府環境保護局 (Department of Environmental Protection, Taipei)"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=9D5081C3BFCC977A&s=C7D8C02586900F63
+    title: "垃圾費隨袋徵收-專用垃圾袋介紹 (pay-per-bag: city bag introduction; sizes, prices, film specs)"
+    date: "2025-02-24 (page 'data updated 114-02-24')"
+    licence: not stated
+  - id: TPE-02
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&sms=87415A8B9CE81B16&s=62B8AA652559E99F
+    title: "常見問答 可以交由垃圾車收運的專用垃圾袋有哪些？ (FAQ: which bags the truck takes)"
+    date: "2026-11-24 (updated 115-11-24)"
+    licence: not stated
+  - id: TPE-03
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&s=A00A0483EDD01410
+    title: "常見問答 市民如何排出垃圾及回收物？ (FAQ: how to put out waste)"
+    date: "2026-11-26 (updated 115-11-26)"
+    licence: not stated
+  - id: TPE-04
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&sms=87415A8B9CE81B16&s=9402F7881D7601A2
+    title: "常見問答 家戶廚餘如何回收？ (FAQ: household food waste)"
+    date: "2026-11-26 (updated 115-11-26)"
+    licence: not stated
+  - id: TPE-05
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=ACEFA960B5A4ACD7&sms=87415A8B9CE81B16&s=7D7997AA6B02FA0D
+    title: "常見問答 無法配合環保局垃圾收運時間之民眾，應如何處理垃圾？ (FAQ: missing the truck, time-limited drop-off points)"
+    date: "2026-11-26 (updated 115-11-26)"
+    licence: not stated
+  - id: TPE-06
+    publisher: "臺北市政府環境保護局 (hosted on www-ws.gov.taipei)"
+    url: https://www-ws.gov.taipei/001/Upload/363/relfile/18637/5758866/07630404-687c-4040-8bb2-414ab4ccf90b.pdf
+    title: "臺北市廚餘回收處理現況簡報 (slide deck: food-waste collection and treatment)"
+    date: "undated (acc. 2026-12-04); PDF metadata created 2024-05-21"
+    licence: not stated
+  - id: TPE-07
+    publisher: "臺北市政府環境保護局 (hosted on www-ws.gov.taipei)"
+    url: https://www-ws.gov.taipei/001/Upload/363/relfile/18637/5758866/c149bc4a-2d62-4a27-b007-083cbcf1cf11.pdf
+    title: "臺北市廚餘回收處理現況簡報 108年11月 (earlier edition of TPE-06)"
+    date: "2019-11"
+    licence: not stated
+  - id: TPE-08
+    publisher: "臺北市法規查詢系統 (Taipei City law database), rule by 臺北市政府環境保護局"
+    url: https://laws.gov.taipei/law/LawSearch/LawPrint/FL027408?type=0
+    title: "臺北市政府環境保護局清除違規垃圾包及免用專用垃圾袋垃圾作業規定 (rule on illegal bags and bag-exempt waste)"
+    date: "2026-04-17 (amended 115-04-17)"
+    licence: not stated
+  - id: TPE-09
+    publisher: "臺北市法規查詢系統, rule by 臺北市政府環境保護局"
+    url: https://laws.gov.taipei/Law/LawSearch/LawPrint/FL015767?type=0
+    title: "臺北市政府環境保護局垃圾子車設置管理要點 (garbage sub-cart siting and management rule)"
+    date: "1998-05-07 (amended 87-05-07)"
+    licence: not stated
+  - id: TPE-10
+    publisher: "臺北市法規查詢系統 (Taipei City Government)"
+    url: https://laws.gov.taipei/law/LawSearch/LawPrint/FL020222?type=0
+    title: "臺北市一般廢棄物清除處理費徵收自治條例 (pay-per-bag bylaw)"
+    date: "2014-10-31 (amended 103-10-31)"
+    licence: not stated
+  - id: TPE-11
+    publisher: "臺北市法規查詢系統 (Taipei City Government)"
+    url: https://laws.gov.taipei/law/LawSearch/LawPrint/FL027198?type=0
+    title: "臺北市一般廢棄物清除處理費徵收自治條例施行細則 (bylaw implementing rules)"
+    date: "2023-12-15 (amended 112-12-15)"
+    licence: not stated
+  - id: TPE-12
+    publisher: "臺北市法規查詢系統, rule by 臺北市政府環境保護局"
+    url: https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL015308
+    title: "臺北市政府環境保護局環境清潔勤務須知 (cleaning duty rules, incl. truck conduct)"
+    date: "2020-07-07 (amended 109-07-07)"
+    licence: not stated
+  - id: TPE-13
+    publisher: "臺北市法規查詢系統, rule by 臺北市政府環境保護局"
+    url: https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL029618
+    title: "(廢) 臺北市垃圾費隨袋徵收協助現場解說服務注意事項 (repealed 2015-01-31; rule of 2000-07-01)"
+    date: "2000-07-01 (in force); stopped 2015-01-31 (page: 104-01-16 letter)"
+    licence: not stated
+  - id: TPE-14
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=0AADCAF4D1738405&s=86046B57AF450A21
+    title: "捐贈環保清潔車輛 (donation notice with vehicle types, 984 special vehicles)"
+    date: "2025-11-11 (posted 114-11-11; updated 2026-08-26)"
+    licence: not stated
+  - id: TPE-15
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=0AADCAF4D1738405&sms=572B9625A0886E9F&s=D6B10ACC3CF6E3AE
+    title: "110年度一般性補助款基本設施補助-垃圾車汰換計畫 (FY2021 truck replacement plan)"
+    date: "2022-01-11 (posted 111-01-11)"
+    licence: not stated
+  - id: TPE-16
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&sms=72544237BBE4C5F6&s=0917FAE813670D82
+    title: "北市113年投入1.56億元汰換環保清潔車輛 (press release: 36 vehicles incl. 21 compactors)"
+    date: "2024-12-16"
+    licence: not stated
+  - id: TPE-17
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&sms=72544237BBE4C5F6&s=403B4910BB8020EE
+    title: "北市投入5.7億元汰換清潔車輛 首批69輛全新上路 (press release)"
+    date: "2018-01-24"
+    licence: not stated
+  - id: TPE-18
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&sms=72544237BBE4C5F6&s=4774C3CD0F81D5DA
+    title: "北市垃圾收運定時定點、資源回收分天分類 省時、便民、兼顧安全 (press release)"
+    date: "2019-05-11"
+    licence: not stated
+  - id: TPE-19
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=CB6D5C560DE4D2DD&s=0DCE848B25D1CB85
+    title: "臺北市專用垃圾袋盛裝容量均符合所標示容量 (press release on bag capacity)"
+    date: "2021-03-11"
+    licence: not stated
+  - id: TPE-20
+    publisher: "臺北市政府環境保護局 (budget volume hosted on www-ws.gov.taipei)"
+    url: https://www-ws.gov.taipei/001/Upload/363/relfile/16952/5540/9057da7c-ca43-4617-9951-21caf349391d.pdf
+    title: "115年度臺北市總預算案 環境保護基金/資源回收/一般廢棄物清除處理基金附屬單位預算 (FY2026 fund budgets; vehicle roster, 車輛明細表)"
+    date: "2025-08-12 (PDF metadata; FY2026 budget)"
+    licence: not stated
+  - id: TPE-21
+    publisher: "臺北市政府環境保護局 (hosted on www-ws.gov.taipei)"
+    url: https://www-ws.gov.taipei/001/Upload/363/relfile/16952/5540/110bfc6f-b465-43ac-b537-6234c5fd9beb.pdf
+    title: "112年度臺北市政府環境保護局單位預算 (FY2023 unit budget; sub-cart lines)"
+    date: "2022-11-15 (PDF metadata; FY2023 budget)"
+    licence: not stated
+  - id: TPE-22
+    publisher: "臺灣銀行採購部 for 環境部 and city/county EPBs (Bank of Taiwan Procurement)"
+    url: https://www.bot.com.tw/Images/File/GetFileId/3fc19259-06f2-42e8-ad72-61a80be13ec5
+    title: "LP5-114056 密封壓縮式垃圾車(低碳垃圾車)共同供應契約 契約條款 (joint supply contract terms)"
+    date: "2026-07-30 (PDF metadata); contract period 2026-08-06 to 2028-08-05"
+    licence: not stated
+  - id: TPE-23
+    publisher: "臺灣銀行採購部 for 環境部 and city/county EPBs"
+    url: https://www.bot.com.tw/Images/File/GetFileId/e35277b5-0e02-4495-a6dd-0b7dbe38bec6
+    title: "LP5_112052 密封壓縮式垃圾車(低碳垃圾車)採購規範, 契約條款附件一 (68-page technical specification)"
+    date: "2024-04-25 (PDF metadata)"
+    licence: not stated
+  - id: TPE-24
+    publisher: "臺灣銀行採購部 for 環境部 and city/county EPBs"
+    url: https://www.bot.com.tw/Images/File/GetFileId/801e1e01-55a8-4515-8c42-0a3267d2a17a
+    title: "LP5-114056 契約單價一覽表 (unit price list; vendors shown as numbers)"
+    date: "2026-07-23 (PDF metadata)"
+    licence: not stated
+  - id: TPE-25
+    publisher: "行政院環境保護署 (Ministry of Environment news archive)"
+    url: https://enews.moenv.gov.tw/moenv-news/zh-tw/News/4162
+    title: "環保署攜手地方政府 提升清潔隊員職業安全 (injury rates, 15 km/h, crew in front seat)"
+    date: "2020-08-10"
+    licence: not stated
+  - id: TPE-26
+    publisher: "行政院環境保護署 (Ministry of Environment news archive)"
+    url: https://enews.moenv.gov.tw/Page/3B3C62C78849F32F/c745341d-f69a-4437-83d3-e6ce960060ff
+    title: "清潔隊員職業風險高，環保署籲重視安全教育"
+    date: "2005-04-14"
+    licence: not stated
+  - id: TPE-27
+    publisher: "全國法規資料庫 (Ministry of Justice), rule by 勞動部"
+    url: https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060009&flno=157
+    title: "職業安全衛生設施規則 第157條 (people on moving garbage trucks)"
+    date: "undated (acc. 2026-12-04); consolidated text shows a 2026-06-30 amendment to other articles"
+    licence: not stated
+  - id: TPE-28
+    publisher: "全國法規資料庫 (Ministry of Justice)"
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0050001
+    title: "廢棄物清理法 (Waste Disposal Act), arts 12, 14, 50"
+    date: "2026-07-15 (amended 115-07-15)"
+    licence: not stated
+  - id: TPE-29
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=ACBF29804BAC5495&s=F4AF18676E805A27
+    title: "業務職掌-區清潔隊-士林區清潔隊 (district team duties; staff names not used)"
+    date: "2026-11-19 (updated 115-11-19)"
+    licence: not stated
+  - id: TPE-30
+    publisher: "臺北市政府主計處 (Taipei Department of Budget, Accounting and Statistics)"
+    url: https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvMzY3L3JlbGZpbGUvNDUwMDAvNzY2MjQ5My9kNDViODkwZS0xMjg4LTQ3OTQtYTViYy0zMjIwMjk5YjA0Y2MucGRm&n=MTAwMDnoh7rljJfluILlnoPlnL7omZXnkIbmlL%2FnrZbmsr%2FpnankuYvmjqLoqI4ucGRm&icon=.pdf
+    title: "統計應用分析報告 臺北市垃圾處理政策沿革之探討 (編號100-09)"
+    date: "2011-03"
+    licence: not stated
+  - id: TPE-31
+    publisher: "臺北市政府環境保護局"
+    url: https://www.dep.gov.taipei/News_Content.aspx?n=9D5081C3BFCC977A&s=3B6519C0BD3FF61B
+    title: "垃圾費隨袋徵收-勸導與取締 (page text describes the 2000 roll-out)"
+    date: "undated; page updated 2018-09-03 (107-09-03)"
+    licence: not stated
+  # BCN (Barcelona) sources: all fetched and read (acc. 2026-12-04).
+  # Licences: where the page or PDF shows no licence or copyright text, "not stated".
+  - id: BCN-01
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/recogida-domestica/sistemas-de-recogida-de-las-5-fracciones/contenedores-en-la-calle
+    title: "Contenedores en la calle"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-02
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/presentacion/nueva-contrata-de-limpieza-y-recogida-de-residuos/nuevos-contenedores-y-mejora-de-la
+    title: "Nuevos contenedores y mejora de la recogida selectiva"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-03
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/presentacion/nueva-contrata-de-limpieza-y-recogida-de-residuos/mejora-de-la-flota-de-vehiculos
+    title: "Mejora de la flota de vehículos"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-04
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/presentacion/contrata
+    title: "Nueva contrata de limpieza y recogida de residuos (2022-2030)"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-05
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/recogida-domestica/sistemas-de-recogida-de-las-5-fracciones/buzones-de-recogida-neumatica
+    title: "Buzones de recogida neumática"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-06
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/en/household-waste-collection/five-fractions-domestic-waste-collection-system/pneumatic-waste
+    title: "Pneumatic waste collection drop boxes (English version of BCN-05)"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-07
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/en/household-waste-collection/five-fractions-domestic-waste-collection-system/door-door
+    title: "Door-to-door"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-08
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/en/household-waste-collection/five-fractions-domestic-waste-collection-system/door-door/door-door-sant-andreu
+    title: "Door-to-door collection in Sant Andreu de Palomar"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-09
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/recogida-domestica/sistemas-de-recogida-de-las-5-fracciones/plataformas-moviles
+    title: "Plataformas móviles"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-10
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/recogida-domestica/sistemas-de-recogida-de-las-5-fracciones/recogida-manual
+    title: "Recogida manual"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-11
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat/neteja-i-residus/es/recogida-domestica/recogida-de-residuos-domesticos
+    title: "Recogida de residuos domésticos (overview of the five systems)"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: BCN-12
+    publisher: Ajuntament de Barcelona, Medi Ambient (hosted at ajsosteniblebcn.cat)
+    url: https://www.ajsosteniblebcn.cat/plec_tecnic_neteja_residus_2008_8531.pdf
+    title: "Plec de condicions tècniques per a la contractació dels serveis de neteja de l'espai públic i recollida de residus municipals a la ciutat de Barcelona"
+    date: "2008-04"
+    licence: not stated
+  - id: BCN-13
+    publisher: Ajuntament de Barcelona, Medi Ambient i Serveis Urbans, Direcció de Neteja i Gestió de Residus
+    url: https://w110.bcn.cat/MediAmbient/Continguts/Documents/Documentacio/Recull_Criteris_Tecnics_GestioResidus_10_2013.pdf
+    title: "Recull de criteris tècnics per a la instal·lació d'elements, mobiliari i accessoris per a la gestió de residus i neteja viària"
+    date: "2013-10"
+    licence: not stated
+  - id: BCN-14
+    publisher: Ajuntament de Barcelona (published in the Butlletí Oficial de la Província de Barcelona)
+    url: https://ajuntament.barcelona.cat/hisenda/sites/default/files/normativa/2026-01/preus-publics-recollida-residus.pdf?profile=3
+    title: "3.1 Preus públics dels serveis de recollida de residus comercials i industrials assimilables als municipals 2026 (BOPB CVE 202510200594)"
+    date: "2025-12-23"
+    licence: not stated
+  - id: BCN-15
+    publisher: Ajuntament de Barcelona (published in the Butlletí Oficial de la Província de Barcelona)
+    url: https://bop.diba.cat/anuncio/ver-pdf/3306985
+    title: "Anunci d'aprovació definitiva del Decret d'Alcaldia per l'establiment de la modalitat de recollida específica Porta a Porta a la Zona de Sant Andreu de Palomar (CVE 202210125965)"
+    date: "2022-09-22"
+    licence: not stated
+  - id: BCN-16
+    publisher: Ajuntament de Barcelona, Gerència Adjunta de Medi Ambient i Serveis Urbans (Transparència)
+    url: https://ajuntament.barcelona.cat/transparencia/sites/default/files/8._decret_porta_sarria_s1d2023_00215_2_censurado.pdf
+    title: "Annex to the decree on the door-to-door collection modality in the Casc Antic de Sarrià (redacted copy, ref. S1D2023-00215 in filename)"
+    date: "undated (acc. 2026-12-04); reference suggests 2023"
+    licence: not stated
+  - id: BCN-17
+    publisher: Ajuntament de Barcelona (Districte de Sant Andreu)
+    url: https://ajuntament.barcelona.cat/santandreu/sites/default/files/plenari/fitxers/presentacio_nou_contracte_neteja.pdf
+    title: "Nou contracte dels serveis de recollida de residus municipals i neteja de l'espai públic a la ciutat de Barcelona (presentation, Barri del Congrés i els Indians)"
+    date: "2022-02 (PDF creation date 2022-02-25)"
+    licence: not stated
+  - id: BCN-18
+    publisher: Ajuntament de Barcelona
+    url: https://media-edg.barcelona.cat/wp-content/uploads/2021/01/27092224/PRESENTACIO_standreu_BCN_ComissioSeguiment-_v1.pdf
+    title: "El porta a porta a Barcelona (presentation to the follow-up commission, Sant Andreu)"
+    date: "2021-01"
+    licence: not stated
+  - id: BCN-19
+    publisher: Ajuntament de Barcelona, Neteja i Residus
+    url: https://ajuntament.barcelona.cat:443/neteja-i-residus/sites/default/files/2021-12/PreguntesFrequents_PaP_SantAndreuPalomar.pdf
+    title: "El porta a porta a Sant Andreu de Palomar: preguntes freqüents"
+    date: "undated (acc. 2026-12-04); file path dated 2021-12"
+    licence: not stated
+  - id: BCN-20
+    publisher: CIDO, Diputació de Barcelona (aggregator of the official procurement notices)
+    url: https://cido.diba.cat/contractacio/8251971/serveis-de-recollida-de-residus-municipals-i-neteja-de-lespai-public-a-la-ciutat-de-barcelona-2019-2027-amb-mesures-de-contractacio-publica-sostenible-ajuntament-de-barcelona
+    title: "Serveis de recollida de residus municipals i neteja de l'espai públic a la ciutat de Barcelona (2019-2027), amb mesures de contractació pública sostenible"
+    date: "undated (acc. 2026-12-04); award notice 2021-04-09"
+    licence: not stated
+    secondary: true
+  - id: BCN-21
+    publisher: Renault Trucks (manufacturer)
+    url: https://www.renault-trucks.com/en/newsroom/press-releases/barcelona-commits-sustainable-mobility-73-renault-trucks-electric-vehicles
+    title: "Barcelona commits to sustainable mobility with 73 Renault Trucks electric vehicles"
+    date: "2022-11-29"
+    licence: "© Renault Trucks (copyright notice on site)"
+  - id: BCN-22
+    publisher: Renault Trucks España (manufacturer)
+    url: https://www.renault-trucks.es/press-release/el-ayuntamiento-de-barcelona-apuesta-por-las-soluciones-sostenibles-con-la-gama-electrica-de-renault-trucks
+    title: "El ayuntamiento de Barcelona apuesta por las soluciones sostenibles con la gama eléctrica de Renault Trucks"
+    date: "2022-11 (page metadata dateModified 2025-04-24)"
+    licence: "© Renault Trucks (copyright notice on site)"
+  - id: BCN-23
+    publisher: Terberg Environmental (manufacturer; owns Ros Roca range)
+    url: https://www.terbergenvironmental.com/products/side-loader-container-barcelona/
+    title: "BARCELONA Side Loader Container"
+    date: "undated (acc. 2026-12-04)"
+    licence: "© Terberg Environmental (copyright notice on site)"
+  - id: BCN-24
+    publisher: Ros Roca (Royal Terberg Group), reprint of an advertorial in 'Equipamiento y Servicios Municipales'
+    url: https://www.royalterberggroup.com/globalassets/ros-roca/noticias/pdf/ros-roca-facilita-la-recogida-selectiva-eysm199.pdf
+    title: "Ros Roca facilita la recogida selectiva (Reportaje, un contenido de Ros Roca)"
+    date: "2022 Q1 (Primer trimestre 2022)"
+    licence: not stated
+  - id: BCN-25
+    publisher: Envac Group (manufacturer)
+    url: https://www.envacgroup.com/us/discover-the-envac-system/systems-and-solutions/stationary-pneumatic/
+    title: "Stationary Pneumatic Waste Collection System (generic, not Barcelona-specific)"
+    date: "undated (page metadata dateModified 2025-06-04)"
+    licence: "© Envac"
+  - id: BCN-26
+    publisher: Envac Group (manufacturer)
+    url: https://www.envacgroup.com/faq/
+    title: "FAQ - Envac (generic, not Barcelona-specific)"
+    date: "undated (page metadata dateModified 2026-10-28)"
+    licence: "© Envac"
+  - id: BCN-27
+    publisher: Interempresas (trade press, quoting an Envac press release)
+    url: https://www.interempresas.net/Smart_Cities/487311-Envac-modernizara-221-buzones-del-sistema-neumatico-de-recogida-de-residuos-de-Barcelona.html
+    title: "Envac modernizará 221 buzones del sistema neumático de recogida de residuos de Barcelona"
+    date: "2023-07-24"
+    licence: not stated
+    secondary: true
+  - id: BCN-28
+    publisher: Interempresas (trade press, quoting a Urbaser press note)
+    url: https://www.interempresas.net/Equipamiento_Municipal/351989-Barcelona-implanta-servicio-recogida-residuos-puerta-puerta-barrio-Sant-Andreu-Palomar.html
+    title: "Barcelona implanta el servicio de recogida de residuos puerta a puerta en el barrio de Sant Andreu del Palomar"
+    date: "2021-05-25"
+    licence: not stated
+    secondary: true
+  - id: BCN-29
+    publisher: Energías Renovables (trade press, quoting Urbaser)
+    url: https://www.energias-renovables.com/movilidad/con-un-camion-electrico-20171024
+    title: "Con un camión eléctrico (Urbaelètric, Urbaser and Rampini)"
+    date: "2017-10-24"
+    licence: not stated
+    secondary: true
+  - id: BCN-30
+    publisher: Envac Iberia (manufacturer), hosted by esmartcity.es
+    url: https://static.esmartcity.es/media/2021/10/Dossier-30-anos-envac-iberia-espana.pdf
+    title: "30 años mejorando la calidad de vida de los ciudadanos (Envac Iberia 1991-2021)"
+    date: "2021-10"
+    licence: not stated
+  - id: BCN-31
+    publisher: betevé (local broadcaster)
+    url: https://beteve.cat/societat/ciutat-vella-substitueix-contenidors-reciclatge-guanyaran-30-per-cent-capacitat/
+    title: "Ciutat Vella substitueix contenidors de reciclatge, que guanyaran un 30% de capacitat"
+    date: "undated (acc. 2026-12-04); file name suggests April 2024 (inference)"
+    licence: not stated
+    secondary: true
+  # Sources actually fetched and read (acc. 2026-12-04).
+  - id: STO-01
+    publisher: Stockholms stad (Kommunal författningssamling), hosted by Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/globalassets/pdfer/riktlinjer/foreskrifter-for-avfallshanteringen-for-stockholms-kommun.pdf
+    title: "Föreskrifter för avfallshantering för Stockholms kommun, KFS 2026:12 (replaces KFS 2024:07)"
+    date: "2026-04-13 (council decision; SVOA page lists file updated 2026-05-07)"
+    licence: not stated
+  - id: STO-02
+    publisher: Stockholms stad (Kommunal författningssamling)
+    url: https://start.stockholm.se/globalassets/start/om-stockholms-stad/politik-och-demokrati/styrdokument/kommunal-forfattningssamling/kfs-2024-07-foreskrifter-for-avfallshantering-for-stockholms-stad.pdf
+    title: "Föreskrifter för avfallshantering för Stockholms kommun, KFS 2024:07 (superseded by STO-01; mechanical clauses identical in the parts cited)"
+    date: "2024-02-19"
+    licence: not stated
+  - id: STO-03
+    publisher: Stockholms stad / Stockholm Vatten och Avfall
+    url: https://start.stockholm/globalassets/start/om-stockholms-stad/politik-och-demokrati/styrdokument/kommunal-forfattningssamling/kfs-2026-09-taxa-for-avfall-under-kommunalt-ansvar-for-2026.pdf
+    title: "Taxa för avfall under kommunalt ansvar för 2026, KFS 2026:09"
+    date: "2025-12-15 (council decision; valid from 2026-01-01)"
+    licence: not stated
+  - id: STO-04
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/villa-och-radhus/villaagare/oversikt-villa/riktlinjer/bestammelser-for-avfallskarl/
+    title: "Avfallskärl: regler och valbara storlekar"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-05
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/globalassets/pdfer/riktlinjer/projektera-och-bygg-for-god-avfallshantering.pdf
+    title: "Projektera och bygg för god avfallshantering - Handbok för ny- och ombyggnationer"
+    date: "2026-06 (cover 'Juni 2026'; SVOA page lists updated 2026-07-03)"
+    licence: not stated
+  - id: STO-06
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/globalassets/pdfer/riktlinjer/verksamheter/allmanna-kvartersanvisningar-sopsug.pdf
+    title: "Allmänna kvartersanvisningar sopsug - Tekniska och funktionella krav för kvartersnät (Dnr 23SVOA1395)"
+    date: "2023-06-27 (published; (c) Stockholm Vatten och Avfall 2024; SVOA page lists updated 2024-01-17)"
+    licence: "(c) Stockholm Vatten och Avfall 2024"
+  - id: STO-07
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/villa-och-radhus/avfallstjanster/narsorterat/
+    title: "Närsorterat"
+    date: "undated (acc. 2026-12-04; text refers to 2026 prices and a signup that closed 2026-01-25)"
+    licence: not stated
+  - id: STO-08
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/globalassets/pdfer/infomaterial/villa/narsorterat-produktblad-karl_webb_maj26.pdf
+    title: "Närsorterat - produktblad kärllösning"
+    date: "undated (acc. 2026-12-04; filename suffix 'maj26')"
+    licence: not stated
+  - id: STO-09
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/flerbostadshus/Fastighetsagare_brf/avfallstjanster/restavfall/
+    title: "Sophämtning för hyreshus och bostadsrättsföreningar"
+    date: "undated (acc. 2026-12-04; shows '2026 års priser')"
+    licence: not stated
+  - id: STO-10
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/flerbostadshus/Fastighetsagare_brf/avfallstjanster/matavfall/tekniska-losningar/
+    title: "Tekniska lösningar för matavfall i flerbostadshus"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-11
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/villa-och-radhus/avfallstjanster/tradgardsavfall/
+    title: "Hämtning av trädgårdsavfall för villa och radhus"
+    date: "undated (acc. 2026-12-04; refers to season 2026)"
+    licence: not stated
+  - id: STO-12
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/flerbostadshus/Fastighetsagare_brf/avfallstjanster/matavfall/grona-pasen/
+    title: "Hämtning av matavfall - grön plastpåse"
+    date: "undated (acc. 2026-12-04; mentions exemption ended April 2025)"
+    licence: not stated
+  - id: STO-13
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/flerbostadshus/bor-i-lagenhet/avfall/sophamtning-med-sopsug/
+    title: "Såhär fungerar er sophämtning med sopsug"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-14
+    publisher: Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/artiklar-listsida/avfall---sortering-och-atervinning/olika-typer-av-matavfallspasar/
+    title: "Vilken matavfallspåse ska användas i Stockholm?"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-15
+    publisher: Envac Group (manufacturer)
+    url: https://envacgroup.com/projects/hammarby-sjostad
+    title: "Hammarby Sjöstad - The Sustainable City"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-16
+    publisher: Envac Group (manufacturer)
+    url: https://www.envacgroup.com/project/stockholm-royal-seaport
+    title: "Stockholm Royal Seaport"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-17
+    publisher: Envac (report produced with support from Vinnova)
+    url: https://www.envacgroup.com/wp-content/uploads/2025/08/Vinnovarapport_Uppdaterad-2024.pdf
+    title: "Sopsug i innerstaden - en studie för avfallshantering i världsklass"
+    date: "2024-05 (revision by Envac 'Reviderad Maj 2024'; original text cites sources up to 2015)"
+    licence: not stated
+  - id: STO-18
+    publisher: Envac Australia (manufacturer)
+    url: https://www.envacgroup.com/au/systems-and-solutions/stationary-pneumatic
+    title: "Stationary Pneumatic Waste Collection System"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-19
+    publisher: Envac Group (manufacturer)
+    url: https://www.envacgroup.com/discover-the-envac-system/systems-and-solutions/mobile-pneumatic/
+    title: "Mobile Pneumatic Waste Collection System"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STO-20
+    publisher: Stockholms stad / Stockholm Vatten och Avfall
+    url: https://www.stockholmvattenochavfall.se/globalassets/pdfer/riktlinjer/avfallsplan.pdf
+    title: "Avfallsplan för Stockholm 2025-2030"
+    date: "2025 (SVOA page lists file updated 2025-11-20)"
+    licence: not stated
+  - id: STO-21
+    publisher: TYA (Transportfackens Yrkes- och Arbetsmiljönämnd) with Karolinska Institutet and Högskolan i Gävle; hosted by CAMM, Region Stockholm
+    url: https://www.camm.regionstockholm.se/4af034/globalassets/verksamheter/forskning-och-utveckling/centrum-for-arbets--och-miljomedicin1/dokument/rapporter/2016/tya-_sophamtarnasarbetsmiljo_usb.pdf
+    title: "Sophämtarnas arbetsmiljö - allas ansvar (national, Sweden-wide; not Stockholm-specific)"
+    date: "2018-02 (document date line; folder path says 2016)"
+    licence: not stated
+  - id: STO-22
+    publisher: Kinshofer GmbH (manufacturer)
+    url: https://ru.kinshofer.com/images/pdf_cra_en/Kinshofer_container_discharge_unit_KM920-1_en.pdf
+    title: "Hydraulic Load Hook & Container Discharge Units KM 920-4 / KM 920-1 (generic spec; not stated to be used in Stockholm)"
+    date: "Version 2026-V1"
+    licence: not stated
+  - id: STO-23
+    publisher: Kinshofer GmbH (manufacturer)
+    url: https://ru.kinshofer.com/images/pdf_cra_en/Kinshofer_twin-hook_container_discharge_unit_KM920-31_en.pdf
+    title: "Twin-Hook Container Discharge Unit KM 920-31 (generic spec; not stated to be used in Stockholm)"
+    date: "Version 2026-V1"
+    licence: not stated
+  - id: STO-24
+    publisher: Envac / ElectriCITY Innovation and partners (Vinnova-funded)
+    url: https://www.envacgroup.com/wp-content/uploads/2025/04/Slutrapport-Medborgarengaemang-som-plattform-for-minskad-plast-i-restavfallet.pdf
+    title: "Sortera rätt: Medborgarengagemang som plattform för minskad plast i restavfallet (slutrapport)"
+    date: "2025-04"
+    licence: not stated
+  - id: AMS-01
+    publisher: Gemeente Amsterdam (via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/137453/documenten/3424829/content
+    title: Selectieleidraad van de Europese aanbesteding voor een Innovatiepartnerschap ten behoeve van optimalisatie van afvalinzamelingsprocessen in de gemeente Amsterdam (AICT-2017-0003, v1.0)
+    date: "2018-05-17"
+    licence: not stated
+  - id: AMS-02
+    publisher: Gemeente Amsterdam (via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/137453/documenten/3513742/content
+    title: 2e Nota van inlichtingen, optimalisatie van afvalinzamelingsprocessen in de gemeente Amsterdam
+    date: "2018-06-14"
+    licence: not stated
+  - id: AMS-03
+    publisher: VConsyst B.V. (document part of the OAIS 2014 tender of Gemeente Amsterdam; via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/270804/documenten/7855012/content
+    title: Onderhoudvoorschriften (AE89) Metro M201 Afvalinzamelsystemen, Kinshofer bediening
+    date: "2019-07"
+    licence: "© 2019 VConsyst Genemuiden; text restricts distribution to assigned Amsterdam contractors (published on TenderNed)"
+  - id: AMS-04
+    publisher: VConsyst B.V. (OAIS Amsterdam 2014; via officiele-overheidspublicaties.nl)
+    url: https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2019-56237/currentItem
+    title: Plaatsingsinstructie Metro-betonput, perceel 2, 7 en 11 (versie 13 mei 2015)
+    date: "2015-05-13"
+    licence: "© 2015 VConsyst BV; disclaimer restricts reproduction"
+  - id: AMS-05
+    publisher: VConsyst B.V. (technical drawing B004130, destination Amsterdam; via officiele-overheidspublicaties.nl)
+    url: https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2021-20820/currentItem
+    title: Drawing B004130 "Cont. 5m3 1380 Kins. M201 Rest" met veiligheidsvloer
+    date: "2015-02-27"
+    licence: "VConsyst, proprietary and confidential notice on drawing"
+  - id: AMS-06
+    publisher: Stadsdeel Centrum, Gemeente Amsterdam
+    url: https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2023-13319/currentItem
+    title: Eindverslag inspraakprocedure, Besluit tot aanwijzing van ondergrondse inzamelvoorzieningen voor huishoudelijk afval in de Valkenburgerstraat
+    date: "2023-03-07"
+    licence: not stated
+  - id: AMS-07
+    publisher: Stadsdeel Zuid, Gemeente Amsterdam
+    url: https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2024-48781/currentItem
+    title: Eindverslag inspraakprocedure, Besluit tot het wijzigen van afval inzamellocaties in Buitenveldert-Oost-Midden (KR02)
+    date: "2024-12-10"
+    licence: not stated
+  - id: AMS-08
+    publisher: Gemeente Amsterdam (via lokaleregelgeving.overheid.nl, CVDR712859)
+    url: https://lokaleregelgeving.overheid.nl/CVDR712859/2
+    title: Uitvoeringsbesluit Afvalstoffenverordening Amsterdam 2023 (version valid 2025-05-17 to 2026-06-30)
+    date: "2023-12-19 (adopted); consolidated version valid from 2025-05-17"
+    licence: not stated
+  - id: AMS-09
+    publisher: Gemeente Amsterdam, Gemeenteblad
+    url: https://zoek.officielebekendmakingen.nl/gmb-2026-302446.pdf
+    title: Besluit tot wijziging van het Uitvoeringsbesluit Afvalstoffenverordening Amsterdam 2023 in verband met de invoering van stedelijke aanbiedtijden voor bedrijfsafval (Gemeenteblad 2026 nr. 302446)
+    date: "2026-06-25"
+    licence: not stated
+  - id: AMS-10
+    publisher: Gemeente Amsterdam, Gemeenteblad
+    url: https://zoek.officielebekendmakingen.nl/gmb-2025-214096.pdf
+    title: Wijziging Uitvoeringsbesluit Afvalstoffenverordening Amsterdam 2023 (Gemeenteblad 2025 nr. 214096)
+    date: "2025-05-16"
+    licence: not stated
+  - id: AMS-11
+    publisher: Gemeente Amsterdam (via lokaleregelgeving.overheid.nl, CVDR656599)
+    url: https://lokaleregelgeving.overheid.nl/CVDR656599
+    title: Stedelijk kader bepalen locaties inzamelvoorzieningen (version valid 2021-04-14 to 2026-03-18)
+    date: "2021-04-14 (version start)"
+    licence: not stated
+  - id: AMS-12
+    publisher: Gemeente Amsterdam (via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/319414/documenten/10566445/content
+    title: Aankondiging van een gegunde opdracht, Inzamelvoertuigen (AID2023-35920)
+    date: "2023-12-13"
+    licence: not stated
+  - id: AMS-13
+    publisher: Gemeente Amsterdam (via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/301202/documenten/10596214/content
+    title: Aankondiging van een opdracht, Inzamelvoertuigen (referentie 35920)
+    date: "2023-06-18"
+    licence: not stated
+  - id: AMS-14
+    publisher: Gemeente Amsterdam, Ingenieursbureau (via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/197922/documenten/5566802/content
+    title: Aankondiging van een gegunde opdracht, AI 2017-0278 Ondergronds Afval Transportsysteem Sluisbuurt
+    date: "2020-06-16"
+    licence: not stated
+  - id: AMS-15
+    publisher: Gemeente Amsterdam (via officiele-overheidspublicaties.nl)
+    url: https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2018-3881/currentItem
+    title: Investeringsnota Ondergronds Afval Transportsysteem (OAT) Sluisbuurt
+    date: "2017-11"
+    licence: not stated
+  - id: AMS-16
+    publisher: Stadsdeel Centrum, Gemeente Amsterdam, Gemeenteblad
+    url: https://zoek.officielebekendmakingen.nl/gmb-2026-98209.odt
+    title: Besluit tot het aanwijzen van afvalinzamellocaties en de geldende inzameldagen en inzameltijden in stadsdeel Centrum, Bijlage 1 Afvalwijzer voor bewoners in stadsdeel Centrum (Gemeenteblad 2026 nr. 98209)
+    date: "2026-02-17 (decision date)"
+    licence: not stated
+  - id: AMS-17
+    publisher: Stadsdeel Centrum, Gemeente Amsterdam, Gemeenteblad
+    url: https://zoek.officielebekendmakingen.nl/gmb-2024-329448.pdf
+    title: Besluit over het ophalen van afval op afspraak in de proeftuin '9 straatjes' (Gemeenteblad 2024 nr. 329448)
+    date: "2024-07-26"
+    licence: not stated
+  - id: AMS-18
+    publisher: Gemeente Amsterdam, Gemeenteblad
+    url: https://zoek.officielebekendmakingen.nl/gmb-2026-178012.pdf
+    title: Besluit omgevingsvergunning openbare ruimte tegenover Singel 213, afval-brengpunt op de kade en op het water (Gemeenteblad 2026 nr. 178012)
+    date: "2026-04-15"
+    licence: not stated
+  - id: AMS-19
+    publisher: Gemeente Amsterdam, Staf Afval en Reiniging (via Stadsarchief Amsterdam)
+    url: https://stadsarchiefamsterdam.memorix.io/resources/records/assets/download/87a6b2ff-4228-4f4a-9fb6-c30e727a5115/asset/67689514
+    title: Voordracht VN2023-014290, Update proeftuin afvalinzameling 9 straatjes
+    date: "2023-06-05"
+    licence: not stated
+  - id: AMS-20
+    publisher: Gemeente Amsterdam, Directie Afval & Grondstoffen (via TenderNed)
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/222802/documenten/6455039/content
+    title: Aanbestedingsleidraad AICT 2020-0294, Toegangscontrolesystemen voor verzamelcontainers ten behoeve van inzameling GFE
+    date: "2021-03-20"
+    licence: not stated
+  - id: AMS-21
+    publisher: Stichting Arbocatalogus Afvalbranche (NVRD and Vereniging Afvalbedrijven)
+    url: https://arbocatalogus-afvalbranche.nl/risico/verplaatsen-van-minicontainers-en-tillen-van-zakken
+    title: Verplaatsen van minicontainers en tillen van zakken (page notes validity ended 2022-05-18; sector-level, not Amsterdam specific)
+    date: undated (acc. 2026-12-04)
+    licence: not stated
+  - id: AMS-22
+    publisher: Stichting Arbocatalogus Afvalbranche
+    url: https://arbocatalogus-afvalbranche.nl/maatregel/stellen-eisen-aan-voertuigen-en-containers
+    title: Stellen eisen aan voertuigen en containers (sector-level, not Amsterdam specific)
+    date: "2025-12-12 (page 'laatst gewijzigd')"
+    licence: not stated
+  - id: AMS-23
+    publisher: Logistiek020 (conference site) hosting a presentation summary by the Amsterdam programme manager "Centrum zonder zak"
+    url: https://usercontent.one/wp/logistiek020.nl/wp-content/uploads/2025/12/Innovaties-in-de-praktijk-Afval-op-Afspraak-door-Ties-van-Haperen-1.pdf
+    title: Innovaties in de praktijk, Afval op afspraak
+    date: undated (acc. 2026-12-04)
+    licence: not stated
+    secondary: true
+  - id: NYC-01
+    publisher: "NYC Department of Sanitation (DSNY)"
+    url: "https://www.nyc.gov/site/dsny/collection/containerization/residential-containerization.page"
+    title: "Residential Waste Containerization"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-02
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/containerization/empire-bins-faq.page"
+    title: "Empire Bins FAQ"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-03
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/news/24-027/trash-city-no-more-70-percent-nyc-trash-now-covered-bin-rules-first-residential-container"
+    title: "Press release 24-027: Trash City No More: 70 percent of NYC trash now covered by bin rules; first residential container rules take effect"
+    date: "2024-11-12"
+    licence: "not stated"
+  - id: NYC-04
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/about/adopted-rules/dsny-final-rule-amendment-containerization-requirements-070126.pdf"
+    title: "Notice of Adoption of Rule Relating to Containerization Requirements for Buildings Containing 10 or More Dwelling Units (16 RCNY 1-02.6)"
+    date: "undated in text; file suffix 070126; PDF created 2026-07-02"
+    licence: "not stated"
+  - id: NYC-05
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/containerization/nyc-bins.page"
+    title: "NYC Bins"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-06
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/containerization/nyc-bins-list.page"
+    title: "Official NYC Bins (product list)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-07
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/collection/containerization/residential-containerization/m9-pilot-containerization-results-20260821.pdf"
+    title: "Manhattan 09 Containerization Pilot Results, Report to the Public Design Commission"
+    date: "2026-08-21"
+    licence: "not stated"
+  - id: NYC-08
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/news/24-100/mayor-adams-new-anti-trash-technology-launches-next-phase-city-s-war-trash"
+    title: "Press release 24-100: Mayor Adams unveils new anti-trash technology (side-loading truck prototype)"
+    date: "2024-02-01"
+    licence: "not stated"
+  - id: NYC-09
+    publisher: "NYC Mayor's Office"
+    url: "https://www.nyc.gov/mayors-office/news/2025/06/the-empire-bin-strikes-back-against-rats-next-phase-trash-revolution-begins-west"
+    title: "The Empire Bin strikes back against rats: next phase of Trash Revolution begins in West Harlem"
+    date: "2025-06-02"
+    licence: "not stated"
+  - id: NYC-10
+    publisher: "Streetsblog NYC (byline not captured)"
+    url: "https://nyc.streetsblog.org/2025/06/02/the-big-lift-city-starts-containerized-collection-with-mechanical-trucks-uptown"
+    title: "The Big Lift: City starts containerized collection with mechanical trucks uptown"
+    date: "2025-06-02"
+    licence: "not stated"
+    secondary: true
+  - id: NYC-11
+    publisher: "Streetsblog NYC (Kevin Duggan)"
+    url: "https://nyc.streetsblog.org/2026/08/18/dsny-eyes-top-loading-garbage-trucks-for-better-curbside-waste-collection"
+    title: "DSNY eyes top-loading garbage trucks for better curbside waste collection"
+    date: "2026-08-18"
+    licence: "not stated"
+    secondary: true
+  - id: NYC-12
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/collection/containerization/residential-containerization/final-scope-of-work-25dos003y-07012026.pdf"
+    title: "Final Scope of Work for a Draft Environmental Impact Statement, Citywide Containerization Program (CEQR 25DOS003Y); file carries tracked changes from draft of 2025-09-17"
+    date: "2026-07-01"
+    licence: "not stated"
+  - id: NYC-13
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/collection/containerization/residential-containerization/feis-25dos003y-10142026.pdf"
+    title: "Final Environmental Impact Statement, Citywide Containerization Program (CEQR 25DOS003Y); body text still labelled DraftFinal EIS"
+    date: "2026-10-14 (per file name; PDF created 2026-10-13)"
+    licence: "not stated"
+  - id: NYC-14
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/news/24-012/dsny-next-step-trash-revolution-rfp-procure-european-style-on-street-containers"
+    title: "Press release 24-012: Next step in Trash Revolution, RFP to procure European-style on-street containers"
+    date: "2024-03-08"
+    licence: "not stated"
+  - id: NYC-15
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/about/vendor-opportunities/rfp/stationary-on-street-containers-rfp-030824.pdf"
+    title: "RFP PIN 82724P0004: Stationary On-Street Containers and Services for Waste Collection"
+    date: "2024-03-08 (per file name; PDF created 2024-03-06)"
+    licence: "not stated"
+  - id: NYC-16
+    publisher: "City of New York, The City Record Online"
+    url: "https://a856-cityrecord.nyc.gov/RequestDetail/20240306113"
+    title: "Notice PIN 82724P0004 Stationary On-Street Containers (solicitation)"
+    date: "2024-04-29 (publication date on notice)"
+    licence: "not stated"
+  - id: NYC-17
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf"
+    title: "The Future of Trash: Waste Containerization Models and Viability in New York City"
+    date: "April 2023 (PDF created 2023-11-30)"
+    licence: "not stated"
+  - id: NYC-18
+    publisher: "DSNY (First Deputy Commissioner Javier Lojan)"
+    url: "https://www.nyc.gov/assets/dsny/downloads/about/news/testimony/sanitation-committee-oversight-hearing-testimony-102423.pdf"
+    title: "Testimony, NYC Council Committee on Sanitation and Solid Waste Management oversight hearing on sanitation workers' safety"
+    date: "2023-10-24"
+    licence: "not stated"
+  - id: NYC-19
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/residents/collection-laws-residents.page"
+    title: "Collection Rules for Residents"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-20
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/residents/trash.page"
+    title: "Trash (residents)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-21
+    publisher: "DSNY (via rules.cityofnewyork.us)"
+    url: "https://rules.cityofnewyork.us/wp-content/uploads/2026/02/FINAL-DSNY-Amendment-of-Rules-Relating-to-Set-Out-Times-for-Collection-Opt-in.pdf"
+    title: "Notice of Adoption of Final Rule Relating to Set-out Times for Collection (amends 16 RCNY 1-02.1(a))"
+    date: "undated in text; hearing 2026-01-07; PDF created 2026-02-20"
+    licence: "not stated"
+  - id: NYC-22
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/assets/dsny/downloads/about/vendor-opportunities/rfp/refuse-recycling-bins-rfp-101123.pdf"
+    title: "Concession RFP: Official NYC refuse and recycling bins (residential wheeled bins)"
+    date: "2023-10-11 (per file name; PDF created 2023-10-06)"
+    licence: "not stated"
+  - id: NYC-23
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/news/24-101/mayor-adams-sanitation-commissioner-tisch-first-ever-official-nyc-bin-trash-pick-up-"
+    title: "Press release 24-101: first-ever official NYC Bin"
+    date: "2024-07-08"
+    licence: "not stated"
+  - id: NYC-24
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/news/26-016/official-nyc-bin-availability-expands-citywide-ahead-june-2026-compliance-deadline"
+    title: "Press release 26-016: Official NYC Bin availability expands citywide ahead of June 2026 compliance deadline"
+    date: "2026-03-04"
+    licence: "not stated"
+  - id: NYC-25
+    publisher: "NYC DCAS (Fleet Newsletter, Keith T. Kerman and Henry Cornejo)"
+    url: "https://www.nyc.gov/assets/dcas/downloads/pdf/fleet/NYC-Fleet-Newsletter-322-October-1-2020-DSNY-Unveils-First-Fully-Electric-Refuse-Truck.pdf"
+    title: "NYC Fleet Newsletter Issue 322: DSNY unveils first fully electric refuse truck"
+    date: "2020-10-01"
+    licence: "not stated"
+  - id: NYC-26
+    publisher: "City of New York, The City Record Online"
+    url: "https://a856-cityrecord.nyc.gov/RequestDetail/20230315105"
+    title: "Award notice PIN 85723B0034001: Trucks, Collection, Rear Loading 25CY - DSNY"
+    date: "2023-03-21"
+    licence: "not stated"
+  - id: NYC-27
+    publisher: "City of New York, The City Record Online"
+    url: "https://a856-cityrecord.nyc.gov/RequestDetail/20230315106"
+    title: "Award notice PIN 85723B0033001: Truck, Collection, Dual Compartment 25CY - DSNY"
+    date: "2023-03-21"
+    licence: "not stated"
+  - id: NYC-28
+    publisher: "City of New York, The City Record Online"
+    url: "https://a856-cityrecord.nyc.gov/RequestDetail/20240227103"
+    title: "Award notice PIN 85724B0002001: 25 C.Y. Rear Loading Collection, 11.9 Liter Engine Truck - DSNY"
+    date: "2024-03-04"
+    licence: "not stated"
+  - id: NYC-29
+    publisher: "BidNet Direct (republishing NYC DCAS bid 2500051 text)"
+    url: "https://www.bidnetdirect.com/public/supplier/solicitations/statewide/443612443104/abstract"
+    title: "2500051 Truck, Collection, Side Loading - DSNY (bid information; original on NYC PASSPort)"
+    date: "2025-08-12 (publication date on listing)"
+    licence: "not stated"
+    secondary: true
+  - id: NYC-30
+    publisher: "City of New York, The City Record Online"
+    url: "https://a856-cityrecord.nyc.gov/RequestDetail/20250313023"
+    title: "Pre-solicitation conference, Bid 2500051 Truck, Collection, Side Loading - DSNY"
+    date: "2025-03-20"
+    licence: "not stated"
+  - id: NYC-31
+    publisher: "NYC DCAS (Office of City Procurement)"
+    url: "https://www.nyc.gov/assets/dcas/downloads/pdf/business/bidtabs/2025/85726B0002.pdf"
+    title: "Bid tabulation EPIN 85726B0002 TRUCK, COLLECTION, SIDE LOADING - DSNY"
+    date: "2025-10-07 (bid opening)"
+    licence: "not stated"
+  - id: NYC-32
+    publisher: "Waste Dive (trade press)"
+    url: "https://www.wastedive.com/news/new-york-city-containerization-automated-waste-mack-tisch-adams/706340/"
+    title: "NYC unveils automated side-loader prototype (builders: Mack chassis, Farid body)"
+    date: "2024-02-01"
+    licence: "not stated"
+    secondary: true
+  - id: NYC-33
+    publisher: "NYC Mayor's Office"
+    url: "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-installs-brooklyn-s-first-residential-empire-bins-"
+    title: "Mayor Mamdani installs Brooklyn's first residential Empire Bins"
+    date: "2026-10-29"
+    licence: "not stated"
+  - id: NYC-34
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/businesses/rules-reporting/setout-rules-businesses.page"
+    title: "Setout Rules for Businesses"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-35
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/businesses/setup-operations/service-types.page"
+    title: "Types of Service (commercial waste)"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-36
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/cwz"
+    title: "Commercial Waste Zones"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-37
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/about/about-dsny.page"
+    title: "About DSNY"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-38
+    publisher: "DSNY (Deputy Commissioner Rocco DiRico, Chief Spiro Kattan)"
+    url: "https://www.nyc.gov/assets/dsny/downloads/pdf/public-presentations/06-09-15_SWANA_FleetSustainability_KattanDiRico.pdf"
+    title: "DSNY's Fleet Sustainability Program (SWANA presentation, Cooper Union)"
+    date: "2015-06 (cover: June 10, 2015; file name 06-09-15)"
+    licence: "not stated"
+  - id: NYC-39
+    publisher: "Work Truck Online (trade press)"
+    url: "https://www.worktruckonline.com/news/first-mack-lr-electric-serves-ny-sanitation-department"
+    title: "First Mack LR Electric serves NY Sanitation Department"
+    date: "2020-09-23"
+    licence: "not stated"
+    secondary: true
+  - id: NYC-40
+    publisher: "Mack Trucks (manufacturer news release)"
+    url: "https://www.macktrucks.com/mack-news/2024/mack-lr-electric-now-has-fully-electric-heil-revamp-option"
+    title: "Mack LR Electric now has fully electric Heil RevAMP option (generic product; DSNY not mentioned)"
+    date: "2024-05-21"
+    licence: "not stated"
+  - id: NYC-41
+    publisher: "Mack Trucks (manufacturer news release)"
+    url: "https://www.macktrucks.com/mack-news/2026/hand-painted-mack-lr-models-unveiled-during-trucks-of-art-program-in-new-york-city"
+    title: "Hand-painted Mack LR models unveiled during Trucks of Art program in New York City"
+    date: "2026-06-02"
+    licence: "not stated"
+  - id: NYC-42
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/what-we-do/cleaning/litter-baskets.page"
+    title: "Litter and Litter Baskets"
+    date: "undated (acc. 2026-12-04); footer copyright 2025"
+    licence: "not stated"
+  - id: NYC-43
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/containerization/m9-bins.page"
+    title: "M9 Containerization"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: NYC-44
+    publisher: "DSNY"
+    url: "https://www.nyc.gov/site/dsny/collection/containerization/empire-bins.page"
+    title: "Empire Bins"
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  # Sources actually fetched and read for São Paulo (SAO). Access date for all: 2026-12-04.
+  # Note: prefeitura.sp.gov.br HTML pages returned HTTP 403 to direct download; they were read through a summarising page reader (page text summarised/quoted). PDFs under drive.prefeitura.sp.gov.br and gov.br were downloaded and read directly (scanned ones by OCR plus visual check of the key pages).
+  - id: SAO-01
+    publisher: "Ministério do Trabalho e Previdência (Brazil)"
+    url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2022/portaria-mtp-n-o-4-101-aprova-a-nr-38-retificada.pdf
+    title: "Portaria MTP nº 4.101, de 16 de dezembro de 2022 - NR-38 Segurança e Saúde no Trabalho nas Atividades de Limpeza Urbana e Manejo de Resíduos Sólidos (retificada)"
+    date: "2022-12-16 (DOU 2022-12-19; rectification DOU 2023-12-30; in force 2024-01-02)"
+    licence: not stated
+  - id: SAO-02
+    publisher: "Ministério do Trabalho e Previdência / ENAP (Brazil)"
+    url: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/relatorios-air/relatorio-air-limpeza-urbana-manejo-residuos.pdf
+    title: "Relatório de Análise de Impacto Regulatório - Segurança e saúde no trabalho para o setor de limpeza urbana e manejo de resíduos sólidos"
+    date: "2022"
+    licence: not stated
+  - id: SAO-03
+    publisher: "SP Regula (Agência Reguladora de Serviços Públicos do Município de São Paulo), Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/web/spregula/w/residuos_solidos/residuos_solidos/domiciliar/4636
+    title: "Coleta domiciliar (SP Regula)"
+    date: "undated (acc. 2026-12-04); page header shows render date 17 Nov 2026"
+    licence: not stated
+  - id: SAO-04
+    publisher: "Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/w/servico/coleta-de-lixo
+    title: "Coleta de lixo (serviço)"
+    date: "undated (acc. 2026-12-04); footer 'COPYRIGHT 2023'"
+    licence: "footer: Copyright 2023 (Prefeitura de São Paulo)"
+  - id: SAO-05
+    publisher: "Prefeitura de São Paulo (Sampa News)"
+    url: https://prefeitura.sp.gov.br/web/sampa-news/w/inova%C3%A7%C3%A3o-sustent%C3%A1vel-novo-sistema-de-coleta-reduz-polui%C3%A7%C3%A3o-e-melhora-limpeza-urbana
+    title: "Inovação sustentável: novo sistema de coleta reduz poluição e melhora limpeza urbana"
+    date: "2025-10-06"
+    licence: not stated
+  - id: SAO-06
+    publisher: "Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/w/prefeitura-lan%C3%A7a-sistema-que-permite-descarte-de-lixo-a-qualquer-hora-e-ajuda-a-evitar-entupimentos-e-mau-cheiro
+    title: "Prefeitura lança sistema que permite descarte de lixo a qualquer hora e ajuda a evitar entupimentos e mau cheiro"
+    date: "2025-10-06"
+    licence: not stated
+  - id: SAO-07
+    publisher: "Prefeitura de São Paulo (Comunicação)"
+    url: https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/comunicacao/arquivos/jornais/03Out25_Coleta%20de%20Lixo%20Mecanizada.pdf
+    title: "São Paulo expande coleta mecanizada de resíduos (folheto A4)"
+    date: "2025-10-03 (PDF file date; page itself undated)"
+    licence: not stated
+  - id: SAO-08
+    publisher: "Prefeitura do Município de São Paulo / AMLURB"
+    url: https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/spregula/Contrato___Loga-.pdf
+    title: "Contrato de Concessão - Agrupamento Noroeste, Termo de Contrato nº 027/SSO/04 (Loga), body of contract (scan, 47 pp.)"
+    date: "2004-10 (signed October 2004)"
+    licence: not stated
+  - id: SAO-09
+    publisher: "Prefeitura da Cidade de São Paulo / Secretaria de Serviços / AMLURB"
+    url: https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/spregula/TCA___Loga-.pdf
+    title: "Termo de Compromisso Ambiental (Loga, process 2004-0.235.291-9), including Anexo I specifications for collection (scan, 202 pp.; pp. 12-43 read)"
+    date: "2007-10-25 (authorisation despacho)"
+    licence: not stated
+  - id: SAO-10
+    publisher: "Prefeitura do Município de São Paulo (copy via Câmara Municipal de São Paulo)"
+    url: https://www.saopaulo.sp.leg.br/iah/fulltext/decretos/D45668.pdf
+    title: "Decreto nº 45.668, de 29 de dezembro de 2004 (regulates arts. 123 and 140 of Lei 13.478/2002; large generators and private-regime hauliers)"
+    date: "2004-12-29"
+    licence: not stated
+  - id: SAO-11
+    publisher: "Prefeitura do Município de São Paulo (copy via Câmara Municipal de São Paulo)"
+    url: https://www.saopaulo.sp.leg.br/iah/fulltext/decretos/D58701.pdf
+    title: "Decreto nº 58.701, de 4 de abril de 2019"
+    date: "2019-04-04"
+    licence: not stated
+  - id: SAO-12
+    publisher: "Prefeitura de São Paulo (Secretaria de Serviços)"
+    url: https://prefeitura.sp.gov.br/web/se/w/noticias/34847
+    title: "Coleta Mecanizada pilot article (Amlurb and Loga; sidetainer, bigtainer, surface containers)"
+    date: "2012-09-12"
+    licence: not stated
+  - id: SAO-13
+    publisher: "Catraca Livre"
+    url: https://catracalivre.com.br/cidadania/prefeitura-comeca-a-estender-coleta-de-lixo-mecanizada-pela-cidade/
+    title: "Prefeitura começa a estender coleta de lixo mecanizada pela cidade"
+    date: "2012-10-18 (updated 2020-05-04)"
+    licence: not stated
+    secondary: true
+  - id: SAO-14
+    publisher: "SP Regula, Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/web/spregula/w/residuos_solidos/coleta_seletiva/4623
+    title: "Coleta seletiva (SP Regula)"
+    date: "undated (acc. 2026-12-04); page header shows render date 17 Nov 2026"
+    licence: "footer: Copyright 2026 (as read)"
+  - id: SAO-15
+    publisher: "Loga - Logística Ambiental de São Paulo S.A. (concessionaire)"
+    url: https://www.loga.com.br/o-que-fazemos/coleta-mecanizada-de-superficie-e-subterranea/
+    title: "Coleta Mecanizada de Superfície e Subterrânea"
+    date: "undated (acc. 2026-12-04); text refers to 2020 pandemic"
+    licence: not stated
+  - id: SAO-16
+    publisher: "Ecourbis Ambiental (concessionaire)"
+    url: https://www.ecourbis.com.br/coleta-mecanizada/
+    title: "Coleta mecanizada"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-17
+    publisher: "Ecourbis Ambiental (concessionaire)"
+    url: https://www.ecourbis.com.br/conteiner-subterraneo/
+    title: "Contêiner subterrâneo"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-18
+    publisher: "Ecourbis Ambiental (concessionaire)"
+    url: https://www.ecourbis.com.br/coleta-domiciliar/
+    title: "Coleta comum"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-19
+    publisher: "Ecourbis Ambiental (concessionaire)"
+    url: https://www.ecourbis.com.br/coleta-seletiva/
+    title: "Coleta seletiva"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-20
+    publisher: "Loga - Logística Ambiental de São Paulo S.A. (concessionaire)"
+    url: https://www.loga.com.br/o-que-fazemos/
+    title: "O que fazemos / Coleta comum"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-21
+    publisher: "Loga - Logística Ambiental de São Paulo S.A. (concessionaire)"
+    url: https://www.loga.com.br/coleta-em-comunidades/
+    title: "Coleta em comunidades"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-22
+    publisher: "Ecourbis Ambiental (concessionaire)"
+    url: https://www.ecourbis.com.br/coleta-em-comunidades/
+    title: "Coleta em comunidades"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-23
+    publisher: "International Council on Clean Transportation (ICCT)"
+    url: https://theicct.org/wp-content/uploads/2024/09/ID-204-–-Waste-trucks-SP_final.pdf
+    title: "Descarbonização da frota de coleta de resíduos sólidos em São Paulo (Working Paper ID 204; fleet data attributed to Loga 2023 and Ecourbis 2023)"
+    date: "2024-10"
+    licence: "© 2024 International Council on Clean Transportation"
+    secondary: true
+  - id: SAO-24
+    publisher: "Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/w/prefeitura-apresenta-mais-22-caminh%C3%B5es-da-coleta-de-lixo-movidos-a-energia-limpa-para-reduzir-emiss%C3%A3o-de-poluentes
+    title: "Prefeitura apresenta mais 22 caminhões da coleta de lixo movidos a energia limpa"
+    date: "2025-03-17"
+    licence: not stated
+  - id: SAO-25
+    publisher: "Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/w/prefeitura-coloca-em-opera%C3%A7%C3%A3o-triciclos-e-quadriciclos-el%C3%A9tricos-na-coleta-de-res%C3%ADduos%C2%A0
+    title: "Prefeitura coloca em operação triciclos e quadriciclos elétricos na coleta de resíduos"
+    date: "2025-02-11"
+    licence: not stated
+  - id: SAO-26
+    publisher: "Scania Group (truck manufacturer newsroom)"
+    url: https://www.scania.com/group/en/home/newsroom/news/2026/scania-circular-biofuel-partnership-powering-cleaner-urban-sanitation-in-sao-paulo.html
+    title: "Scania circular biofuel partnership powering cleaner urban sanitation in São Paulo"
+    date: "2026-01-19"
+    licence: not stated
+  - id: SAO-27
+    publisher: "Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/w/noticia/caminhoes-de-coleta-domiciliar-irao-reproduzir-avisos-para-descarte-seguro-do-lixo
+    title: "Caminhões de coleta domiciliar irão reproduzir avisos para descarte seguro do lixo"
+    date: "2020-04-08"
+    licence: not stated
+  - id: SAO-28
+    publisher: "Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/w/ecopontos-saiba-onde-descartar-pequenos-volumes-de-entulho-de-maneira-correta-e-gratuita
+    title: "Ecopontos: saiba onde descartar pequenos volumes de entulho de maneira correta e gratuita"
+    date: "2024-05-21"
+    licence: not stated
+  - id: SAO-29
+    publisher: "Loga - Logística Ambiental de São Paulo S.A. (concessionaire)"
+    url: https://www.loga.com.br/coleta-reciclaveis/
+    title: "Coleta Recicláveis (three forms of collection; no vehicle detail)"
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: SAO-30
+    publisher: "SP Regula, Prefeitura de São Paulo"
+    url: https://prefeitura.sp.gov.br/web/spregula/w/residuos_solidos/contratos/170859
+    title: "Contratos de Coleta Domiciliar (index of concession contracts 026/SSO/2004 Ecourbis and 027/SSO/2004 Loga, amendments 2024)"
+    date: "undated (acc. 2026-12-04); amendments signed 2024"
+    licence: not stated
+  # STD sources: cross-cutting standards, mechanisms and safety layer. Only pages/documents actually fetched and read.
+  # secondary: true = aggregator copy of a standards body record, trade/news item, or a manufacturer summary of a standard (not the standard itself).
+  - id: STD-01
+    publisher: iTeh Standards (aggregator reproducing CEN catalogue record and sample pages)
+    url: https://standards.iteh.ai/catalog/standards/cen/206077cb-68d5-4829-acd2-e2a29b774361/en-13071-1-2019
+    title: "EN 13071-1:2019 Stationary waste containers up to 5 000 l, top lifted and bottom emptied - Part 1: General requirements"
+    date: "2019-07-09 (listed publication date; page also shows inconsistent status fields)"
+    licence: not stated
+    secondary: true
+  - id: STD-02
+    publisher: EVS (Estonian Centre for Standardisation and Accreditation)
+    url: https://www.evs.ee/en/evs-en-13071-2-2019
+    title: "EVS-EN 13071-2:2019 Stationary waste containers up to 5 000 l, top lifted and bottom emptied - Part 2: Additional requirements for underground or partly underground systems"
+    date: "valid from 2019-08-01"
+    licence: not stated
+  - id: STD-03
+    publisher: iTeh Standards (aggregator reproducing CEN catalogue record)
+    url: https://standards.iteh.ai/catalog/standards/cen/2f5c1baf-7fdb-43f3-8532-dc72dcd3f797/en-13071-3-2019
+    title: "EN 13071-3:2019 Stationary waste containers up to 5 000 l, top lifted and bottom emptied - Part 3: Recommended lifting connections"
+    date: "2019-09-24 (published); CEN approved 2019-08-05"
+    licence: not stated
+    secondary: true
+  - id: STD-04
+    publisher: BSI (British Standards Institution), Knowledge Centre catalogue
+    url: https://knowledge.bsigroup.com/products/mobile-waste-and-recycling-containers-containers-with-2-wheels-with-a-capacity-up-to-400-l-for-comb-lifting-devices-dimensions-and-design-1
+    title: "BS EN 840-1:2020 Mobile waste and recycling containers - Containers with 2 wheels with a capacity up to 400 l for comb lifting devices - Dimensions and design"
+    date: "2020-12-31"
+    licence: not stated
+  - id: STD-05
+    publisher: BSI (British Standards Institution), Knowledge Centre catalogue
+    url: https://knowledge.bsigroup.com/products/mobile-waste-and-recycling-containers-containers-with-4-wheels-with-a-capacity-up-to-1-300-l-with-flat-lids-for-trunnion-and-or-comb-lifting-devices-dimensions-and-design
+    title: "BS EN 840-2:2020 Mobile waste and recycling containers - Containers with 4 wheels with a capacity up to 1 300 l with flat lid(s), for trunnion and/or comb lifting devices - Dimensions and design"
+    date: "2020-04-30"
+    licence: not stated
+  - id: STD-06
+    publisher: DIN (Deutsches Institut fuer Normung) / DIN Media catalogue
+    url: https://din.de/en/wdc-beuth:din21:308852835
+    title: "DIN EN 840-3 Mobile waste and recycling containers - Part 3: Containers with 4 wheels with a capacity up to 1 300 l with dome lid(s), for trunnion and/or comb lifting devices - Dimensions and design; German version EN 840-3:2020"
+    date: "edition 2020-06"
+    licence: not stated
+  - id: STD-07
+    publisher: DIN (Deutsches Institut fuer Normung), table-of-contents preview PDF
+    url: https://www.din.de/de/mitwirken/normenausschuesse/nkt/veroeffentlichungen/wdc-beuth:din21:308852961/toc-3169516/download
+    title: "DIN EN 840-4:2020-06 Mobile waste and recycling containers - Part 4: Containers with 4 wheels with a capacity up to 1 700 l with flat lid(s), for wide trunnion or BG- and/or wide comb lifting devices - Dimensions and design (contents page)"
+    date: "2020-06"
+    licence: not stated
+  - id: STD-08
+    publisher: DIN (Deutsches Institut fuer Normung), table-of-contents preview PDF
+    url: https://www.din.de/de/mitwirken/normenausschuesse/nkt/veroeffentlichungen/wdc-beuth:din21:308852991/toc-3169517/download
+    title: "DIN EN 840-5:2020-06 Mobile waste and recycling containers - Part 5: Performance requirements and test methods (contents page)"
+    date: "2020-06"
+    licence: not stated
+  - id: STD-09
+    publisher: DIN (Deutsches Institut fuer Normung), table-of-contents preview PDF
+    url: https://www.din.de/de/mitwirken/normenausschuesse/nkt/veroeffentlichungen/wdc-beuth:din21:308853030/toc-3169518/download
+    title: "DIN EN 840-6:2020-06 Mobile waste and recycling containers - Part 6: Safety and health requirements (contents page)"
+    date: "2020-06"
+    licence: not stated
+  - id: STD-10
+    publisher: BSI (British Standards Institution), Knowledge Centre catalogue
+    url: https://knowledge.bsigroup.com/products/mobile-waste-and-recycling-containers-safety-and-health-requirements-1
+    title: "BS EN 840-6:2012 Mobile waste and recycling containers - Safety and health requirements (withdrawn)"
+    date: "2013-01-31 (published); withdrawn 2020-04-17"
+    licence: not stated
+  - id: STD-11
+    publisher: BSI (British Standards Institution), Knowledge Centre catalogue
+    url: https://knowledge.bsigroup.com/products/refuse-collection-vehicles-general-requirements-and-safety-requirements-lifting-devices-for-refuse-collection-vehicles
+    title: "BS EN 1501-5:2011 Refuse collection vehicles. General requirements and safety requirements - Lifting devices for refuse collection vehicles (withdrawn)"
+    date: "2011-12-31 (published); withdrawn 2021-04-07"
+    licence: not stated
+  - id: STD-12
+    publisher: iTeh Standards (aggregator reproducing CEN catalogue record and sample pages)
+    url: https://standards.iteh.ai/catalog/standards/cen/f4802692-8a2e-4e79-916d-8c2071fa6b90/en-1501-1-2021
+    title: "EN 1501-1:2021 Refuse collection vehicles - General requirements and safety requirements - Part 1: Rear loaded refuse collection vehicles"
+    date: "2021-03-30 (catalogue); CEN approved 2021-02-15"
+    licence: not stated
+    secondary: true
+  - id: STD-13
+    publisher: BSI (British Standards Institution), Knowledge Centre catalogue
+    url: https://knowledge.bsigroup.com/products/refuse-collection-vehicles-and-associated-lifting-devices-general-requirements-and-safety-requirements-side-loaded-refuse-collection-vehicles
+    title: "BS EN 1501-2:2005+A1:2009 Refuse collection vehicles and associated lifting devices - Side loaded refuse collection vehicles (withdrawn)"
+    date: "2005-10-20 (published); withdrawn 2021-04-08"
+    licence: not stated
+  - id: STD-14
+    publisher: SIS (Swedish Institute for Standards)
+    url: https://www.sis.se/en/produkter/road-vehicles-engineering/special-purpose-vehicles/SS-EN-1501-12021/
+    title: "SS-EN 1501-1:2021 Refuse collection vehicles - General requirements and safety requirements - Part 1: Rear loaded refuse collection vehicles"
+    date: "2021 (approval date shown as 4/7/2021, day/month order ambiguous)"
+    licence: not stated
+  - id: STD-15
+    publisher: FAUN Umwelttechnik GmbH & Co. KG
+    url: https://www.faun.com/wordpress/wp-content/uploads/2024/07/Produktinfo_DIN_EN_1501_english.pdf
+    title: "The new regulations for refuse collection vehicles - as of 11 October 2023 the amended requirements of DIN EN 1501-1:2021 apply (leaflet)"
+    date: "2023-10 (leaflet footer '10/2023')"
+    licence: "not stated ('All data without guarantee')"
+    secondary: true
+  - id: STD-16
+    publisher: ZOeLLER-KIPPER GmbH
+    url: https://www.zoeller-kipper.de/wp-content/uploads/2024/01/231130_ZOE_Handout_DIN_EN_1501_EN.pdf
+    title: "The new regulations for refuse collection vehicles - DIN EN 1501-1:2021 (handout)"
+    date: "2023-11 (leaflet footer '11/2023')"
+    licence: "not stated ('All data without guarantee')"
+    secondary: true
+  - id: STD-17
+    publisher: HSE (Health and Safety Executive, Great Britain)
+    url: https://www.hse.gov.uk/waste/collection.htm
+    title: Collecting waste and recyclables (waste management and recycling section)
+    date: "2026-01-26 (last updated)"
+    licence: not stated
+  - id: STD-18
+    publisher: WISH (Waste Industry Safety and Health Forum); HSE consulted
+    url: https://www.wishforum.org.uk/wp-content/uploads/2021/10/WISH-WASTE-04-Safe-operation-of-waste-and-recycling-collection-vehicles-v3-Oct-2021.pdf
+    title: WISH WASTE 04 Safe operation of waste and recycling collection vehicles, Version 3
+    date: "2021-10"
+    licence: not stated
+  - id: STD-19
+    publisher: WISH (Waste Industry Safety and Health Forum); HSE consulted (copy hosted by letsrecycle.com)
+    url: https://www.letsrecycle.com/wp-content/uploads/2023/03/WISH-position-statement-automatic-bin-lfts-March-2023.pdf
+    title: Position statement - Safety in the operation of automatic bin lifting equipment on RCVs, V1
+    date: "2023-03"
+    licence: not stated
+  - id: STD-20
+    publisher: WISH (Waste Industry Safety and Health Forum); HSE supported (copy hosted by demolition-nfdc.com)
+    url: https://demolition-nfdc.com/wp-content/uploads/2024/12/WISH-INFO-26-Safety-in-the-operation-of-automatic-bin-lifts-on-RCVS-v1-Jan-2024.pdf
+    title: WISH INFO 26 Safety in the operation of automatic bin lifting equipment on RCVs, v1
+    date: "2024-01"
+    licence: not stated
+  - id: STD-21
+    publisher: NIOSH (US National Institute for Occupational Safety and Health), CDC archive
+    url: https://archive.cdc.gov/www_cdc_gov/niosh/docs/97-110/default.html
+    title: "NIOSH Alert: Preventing injuries and deaths of workers who operate or work near refuse collection vehicles (DHHS (NIOSH) Publication No. 97-110)"
+    date: "1997 (publication); archive page last reviewed 2023-08-08"
+    licence: "not stated (US federal government publication)"
+  - id: STD-22
+    publisher: INRS (Institut national de recherche et de securite, France)
+    url: https://www.inrs.fr/metiers/environnement/collecte-dechets/collecte-dechets-agir.html
+    title: "Collecte des dechets : Passez a l'action !"
+    date: "2021-11-15 (mis a jour)"
+    licence: not stated
+  - id: STD-23
+    publisher: FAUN Umwelttechnik GmbH & Co. KG
+    url: https://www.faun.com/wordpress/wp-content/uploads/2025/02/FAUN-ROTOPRESS-EN-2502.pdf
+    title: ROTOPRESS - The original (brochure 25/02)
+    date: "2025-02 (brochure footer 'ROTOPRESS 25/02')"
+    licence: "not stated ('Subject to technical changes. Pictures are non-binding.')"
+  - id: STD-24
+    publisher: Dennis Eagle Ltd
+    url: https://www.dennis-eagle.co.uk/products/olympus-body/olympus/
+    title: Olympus body (product page)
+    date: "undated (acc. 2026-12-04); footer 'Copyright 2026'"
+    licence: "not stated (copyright footer)"
+  - id: STD-25
+    publisher: Dennis Eagle Ltd
+    url: https://www.dennis-eagle.co.uk/products/ecollect/
+    title: eCollect (product page)
+    date: "undated (acc. 2026-12-04); footer 'Copyright 2026'"
+    licence: "not stated (copyright footer)"
+  - id: STD-26
+    publisher: Terberg Environmental (Royal Terberg Group)
+    url: https://www.terbergenvironmental.com/products/rear-loaders/
+    title: Rear loading systems (product page; Olympus range)
+    date: "undated (acc. 2026-12-04); footer copyright 2026"
+    licence: "not stated (copyright footer)"
+  - id: STD-27
+    publisher: Dennis Eagle Ltd
+    url: https://www.dennis-eagle.co.uk/products/olympus-body/olympus-duo/
+    title: Olympus Duo (product page)
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STD-28
+    publisher: The Heil Co. (Terex/Environmental Solutions Group)
+    url: https://www.heil.com/wp-content/uploads/2021/09/DuraPack-Python-Brochure-2025-3.pdf
+    title: DuraPack Python High-Compaction Automated Side Loader (brochure 2025)
+    date: "2025 (per file name; brochure text itself undated)"
+    licence: "not stated"
+  - id: STD-29
+    publisher: The Heil Co.
+    url: https://www.heil.com/products/automated-side-loaders/durapack-python
+    title: DuraPack Python Side Loader (product page)
+    date: "undated (acc. 2026-12-04); footer 2026"
+    licence: "not stated (copyright footer)"
+  - id: STD-30
+    publisher: The Heil Co.
+    url: https://www.heil.com/wp-content/uploads/2023/04/HalfPack-Brochure-2026.pdf
+    title: Half/Pack front loader brochure 2026
+    date: "2026"
+    licence: "(c) Copyright 2026 The Heil Co. All rights reserved"
+  - id: STD-31
+    publisher: Molok Oy
+    url: https://molok.com/eng/garbage-truck-drivers-work-can-be-light-and-comfortable
+    title: Garbage truck driver's work can be light and comfortable (blog article on Molok Deep Collection emptying)
+    date: "2018-06-04 (published); updated 2020-08-13"
+    licence: not stated
+  - id: STD-32
+    publisher: Molok Oy
+    url: https://www.molok.com/eng/underground-containers-municipal-waste-management
+    title: Underground containers in municipal waste management (MolokDomino article)
+    date: "2020-10-01 (published); updated 2025-08-29"
+    licence: not stated
+  - id: STD-33
+    publisher: KINSHOFER GmbH
+    url: https://ru.kinshofer.com/images/pdf_cra_en/Kinshofer_container_discharge_unit_KM920-12_en.pdf
+    title: Container Discharge Units KM 920-12 (data sheet, mushroom system)
+    date: "Version 2026-V1"
+    licence: "not stated (right to amend specifications reserved)"
+  - id: STD-34
+    publisher: KINSHOFER GmbH
+    url: https://ru.kinshofer.com/images/pdf_cra_en/Kinshofer_twin-hook_container_discharge_unit_KM920-31_en.pdf
+    title: Twin-Hook Container Discharge Unit KM 920-31 (data sheet)
+    date: "Version 2026-V1"
+    licence: "not stated"
+  - id: STD-35
+    publisher: KINSHOFER GmbH
+    url: https://ru.kinshofer.com/images/pdf_cra_en/Kinshofer_container_discharge_unit_KM920-1_en.pdf
+    title: Hydraulic Load Hook & Container Discharge Units KM 920-4 / KM 920-1 (data sheet, ring system)
+    date: "undated (acc. 2026-12-04)"
+    licence: "not stated"
+  - id: STD-36
+    publisher: Envac Group
+    url: https://www.envacgroup.com/faq/
+    title: FAQ - Envac
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STD-37
+    publisher: Envac Group
+    url: https://www.envacgroup.com/us/discover-the-envac-system/systems-and-solutions/stationary-pneumatic/
+    title: Stationary Pneumatic - Envac US
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+  - id: STD-38
+    publisher: Mercedes-Benz Trucks (Daimler Truck), story about ASF Freiburg Econic with Palfinger crane
+    url: https://www.mercedes-benz-trucks.com/bh/en/experience/stories/municipal-services-and-waste-disposal/crane-instead-of-muscle.html
+    title: Crane instead of muscle
+    date: "undated (acc. 2026-12-04)"
+    licence: not stated
+    secondary: true
+  - id: STD-39
+    publisher: Zoeller-Kipper GmbH
+    url: https://www.zoeller-kipper.de/en/?p=973
+    title: X Family (Medium X4, Medium X2, Magnum X1 rear loaders)
+    date: "undated (acc. 2026-12-04); footer 'Copyright 2026'"
+    licence: "not stated (copyright footer)"
+  - id: STD-40
+    publisher: "VU Amsterdam research portal (journal: International Journal of Industrial Ergonomics 26, 509-519)"
+    url: https://research.vu.nl/en/publications/work-situation-and-physical-workload-of-refuse-collectors-in-thre/
+    title: Work situation and physical workload of refuse collectors in three different time periods (Kuijer, Frings-Dresen, de Looze, Visser, van der Beek)
+    date: "2000"
+    licence: not stated
+  - id: STD-41
+    publisher: "VU Amsterdam research portal (journal: Applied Ergonomics 33, 571-577)"
+    url: https://research.vu.nl/en/publications/effect-of-the-number-of-two-wheeled-containers-at-a-gathering-poi/
+    title: Effect of the number of two-wheeled containers at a gathering point on the energetic workload and work efficiency in refuse collecting (Kuijer et al.)
+    date: "2002 (abstract on portal is truncated)"
+    licence: not stated
+  - id: STD-42
+    publisher: "TU Delft research portal (journal: Ergonomics 46(6), 543-560)"
+    url: https://research.tudelft.nl/en/publications/effect-of-a-redesigned-two-wheeled-container-for-refuse-collectin/
+    title: Effect of a redesigned two-wheeled container for refuse collecting on mechanical loading of low back and shoulders (Kuijer et al.) - bibliographic record only, no abstract
+    date: "2003"
+    licence: not stated
+  - id: STD-43
+    publisher: TYA (Transportfackens Yrkes- och Arbetsmiljonamnd) with Karolinska Institutet and Hogskolan i Gavle; copy hosted by CAMM, Region Stockholm
+    url: https://www.camm.regionstockholm.se/4af034/globalassets/verksamheter/forskning-och-utveckling/centrum-for-arbets--och-miljomedicin1/dokument/rapporter/2016/tya-_sophamtarnasarbetsmiljo_usb.pdf
+    title: Sophamtarnas arbetsmiljo - allas ansvar (project report with researcher report; research report, not peer-reviewed journal article)
+    date: "2018-02 (upplaga 1:1)"
+    licence: not stated
+  - id: STD-44
+    publisher: Avfall Sverige (authors at Ramboll); copy hosted by Vilhelmina kommun
+    url: https://www.vilhelmina.se/media/3081/handbok_avfallsutrymmen2018.pdf
+    title: Handbok for avfallsutrymmen - Riktlinjer for utformning av avfallsutrymmen vid ny- och ombyggnation
+    date: "2018 (per file name; updates a 2009 handbook)"
+    licence: not stated
+  - id: STD-45
+    publisher: NL Times (news; cites Parool)
+    url: https://nltimes.nl/2023/08/14/amsterdam-deploys-cargo-bikes-collect-trash-city-center
+    title: Amsterdam deploys cargo bikes to collect trash in city center
+    date: "2023-08-14"
+    licence: not stated
+    secondary: true
+  - id: STD-46
+    publisher: BMJ Open (Abou-ElWafa et al.), via PubMed Central
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3467652
+    title: Musculoskeletal disorders among municipal solid waste collectors in Mansoura, Egypt - a cross-sectional study
+    date: "2012"
+    licence: not stated

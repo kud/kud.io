@@ -8,11 +8,13 @@ import { createHash } from "node:crypto"
 import { readFile, readdir } from "node:fs/promises"
 import { join } from "node:path"
 import { parse } from "yaml"
-import { parseCsv } from "../../lib/dossiers/csv.ts"
+import { fieldCounts, parseCsv } from "../../lib/dossiers/csv.ts"
 import {
   validateCities,
   validateCoverage,
   validateFleet,
+  validateMechanics,
+  resolveMechanicsSources,
   resolveSources,
   validateSources,
   validateWorld,
@@ -24,12 +26,23 @@ const slugs = (await readdir(ROOT, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
 
-const VALIDATORS = {
+type Validator = (
+  header: readonly string[],
+  rows: Record<string, string>[],
+  sources: ReturnType<typeof resolveSources>,
+  file: SourcesFile,
+) => string[]
+
+// mechanics.csv cites its own list of pages, with ids that mean something else
+// in the other files, so it is checked against that list and no other.
+const VALIDATORS: Record<string, Validator> = {
   "waste-per-capita.csv": validateWorld,
   "collection-coverage.csv": validateCoverage,
   "cities.csv": validateCities,
   "fleet.csv": validateFleet,
-} as const
+  "mechanics.csv": (header, rows, _sources, file) =>
+    validateMechanics(header, rows, resolveMechanicsSources(file)),
+}
 
 for (const slug of slugs) {
   describe(`dossier ${slug}`, async () => {
@@ -56,9 +69,14 @@ for (const slug of slugs) {
 
     for (const file of csvs) {
       it(`${file} is valid and fully sourced`, async () => {
-        const table = parseCsv(await readFile(join(ROOT, slug, file), "utf8"))
-        const validate = VALIDATORS[file as keyof typeof VALIDATORS]
-        assert.deepEqual(validate(table.header, table.rows, resolveSources(sources)), [])
+        const text = await readFile(join(ROOT, slug, file), "utf8")
+        const table = parseCsv(text)
+        // parseCsv pads a short row and drops a long one's extra cells, so a
+        // stray unquoted comma would shift a cell unseen: count the raw fields.
+        const wide = fieldCounts(text).flatMap((count, i) => (count === table.header.length ? [] : [`record ${i + 1} has ${count} fields, the header has ${table.header.length}`]))
+        assert.deepEqual(wide, [])
+        const validate = VALIDATORS[file]
+        assert.deepEqual(validate(table.header, table.rows, resolveSources(sources), sources), [])
       })
     }
   })

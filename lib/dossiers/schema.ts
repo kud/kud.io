@@ -57,6 +57,11 @@ export type SourcesFile = {
   sources: Record<string, Source>
   pages_accessed?: string
   pages?: Page[]
+  // The pages mechanics.csv cites, with their own ids: the same prefix (PAR-,
+  // LON-...) names a different page here than in pages, so the two lists are
+  // never merged, and mechanics.csv resolves against this one only.
+  mechanics_accessed?: string
+  mechanics?: Page[]
 }
 
 // Downloaded datasets and cited pages as one lookup, by id.
@@ -80,6 +85,29 @@ export const resolveSources = (file: SourcesFile): Record<string, Source> => ({
     ]),
   ),
 })
+
+// The mechanics pages as a lookup, by id, in the same shape resolveSources
+// gives. Kept apart from resolveSources on purpose: see SourcesFile.mechanics.
+export const resolveMechanicsSources = (
+  file: SourcesFile,
+): Record<string, Source> =>
+  Object.fromEntries(
+    (file.mechanics ?? []).map((page) => [
+      page.id,
+      {
+        publisher: page.publisher,
+        title: page.title,
+        url: page.url,
+        indicator: page.title,
+        licence: page.licence,
+        retrieved: file.mechanics_accessed ?? null,
+        sha256: null,
+        status: "cited" as const,
+        date: page.date,
+        secondary: page.secondary,
+      },
+    ]),
+  )
 
 export const STREAMS = [
   "residual",
@@ -123,6 +151,23 @@ export const FLEET_COLUMNS = [
   "unit",
   "as_of",
   "source_id",
+  "note",
+] as const
+
+export const MECHANICS_COLUMNS = [
+  "city",
+  "system",
+  "container",
+  "container_volume_l",
+  "lift_interface",
+  "vehicle_body",
+  "loading_method",
+  "crew",
+  "compaction",
+  "bin_left_how",
+  "manufacturer_model",
+  "source_id",
+  "as_of",
   "note",
 ] as const
 
@@ -213,6 +258,7 @@ export const validateSources = (file: SourcesFile) => {
     } else problems.push(`${at}: status must be pending, retrieved or superseded`)
   }
   problems.push(...validatePages(file))
+  problems.push(...validateMechanicsPages(file))
   return problems
 }
 
@@ -227,6 +273,30 @@ const validatePages = (file: SourcesFile) => {
     if (!page.id) problems.push("sources.yml: a page has no id")
     if (seen.has(page.id) || page.id in (file.sources ?? {}))
       problems.push(`${at}: id is used twice`)
+    seen.add(page.id)
+    for (const field of ["publisher", "title", "url", "date", "licence"] as const)
+      if (!page[field]) problems.push(`${at}: ${field} is missing`)
+    if (!/^https:\/\//.test(page.url ?? "")) problems.push(`${at}: url must be https`)
+  }
+  return problems
+}
+
+// The mechanics pages follow the same rules as pages, in their own namespace:
+// an id is unique within the list, every page has a publisher, title, https
+// URL, date and licence, and the access date is a real one.
+const MECHANICS_ID = /^[A-Z]{3}-\d{2}$/
+
+const validateMechanicsPages = (file: SourcesFile) => {
+  const problems: string[] = []
+  const pages = file.mechanics ?? []
+  if (pages.length > 0 && !isDate(file.mechanics_accessed ?? ""))
+    problems.push("sources.yml: mechanics_accessed must be YYYY-MM-DD when mechanics pages are listed")
+  const seen = new Set<string>()
+  for (const page of pages) {
+    const at = `sources.yml mechanics page ${page.id}`
+    if (!MECHANICS_ID.test(page.id ?? ""))
+      problems.push(`${at}: id must be three capitals, a hyphen and two digits (PAR-01)`)
+    if (seen.has(page.id)) problems.push(`${at}: id is used twice`)
     seen.add(page.id)
     for (const field of ["publisher", "title", "url", "date", "licence"] as const)
       if (!page[field]) problems.push(`${at}: ${field} is missing`)
@@ -368,6 +438,49 @@ export const validateFleet = (
       if (row.unit === "") problems.push(`${at}: a figure needs a unit`)
       problems.push(...checkSource(row.source_id, sources, at))
     }
+  })
+  return problems
+}
+
+// How a bin, bag or container is lifted, emptied and left, one row per system
+// in a city (or per generic mechanism, city "(generic)"). Every cell is filled:
+// what the sources do not publish is written "not published" (or "n/a" where a
+// column does not apply), never left empty and never estimated. A row cites its
+// sources joined by "|", and every one must be a page in sources.yml's
+// mechanics list. as_of is the date each cited page states, joined by "|" in
+// the same order; a single value stands for all of them (a shared "undated
+// (acc. ...)", for instance), and otherwise the counts must match.
+const MECHANICS_AS_OF = /^(\d{4}|undated\b|contract period \d{4})/
+
+export const validateMechanics = (
+  header: readonly string[],
+  rows: Record<string, string>[],
+  sources: Record<string, Source>,
+) => {
+  const file = "mechanics.csv"
+  const problems = checkHeader(header, MECHANICS_COLUMNS, file)
+  const seen = new Set<string>()
+  rows.forEach((row, i) => {
+    const at = `${file} row ${i + 2}`
+    for (const column of MECHANICS_COLUMNS)
+      if ((row[column] ?? "").trim() === "")
+        problems.push(`${at}: ${column} is empty (write "not published", or "n/a" where it does not apply)`)
+    const key = [...MECHANICS_COLUMNS].map((column) => row[column]).join("\u0000")
+    if (seen.has(key)) problems.push(`${at}: an identical row already exists`)
+    seen.add(key)
+
+    const ids = (row.source_id ?? "").split("|").map((id) => id.trim()).filter(Boolean)
+    if (ids.length === 0) problems.push(`${at}: source_id is empty`)
+    for (const id of ids)
+      if (!sources[id]) problems.push(`${at}: source_id "${id}" is not in sources.yml's mechanics list`)
+    if (new Set(ids).size !== ids.length) problems.push(`${at}: source_id repeats a source`)
+
+    const dates = (row.as_of ?? "").split("|").map((date) => date.trim())
+    if (dates.length !== 1 && dates.length !== ids.length)
+      problems.push(`${at}: as_of has ${dates.length} dates for ${ids.length} sources (give one per source, in order, or a single date for all)`)
+    for (const date of dates)
+      if (!MECHANICS_AS_OF.test(date))
+        problems.push(`${at}: as_of "${date}" must start with a year, "undated" or "contract period"`)
   })
   return problems
 }

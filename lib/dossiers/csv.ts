@@ -50,6 +50,43 @@ export const parseCsv = (text: string): CsvTable => {
   }
 }
 
+// The number of fields in each record of a CSV text, header included. parseCsv
+// pads a short row and drops a long one's extra cells, so a stray unquoted comma
+// would otherwise move a cell without any error; a validator compares these
+// counts with the header's.
+export const fieldCounts = (text: string): number[] => {
+  const counts: number[] = []
+  let fields = 1
+  let quoted = false
+  let any = false
+  const source = text.replace(/^﻿/, "")
+  const endRecord = () => {
+    if (fields > 1 || any) counts.push(fields)
+    fields = 1
+    any = false
+  }
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i]
+    if (quoted) {
+      if (char === '"' && source[i + 1] === '"') i += 1
+      else if (char === '"') quoted = false
+      any = true
+    } else if (char === '"') {
+      quoted = true
+      any = true
+    } else if (char === ",") {
+      fields += 1
+      any = true
+    } else if (char === "\n") endRecord()
+    else if (char === "\r") {
+      if (source[i + 1] === "\n") i += 1
+      endRecord()
+    } else any = true
+  }
+  endRecord()
+  return counts
+}
+
 const cell = (value: string | number) => {
   const text = String(value)
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
