@@ -237,6 +237,18 @@
   overflow: visible;
 }
 
+/* A grid with labels cannot shrink to a phone: at 354px its text would be 5px.
+ * It keeps a legible width and scrolls sideways inside its own box. */
+@media (max-width: 767px) {
+  .body figure[data-chart][data-width="embed"] [data-plot] {
+    overflow-x: auto;
+  }
+
+  .body figure[data-chart][data-width="embed"] [data-plot] svg {
+    min-width: 640px;
+  }
+}
+
 /* The map and its ranked twin, side by side while there is room, then stacked.
  * The twin is two small plots, one above the other, beside the map. */
 @media (min-width: 1000px) {
