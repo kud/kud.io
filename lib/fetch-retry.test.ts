@@ -149,3 +149,53 @@ describe("fetchWithRetry", () => {
     assert.equal(calls(), 2)
   })
 })
+
+// A fetch that never answers, and gives up only when its signal aborts.
+const stalled = () => {
+  let calls = 0
+  const fetchImpl = ((_input: unknown, init?: RequestInit) => {
+    calls++
+    return new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason))
+    })
+  }) as typeof fetch
+  return { fetchImpl, calls: () => calls }
+}
+
+// AbortSignal.timeout does not hold the event loop open; a real stalled socket
+// does, so a test standing in for one keeps it open by hand.
+const keepAlive = async <T>(run: () => Promise<T>) => {
+  const timer = setInterval(() => {}, 1000)
+  try {
+    return await run()
+  } finally {
+    clearInterval(timer)
+  }
+}
+
+describe("fetchWithRetry timeout", () => {
+  it("abandons a stalled request and never retries it", async () => {
+    const { fetchImpl, calls } = stalled()
+    const { slept, sleep } = recordSleeps()
+    await keepAlive(() =>
+      assert.rejects(
+        fetchWithRetry("https://x", undefined, { fetchImpl, sleep, timeoutMs: 20 }),
+        { name: "TimeoutError" },
+      ),
+    )
+    assert.equal(calls(), 1)
+    assert.deepEqual(slept, [])
+  })
+
+  it("still honours the caller's own signal", async () => {
+    const { fetchImpl } = stalled()
+    const controller = new AbortController()
+    const pending = fetchWithRetry(
+      "https://x",
+      { signal: controller.signal },
+      { fetchImpl, timeoutMs: 60_000 },
+    )
+    controller.abort()
+    await assert.rejects(pending, { name: "AbortError" })
+  })
+})

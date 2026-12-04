@@ -10,11 +10,20 @@
 //   lookups against 60 requests an hour, and backing off on every one of them
 //   once pushed a page past Next's 60 second limit (2026-11-17).
 // - Anything else (200, 404, a plain 403) is returned on the first try.
+// - Every attempt gives up after `timeoutMs`, and a timeout is thrown at once,
+//   never retried: a host that stalls once usually stalls again. With no
+//   deadline one stalled request can hold a build until Vercel's 45 minute
+//   cap (2026-12-04).
 //
 // No imports beyond the platform, so `node --test` can load it directly.
 
+// How long one request may take before it is abandoned. Also used by the
+// plain fetches that do not retry, so no build-time request can hang a build.
+export const FETCH_TIMEOUT_MS = 10_000
+
 export type RetryOptions = {
   attempts?: number
+  timeoutMs?: number
   baseDelayMs?: number
   maxWaitMs?: number
   sleep?: (ms: number) => Promise<void>
@@ -48,6 +57,9 @@ export const requestedDelay = (res: Response, now: number): number | null => {
   return null
 }
 
+const isAbort = (error: unknown) =>
+  error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")
+
 export const fetchWithRetry = async (
   input: string | URL,
   init?: RequestInit,
@@ -55,6 +67,7 @@ export const fetchWithRetry = async (
 ): Promise<Response> => {
   const {
     attempts = 4,
+    timeoutMs = FETCH_TIMEOUT_MS,
     baseDelayMs = 1000,
     maxWaitMs = 30_000,
     sleep = wait,
@@ -68,9 +81,11 @@ export const fetchWithRetry = async (
     const last = attempt >= attempts
     let res: Response
     try {
-      res = await fetchImpl(input, init)
+      const timeout = AbortSignal.timeout(timeoutMs)
+      const signal = init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout
+      res = await fetchImpl(input, { ...init, signal })
     } catch (error) {
-      if (last) throw error
+      if (last || isAbort(error)) throw error
       await sleep(baseDelayMs * 2 ** (attempt - 1))
       continue
     }
