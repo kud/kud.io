@@ -8,7 +8,8 @@ import { parseCsv } from "./csv.ts"
 import { buildChart } from "./charts/index.ts"
 import { buildResidualFrequency } from "./charts/residual-frequency.ts"
 import { buildScheduleStrip } from "./charts/schedule-strip.ts"
-import { BREAKS, bandOf, buildWorldMap } from "./charts/world-map.ts"
+import { BREAKS, MICRO, MICRO_KEY, bandLabels, bandOf, buildWorldMap } from "./charts/world-map.ts"
+import { buildFleetMatrix, cellOf, MATRIX } from "./charts/fleet-matrix.ts"
 import { figureHtml } from "./figure.ts"
 import { rehypeChart } from "./rehype-chart.ts"
 import type { SourcesFile } from "./schema.ts"
@@ -86,15 +87,49 @@ describe("world map", () => {
       table: world("FRA,France,2020,1524,test\nIND,India,2019,90,test\n"),
       sources,
     })
-    const widths = [...big.plots[1].svg.matchAll(/<rect[^>]* width="([\d.]+)"/g)].map((m) => Number(m[1]))
+    const widths = [...big.plots[1].svg.matchAll(/data-bar data-bin="\d" style="width:([\d.]+)%"/g)].map((m) => Number(m[1]))
     assert.ok(widths.length > 0)
-    // viewBox 430 wide, 156 + 50 of margin: the widest bar is the plot area, never more.
-    assert.ok(Math.max(...widths) <= 430 - 156 - 50 + 0.5, `widest bar ${Math.max(...widths)}`)
+    // Bars are a share of the track: the largest figure fills it, nothing passes it.
+    assert.equal(Math.max(...widths), 100)
   })
 
   it("adds a ranked bar twin that prints its values", () => {
     assert.equal(chart.plots.length, 3)
-    assert.match(chart.plots[1].svg, />500</)
+    assert.match(chart.plots[1].svg, /data-value>500</)
+  })
+
+  it("names the top band from the data's own largest figure", () => {
+    const big = buildWorldMap({
+      dossier: "waste-collection",
+      table: world("FRA,France,2020,1524,test\nIND,India,2019,90,test\n"),
+      sources,
+    })
+    assert.equal(big.keys[4].label, "600–1,524")
+    assert.equal(big.table.rows.find((row) => row[0] === "France")?.[4], "600–1,524")
+    assert.equal(bandLabels(500)[4], "600 or more", "open-ended when nothing reaches the last edge")
+    assert.equal(bandLabels()[4], "600 or more")
+  })
+
+  it("marks a territory the map cannot draw, in the lists and the table, and says what the mark means", () => {
+    // The 110m atlas has no British Virgin Islands.
+    const micro = buildWorldMap({
+      dossier: "waste-collection",
+      table: world("FRA,France,2020,500,test\nVGB,British Virgin Islands,2019,1524,test\n"),
+      sources,
+    })
+    assert.match(micro.plots[1].svg, new RegExp(`British Virgin Islands\u00a0<span data-micro>${MICRO}</span>`))
+    assert.doesNotMatch(micro.plots[1].svg, new RegExp(`France\u00a0`))
+    assert.equal(micro.plots[1].note, MICRO_KEY)
+    assert.equal(MICRO_KEY, "◇ too small to draw on the map")
+    assert.deepEqual(micro.table.rows.find((row) => row[1] === "VGB"), [`British Virgin Islands ${MICRO}`, "VGB", "2019", "1,524", "600–1,524"])
+    // A list with no such territory carries no key.
+    assert.equal(chart.plots[1].note, undefined)
+  })
+
+  it("puts every row of the CSV in the table, drawn or not", () => {
+    const rows = ["FRA,France,2020,500,test", "VGB,British Virgin Islands,2019,1524,test", "NRU,Nauru,2019,49,test"]
+    const three = buildWorldMap({ dossier: "waste-collection", table: world(rows.join("\n") + "\n"), sources })
+    for (const iso of ["FRA", "VGB", "NRU"]) assert.ok(three.table.rows.some((row) => row[1] === iso), iso)
   })
 
   it("renders an honest empty state with no rows, and invents no figure", () => {
@@ -127,12 +162,15 @@ describe("schedule strip", () => {
     table: parseCsv(cityHeader + rows),
     sources,
   })
+  const html = figureHtml(chart)
 
-  it("draws one panel per city and a key, with a different shape per system", () => {
-    assert.equal(chart.plots.length, 3)
+  it("draws one panel per city, a different glyph per system, at one size", () => {
+    assert.equal(chart.plots.length, 2)
     assert.match(chart.plots[0].title ?? "", /London/)
-    const symbols = new Set([...chart.plots[0].svg.matchAll(/<path d="(M[^"]+)"/g)].map((m) => m[1]))
-    assert.ok(symbols.size >= 1)
+    const glyphs = [...html.matchAll(/<svg data-glyph viewBox="0 0 12 12"/g)]
+    assert.ok(glyphs.length > 0)
+    assert.doesNotMatch(html, /<svg data-glyph[^>]*(width|height)=/, "size is the stylesheet's alone")
+    assert.match(chart.plots[0].svg, /<title>London, residual: Kerbside bag, Mon Thu, 06:00–14:00<\/title>/)
   })
 
   it("states the finding in the headline", () => {
@@ -142,8 +180,24 @@ describe("schedule strip", () => {
     )
   })
 
-  it("keeps the key out of the accessibility tree", () => {
-    assert.match(chart.plots[2].svg, /aria-hidden="true"/)
+  it("says the key once, above the first grid, with a glyph for each system drawn", () => {
+    assert.equal((html.match(/data-role="key"/g) ?? []).length, 1)
+    assert.ok(html.indexOf('data-role="key"') < html.indexOf("data-grid"))
+    assert.deepEqual(
+      chart.keys.filter((key) => key.glyph).map((key) => key.glyph),
+      ["kerbside_bag", "kerbside_bin"],
+    )
+    assert.ok(chart.keys.some((key) => key.hatch), "the hatched bar is in the key")
+    assert.ok(chart.keys.some((key) => key.empty), "so is a day with no collection")
+  })
+
+  it("hides a stream no row mentions, and leaves a day with no collection blank", () => {
+    const london = chart.plots[0].svg
+    assert.doesNotMatch(london, /Recycling|Food|Glass|Bulky/)
+    // Seven cells, two of them marked: Mon and Thu.
+    const cells = [...london.matchAll(/<span data-cell>(.*?)<\/span>/g)].map((m) => m[1])
+    assert.equal(cells.length, 7)
+    assert.deepEqual(cells.map((cell) => cell !== ""), [true, false, false, true, false, false, false])
   })
 
   it("shows an honest empty grid when cities.csv has only its header", () => {
@@ -159,20 +213,36 @@ describe("schedule strip, with rows as published", () => {
   const rows = [
     "Paris 11e,FRA,recycling,kerbside_bin,Mon;Wed;Fri|Tue;Thu;Sat,17:00-23:00,3,test,2024-06-06",
     "Paris 11e,FRA,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri;Sat;Sun,17:00-23:00,7,test,2024-06-06",
+    "Paris 11e,FRA,glass,kerbside_bin,Tue,14:00-20:00,1,test,2024-06-06",
+    "Paris 11e,FRA,glass,drop_off,,24h/24,,test,2024-06-06",
     "Stockholm,SWE,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,1,test,2024-02-19",
     "Stockholm,SWE,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri,,1,test,2024-02-19",
     "New York City,USA,residual,kerbside_bin,Mon;Thu|Tue;Fri,after 18:00 until midnight,2-3,test,2026-12-04",
   ].join("\n")
   const chart = buildScheduleStrip({ dossier: "waste-collection", table: parseCsv(cityHeader + rows), sources })
+  const paris = chart.plots[0].svg
 
-  it("draws only fixed weekly patterns, and says how many rows it left for the table", () => {
-    assert.equal(chart.plots.length, 3) // Paris 11e, Stockholm, key
-    assert.match(chart.plots[0].title ?? "", /Paris 11e · as of 2024 · 1 more row in the table/)
-    assert.equal(chart.table.rows.length, 5)
+  it("draws only fixed weekly patterns, and keeps the other rows for the table", () => {
+    assert.equal(chart.plots.length, 2) // Paris 11e, Stockholm; New York has nothing to draw
+    assert.equal(chart.plots[0].title, "Paris 11e · as of 2024")
+    assert.equal(chart.table.rows.length, 7)
     assert.ok(chart.table.rows.some((row) => row[3] === "Mon;Wed;Fri|Tue;Thu;Sat"), "alternatives stay verbatim in the table")
   })
 
-  it("prints a stream's windows once, joined, so they cannot overprint", () => {
+  it("draws a stream that is not a weekly pattern as one hatched bar, never blank cells", () => {
+    // Recycling is two alternatives: a bar across the week, no cells of its own.
+    assert.match(paris, /data-row data-rule><span data-stream>Recycling<\/span><span data-rule-bar><span>in the table<\/span><\/span>/)
+    const recycling = paris.slice(paris.indexOf("Recycling"), paris.indexOf("Glass"))
+    assert.doesNotMatch(recycling, /data-cell/)
+  })
+
+  it("draws a stream with both a weekly pattern and a rule as cells plus a slim bar", () => {
+    const glass = paris.slice(paris.indexOf("Glass"))
+    assert.match(glass, /data-cell/)
+    assert.match(glass, /data-slim><span>1 more rule in the table<\/span>/)
+  })
+
+  it("prints each of a stream's windows on a line of its own, once", () => {
     const two = buildScheduleStrip({
       dossier: "waste-collection",
       table: parseCsv(
@@ -182,13 +252,15 @@ describe("schedule strip, with rows as published", () => {
       ),
       sources,
     })
-    assert.match(two.plots[0].svg, />06:00–07:00 \/ 19:00–20:00</)
-    assert.equal((two.plots[0].svg.match(/>06:00–07:00/g) ?? []).length, 1)
+    assert.match(two.plots[0].svg, /<span data-hours><span>06:00–07:00<\/span><span>19:00–20:00<\/span><\/span>/)
+    assert.equal((two.plots[0].svg.match(/>06:00–07:00</g) ?? []).length, 1)
   })
 
-  it("draws a bin and a bag on the same day side by side", () => {
-    assert.match(chart.plots[1].svg, /Stockholm, residual: Kerbside bin/)
-    assert.match(chart.plots[1].svg, /Stockholm, residual: Kerbside bag/)
+  it("draws a bin and a bag on the same day side by side, at the same size", () => {
+    const stockholm = chart.plots[1].svg
+    assert.match(stockholm, /Stockholm, residual: Kerbside bin/)
+    assert.match(stockholm, /Stockholm, residual: Kerbside bag/)
+    assert.match(stockholm, /<span data-cell><svg data-glyph[^>]*>.*?<\/svg><svg data-glyph/)
   })
 })
 
@@ -256,6 +328,16 @@ describe("residual frequency", () => {
     assert.match(rest, />2–3</)
   })
 
+  it("carries a phone view: label above its bar, the value in a column of its own", () => {
+    const narrow = chart.plots[1].narrow ?? ""
+    assert.match(narrow, /<p data-label>New York City · kerbside bin<\/p><span data-track><span data-bar style="width:14\.28[0-9]*%"><\/span><span data-bar-range style="left:14\.28[0-9]*%;width:7\.14[0-9]*%"><\/span><\/span><span data-value>2–3<\/span>/)
+    assert.match(narrow, /<p data-unpublished>not published<\/p>/)
+    assert.doesNotMatch(narrow, /Barcelona[^<]*<\/p><span data-track>/, "a gap has no bar")
+    const html = figureHtml(chart)
+    assert.match(html, /<div data-view="wide"><svg/)
+    assert.match(html, /<div data-view="narrow"><div data-bars>/)
+  })
+
   it("marks a missing frequency not published, with no bar and no estimate", () => {
     const rest = chart.plots[1].svg
     assert.match(rest, />not published</)
@@ -307,5 +389,80 @@ describe("the chart fence", () => {
     )
     assert.doesNotMatch(html, /not been fetched/)
     assert.match(html, /fill="var\(--seq-\d\)"/)
+  })
+})
+
+describe("fleet matrix", async () => {
+  const { fleetMatrix } = await import("./charts/fleet-matrix.ts")
+  const chart = await fleetMatrix("waste-collection")
+  const html = figureHtml(chart)
+  const cell = (city: string, column: string) => {
+    const row = chart.plots[0].svg.split('<div data-mrow>').find((part) => part.startsWith(`<p data-city>${city}</p>`)) ?? ""
+    const start = row.indexOf(`data-col="${column}"`)
+    assert.ok(start >= 0, `${city} / ${column}`)
+    return row.slice(row.lastIndexOf("<div data-mcell", start), row.indexOf("</div>", start))
+  }
+
+  it("has a row for every city in the data, and every pick resolves to a real row", () => {
+    // fleetMatrix throws on a pick whose item is not in fleet.csv; reaching here proves none is stale.
+    const cities = Object.keys(MATRIX)
+    assert.equal(cities.length, 9)
+    assert.equal((chart.plots[0].svg.match(/data-mrow/g) ?? []).length, 9)
+  })
+
+  it("shows a value with its year, or a hatched 'not published' with none", () => {
+    const paris = cell("Paris \\(citywide\\)".replace(/\\/g, ""), "Fleet size")
+    assert.match(paris, /719 vehicles/)
+    assert.match(paris, /<span data-y>2019<\/span>/)
+    const gap = cell("London - Tower Hamlets", "Fleet size")
+    assert.match(gap, /data-gap/)
+    assert.match(gap, /not published/)
+    assert.doesNotMatch(gap, /data-y/)
+  })
+
+  it("gives each figure its own scope, and ranks and sums nothing", () => {
+    assert.match(cell("Taipei", "Fleet size"), /sweepers and washers included/)
+    assert.match(cell("New York City", "Electric"), /light and medium duty units only/)
+    assert.match(chart.caption.note ?? "", /Not a comparison/)
+    assert.doesNotMatch(chart.headline, /most|least|largest|smallest|total/)
+  })
+
+  it("draws Taipei's 2021–2025 series as a small sparkline in its fleet-size cell", () => {
+    const taipei = cell("Taipei", "Fleet size")
+    assert.match(taipei, /data-spark/)
+    assert.match(taipei, /890 in 2021, 920 in 2022, 932 in 2023, 925 in 2024, 978 in 2025/)
+    assert.match(taipei, /<span data-years>2021–2025<\/span>/)
+    assert.equal((taipei.match(/<circle/g) ?? []).length, 5)
+    // Nobody else has a series.
+    assert.equal((chart.plots[0].svg.match(/data-spark/g) ?? []).length, 1)
+  })
+
+  it("states in the headline how many cities publish each column", () => {
+    assert.match(chart.headline, /^Of 9 cities, \d+ publish a fleet size, \d+ an electric count or share, \d+ a main fuel and \d+ a crew size per truck\.$/)
+  })
+
+  it("keeps every figure's source in the table, one row per cell", () => {
+    assert.ok(chart.table.rows.length >= 36)
+    assert.ok(chart.table.rows.every((row) => row.length === chart.table.columns.length))
+    assert.ok(chart.table.rows.some((row) => row[1] === "Fleet size, earlier year" && row[4] === "2021"))
+    assert.match(html, /download="fleet\.csv"/)
+  })
+
+  it("fails the build on a pick that no row answers, or answers twice", () => {
+    const rows = [
+      { city: "A", item: "x", value: "1", unit: "vehicles", as_of: "2020", source_id: "s", note: "" },
+      { city: "A", item: "y", value: "1", unit: "vehicles", as_of: "2020", source_id: "s", note: "" },
+      { city: "A", item: "y", value: "2", unit: "vehicles", as_of: "2021", source_id: "s", note: "" },
+    ]
+    assert.throws(() => cellOf(rows, "A", { item: "nope" }), /no fleet\.csv row/)
+    assert.throws(() => cellOf(rows, "A", { item: "y" }), /ambiguous/)
+    assert.equal(cellOf(rows, "A", { item: "y", asOf: "2021" }).kind, "value")
+    assert.equal(cellOf(rows, "A", undefined).kind, "gap")
+  })
+
+  it("renders an honest empty state with no rows", () => {
+    const empty = buildFleetMatrix({ dossier: "waste-collection", table: parseCsv("city,item,value,unit,as_of,source_id,note\n"), sources })
+    assert.match(empty.empty ?? "", /No fleet figure/)
+    assert.equal(empty.plots.length, 0)
   })
 })

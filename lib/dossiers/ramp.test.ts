@@ -16,6 +16,11 @@ const luminance = (hex: string) => {
   const n = parseInt(hex.slice(1), 16)
   return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255)
 }
+// CIE L*, the lightness the eye steps by (relative luminance is not even).
+const lstar = (hex: string) => {
+  const y = luminance(hex)
+  return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y
+}
 const ratio = (a: string, b: string) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (hi + 0.05) / (lo + 0.05)
@@ -48,6 +53,15 @@ describe("the map ramp", () => {
       assert.deepEqual(Object.keys(ramp), ["seq-1", "seq-2", "seq-3", "seq-4", "seq-5"])
       for (const [step, hex] of Object.entries(ramp))
         assert.ok(ratio(hex, ground) >= 3, `${name} ${step} ${hex} is ${ratio(hex, ground).toFixed(2)}:1`)
+    })
+
+    it(`spaces its five steps evenly in lightness in ${name}`, () => {
+      const L = Object.values(ramp).map(lstar)
+      const gaps = L.slice(1).map((value, i) => Math.abs(value - L[i]))
+      const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length
+      // Four gaps within two points of L* of one another: no step is a near-twin of its neighbour.
+      for (const gap of gaps) assert.ok(Math.abs(gap - mean) <= 2, `${name} gaps ${gaps.map((g) => g.toFixed(1)).join(", ")}`)
+      assert.ok(Math.min(...gaps) >= 8, `${name} narrowest gap ${Math.min(...gaps).toFixed(1)} L*`)
     })
 
     it(`steps monotonically in lightness in ${name}`, () => {

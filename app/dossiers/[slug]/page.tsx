@@ -8,7 +8,7 @@ import {
   getDossier,
   renderDossier,
 } from "@/lib/dossiers"
-import { readingMinutes } from "@/lib/blog"
+import { dossierReadingMinutes } from "@/lib/dossiers/reading-time"
 import { PERSON_ID, SITE_URL, WEBSITE_ID, person } from "@/lib/json-ld"
 import { components } from "../components"
 import post from "../../blog/[year]/[month]/[day]/[slug]/page.module.css"
@@ -91,7 +91,7 @@ const DossierPage = async ({ params }: Params) => {
             <span className={styles.asOf}>Data as of {dossier.dataAsOf}</span>
           )}
           <span>
-            {[dossier.date, `${readingMinutes(dossier.body)} min`]
+            {[dossier.date, `${dossierReadingMinutes(dossier.body)} min`]
               .filter(Boolean)
               .join(" · ")}
           </span>

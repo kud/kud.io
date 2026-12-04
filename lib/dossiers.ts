@@ -21,9 +21,12 @@ import {
   rehypeBlogMermaid,
   SHIKI_THEME,
 } from "@/lib/blog"
-import { hastText, rehypeVideo, type HastNode } from "@/lib/rehype-video"
+import { rehypeVideo } from "@/lib/rehype-video"
 import { rehypeChart } from "@/lib/dossiers/rehype-chart"
 import { dataAsOf } from "@/lib/dossiers/as-of"
+import { rehypeHeadings, type Heading } from "@/lib/dossiers/headings"
+
+export type { Heading }
 
 const CONTENT_DIR = "content/dossiers"
 
@@ -78,23 +81,6 @@ export const getDossier = async (slug: string): Promise<Dossier | null> => {
     () => null,
   )
   return raw ? toDossier(slug, raw) : null
-}
-
-export type Heading = { id: string; text: string }
-
-// Records every h2 once the ids are on, for the rail. Read from the tree the
-// reader gets, so the rail cannot drift from the page.
-const rehypeHeadings = (into: Heading[]) => () => (tree: HastNode) => {
-  const walk = (node: HastNode) => {
-    for (const child of node.children ?? []) {
-      if (child.type === "element" && child.tagName === "h2") {
-        const id = child.properties?.id
-        if (typeof id === "string") into.push({ id, text: hastText(child).trim() })
-      }
-      walk(child)
-    }
-  }
-  walk(tree)
 }
 
 export const renderDossier = async (

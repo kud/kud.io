@@ -3,6 +3,7 @@
 // same numbers as a table, and the CSV they came from. Plain HTML throughout:
 // the table is a <details>, the download an <a>, nothing needs a script.
 import { escapeXml } from "./charts/dom.ts"
+import { glyphSvg } from "./charts/glyphs.ts"
 import type { ChartFigure, ChartKey } from "./charts/types.ts"
 
 const e = escapeXml
@@ -12,7 +13,11 @@ const keyHtml = (keys: ChartKey[]) =>
     ? `<ul data-role="key" aria-label="Key">${keys
         .map(
           (key) =>
-            `<li><span data-swatch${key.bin ? ` data-bin="${key.bin}"` : ""}${key.hatch ? " data-hatch" : ""} aria-hidden="true"></span>${e(key.label)}</li>`,
+            `<li>${
+              key.glyph
+                ? glyphSvg(key.glyph)
+                : `<span data-swatch${key.bin ? ` data-bin="${key.bin}"` : ""}${key.hatch ? " data-hatch" : ""}${key.empty ? " data-empty" : ""} aria-hidden="true"></span>`
+            }${e(key.label)}</li>`,
         )
         .join("")}</ul>`
     : ""
@@ -51,7 +56,11 @@ export const figureHtml = (chart: ChartFigure) => {
     `<div data-role="plots">${chart.plots
       .map(
         (plot) =>
-          `<div data-plot>${plot.title ? `<p data-role="panel">${e(plot.title)}</p>` : ""}${plot.svg}</div>`,
+          `<div data-plot>${plot.title ? `<p data-role="panel">${e(plot.title)}</p>` : ""}${
+            plot.narrow
+              ? `<div data-view="wide">${plot.svg}</div><div data-view="narrow">${plot.narrow}</div>`
+              : plot.svg
+          }${plot.note ? `<p data-role="note">${e(plot.note)}</p>` : ""}</div>`,
       )
       .join("")}</div>`,
     `<figcaption data-role="source"><span>Source: ${sources}</span> <span>Year: ${e(caption.year)}</span> <span>Unit: ${e(caption.unit)}</span>${caption.note ? ` <span>${e(caption.note)}</span>` : ""}</figcaption>`,

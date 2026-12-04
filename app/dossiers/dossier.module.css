@@ -4,36 +4,47 @@
  * Colours are tokens on #blog-root, as in blog.module.css, and for the same
  * reason are wrapped in :global().
  *
- * The map's ramp is one hue in five lightness steps, so a step reads by its
- * lightness and not its colour (Erwann is partly colour-blind, and the map
- * must also read in greyscale). Each step clears 3:1 against the page ground
- * in its own theme: lib/dossiers/ramp.test.ts reads these lines and fails the
- * build if one slips. Light runs pale to dark, dark runs dim to bright, so
- * "more" is always the stronger mark. */
+ * The map's ramp is one hue in five lightness steps, evenly spaced in CIE L*
+ * (light 56, 45, 34, 23, 12; dark 50, 61, 72, 83, 94, about 11 apart), so each
+ * step is as far from its neighbours as any other and a band reads by its
+ * lightness, not its colour (Erwann is partly colour-blind, and the map must
+ * also read in greyscale). Each step clears 3:1 against the page ground in its
+ * own theme, and the spacing is held to within a point of L*:
+ * lib/dossiers/ramp.test.ts reads these lines and fails the build if one slips.
+ * Light runs pale to dark, dark runs dim to bright, so "more" is always the
+ * stronger mark.
+ *
+ * --hatch is the line of every hatch (No data, a range, "not published", "in
+ * the table"). In the dark theme it is the brighter --fg-2: --fg-3 on the dark
+ * ground was too faint to read as a texture. */
 :global(#blog-root) {
-  --seq-1: #538dc8;
-  --seq-2: #4075aa;
-  --seq-3: #2e5e8c;
-  --seq-4: #184269;
-  --seq-5: #032748;
+  --seq-1: #488acb;
+  --seq-2: #2a6dac;
+  --seq-3: #03528e;
+  --seq-4: #00386a;
+  --seq-5: #001f45;
+  --hatch: var(--fg-3);
+  --glyph: 13px;
 }
 
 @media (prefers-color-scheme: dark) {
   :global(#blog-root:not([data-theme="light"])) {
-    --seq-1: #396c9e;
-    --seq-2: #518ac4;
-    --seq-3: #69aaeb;
-    --seq-4: #82caff;
-    --seq-5: #a0ebff;
+    --seq-1: #387bba;
+    --seq-2: #5597da;
+    --seq-3: #75b5f7;
+    --seq-4: #a0d4ff;
+    --seq-5: #ccf5ff;
+    --hatch: var(--fg-2);
   }
 }
 
 :global(#blog-root[data-theme="dark"]) {
-  --seq-1: #396c9e;
-  --seq-2: #518ac4;
-  --seq-3: #69aaeb;
-  --seq-4: #82caff;
-  --seq-5: #a0ebff;
+  --seq-1: #387bba;
+  --seq-2: #5597da;
+  --seq-3: #75b5f7;
+  --seq-4: #a0d4ff;
+  --seq-5: #ccf5ff;
+  --hatch: var(--fg-2);
 }
 
 .eyebrow {
@@ -57,7 +68,7 @@
   border: 1px solid var(--line-2);
   border-radius: 4px;
   background:
-    repeating-linear-gradient(135deg, var(--fg-3) 0 2px, transparent 2px 5px)
+    repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 5px)
       left / 8px 100% no-repeat,
     var(--bg-2);
   font-size: 14.5px;
@@ -208,9 +219,24 @@
   background: repeating-linear-gradient(
     135deg,
     var(--bg-2) 0 2px,
-    var(--fg-3) 2px 3px
+    var(--hatch) 2px 3px
   );
   box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+/* A day with no collection: an empty cell, drawn as one in the key. */
+.body figure[data-chart] [data-swatch][data-empty] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+/* One glyph size everywhere: a day, two marks side by side, the key. */
+.body figure[data-chart] svg[data-glyph] {
+  display: block;
+  flex: none;
+  width: var(--glyph);
+  height: var(--glyph);
+  overflow: visible;
 }
 
 .body figure[data-chart] [data-role="plots"] {
@@ -230,32 +256,48 @@
   color: var(--fg-2);
 }
 
-.body figure[data-chart] svg {
+.body figure[data-chart] svg:not([data-glyph], [data-spark]) {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 
-/* A grid with labels cannot shrink to a phone: at 354px its text would be 5px.
- * It keeps a legible width and scrolls sideways inside its own box. */
-@media (max-width: 767px) {
-  .body figure[data-chart][data-width="embed"] [data-plot] {
-    overflow-x: auto;
+/* A chart with a phone view carries both: one is shown, the other is not there
+ * (display: none also keeps it out of the accessibility tree, so nothing is
+ * read twice). */
+.body figure[data-chart] [data-view="narrow"] {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .body figure[data-chart] [data-view="wide"] {
+    display: none;
   }
 
-  .body figure[data-chart][data-width="embed"] [data-plot] svg {
-    min-width: 640px;
+  .body figure[data-chart] [data-view="narrow"] {
+    display: block;
   }
 }
 
-/* The map and its ranked twin, side by side while there is room, then stacked.
- * The twin is two small plots, one above the other, beside the map. */
+.body figure[data-chart] [data-role="note"] {
+  max-width: none;
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+/* The map and its ranked lists. Side by side once there is room for both (the
+ * map takes what the lists leave of the 1120px frame; the two lists stack
+ * beside it), and below the map on anything narrower: two columns while they
+ * fit, one on a phone. */
 @media (min-width: 1000px) {
   .body
     figure[data-chart][data-width="full"]
     [data-role="plots"]:has([data-plot]:nth-child(2)) {
-    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-columns: minmax(0, 1fr) 340px;
     align-items: start;
   }
 
@@ -279,6 +321,425 @@
     [data-role="plots"]
     [data-plot]:first-child {
     grid-column: 1 / -1;
+  }
+}
+
+/* A ranked list: name, bar, value. The name wraps rather than being cut; the bar
+ * is filled with its band, outlined, and measured on the one shared scale. */
+.body figure[data-chart] [data-ranking] ol,
+.body figure[data-chart] [data-bars] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.body figure[data-chart] [data-ranking] li {
+  display: grid;
+  grid-template-columns: minmax(0, 9.4rem) minmax(0, 1fr) 3.1rem;
+  align-items: center;
+  gap: 0 8px;
+  margin: 0 0 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.body figure[data-chart] [data-ranking] [data-name] {
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.body figure[data-chart] [data-ranking] [data-micro] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-ranking] [data-track] {
+  display: block;
+  height: 13px;
+}
+
+.body figure[data-chart] [data-ranking] [data-bar] {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  box-sizing: border-box;
+  border: 1px solid var(--fg-2);
+  border-radius: 1px;
+}
+
+.body figure[data-chart] [data-ranking] [data-value] {
+  text-align: right;
+  color: var(--fg);
+}
+
+/* The frequency chart on a phone: the label above its bar, the bar the full
+ * width, a column of its own for the value ("2–3" whole). */
+.body figure[data-chart] [data-bars] [data-scale] {
+  position: relative;
+  height: 1.4em;
+  margin: 0 calc(3.2rem + 8px) 2px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span:nth-child(1) {
+  left: 0;
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span:nth-child(2) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span:nth-child(3) {
+  right: 0;
+}
+
+.body figure[data-chart] [data-bars] li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 3px 8px;
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.body figure[data-chart] [data-bars] [data-label],
+.body figure[data-chart] [data-bars] [data-unpublished] {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+
+.body figure[data-chart] [data-bars] [data-unpublished] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-bars] [data-track] {
+  position: relative;
+  display: block;
+  height: 16px;
+  background:
+    linear-gradient(var(--line-2), var(--line-2)) left / 1px 100% no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) center / 1px 100% no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) right / 1px 100% no-repeat;
+}
+
+.body figure[data-chart] [data-bars] [data-bar],
+.body figure[data-chart] [data-bars] [data-bar-range] {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--fg-2);
+}
+
+.body figure[data-chart] [data-bars] [data-bar] {
+  left: 0;
+  background: var(--seq-3);
+}
+
+.body figure[data-chart] [data-bars] [data-bar-range] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 2px,
+    var(--hatch) 2px 3px
+  );
+}
+
+.body figure[data-chart] [data-bars] [data-value] {
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+/* The weekly grid ------------------------------------------------------------ */
+
+/* Seven day columns between a stream label and an hours gutter of fixed width,
+ * so two windows ("06:00–07:00", "19:00–20:00") stack inside it and never run
+ * into the Sunday cell. Marks are glyphs at one size; a stream that is not a
+ * weekly pattern is a hatched bar across the days, never a row of blank cells. */
+.body figure[data-chart] [data-grid] {
+  --stream: 5.6rem;
+  --hours: 7.4rem;
+  --cell-h: 40px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.body figure[data-chart] [data-grid] [data-head],
+.body figure[data-chart] [data-grid] [data-row] {
+  display: grid;
+  grid-template-columns: var(--stream) repeat(7, minmax(0, 1fr)) var(--hours);
+  gap: 0 5px;
+  align-items: center;
+}
+
+.body figure[data-chart] [data-grid] [data-head] {
+  margin-bottom: 4px;
+  color: var(--fg-2);
+  text-align: center;
+}
+
+.body figure[data-chart] [data-grid] [data-hours-head] {
+  padding-left: 12px;
+  text-align: left;
+}
+
+.body figure[data-chart] [data-grid] [data-short] {
+  display: none;
+}
+
+.body figure[data-chart] [data-grid] [data-row] {
+  margin-bottom: 5px;
+}
+
+.body figure[data-chart] [data-grid] [data-stream] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-grid] [data-cell] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--cell-h);
+  box-sizing: border-box;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+}
+
+.body figure[data-chart] [data-grid] [data-hours] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-grid] [data-rule-bar] {
+  grid-column: 2 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cell-h);
+  box-sizing: border-box;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 5px,
+    var(--hatch) 5px 6px
+  );
+  color: var(--fg);
+}
+
+/* The words sit on a patch of the ground, so the hatch never runs through them. */
+.body figure[data-chart] [data-grid] [data-rule-bar] span {
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.body figure[data-chart] [data-grid] [data-slim] {
+  grid-column: 2 / 9;
+  grid-row: 2;
+  min-height: 20px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+@media (max-width: 599px) {
+  .body figure[data-chart] [data-grid] {
+    --stream: 3.9rem;
+    --cell-h: 30px;
+    font-size: 11px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-head],
+  .body figure[data-chart] [data-grid] [data-row] {
+    grid-template-columns: var(--stream) repeat(7, minmax(0, 1fr));
+    gap: 0 3px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-hours-head] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-grid] [data-long] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-grid] [data-short] {
+    display: inline;
+  }
+
+  .body figure[data-chart] [data-grid] [data-row] {
+    margin-bottom: 9px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-cell] {
+    gap: 2px;
+  }
+
+  /* The hours on a line of their own, below the row, under the days. */
+  .body figure[data-chart] [data-grid] [data-hours] {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    padding: 3px 0 0;
+    font-size: 10.5px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-slim] {
+    grid-row: 3;
+  }
+}
+
+/* The fleet matrix ----------------------------------------------------------- */
+
+/* What each city publishes: cities down, four columns across, a value with its
+ * year or a hatched "not published" in every cell. On a phone each city is a
+ * card and each cell names its own column. */
+.body figure[data-chart] [data-matrix] {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.body figure[data-chart] [data-matrix] [data-mhead],
+.body figure[data-chart] [data-matrix] [data-mrow] {
+  display: grid;
+  grid-template-columns: 8.4rem repeat(4, minmax(0, 1fr));
+  gap: 0 8px;
+}
+
+.body figure[data-chart] [data-matrix] [data-mhead] {
+  padding-bottom: 6px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-mrow] {
+  align-items: stretch;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.body figure[data-chart] [data-matrix] [data-city] {
+  max-width: none;
+  margin: 0;
+  padding-top: 2px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.body figure[data-chart] [data-matrix] [data-mcell] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+.body figure[data-chart] [data-matrix] [data-v] {
+  color: var(--fg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.body figure[data-chart] [data-matrix] [data-y] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-scope] {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-matrix] [data-gap] {
+  align-self: start;
+  min-height: 30px;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 5px,
+    var(--hatch) 5px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-gap] [data-v] {
+  align-self: flex-start;
+  padding: 0 4px;
+  background: var(--bg);
+  border-radius: 2px;
+  font-weight: 400;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-series] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] svg[data-spark] {
+  display: block;
+  flex: none;
+  width: 84px;
+  height: 26px;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .body figure[data-chart] [data-matrix] [data-mhead] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-matrix] [data-mrow] {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .body figure[data-chart] [data-matrix] [data-city] {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  .body figure[data-chart] [data-matrix] [data-mcell]::before {
+    content: attr(data-col);
+    font-size: 11px;
+    color: var(--fg-3);
+  }
+
+  /* On the hatch the column name sits on a patch of the ground, as the words do. */
+  .body figure[data-chart] [data-matrix] [data-gap]::before {
+    align-self: flex-start;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--fg-2);
   }
 }
 

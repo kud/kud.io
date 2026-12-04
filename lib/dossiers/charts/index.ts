@@ -1,3 +1,4 @@
+import { fleetMatrix } from "./fleet-matrix.ts"
 import { residualFrequency } from "./residual-frequency.ts"
 import { scheduleStrip } from "./schedule-strip.ts"
 import { worldMap } from "./world-map.ts"
@@ -10,6 +11,7 @@ export const CHARTS: Record<string, (dossier: string) => Promise<ChartFigure>> =
   "world-map": worldMap,
   "residual-frequency": residualFrequency,
   "schedule-strip": scheduleStrip,
+  "fleet-matrix": fleetMatrix,
 }
 
 export const FENCE_ID = /^([a-z0-9][a-z0-9-]*)\/([a-z0-9][a-z0-9-]*)$/

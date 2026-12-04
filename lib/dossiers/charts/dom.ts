@@ -38,7 +38,7 @@ export const finishSvg = (
 // and not just a grey. Defined per svg, with a unique id, because a url(#id)
 // resolves against the whole page.
 export const hatchDefs = (id: string) =>
-  `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--bg-2)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--fg-3)" stroke-width="1.1"/></pattern></defs>`
+  `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--bg-2)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--hatch, var(--fg-3))" stroke-width="1.2"/></pattern></defs>`
 
 export const withDefs = (svg: string, defs: string) =>
   svg.replace(/(<svg\b[^>]*>)/, `$1${defs}`)

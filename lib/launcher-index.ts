@@ -5,6 +5,7 @@ import { isAppCategory, typeFor } from "@/lib/categories"
 import { ART } from "@/lib/art"
 import { getAllPosts, coverImages, postPath, readingMinutes } from "@/lib/blog"
 import { dossierPath, getAllDossiers } from "@/lib/dossiers"
+import { dossierReadingMinutes } from "@/lib/dossiers/reading-time"
 import { getPackageFacts } from "@/lib/package-facts"
 import { projectHasDocs } from "@/lib/source"
 import { PINNED } from "@/lib/pinned"
@@ -213,7 +214,7 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
         href: dossierPath(dossier),
         thumb: null,
         cover: null,
-        minutes: readingMinutes(dossier.body),
+        minutes: dossierReadingMinutes(dossier.body),
         tags: ["dossier"],
       })),
     ].sort((a, b) => b.date.localeCompare(a.date)),

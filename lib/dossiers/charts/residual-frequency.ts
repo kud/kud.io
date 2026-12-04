@@ -18,7 +18,7 @@ import {
   tableRow,
   type CityRow,
 } from "./city-rows.ts"
-import { finishSvg, hatchDefs, newDocument, withDefs } from "./dom.ts"
+import { escapeXml as esc, finishSvg, hatchDefs, newDocument, withDefs } from "./dom.ts"
 import type { ChartFigure } from "./types.ts"
 
 type Bar = {
@@ -140,6 +140,26 @@ const barsPlot = (bars: Bar[], label: string, hatchId: string) => {
   return withDefs(finishSvg(svg as never, { label }), hatchDefs(hatchId))
 }
 
+// The same bars as HTML, for a phone: the label sits above its bar, the bar takes
+// the full width, and the value (a range included, "2–3") has a column of its
+// own, so nothing is cut. A schedule with no published frequency has no bar and
+// says so in words, as in the wide chart.
+const pct = (n: number) => `${(Math.min(n, MAX_PER_WEEK) / MAX_PER_WEEK) * 100}%`
+
+const narrowBars = (bars: Bar[], label: string) =>
+  `<div data-bars><div data-scale aria-hidden="true"><span>0</span><span>7</span><span>14 a week</span></div><ol aria-label="${esc(label)}">${bars
+    .map((bar) => {
+      const title = `${bar.label}: ${bar.low === undefined ? "not published" : `${bar.text} a week${bar.note ? ` (${bar.note})` : ""}`}`
+      if (bar.low === undefined)
+        return `<li title="${esc(title)}"><p data-label>${esc(bar.label)}</p><p data-unpublished>not published</p></li>`
+      return `<li title="${esc(title)}"><p data-label>${esc(bar.label)}</p><span data-track><span data-bar style="width:${pct(bar.low)}"></span>${
+        bar.high === undefined
+          ? ""
+          : `<span data-bar-range style="left:${pct(bar.low)};width:${(Math.min(bar.high, MAX_PER_WEEK) - bar.low) / MAX_PER_WEEK * 100}%"></span>`
+      }</span><span data-value>${esc(bar.text)}</span></li>`
+    })
+    .join("")}</ol></div>`
+
 const describe = (bars: Bar[]) =>
   bars
     .map((bar) => `${bar.label}: ${bar.low === undefined ? "not published" : `${bar.text} a week`}`)
@@ -190,14 +210,14 @@ export const buildResidualFrequency = ({
       values.length > 0
         ? `Residual waste is collected between ${times(Math.min(...lows))} and ${times(Math.max(...values))} times a week across ${lead.length + rest.length - unpublished} published schedules${unpublished ? `; ${unpublished} ${unpublished === 1 ? "publishes" : "publish"} no frequency` : ""}.`
         : "No residual-waste schedule publishes a frequency yet.",
-    plots: panels.map((panel, i) => ({
-      title: panel.title,
-      svg: barsPlot(
-        panel.bars,
-        `Residual waste collections per week, ${panel.title.toLowerCase()}. ${describe(panel.bars)}.`,
-        `${dossier}-residual-frequency-range-${i}`,
-      ),
-    })),
+    plots: panels.map((panel, i) => {
+      const label = `Residual waste collections per week, ${panel.title.toLowerCase()}. ${describe(panel.bars)}.`
+      return {
+        title: panel.title,
+        svg: barsPlot(panel.bars, label, `${dossier}-residual-frequency-range-${i}`),
+        narrow: narrowBars(panel.bars, label),
+      }
+    }),
     keys: [
       { label: "Collections per week", bin: 3 },
       { label: "Range between two published figures", hatch: true },

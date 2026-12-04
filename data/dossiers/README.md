@@ -30,15 +30,22 @@ An empty `Kind` is a blog post. Only `Dossier` rows leave the blog.
 
 | Id               | Data                 | What it shows                                    |
 | ---------------- | -------------------- | ------------------------------------------------ |
-| `world-map`      | `waste-per-capita.csv` | Waste generated per person, by country, with a ranked bar twin |
-| `schedule-strip` | `cities.csv`         | A weekly grid per city, one row per waste stream |
+| `world-map`      | `waste-per-capita.csv` | Waste generated per person, by country, with ranked lists of the highest and lowest ten beside it; a territory too small for the map is marked ◇ |
+| `residual-frequency` | `cities.csv`     | Residual collections per week, one bar per published schedule; a label above its bar on a phone |
+| `schedule-strip` | `cities.csv`         | A weekly grid per city, one row per waste stream that has data; a stream that is not a weekly pattern is a hatched bar, "in the table" |
+| `fleet-matrix`   | `fleet.csv`          | What each city publishes about its fleet (size, electric, main fuel, crew per truck), each cell a value with its year or a hatched "not published". Not a comparison: every cell carries its own scope |
 
 A figure is always the same anatomy: a headline stating the finding, the SVG, a
 mono caption (source, year, unit), a data table built from the same CSV, and a
 download link. Colour never carries meaning alone: the map is a single-hue
-lightness ramp in five bands (each 3:1 against the ground in both themes, tested
-in `lib/dossiers/ramp.test.ts`) with a hatch for "No data", and the schedule
-strip tells systems apart by shape.
+lightness ramp in five bands, evenly spaced in L* and each 3:1 against the
+ground in both themes (tested in `lib/dossiers/ramp.test.ts`), with a hatch for
+"No data"; the schedule strip tells systems apart by shape; and a gap, a range or
+a rule that is not a weekly pattern is always a hatch, never an empty space.
+
+`fleet-matrix` picks which `fleet.csv` row answers each cell by the row's exact
+`item` text, in `lib/dossiers/charts/fleet-matrix.ts`. A renamed or removed row
+fails the build rather than leaving a blank cell.
 
 ## Files in `waste-collection`
 

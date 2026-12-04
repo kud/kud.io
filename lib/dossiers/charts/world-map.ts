@@ -10,7 +10,7 @@ import type { Feature, FeatureCollection, Geometry } from "geojson"
 import { readCsv, readSources } from "../data.ts"
 import { numericToIso3, resolveSources, type Source, type SourcesFile } from "../schema.ts"
 import type { CsvTable } from "../csv.ts"
-import { BAND, finishSvg, hatchDefs, newDocument, withDefs } from "./dom.ts"
+import { BAND, escapeXml as esc, finishSvg, hatchDefs, newDocument, withDefs } from "./dom.ts"
 import type { ChartFigure } from "./types.ts"
 
 const require = createRequire(import.meta.url)
@@ -20,7 +20,23 @@ const require = createRequire(import.meta.url)
 // reads as a scale. Open choice: confirm against the real range once fetched.
 export const BREAKS = [150, 300, 450, 600] as const
 export const bandOf = (kg: number) => BREAKS.filter((edge) => kg >= edge).length + 1
-export const BAND_LABELS = ["Under 150", "150–300", "300–450", "450–600", "600 or more"]
+
+const fmt = (n: number) => Math.round(n).toLocaleString("en-GB")
+
+// The top band is named from the data's own largest figure ("600–1,524"), so the
+// legend says how far it reaches. With none above the last edge it stays open.
+export const bandLabels = (max?: number) => [
+  "Under 150",
+  "150–300",
+  "300–450",
+  "450–600",
+  max !== undefined && max > BREAKS[3] ? `${BREAKS[3]}–${fmt(max)}` : `${BREAKS[3]} or more`,
+]
+
+// A territory the 110m atlas cannot draw (a small island state) is in the ranked
+// lists and the table, marked with a hollow diamond and said so in a key.
+export const MICRO = "◇"
+export const MICRO_KEY = `${MICRO} too small to draw on the map`
 
 type Datum = { iso3: string; country: string; year: number; kg: number }
 
@@ -48,45 +64,19 @@ const loadCountries = () => {
     }))
 }
 
-const fmt = (n: number) => Math.round(n).toLocaleString("en-GB")
-
-// Both twins share one scale, up to the largest figure, so their bars compare.
-const rankingPlot = (rows: Datum[], label: string, id: string, max: number) => {
-  const height = rows.length * 21 + 12
-  const svg = Plot.plot({
-    document: newDocument(),
-    width: 430,
-    height,
-    marginTop: 4,
-    marginBottom: 8,
-    marginLeft: 156,
-    marginRight: 50,
-    style: { background: "transparent", color: "inherit", fontFamily: "var(--mono)", fontSize: "11px", overflow: "visible" },
-    x: { axis: null, domain: [0, max] },
-    y: { label: null, domain: rows.map((row) => row.country), tickSize: 0 },
-    marks: [
-      Plot.barX(rows, {
-        x: "kg",
-        y: "country",
-        fill: (row: Datum) => BAND(bandOf(row.kg)),
-        stroke: "var(--fg-3)",
-        strokeWidth: 0.75,
-        insetTop: 2,
-        insetBottom: 2,
-        title: (row: Datum) => `${row.country}: ${fmt(row.kg)} kg per person (${row.year})`,
-      }),
-      Plot.text(rows, {
-        x: "kg",
-        y: "country",
-        text: (row: Datum) => fmt(row.kg),
-        dx: 5,
-        textAnchor: "start",
-        fill: "currentColor",
-      }),
-    ],
-  })
-  void id
-  return finishSvg(svg as never, { label })
+// Both lists share one scale, up to the largest figure, so their bars compare.
+// HTML rather than an <svg>: a name wraps instead of being cut, and the bars keep
+// their size when the column narrows. A bar is coloured by its band AND outlined
+// and measured, so it never reads by colour alone.
+const rankingList = (rows: Datum[], label: string, max: number, micro: Set<string>) => {
+  return `<div data-ranking><ol aria-label="${esc(label)}">${rows
+    .map(
+      (row) =>
+        `<li title="${esc(`${row.country}: ${fmt(row.kg)} kg per person (${row.year})`)}"><span data-name>${esc(row.country)}${
+          micro.has(row.iso3) ? `\u00a0<span data-micro>${MICRO}</span>` : ""
+        }</span><span data-track><span data-bar data-bin="${bandOf(row.kg)}" style="width:${(row.kg / max) * 100}%"></span></span><span data-value>${fmt(row.kg)}</span></li>`,
+    )
+    .join("")}</ol></div>`
 }
 
 export const buildWorldMap = ({
@@ -107,6 +97,8 @@ export const buildWorldMap = ({
   }))
   const byIso = new Map(data.map((row) => [row.iso3, row]))
   const countries = loadCountries()
+  const drawn = new Set(countries.flatMap((country) => (country.iso3 ? [country.iso3] : [])))
+  const micro = new Set(data.filter((row) => !drawn.has(row.iso3)).map((row) => row.iso3))
 
   const all = resolveSources(sources)
   const sourceIds = [...new Set(table.rows.map((row) => row.source_id))]
@@ -164,6 +156,9 @@ export const buildWorldMap = ({
       : `${Math.min(...years)}–${Math.max(...years)}, by country`
     : "not yet loaded"
 
+  const labels = bandLabels(hasData ? axisMax : undefined)
+  const note = (list: Datum[]) => (list.some((row) => micro.has(row.iso3)) ? MICRO_KEY : undefined)
+
   const plots = [
     {
       svg: withDefs(
@@ -179,28 +174,41 @@ export const buildWorldMap = ({
       ? [
           {
             title: "Highest ten",
-            svg: rankingPlot(top, `The ten countries generating the most waste per person, ${top[0].country} first at ${fmt(top[0].kg)} kg a year.`, id, axisMax),
+            svg: rankingList(top, `The ten countries generating the most waste per person, ${top[0].country} first at ${fmt(top[0].kg)} kg a year.`, axisMax, micro),
+            note: note(top),
           },
           {
             title: "Lowest ten",
-            svg: rankingPlot(bottom, `The ten countries generating the least waste per person, ${bottom[0].country} lowest at ${fmt(bottom[0].kg)} kg a year.`, id, axisMax),
+            svg: rankingList(bottom, `The ten countries generating the least waste per person, ${bottom[0].country} lowest at ${fmt(bottom[0].kg)} kg a year.`, axisMax, micro),
+            note: note(bottom),
           },
         ]
       : []),
   ]
 
-  const rows = countries
-    .map((country) => {
+  // Every country the atlas draws (a figure or No data), then every row of the
+  // CSV the atlas cannot draw: the table holds all of the data, not only the map.
+  const rows = [
+    ...countries.map((country) => {
       const row = country.iso3 ? byIso.get(country.iso3) : undefined
       return [
         country.name,
         country.iso3 ?? "—",
         row ? String(row.year) : "—",
         row ? fmt(row.kg) : "No data",
-        row ? BAND_LABELS[bandOf(row.kg) - 1] : "No data",
+        row ? labels[bandOf(row.kg) - 1] : "No data",
       ]
-    })
-    .sort((a, b) => a[0].localeCompare(b[0], "en"))
+    }),
+    ...data
+      .filter((row) => micro.has(row.iso3))
+      .map((row) => [
+        `${row.country} ${MICRO}`,
+        row.iso3,
+        String(row.year),
+        fmt(row.kg),
+        labels[bandOf(row.kg) - 1],
+      ]),
+  ].sort((a, b) => a[0].localeCompare(b[0], "en"))
 
   return {
     id,
@@ -213,7 +221,7 @@ export const buildWorldMap = ({
       : "The World Bank figures have not been fetched yet, so every country is shown as No data.",
     plots,
     keys: [
-      ...BAND_LABELS.map((label, i) => ({ label, bin: i + 1 })),
+      ...labels.map((label, i) => ({ label, bin: i + 1 })),
       { label: "No data", hatch: true },
     ],
     caption: {
@@ -223,6 +231,7 @@ export const buildWorldMap = ({
       })),
       year: yearText,
       unit: "kg per person per year",
+      note: micro.size ? `${MICRO} marks a territory too small to draw on the map; it is in the ranked lists and the table.` : undefined,
     },
     table: {
       columns: ["Country", "ISO3", "Data year", "kg per person per year", "Band"],

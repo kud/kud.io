@@ -23,9 +23,16 @@ Placeholder. The map below is the real component, drawn from the World Bank's Wh
 
 ## When it comes: a weekly clock per city
 
-Placeholder. The grid below is drawn from `data/dossiers/waste-collection/cities.csv`. Only a fixed weekly pattern fits a grid; every other published rule (alternatives by section, set-out windows, booking) is in the table beneath it.
+Placeholder. The grid below is drawn from `data/dossiers/waste-collection/cities.csv`. Only a fixed weekly pattern fits a grid; every other published rule (alternatives by section, set-out windows, booking) is a hatched bar reading “in the table”, and the rule itself is in the table beneath.
 
 ```chart waste-collection/schedule-strip
+```
+
+## What each city publishes about its fleet
+
+Placeholder. Each cell is what a city's own sources publish about its trucks, with the year, or a hatched gap where they say nothing. It is a record of what is published, not a league table: every city counts its fleet differently.
+
+```chart waste-collection/fleet-matrix
 ```
 
 ## The verdict
