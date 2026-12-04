@@ -4,7 +4,7 @@
 // a reader. Each function returns the list of problems; empty means valid.
 import isoCountries from "i18n-iso-countries"
 
-export type SourceStatus = "pending" | "retrieved"
+export type SourceStatus = "pending" | "retrieved" | "superseded"
 
 export type Source = {
   publisher: string
@@ -22,6 +22,8 @@ export type Source = {
   // A hand-run fetch recipe (scripts/fetch-dataset.js).
   fetch?: Record<string, unknown>
   notes?: string
+  // The source that replaced this one; only a superseded source carries it.
+  superseded_by?: string
 }
 
 export type SourcesFile = { dossier: string; sources: Record<string, Source> }
@@ -50,6 +52,16 @@ export const WORLD_COLUMNS = [
   "year",
   "kg_per_person_per_year",
   "source_id",
+] as const
+
+export const COVERAGE_COLUMNS = [
+  "iso3",
+  "country",
+  "total_pct_population",
+  "urban_pct_population",
+  "rural_pct_population",
+  "source_id",
+  "note",
 ] as const
 
 export const CITY_COLUMNS = [
@@ -128,7 +140,10 @@ export const validateSources = (file: SourcesFile) => {
     } else if (source.status === "pending") {
       if (source.retrieved || source.sha256)
         problems.push(`${at}: a pending source has no retrieval date or hash`)
-    } else problems.push(`${at}: status must be pending or retrieved`)
+    } else if (source.status === "superseded") {
+      if (!source.superseded_by || !file.sources[source.superseded_by])
+        problems.push(`${at}: a superseded source must name the source that replaced it in superseded_by`)
+    } else problems.push(`${at}: status must be pending, retrieved or superseded`)
   }
   return problems
 }
@@ -153,6 +168,42 @@ export const validateWorld = (
     const kg = Number(row.kg_per_person_per_year)
     if (row.kg_per_person_per_year === "" || !Number.isFinite(kg) || kg < KG_RANGE.min || kg > KG_RANGE.max)
       problems.push(`${at}: kg_per_person_per_year "${row.kg_per_person_per_year}" is outside ${KG_RANGE.min}–${KG_RANGE.max}`)
+    problems.push(...checkSource(row.source_id, sources, at))
+  })
+  return problems
+}
+
+// Share of the population whose waste is collected, as a percentage. Each of
+// the three figures may be empty (the sheet has none); a row needs at least one.
+const COVERAGE_FIELDS = [
+  "total_pct_population",
+  "urban_pct_population",
+  "rural_pct_population",
+] as const
+
+export const validateCoverage = (
+  header: readonly string[],
+  rows: Record<string, string>[],
+  sources: Record<string, Source>,
+) => {
+  const file = "collection-coverage.csv"
+  const problems = checkHeader(header, COVERAGE_COLUMNS, file)
+  const seen = new Set<string>()
+  rows.forEach((row, i) => {
+    const at = `${file} row ${i + 2}`
+    if (!isIso3(row.iso3)) problems.push(`${at}: "${row.iso3}" is not an ISO 3166-1 alpha-3 code`)
+    if (seen.has(row.iso3)) problems.push(`${at}: ${row.iso3} appears twice`)
+    seen.add(row.iso3)
+    if (!row.country) problems.push(`${at}: country is empty`)
+    for (const field of COVERAGE_FIELDS) {
+      const raw = row[field]
+      if (raw === "") continue
+      const value = Number(raw)
+      if (!Number.isFinite(value) || value < 0 || value > 100)
+        problems.push(`${at}: ${field} "${raw}" must be a percentage from 0 to 100, or empty`)
+    }
+    if (COVERAGE_FIELDS.every((field) => row[field] === ""))
+      problems.push(`${at}: ${row.iso3} has no coverage figure, so the row should not exist`)
     problems.push(...checkSource(row.source_id, sources, at))
   })
   return problems
