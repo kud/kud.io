@@ -272,12 +272,22 @@ export const EditionView = ({
                         <ul>
                           {item.sources.map((source) => (
                             <li key={source.url}>
-                              <a href={source.url} target="_blank" rel="noreferrer">
-                                {source.label[lang]}
+                              <a
+                                href={source.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.sourceLink}
+                              >
+                                <span className={styles.sourceName}>
+                                  {source.label[lang]}
+                                </span>
+                                <span className={styles.host}>
+                                  {hostOf(source.url)}
+                                </span>
+                                <span className={styles.sourceArrow} aria-hidden="true">
+                                  ↗
+                                </span>
                               </a>
-                              <span className={styles.host}>
-                                {hostOf(source.url)}
-                              </span>
                             </li>
                           ))}
                         </ul>
