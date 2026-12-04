@@ -14,7 +14,6 @@ import {
   validateCoverage,
   validateFleet,
   validateMechanics,
-  resolveMechanicsSources,
   resolveSources,
   validateSources,
   validateWorld,
@@ -26,23 +25,13 @@ const slugs = (await readdir(ROOT, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
 
-type Validator = (
-  header: readonly string[],
-  rows: Record<string, string>[],
-  sources: ReturnType<typeof resolveSources>,
-  file: SourcesFile,
-) => string[]
-
-// mechanics.csv cites its own list of pages, with ids that mean something else
-// in the other files, so it is checked against that list and no other.
-const VALIDATORS: Record<string, Validator> = {
+const VALIDATORS = {
   "waste-per-capita.csv": validateWorld,
   "collection-coverage.csv": validateCoverage,
   "cities.csv": validateCities,
   "fleet.csv": validateFleet,
-  "mechanics.csv": (header, rows, _sources, file) =>
-    validateMechanics(header, rows, resolveMechanicsSources(file)),
-}
+  "mechanics.csv": validateMechanics,
+} as const
 
 for (const slug of slugs) {
   describe(`dossier ${slug}`, async () => {
@@ -75,8 +64,8 @@ for (const slug of slugs) {
         // stray unquoted comma would shift a cell unseen: count the raw fields.
         const wide = fieldCounts(text).flatMap((count, i) => (count === table.header.length ? [] : [`record ${i + 1} has ${count} fields, the header has ${table.header.length}`]))
         assert.deepEqual(wide, [])
-        const validate = VALIDATORS[file]
-        assert.deepEqual(validate(table.header, table.rows, resolveSources(sources), sources), [])
+        const validate = VALIDATORS[file as keyof typeof VALIDATORS]
+        assert.deepEqual(validate(table.header, table.rows, resolveSources(sources)), [])
       })
     }
   })

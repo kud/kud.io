@@ -1,20 +1,20 @@
 city,item,value,unit,as_of,source_id,note
-Paris (citywide),"Collection vehicles, all",719,vehicles,2019-12-31,PAR-06,540 bennes plus 179 small utility vehicles
-Paris (citywide),Bennes,540,vehicles,2019-12-31,PAR-06,bennes of 7 to 22 m3
-Paris (citywide),Small utility vehicles,179,vehicles,2019-12-31,PAR-06,collect fly-tips and appointment bulky items
-Paris (citywide),"Bennes for household, recyclables and glass",511,vehicles,2019-12-31,PAR-06,OM/MM/Verre
-Paris (citywide),Of which natural gas (GNV),452,vehicles,2019-12-31,PAR-06,of the 511 bennes
-Paris (citywide),Of which electric,4,vehicles,2019-12-31,PAR-06,of the 511 bennes; the balance is not stated
-Paris (citywide),Container-carriers for bulky waste,29,vehicles,2019-12-31,PAR-06,all natural gas
-Paris (citywide),Bennes running on natural gas,89,%,2019-12-31,PAR-06,"“Fin 2019, 89 % des bennes fonctionnent au GNV.”"
-Paris (citywide),Bennes running on natural gas,94,%,2020-12-31,CMP-01,239 of 256 bennes (p.48); the base of 256 is not explained and does not match the 540 in PAR-06; not reconciled
-Paris (citywide),Collection trucks running on natural gas,100,%,2026-11-20,PAR-07,"“100 % des bennes de collecte circulent au gaz naturel”; no count, no biomethane share, no electric count given"
-Paris (citywide),"Routes, at most",600,routes,2019,PAR-06,up to 600 routes
-Paris (citywide),"Average daily outings, Monday",286,outings,2019,PAR-06,
-Paris (citywide),"Average daily outings, Tuesday to Friday",239,outings,2019,PAR-06,
-Paris (citywide),"Average daily outings, Saturday",220,outings,2019,PAR-06,
-Paris (citywide),"Average daily outings, Sunday",150,outings,2019,PAR-06,
-Paris (citywide),Average load per round,6-7,t,2019,PAR-06,
+Paris (citywide),"Collection vehicles, all",719,vehicles,2019-12-31,PAR-38,540 bennes plus 179 small utility vehicles
+Paris (citywide),Bennes,540,vehicles,2019-12-31,PAR-38,bennes of 7 to 22 m3
+Paris (citywide),Small utility vehicles,179,vehicles,2019-12-31,PAR-38,collect fly-tips and appointment bulky items
+Paris (citywide),"Bennes for household, recyclables and glass",511,vehicles,2019-12-31,PAR-38,OM/MM/Verre
+Paris (citywide),Of which natural gas (GNV),452,vehicles,2019-12-31,PAR-38,of the 511 bennes
+Paris (citywide),Of which electric,4,vehicles,2019-12-31,PAR-38,of the 511 bennes; the balance is not stated
+Paris (citywide),Container-carriers for bulky waste,29,vehicles,2019-12-31,PAR-38,all natural gas
+Paris (citywide),Bennes running on natural gas,89,%,2019-12-31,PAR-38,"“Fin 2019, 89 % des bennes fonctionnent au GNV.”"
+Paris (citywide),Bennes running on natural gas,94,%,2020-12-31,CMP-01,239 of 256 bennes (p.48); the base of 256 is not explained and does not match the 540 in PAR-38; not reconciled
+Paris (citywide),Collection trucks running on natural gas,100,%,2026-11-20,PAR-06,"“100 % des bennes de collecte circulent au gaz naturel”; no count, no biomethane share, no electric count given"
+Paris (citywide),"Routes, at most",600,routes,2019,PAR-38,up to 600 routes
+Paris (citywide),"Average daily outings, Monday",286,outings,2019,PAR-38,
+Paris (citywide),"Average daily outings, Tuesday to Friday",239,outings,2019,PAR-38,
+Paris (citywide),"Average daily outings, Saturday",220,outings,2019,PAR-38,
+Paris (citywide),"Average daily outings, Sunday",150,outings,2019,PAR-38,
+Paris (citywide),Average load per round,6-7,t,2019,PAR-38,
 Paris (citywide),"Operating agents per crew, residual",3,agents,2019 (annex),CMP-01,driver and loader; printed p.67
 Paris (citywide),"Operating agents per crew, dry recyclables",3,agents,2019 (annex),CMP-01,driver and loader; printed p.67
 Paris (citywide),"Operating agents per crew, glass",2,agents,2019 (annex),CMP-01,driver and loader; printed p.67
@@ -25,139 +25,139 @@ Paris (citywide),Refuse collectors (éboueurs),5022,agents,2025-12-31,PAR-02,
 Paris (citywide),Of which HGV drivers,651,agents,2025-12-31,PAR-02,"of the 5,022 refuse collectors"
 Paris (citywide),Of which team leaders,531,agents,2025-12-31,PAR-02,"of the 5,022 refuse collectors"
 Paris (citywide),Crew per truck,,,2025-12-31,PAR-02,not published
-Paris (citywide),"Dwellings on the pneumatic system, Clichy-Batignolles (17e)",2485,dwellings,2019-12-31,PAR-06;CMP-01,in service since 2014
-Paris (citywide),"Commercial and public sites on the pneumatic system, Clichy-Batignolles (17e)",43,sites,2019-12-31,PAR-06;CMP-01,
+Paris (citywide),"Dwellings on the pneumatic system, Clichy-Batignolles (17e)",2485,dwellings,2019-12-31,PAR-38|CMP-01,in service since 2014
+Paris (citywide),"Commercial and public sites on the pneumatic system, Clichy-Batignolles (17e)",43,sites,2019-12-31,PAR-38|CMP-01,
 Paris (citywide),Cargo bikes,,,undated (acc. 2026-12-04),,not published (in the sources read)
 Paris (citywide),Boats,,,undated (acc. 2026-12-04),,not published (in the sources read)
 Paris (citywide),Fleet counts by type after 2019,,,undated (acc. 2026-12-04),,not published
 Paris (citywide),Electric and biomethane shares,,,undated (acc. 2026-12-04),,not published
-London - Westminster,New zero-emission (electric) refuse trucks,45,vehicles,2023-07-20,LON-05,Dennis Eagle
-London - Westminster,Refuse truck fleet to be replaced over time,80,vehicles,2023-07-20,LON-05,“80-strong truck fleet”
-London - Westminster,Vehicles at the Landmann Way depot,50,vehicles,2023-07-20,LON-05,"“over 50 vehicles”, so at least 50"
-London - Westminster,Electric street-cleaning vehicles,90,vehicles,2023-07-20,LON-05,“ranging from e-bikes to e-sweepers”
-London - Westminster,Current drivetrain split,,,2023-07-20,LON-05,not published
-London - Westminster,Crew size,,,2023-07-20,LON-05,not published
-London - Westminster,Loader type,,,2023-07-20,LON-05,not published
+London - Westminster,New zero-emission (electric) refuse trucks,45,vehicles,2023-07-20,LON-51,Dennis Eagle
+London - Westminster,Refuse truck fleet to be replaced over time,80,vehicles,2023-07-20,LON-51,“80-strong truck fleet”
+London - Westminster,Vehicles at the Landmann Way depot,50,vehicles,2023-07-20,LON-51,"“over 50 vehicles”, so at least 50"
+London - Westminster,Electric street-cleaning vehicles,90,vehicles,2023-07-20,LON-51,“ranging from e-bikes to e-sweepers”
+London - Westminster,Current drivetrain split,,,2023-07-20,LON-51,not published
+London - Westminster,Crew size,,,2023-07-20,LON-51,not published
+London - Westminster,Loader type,,,2023-07-20,LON-51,not published
 London - Tower Hamlets,Fleet size,,,undated (acc. 2026-12-04),,not published (on the pages opened)
 London - Tower Hamlets,Vehicle types,,,undated (acc. 2026-12-04),,not published (on the pages opened)
 London - Tower Hamlets,Crew size,,,undated (acc. 2026-12-04),,not published (on the pages opened)
 London - Tower Hamlets,Drivetrain,,,undated (acc. 2026-12-04),,not published (on the pages opened)
-Taipei,"Special environmental vehicles, total",984,vehicles,2025-11-11,TPE-12,vehicles aged 15 years or more: 百餘輛 (about a hundred or more)
-Taipei,"Special environmental vehicles, total (by-type series)",978,vehicles,2025,TPE-14,a different count from the 984; the gap is not explained
-Taipei,Sealed compactor garbage trucks,345,vehicles,2025,TPE-14,of the 978
-Taipei,Resource and food-waste recycling trucks,534,vehicles,2025,TPE-14,of the 978
-Taipei,Ditch trucks,51,vehicles,2025,TPE-14,of the 978
-Taipei,Street sweepers and washers,48,vehicles,2025,TPE-14,of the 978
-Taipei,子母式 trucks,0,vehicles,2025,TPE-14,
-Taipei,框式 trucks,0,vehicles,2025,TPE-14,
-Taipei,"Special environmental vehicles, total (by-type series)",890,vehicles,2021,TPE-14,same series as the 2025 figure of 978
-Taipei,"Special environmental vehicles, total (by-type series)",920,vehicles,2022,TPE-14,same series as the 2025 figure of 978
-Taipei,"Special environmental vehicles, total (by-type series)",932,vehicles,2023,TPE-14,same series as the 2025 figure of 978
-Taipei,"Special environmental vehicles, total (by-type series)",925,vehicles,2024,TPE-14,same series as the 2025 figure of 978
-Taipei,Compactor capacity,8-26,m3,2025-11-11,TPE-12,the list says it covers diesel and all-electric models (含柴油及全電動車種)
-Taipei,Recycling truck weight class,3.49-9,t,2025-11-11,TPE-12,
-Taipei,Truck weight class,10-21,t,2025-11-11,TPE-12,
-Taipei,"Vehicles procured, 2025",60,vehicles,2026-01-14,TPE-13;TPE-11,"3 extra-large compactors, 11 large, 5 medium, 28 collection vehicles (5 large and 23 small)"
-Taipei,Cost of the 2025 procurement,254445000,NT$,2026-01-14,TPE-13;TPE-11,
-Taipei,"Vehicles procured, 2026",80,vehicles,2026-11-13,TPE-13;TPE-11,"20 compactors, 46 recycling trucks, 3 trucks, 3 street washers, 8 ditch vehicles"
-Taipei,"Vehicles planned, 2026 to 2028",240,vehicles,2026-11-13,TPE-11;TPE-13,
-Taipei,Cost of the 2026 to 2028 plan,1033000000,NT$,2026-11-13,TPE-11;TPE-13,NT$1.033bn
-Taipei,Average vehicle age now,12,years,2026-11-13,TPE-11;TPE-13,planned to fall to 7.5 years by 2028
-Taipei,Average vehicle age planned for 2028,7.5,years,2026-11-13,TPE-11;TPE-13,
-Taipei,"Cleaning crew, citywide",4700,people,2023-10-25,TPE-09,約4700名清潔隊員
+Taipei,"Special environmental vehicles, total",984,vehicles,2025-11-11,TPE-42,vehicles aged 15 years or more: 百餘輛 (about a hundred or more)
+Taipei,"Special environmental vehicles, total (by-type series)",978,vehicles,2025,TPE-44,a different count from the 984; the gap is not explained
+Taipei,Sealed compactor garbage trucks,345,vehicles,2025,TPE-44,of the 978
+Taipei,Resource and food-waste recycling trucks,534,vehicles,2025,TPE-44,of the 978
+Taipei,Ditch trucks,51,vehicles,2025,TPE-44,of the 978
+Taipei,Street sweepers and washers,48,vehicles,2025,TPE-44,of the 978
+Taipei,子母式 trucks,0,vehicles,2025,TPE-44,
+Taipei,框式 trucks,0,vehicles,2025,TPE-44,
+Taipei,"Special environmental vehicles, total (by-type series)",890,vehicles,2021,TPE-44,same series as the 2025 figure of 978
+Taipei,"Special environmental vehicles, total (by-type series)",920,vehicles,2022,TPE-44,same series as the 2025 figure of 978
+Taipei,"Special environmental vehicles, total (by-type series)",932,vehicles,2023,TPE-44,same series as the 2025 figure of 978
+Taipei,"Special environmental vehicles, total (by-type series)",925,vehicles,2024,TPE-44,same series as the 2025 figure of 978
+Taipei,Compactor capacity,8-26,m3,2025-11-11,TPE-42,the list says it covers diesel and all-electric models (含柴油及全電動車種)
+Taipei,Recycling truck weight class,3.49-9,t,2025-11-11,TPE-42,
+Taipei,Truck weight class,10-21,t,2025-11-11,TPE-42,
+Taipei,"Vehicles procured, 2025",60,vehicles,2026-01-14,TPE-43|TPE-41,"3 extra-large compactors, 11 large, 5 medium, 28 collection vehicles (5 large and 23 small)"
+Taipei,Cost of the 2025 procurement,254445000,NT$,2026-01-14,TPE-43|TPE-41,
+Taipei,"Vehicles procured, 2026",80,vehicles,2026-11-13,TPE-43|TPE-41,"20 compactors, 46 recycling trucks, 3 trucks, 3 street washers, 8 ditch vehicles"
+Taipei,"Vehicles planned, 2026 to 2028",240,vehicles,2026-11-13,TPE-41|TPE-43,
+Taipei,Cost of the 2026 to 2028 plan,1033000000,NT$,2026-11-13,TPE-41|TPE-43,NT$1.033bn
+Taipei,Average vehicle age now,12,years,2026-11-13,TPE-41|TPE-43,planned to fall to 7.5 years by 2028
+Taipei,Average vehicle age planned for 2028,7.5,years,2026-11-13,TPE-41|TPE-43,
+Taipei,"Cleaning crew, citywide",4700,people,2023-10-25,TPE-39,約4700名清潔隊員
 Taipei,Crew per truck,,,undated (acc. 2026-12-04),,not published
 Taipei,Diesel and electric split,,,undated (acc. 2026-12-04),,not published (and the electric count)
-Taipei,Stop rows in the route file,4012,stops,2026-11-27,TPE-06,"our count of the open dataset, not a fleet total"
-Taipei,Distinct plates in the route file,187,plates,2026-11-27,TPE-06,"our count of distinct values, not a fleet total"
-Taipei,Route codes in the route file,188,routes,2026-11-27,TPE-06,our count of distinct values
-Taipei,Route-trips in the route file,484,trips,2026-11-27,TPE-06,up to 4 trips per vehicle; our count
-Taipei,Squads in the route file,62,squads,2026-11-27,TPE-06,our count of distinct values
-Taipei,Districts in the route file,12,districts,2026-11-27,TPE-06,our count of distinct values
-Barcelona,"Fleet under the previous contract, cleaning and collection together",1300,vehicles,2022,BCN-10;BCN-11,"about 1,300; contract documents of 2022"
-Barcelona,Electric vehicles under the previous contract,270,vehicles,2022,BCN-10;BCN-11,
-Barcelona,Electric vehicles targeted by the new contract,870,vehicles,2022,BCN-10;BCN-11,"a target, not a delivered count; BCN-09 says “más de 850”"
-Barcelona,"Fleet share, electric, previous contract",20,%,2022,BCN-10,
-Barcelona,"Fleet share, electric, new contract (target)",66,%,2022,BCN-10,a target
-Barcelona,"Fleet share, natural gas, previous contract",34,%,2022,BCN-10,
-Barcelona,"Fleet share, natural gas, new contract (target)",26,%,2022,BCN-10,a target
-Barcelona,"Fleet share, biodiesel, previous contract",39,%,2022,BCN-10,
-Barcelona,"Fleet share, biodiesel, new contract (target)",7,%,2022,BCN-10,a target
-Barcelona,"Fleet share, bimodal, previous contract",4,%,2022,BCN-10,
-Barcelona,"Fleet share, bimodal, new contract (target)",0,%,2022,BCN-10,a target
-Barcelona,"Fleet share, hybrid, previous contract",2,%,2022,BCN-10,
-Barcelona,"Fleet share, hybrid, new contract (target)",1,%,2022,BCN-10,a target
-Barcelona,"Fleet share, petrol, previous contract",1,%,2022,BCN-10,
-Barcelona,"Fleet share, petrol, new contract (target)",0,%,2022,BCN-10,a target
-Barcelona,Collection vehicles,160,vehicles,2022,BCN-10,"slide 9, “RECOLLIDA 160 vehicles”; the wording is ambiguous, so read as printed and not derived"
-Barcelona,"Collection fleet share, electric",44,%,2022,BCN-10,"slide 9 pie, as printed"
-Barcelona,"Collection fleet share, natural gas",53,%,2022,BCN-10,"slide 9 pie, as printed"
-Barcelona,"Collection fleet share, electric hybrid",3,%,2022,BCN-10,"slide 9 pie, as printed"
-Barcelona,Electric refuse collectors,78,vehicles,2022,BCN-10,"slide 9, “78 recol·lectors de residus elèctrics”; the wording is ambiguous"
-Barcelona,Cleaning vehicles,710,vehicles,2022,BCN-10,slide 9
-Barcelona,"Cleaning fleet share, electric",75,%,2022,BCN-10,slide 9
-Barcelona,"Cleaning fleet share, gas",16,%,2022,BCN-10,slide 9
-Barcelona,"Cleaning fleet share, biodiesel",9,%,2022,BCN-10,slide 9
-Barcelona,"Workforce, whole contract",4400,people,2022,BCN-11;BCN-10,up by 400
-Barcelona,People working each day,2110,people,2022,BCN-11;BCN-10,
-Barcelona,Crew per truck,,,2022,BCN-10;BCN-11,not published
+Taipei,Stop rows in the route file,4012,stops,2026-11-27,TPE-36,"our count of the open dataset, not a fleet total"
+Taipei,Distinct plates in the route file,187,plates,2026-11-27,TPE-36,"our count of distinct values, not a fleet total"
+Taipei,Route codes in the route file,188,routes,2026-11-27,TPE-36,our count of distinct values
+Taipei,Route-trips in the route file,484,trips,2026-11-27,TPE-36,up to 4 trips per vehicle; our count
+Taipei,Squads in the route file,62,squads,2026-11-27,TPE-36,our count of distinct values
+Taipei,Districts in the route file,12,districts,2026-11-27,TPE-36,our count of distinct values
+Barcelona,"Fleet under the previous contract, cleaning and collection together",1300,vehicles,2022,BCN-17|BCN-37,"about 1,300; contract documents of 2022"
+Barcelona,Electric vehicles under the previous contract,270,vehicles,2022,BCN-17|BCN-37,
+Barcelona,Electric vehicles targeted by the new contract,870,vehicles,2022,BCN-17|BCN-37,"a target, not a delivered count; BCN-03 says “más de 850”"
+Barcelona,"Fleet share, electric, previous contract",20,%,2022,BCN-17,
+Barcelona,"Fleet share, electric, new contract (target)",66,%,2022,BCN-17,a target
+Barcelona,"Fleet share, natural gas, previous contract",34,%,2022,BCN-17,
+Barcelona,"Fleet share, natural gas, new contract (target)",26,%,2022,BCN-17,a target
+Barcelona,"Fleet share, biodiesel, previous contract",39,%,2022,BCN-17,
+Barcelona,"Fleet share, biodiesel, new contract (target)",7,%,2022,BCN-17,a target
+Barcelona,"Fleet share, bimodal, previous contract",4,%,2022,BCN-17,
+Barcelona,"Fleet share, bimodal, new contract (target)",0,%,2022,BCN-17,a target
+Barcelona,"Fleet share, hybrid, previous contract",2,%,2022,BCN-17,
+Barcelona,"Fleet share, hybrid, new contract (target)",1,%,2022,BCN-17,a target
+Barcelona,"Fleet share, petrol, previous contract",1,%,2022,BCN-17,
+Barcelona,"Fleet share, petrol, new contract (target)",0,%,2022,BCN-17,a target
+Barcelona,Collection vehicles,160,vehicles,2022,BCN-17,"slide 9, “RECOLLIDA 160 vehicles”; the wording is ambiguous, so read as printed and not derived"
+Barcelona,"Collection fleet share, electric",44,%,2022,BCN-17,"slide 9 pie, as printed"
+Barcelona,"Collection fleet share, natural gas",53,%,2022,BCN-17,"slide 9 pie, as printed"
+Barcelona,"Collection fleet share, electric hybrid",3,%,2022,BCN-17,"slide 9 pie, as printed"
+Barcelona,Electric refuse collectors,78,vehicles,2022,BCN-17,"slide 9, “78 recol·lectors de residus elèctrics”; the wording is ambiguous"
+Barcelona,Cleaning vehicles,710,vehicles,2022,BCN-17,slide 9
+Barcelona,"Cleaning fleet share, electric",75,%,2022,BCN-17,slide 9
+Barcelona,"Cleaning fleet share, gas",16,%,2022,BCN-17,slide 9
+Barcelona,"Cleaning fleet share, biodiesel",9,%,2022,BCN-17,slide 9
+Barcelona,"Workforce, whole contract",4400,people,2022,BCN-37|BCN-17,up by 400
+Barcelona,People working each day,2110,people,2022,BCN-37|BCN-17,
+Barcelona,Crew per truck,,,2022,BCN-17|BCN-37,not published
 Barcelona,"Rear, side and front loader split",,,undated (acc. 2026-12-04),,not published
 Barcelona,Cargo bikes,,,undated (acc. 2026-12-04),,not published (none found)
 Barcelona,Boats,,,undated (acc. 2026-12-04),,not published (none found)
 Barcelona,Current fleet split,,,undated (acc. 2026-12-04),,not published (no 2025 or 2026 actuals found)
-Stockholm,"Fully electric household collection trucks, Kungsholmen",1,vehicles,2023-06-19,STO-12,"from late May 2023, contractor Urbaser; the other trucks run on biogas"
-Stockholm,Vehicles in SVOA's own fleet,163,vehicles,2022,STO-12,not the contractor-owned collection trucks
-Stockholm,Share of SVOA fuel use that is renewable,96,%,2022,STO-12,"“drygt 96 procent”, so a little over 96%; electricity, biogas and HVO100"
-Stockholm,"Fall in CO2 from SVOA's fleet, 2020 to 2022",40,%,2022,STO-12,more than 40%
-Stockholm,Envac mobile pneumatic trucks,5,vehicles,2021-10-12,STO-10,"with procurement of 4 more to start; contract 2023-04-01 to 2029-03-31, extendable to 2031-03-31"
-Stockholm,Envac mobile pneumatic trucks to be procured,4,vehicles,2021-10-12,STO-10,
-Stockholm,"Household collection trucks, count",,,2023-06-19,STO-12,not published (contractor-owned (“ägs av upphandlade entreprenörer”))
-Stockholm,Crew per truck,,,2023-06-19,STO-12,not published
-Stockholm,Envac truck crew and drivetrain,,,2021-10-12,STO-10,not published
-Amsterdam,"Municipal collection trucks, count",,,undated (acc. 2026-12-04),AMS-12,not published (in the sources opened)
-Amsterdam,"Municipal collection trucks, drivetrain split",,,undated (acc. 2026-12-04),AMS-12,not published (in the sources opened)
+Stockholm,"Fully electric household collection trucks, Kungsholmen",1,vehicles,2023-06-19,STO-34,"from late May 2023, contractor Urbaser; the other trucks run on biogas"
+Stockholm,Vehicles in SVOA's own fleet,163,vehicles,2022,STO-34,not the contractor-owned collection trucks
+Stockholm,Share of SVOA fuel use that is renewable,96,%,2022,STO-34,"“drygt 96 procent”, so a little over 96%; electricity, biogas and HVO100"
+Stockholm,"Fall in CO2 from SVOA's fleet, 2020 to 2022",40,%,2022,STO-34,more than 40%
+Stockholm,Envac mobile pneumatic trucks,5,vehicles,2021-10-12,STO-32,"with procurement of 4 more to start; contract 2023-04-01 to 2029-03-31, extendable to 2031-03-31"
+Stockholm,Envac mobile pneumatic trucks to be procured,4,vehicles,2021-10-12,STO-32,
+Stockholm,"Household collection trucks, count",,,2023-06-19,STO-34,not published (contractor-owned (“ägs av upphandlade entreprenörer”))
+Stockholm,Crew per truck,,,2023-06-19,STO-34,not published
+Stockholm,Envac truck crew and drivetrain,,,2021-10-12,STO-32,not published
+Amsterdam,"Municipal collection trucks, count",,,undated (acc. 2026-12-04),AMS-31,not published (in the sources opened)
+Amsterdam,"Municipal collection trucks, drivetrain split",,,undated (acc. 2026-12-04),AMS-31,not published (in the sources opened)
 Amsterdam,Crew per vehicle,,,undated (acc. 2026-12-04),,not published (for any Amsterdam vehicle)
-Amsterdam,"Cargo bikes, Passeerdersgrachtbuurt pilot",,,2023-06-05,AMS-06,not published (the number of bikes)
-Amsterdam,"Small electric vehicles or cargo bikes, 9 Straatjes",,,2023-06-05,AMS-06,not published (the number of vehicles)
-Amsterdam,Waste boat on the Singel,1,boats,2023-06-05,AMS-06,a further boat at the Appeltjesmarkt was being investigated in June 2023
-Amsterdam,Bulky-waste electric cargo bikes lent out,4,bikes,2026-04-08,AMS-S4,"secondary source (regional press); at 4 of 7 waste points, October 2023 to early 2026"
-Amsterdam,Cost of the bulky-waste cargo bikes,60000,EUR,2026-04-08,AMS-S4,"about EUR 60,000 for the four; secondary source"
-New York City,"DSNY vehicles, all",6089,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,"all DSNY vehicles, not only collection trucks"
-New York City,"DSNY vehicles, all",6108,vehicles,2025 (fiscal 2025),NYC-08,
-New York City,On-road vehicles,5150,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,
-New York City,Light-duty on-road vehicles,848,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,"8,500 GVW or less"
-New York City,Medium-duty on-road vehicles,330,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,"over 8,500 and up to 14,000 GVW"
-New York City,Heavy-duty on-road vehicles,3972,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,"over 14,000 GVW"
-New York City,Off-road and other equipment,939,units,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,"includes front-end loaders, forklifts, generators and tractors"
-New York City,In-service rate,77,%,"2026 (fiscal 2026, report released 2026-09-17)",NYC-08,78% in fiscal 2025
-New York City,Collection-truck outage rate,26,%,"2026 (fiscal 2026, report released 2026-09-17)",NYC-07,"28% in fiscal 2025, per the report text"
-New York City,Rear-loading collection trucks,2000,vehicles,undated (acc. 2026-12-04),NYC-09,"“more than 2,000”, so at least 2,000"
-New York City,Collection trucks,2000,vehicles,2023,NYC-12,operations summary
-New York City,Workers,8200,people,2023,NYC-12,
-New York City,Weekly routes,7200,routes,2023,NYC-12,
-New York City,Collection zones,610,zones,2023,NYC-12,
-New York City,Mechanical brooms,450,vehicles,undated (acc. 2026-12-04),NYC-09,
-New York City,Salt spreaders,705,vehicles,undated (acc. 2026-12-04),NYC-09,
-New York City,Automated side loaders,16,vehicles,2026-08-21,NYC-13,"Manhattan CD9 pilot, 2025-06-01 to 2026-05-31"
-New York City,Empire Bins installed,1208,bins,"2026 (fiscal 2026, report released 2026-09-17)",NYC-07,
-New York City,Empire Bins installed,1100,bins,2025 (fiscal 2025),NYC-07,
-New York City,Equipment on order,1000,pieces,2026-08-18,NYC-17,"“over 1000 pieces”, including collection and dual-bin trucks and side loaders"
-New York City,Workers per automated side loader,2,people,2026-08-21,NYC-13,"one operates the arm inside, a second stands outside for safety"
-New York City,Workers on a rear loader with a mechanical tipper,2,people,undated (acc. 2026-12-04),NYC-06,“Two sanitation workers will operate the mechanism”
-New York City,Light and medium duty units,1200,units,2026-08,NYC-14,"“nearly 1,200 units”"
-New York City,Light and medium duty units that are electric plug-in,46,%,2026-08,NYC-14,all City trucks run on renewable diesel (NYC-08)
+Amsterdam,"Cargo bikes, Passeerdersgrachtbuurt pilot",,,2023-06-05,AMS-19,not published (the number of bikes)
+Amsterdam,"Small electric vehicles or cargo bikes, 9 Straatjes",,,2023-06-05,AMS-19,not published (the number of vehicles)
+Amsterdam,Waste boat on the Singel,1,boats,2023-06-05,AMS-19,a further boat at the Appeltjesmarkt was being investigated in June 2023
+Amsterdam,Bulky-waste electric cargo bikes lent out,4,bikes,2026-04-08,AMS-35,"secondary source (regional press); at 4 of 7 waste points, October 2023 to early 2026"
+Amsterdam,Cost of the bulky-waste cargo bikes,60000,EUR,2026-04-08,AMS-35,"about EUR 60,000 for the four; secondary source"
+New York City,"DSNY vehicles, all",6089,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,"all DSNY vehicles, not only collection trucks"
+New York City,"DSNY vehicles, all",6108,vehicles,2025 (fiscal 2025),NYC-50,
+New York City,On-road vehicles,5150,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,
+New York City,Light-duty on-road vehicles,848,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,"8,500 GVW or less"
+New York City,Medium-duty on-road vehicles,330,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,"over 8,500 and up to 14,000 GVW"
+New York City,Heavy-duty on-road vehicles,3972,vehicles,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,"over 14,000 GVW"
+New York City,Off-road and other equipment,939,units,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,"includes front-end loaders, forklifts, generators and tractors"
+New York City,In-service rate,77,%,"2026 (fiscal 2026, report released 2026-09-17)",NYC-50,78% in fiscal 2025
+New York City,Collection-truck outage rate,26,%,"2026 (fiscal 2026, report released 2026-09-17)",NYC-49,"28% in fiscal 2025, per the report text"
+New York City,Rear-loading collection trucks,2000,vehicles,undated (acc. 2026-12-04),NYC-37,"“more than 2,000”, so at least 2,000"
+New York City,Collection trucks,2000,vehicles,2023,NYC-17,operations summary
+New York City,Workers,8200,people,2023,NYC-17,
+New York City,Weekly routes,7200,routes,2023,NYC-17,
+New York City,Collection zones,610,zones,2023,NYC-17,
+New York City,Mechanical brooms,450,vehicles,undated (acc. 2026-12-04),NYC-37,
+New York City,Salt spreaders,705,vehicles,undated (acc. 2026-12-04),NYC-37,
+New York City,Automated side loaders,16,vehicles,2026-08-21,NYC-07,"Manhattan CD9 pilot, 2025-06-01 to 2026-05-31"
+New York City,Empire Bins installed,1208,bins,"2026 (fiscal 2026, report released 2026-09-17)",NYC-49,
+New York City,Empire Bins installed,1100,bins,2025 (fiscal 2025),NYC-49,
+New York City,Equipment on order,1000,pieces,2026-08-18,NYC-56,"“over 1000 pieces”, including collection and dual-bin trucks and side loaders"
+New York City,Workers per automated side loader,2,people,2026-08-21,NYC-07,"one operates the arm inside, a second stands outside for safety"
+New York City,Workers on a rear loader with a mechanical tipper,2,people,undated (acc. 2026-12-04),NYC-05,“Two sanitation workers will operate the mechanism”
+New York City,Light and medium duty units,1200,units,2026-08,NYC-53,"“nearly 1,200 units”"
+New York City,Light and medium duty units that are electric plug-in,46,%,2026-08,NYC-53,all City trucks run on renewable diesel (NYC-50)
 New York City,Standard rear-loader crew size,,,undated (acc. 2026-12-04),,not published
-New York City,Heavy-duty drivetrain split,,,undated (acc. 2026-12-04),NYC-08,"not published (diesel, CNG and electric)"
+New York City,Heavy-duty drivetrain split,,,undated (acc. 2026-12-04),NYC-50,"not published (diesel, CNG and electric)"
 New York City,Collection trucks by type,,,undated (acc. 2026-12-04),,not published
 New York City,Mini-packer and cargo-bike units,,,undated (acc. 2026-12-04),,not published (none found)
-Sao Paulo,"Staff, common-waste collection",6000,people,2026-11-17,SAO-01;SAO-02,“aproximadamente 6 mil funcionários”
-Sao Paulo,"Vehicles, common-waste collection",842,vehicles,2026-11-17,SAO-01;SAO-02,“842 veículos”; a different base from the 600 trucks below
-Sao Paulo,Collection trucks,600,vehicles,undated (acc. 2026-12-04),SAO-04,"the Mayor's figure; the text is consistent with 2025-11-03, the researcher's inference"
-Sao Paulo,Collection trucks running on biomethane,200,vehicles,undated (acc. 2026-12-04),SAO-04,“já são movidos a biometano”; “até 2027 toda a frota será sustentável”
-Sao Paulo,Trucks replaced by biomethane and electric vehicles,200,vehicles,2026-06-05,SAO-06,"“mais de 200”, so more than 200"
-Sao Paulo,Ecourbis compactors on biomethane or natural gas,22,vehicles,2025-03-17,SAO-05,plus electric quadricycles for hard-to-reach areas
-Sao Paulo,Ecourbis further vehicles promised,100,vehicles,2025-03-17,SAO-05,promised by October 2025
-Sao Paulo,"Side-loading biomethane trucks, Vila Mariana",2,vehicles,2025-10-06,SAO-03,plus a reserve truck and a container-washing truck
-Sao Paulo,"Containers, Vila Mariana",912,containers,2025-10-06,SAO-03,
-Sao Paulo,"Workers, Vila Mariana",16,people,2025-10-06,SAO-03,in total
-Sao Paulo,Crew per compactor team,4,people,2019-05-09,SAO-07,"one driver, three collectors"
-Sao Paulo,Fleet by type and by concessionaire,,,undated (acc. 2026-12-04),SAO-01,not published (with one consistent date)
+Sao Paulo,"Staff, common-waste collection",6000,people,2026-11-17,SAO-03|SAO-14,“aproximadamente 6 mil funcionários”
+Sao Paulo,"Vehicles, common-waste collection",842,vehicles,2026-11-17,SAO-03|SAO-14,“842 veículos”; a different base from the 600 trucks below
+Sao Paulo,Collection trucks,600,vehicles,undated (acc. 2026-12-04),SAO-31,"the Mayor's figure; the text is consistent with 2025-11-03, the researcher's inference"
+Sao Paulo,Collection trucks running on biomethane,200,vehicles,undated (acc. 2026-12-04),SAO-31,“já são movidos a biometano”; “até 2027 toda a frota será sustentável”
+Sao Paulo,Trucks replaced by biomethane and electric vehicles,200,vehicles,2026-06-05,SAO-32,"“mais de 200”, so more than 200"
+Sao Paulo,Ecourbis compactors on biomethane or natural gas,22,vehicles,2025-03-17,SAO-24,plus electric quadricycles for hard-to-reach areas
+Sao Paulo,Ecourbis further vehicles promised,100,vehicles,2025-03-17,SAO-24,promised by October 2025
+Sao Paulo,"Side-loading biomethane trucks, Vila Mariana",2,vehicles,2025-10-06,SAO-06,plus a reserve truck and a container-washing truck
+Sao Paulo,"Containers, Vila Mariana",912,containers,2025-10-06,SAO-06,
+Sao Paulo,"Workers, Vila Mariana",16,people,2025-10-06,SAO-06,in total
+Sao Paulo,Crew per compactor team,4,people,2019-05-09,SAO-33,"one driver, three collectors"
+Sao Paulo,Fleet by type and by concessionaire,,,undated (acc. 2026-12-04),SAO-03,not published (with one consistent date)

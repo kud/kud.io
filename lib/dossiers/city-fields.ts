@@ -118,6 +118,7 @@ export const parseAsOf = (field: string): AsOf => {
   return { kind: "dated", year: Number(match[1]), text: field }
 }
 
-// The source ids a row cites: one, or several joined by ";".
+// The source ids a row cites: one, or several joined by "|", the one separator
+// every CSV of a dossier uses for a list in a cell.
 export const sourceIdsOf = (field: string) =>
-  field.split(";").map((id) => id.trim()).filter(Boolean)
+  field.split("|").map((id) => id.trim()).filter(Boolean)

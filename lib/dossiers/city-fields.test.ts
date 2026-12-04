@@ -78,7 +78,9 @@ describe("parseAsOf", () => {
 
 describe("sourceIdsOf", () => {
   it("splits on ;", () => {
-    assert.deepEqual(sourceIdsOf("PAR-01;PAR-02"), ["PAR-01", "PAR-02"])
+    assert.deepEqual(sourceIdsOf("PAR-01|PAR-02"), ["PAR-01", "PAR-02"])
+    // One separator for a list in a cell: ";" no longer splits, so an old list fails to resolve.
+    assert.deepEqual(sourceIdsOf("PAR-01;PAR-02"), ["PAR-01;PAR-02"])
     assert.deepEqual(sourceIdsOf(""), [])
   })
 })

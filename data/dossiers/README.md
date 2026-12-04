@@ -57,27 +57,25 @@ fails the build rather than leaving a blank cell.
 | `fleet.csv`               | One row per published fleet figure, or per published gap (`not published`, never an estimate)           |
 | `mechanics.csv`           | How bins, bags and containers are lifted, emptied and left: one row per system in a city, plus `(generic)` mechanism rows (standards, manufacturers) |
 | `mechanics-notes.md`      | How to read `mechanics.csv`, the gaps that recur, the pages that could not be read, and where sources disagree |
-| `sources.yml`             | Downloaded datasets under `sources:` (with sha256); pages read by hand under `pages:` (cited, no hash); the pages `mechanics.csv` cites under `mechanics:` (cited, no hash, own ids) |
+| `sources.yml`             | Downloaded datasets under `sources:` (with sha256); pages read by hand under `pages:` (cited, no hash) |
 
 `cities.csv` keeps what the sources publish: `days` is one pattern, alternatives
 joined by `|` (a sector tag such as `N:Wed;Sat` is allowed), or a sentence;
 `time_window` is a range, ranges joined by `|`, or a sentence; `frequency_per_week`
 is a number, a range (`2-3`), a fraction, or empty (not published); `as_of` is
 `YYYY`, `YYYY-MM`, `YYYY-MM-DD` (each with an optional note) or `undated (acc.
-YYYY-MM-DD)`; `source_id` may join several ids with `;`. The one strict rule is the
+YYYY-MM-DD)`; `source_id` may join several ids with `|`, the one separator every
+CSV uses for a list in a cell. The one strict rule is the
 source: every id must resolve to a source that has been read.
+
+Page ids are unique across a dossier's `sources.yml` and frozen once the dossier is published; a new page takes the next free number, never a reused one.
 
 `mechanics.csv` has 14 columns (`city, system, container, container_volume_l,
 lift_interface, vehicle_body, loading_method, crew, compaction, bin_left_how,
 manufacturer_model, source_id, as_of, note`) and no empty cell: what the
 sources do not say is written `not published` (or `n/a` where a column does not
 apply), never estimated. `source_id` joins page ids with `|`; `as_of` joins the
-date each page states, in the same order, or is one date for all. **Its ids live
-in their own list.** `PAR-`, `LON-`, `TPE-`, `BCN-`, `STO-`, `AMS-`, `NYC-` and
-`SAO-` were numbered separately from the ones under `pages:`, so `PAR-04` names
-one page for `cities.csv` and another for `mechanics.csv`; `mechanics.csv`
-resolves against `mechanics:` only (`validateMechanics`), and `STD-` ids exist
-only there. A page whose licence restricts reproduction is cited, never
+date each page states, in the same order, or is one date for all. A page whose licence restricts reproduction is cited, never
 reproduced. The test also counts the raw fields of every record, because
 `parseCsv` pads a short row and drops a long one's extra cells, so a stray
 unquoted comma would otherwise move a cell without any error.

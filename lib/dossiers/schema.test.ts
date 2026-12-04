@@ -131,7 +131,7 @@ describe("validateCities", () => {
   })
 
   it("accepts several source ids joined by ;", () => {
-    assert.deepEqual(validateCities(CITY_COLUMNS, [city({ source_id: "ok;ok2" })], { ...sources, ok2: retrieved }), [])
+    assert.deepEqual(validateCities(CITY_COLUMNS, [city({ source_id: "ok|ok2" })], { ...sources, ok2: retrieved }), [])
   })
 
   it("accepts a cited page as a source, and refuses a pending one", () => {
@@ -143,7 +143,7 @@ describe("validateCities", () => {
   it("stays strict on the source: unsourced, unknown, or one unresolved among several", () => {
     assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "" })], sources).join(), /source_id is empty/)
     assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "ghost" })], sources).join(), /not in sources.yml/)
-    assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "ok;ghost" })], sources).join(), /"ghost" is not in sources.yml/)
+    assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "ok|ghost" })], sources).join(), /"ghost" is not in sources.yml/)
   })
 
   it("fails unknown streams and systems, and an unreadable day list", () => {

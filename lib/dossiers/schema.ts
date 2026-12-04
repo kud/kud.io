@@ -57,11 +57,6 @@ export type SourcesFile = {
   sources: Record<string, Source>
   pages_accessed?: string
   pages?: Page[]
-  // The pages mechanics.csv cites, with their own ids: the same prefix (PAR-,
-  // LON-...) names a different page here than in pages, so the two lists are
-  // never merged, and mechanics.csv resolves against this one only.
-  mechanics_accessed?: string
-  mechanics?: Page[]
 }
 
 // Downloaded datasets and cited pages as one lookup, by id.
@@ -85,29 +80,6 @@ export const resolveSources = (file: SourcesFile): Record<string, Source> => ({
     ]),
   ),
 })
-
-// The mechanics pages as a lookup, by id, in the same shape resolveSources
-// gives. Kept apart from resolveSources on purpose: see SourcesFile.mechanics.
-export const resolveMechanicsSources = (
-  file: SourcesFile,
-): Record<string, Source> =>
-  Object.fromEntries(
-    (file.mechanics ?? []).map((page) => [
-      page.id,
-      {
-        publisher: page.publisher,
-        title: page.title,
-        url: page.url,
-        indicator: page.title,
-        licence: page.licence,
-        retrieved: file.mechanics_accessed ?? null,
-        sha256: null,
-        status: "cited" as const,
-        date: page.date,
-        secondary: page.secondary,
-      },
-    ]),
-  )
 
 export const STREAMS = [
   "residual",
@@ -258,8 +230,23 @@ export const validateSources = (file: SourcesFile) => {
     } else problems.push(`${at}: status must be pending, retrieved or superseded`)
   }
   problems.push(...validatePages(file))
-  problems.push(...validateMechanicsPages(file))
   return problems
+}
+
+// One id space per dossier: a page id is three capitals, a hyphen and two digits
+// (PAR-01), names one page across every CSV, and is frozen once the dossier is
+// published. A page is listed once, so two ids never share a URL.
+const PAGE_ID = /^[A-Z]{3}-\d{2}$/
+
+// The comparison ignores what does not change the page: case, a leading www.,
+// a default port and a trailing slash.
+const sameUrl = (url: string) => {
+  try {
+    const u = new URL(url)
+    return `${u.protocol}//${u.host.replace(/^www\./, "").replace(/:443$/, "")}${u.pathname.replace(/\/$/, "")}${u.search}`.toLowerCase()
+  } catch {
+    return url.toLowerCase()
+  }
 }
 
 const validatePages = (file: SourcesFile) => {
@@ -267,40 +254,27 @@ const validatePages = (file: SourcesFile) => {
   const pages = file.pages ?? []
   if (pages.length > 0 && !isDate(file.pages_accessed ?? ""))
     problems.push("sources.yml: pages_accessed must be YYYY-MM-DD when pages are listed")
-  const seen = new Set<string>()
+  const ids = new Set<string>()
+  const urls = new Map<string, string>()
   for (const page of pages) {
     const at = `sources.yml page ${page.id}`
     if (!page.id) problems.push("sources.yml: a page has no id")
-    if (seen.has(page.id) || page.id in (file.sources ?? {}))
-      problems.push(`${at}: id is used twice`)
-    seen.add(page.id)
-    for (const field of ["publisher", "title", "url", "date", "licence"] as const)
-      if (!page[field]) problems.push(`${at}: ${field} is missing`)
-    if (!/^https:\/\//.test(page.url ?? "")) problems.push(`${at}: url must be https`)
-  }
-  return problems
-}
-
-// The mechanics pages follow the same rules as pages, in their own namespace:
-// an id is unique within the list, every page has a publisher, title, https
-// URL, date and licence, and the access date is a real one.
-const MECHANICS_ID = /^[A-Z]{3}-\d{2}$/
-
-const validateMechanicsPages = (file: SourcesFile) => {
-  const problems: string[] = []
-  const pages = file.mechanics ?? []
-  if (pages.length > 0 && !isDate(file.mechanics_accessed ?? ""))
-    problems.push("sources.yml: mechanics_accessed must be YYYY-MM-DD when mechanics pages are listed")
-  const seen = new Set<string>()
-  for (const page of pages) {
-    const at = `sources.yml mechanics page ${page.id}`
-    if (!MECHANICS_ID.test(page.id ?? ""))
+    else if (!PAGE_ID.test(page.id))
       problems.push(`${at}: id must be three capitals, a hyphen and two digits (PAR-01)`)
-    if (seen.has(page.id)) problems.push(`${at}: id is used twice`)
-    seen.add(page.id)
+    if (ids.has(page.id)) problems.push(`${at}: id is used twice`)
+    if (page.id in (file.sources ?? {}))
+      problems.push(`${at}: id clashes with a key under sources`)
+    ids.add(page.id)
     for (const field of ["publisher", "title", "url", "date", "licence"] as const)
       if (!page[field]) problems.push(`${at}: ${field} is missing`)
     if (!/^https:\/\//.test(page.url ?? "")) problems.push(`${at}: url must be https`)
+    if (page.url) {
+      const key = sameUrl(page.url)
+      const first = urls.get(key)
+      if (first !== undefined)
+        problems.push(`${at}: url is already page ${first}; a page is listed once, under one id`)
+      else urls.set(key, page.id)
+    }
   }
   return problems
 }
@@ -446,8 +420,7 @@ export const validateFleet = (
 // in a city (or per generic mechanism, city "(generic)"). Every cell is filled:
 // what the sources do not publish is written "not published" (or "n/a" where a
 // column does not apply), never left empty and never estimated. A row cites its
-// sources joined by "|", and every one must be a page in sources.yml's
-// mechanics list. as_of is the date each cited page states, joined by "|" in
+// sources joined by "|", and every one must be a page in sources.yml. as_of is the date each cited page states, joined by "|" in
 // the same order; a single value stands for all of them (a shared "undated
 // (acc. ...)", for instance), and otherwise the counts must match.
 const MECHANICS_AS_OF = /^(\d{4}|undated\b|contract period \d{4})/
@@ -472,7 +445,7 @@ export const validateMechanics = (
     const ids = (row.source_id ?? "").split("|").map((id) => id.trim()).filter(Boolean)
     if (ids.length === 0) problems.push(`${at}: source_id is empty`)
     for (const id of ids)
-      if (!sources[id]) problems.push(`${at}: source_id "${id}" is not in sources.yml's mechanics list`)
+      if (!sources[id]) problems.push(`${at}: source_id "${id}" is not in sources.yml`)
     if (new Set(ids).size !== ids.length) problems.push(`${at}: source_id repeats a source`)
 
     const dates = (row.as_of ?? "").split("|").map((date) => date.trim())

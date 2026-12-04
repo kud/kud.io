@@ -109,7 +109,7 @@ export const MATRIX: Record<string, Partial<Record<Column, Pick>>> = {
       item: "Light and medium duty units that are electric plug-in",
       display: "Renewable diesel",
       scope: "all City trucks, as the note states",
-      alsoCites: ["NYC-08"],
+      alsoCites: ["NYC-50"],
     },
     crew: { item: "Workers per automated side loader", scope: "automated side loader (pilot); the standard crew is not published" },
   },

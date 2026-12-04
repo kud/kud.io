@@ -21,9 +21,6 @@ and what it cannot say. They are provenance, not prose for the article.
 - Manufacturer figures are the manufacturer's claims. A standard's full text is
   paywalled: only catalogue scope lines, contents pages and aggregator pages
   were read, so no lug, comb or trunnion dimension table is given anywhere.
-- The ids (`PAR-`, `LON-`, `STO-` and so on) are numbered for this file alone.
-  They resolve against the `mechanics:` list in `sources.yml`, never against
-  `pages:`, where the same prefixes name other pages.
 - Pages whose licence restricts reproduction (the VConsyst drawings AMS-03 to
   AMS-05, and the paywalled standards LON-30 to LON-33) are cited, never
   reproduced.
