@@ -162,8 +162,13 @@ describe("the chart fence", () => {
     await assert.rejects(buildChart("just-one-part"), /must read/)
   })
 
-  it("renders the dossier's own data, which is a header and no rows for now", async () => {
+  it("renders the dossier's own shipped data, headline included", async () => {
     const html = await render("```chart waste-collection/world-map\n```")
-    assert.match(html, /not been fetched/)
+    assert.match(
+      html,
+      /Waste generated per person runs from [\d,]+ kg a year in [^<]+ to [\d,]+ kg in [^<]+\./,
+    )
+    assert.doesNotMatch(html, /not been fetched/)
+    assert.match(html, /fill="var\(--seq-\d\)"/)
   })
 })
