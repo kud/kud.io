@@ -100,7 +100,8 @@ const DossierPage = async ({ params }: Params) => {
           <p className={styles.draft} role="note">
             <strong>Draft.</strong> Placeholder text standing in until the
             piece is published from Notion. The charts are real components,
-            drawn from the data in the repository.
+            drawn from the data in the repository; an illustration shows a
+            hatched frame until it is drawn.
           </p>
         )}
         <div className={`${post.body} ${styles.body}`}>{node}</div>

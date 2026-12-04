@@ -5,6 +5,7 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
+import { readFileSync } from "node:fs"
 import { readFile, readdir } from "node:fs/promises"
 import { join } from "node:path"
 import { parse } from "yaml"
@@ -13,6 +14,8 @@ import {
   validateCities,
   validateCoverage,
   validateFleet,
+  validateLeftBehind,
+  validateLiftInterface,
   validateMechanics,
   resolveSources,
   validateSources,
@@ -31,6 +34,8 @@ const VALIDATORS = {
   "cities.csv": validateCities,
   "fleet.csv": validateFleet,
   "mechanics.csv": validateMechanics,
+  "left-behind.csv": validateLeftBehind,
+  "lift-interface.csv": validateLiftInterface,
 } as const
 
 for (const slug of slugs) {
@@ -54,6 +59,18 @@ for (const slug of slugs) {
 
     it("has a validator for every CSV, so none ships unchecked", () => {
       for (const file of csvs) assert.ok(file in VALIDATORS, `${file} has no validator`)
+    })
+
+    // The two matrices summarise mechanics.csv, so they may cite only what it
+    // cites: a page that backs a summary cell but no row of the file it
+    // summarises would be a claim with nothing under it.
+    it("has matrices that cite only pages mechanics.csv cites", async () => {
+      if (!csvs.includes("mechanics.csv")) return
+      const cited = (file: string) =>
+        parseCsv(readFileSync(join(ROOT, slug, file), "utf8")).rows.flatMap((row) => row.source_id.split("|"))
+      const known = new Set(cited("mechanics.csv"))
+      for (const file of ["left-behind.csv", "lift-interface.csv"].filter((name) => csvs.includes(name)))
+        for (const id of cited(file)) assert.ok(known.has(id), `${file} cites ${id}, which mechanics.csv does not`)
     })
 
     for (const file of csvs) {

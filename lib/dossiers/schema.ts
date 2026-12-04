@@ -143,6 +143,36 @@ export const MECHANICS_COLUMNS = [
   "note",
 ] as const
 
+export const LEFT_BEHIND_COLUMNS = [
+  "city",
+  "system",
+  "set_out",
+  "taken_back",
+  "who_puts_it_back",
+  "stays_on_street",
+  "source_id",
+  "as_of",
+  "note",
+] as const
+
+// What is still on the street once the truck has gone. A fixed vocabulary, so
+// the chart can count it and a mistyped value fails the build.
+export const STAYS = ["nothing", "the bin", "a container", "a pit"] as const
+
+export const LIFT_INTERFACE_COLUMNS = [
+  "city",
+  "interface",
+  "status",
+  "covers",
+  "source_id",
+  "as_of",
+] as const
+
+// "named": a city source names the interface. "specification": only a contract
+// specification does, which is not proof of what is in service. "not published":
+// the pages read do not say.
+export const LIFT_STATUSES = ["named", "specification", "not published"] as const
+
 export const CITY_COLUMNS = [
   "city",
   "country_iso3",
@@ -182,7 +212,7 @@ const checkHeader = (
 
 // A source can back a figure only once it has been read: a pending or
 // superseded source has no retrieval and no hash, so a row citing it is
-// unsourced. A row may cite several sources, joined by ";", and every one of
+// unsourced. A row may cite several sources, joined by "|", and every one of
 // them has to resolve.
 const checkSource = (
   field: string,
@@ -425,6 +455,39 @@ export const validateFleet = (
 // (acc. ...)", for instance), and otherwise the counts must match.
 const MECHANICS_AS_OF = /^(\d{4}|undated\b|contract period \d{4})/
 
+// The cited pages of a hand-researched row and the date each states. source_id
+// joins ids with "|"; as_of joins one date per id, in order, or is a single date
+// for all of them. Every id must be a page in sources.yml.
+const checkPagesAndDates = (
+  row: Record<string, string>,
+  sources: Record<string, Source>,
+  at: string,
+) => {
+  const problems: string[] = []
+  const ids = (row.source_id ?? "").split("|").map((id) => id.trim()).filter(Boolean)
+  if (ids.length === 0) problems.push(`${at}: source_id is empty`)
+  for (const id of ids)
+    if (!sources[id]) problems.push(`${at}: source_id "${id}" is not in sources.yml`)
+  if (new Set(ids).size !== ids.length) problems.push(`${at}: source_id repeats a source`)
+
+  const dates = (row.as_of ?? "").split("|").map((date) => date.trim())
+  if (dates.length !== 1 && dates.length !== ids.length)
+    problems.push(`${at}: as_of has ${dates.length} dates for ${ids.length} sources (give one per source, in order, or a single date for all)`)
+  for (const date of dates)
+    if (!MECHANICS_AS_OF.test(date))
+      problems.push(`${at}: as_of "${date}" must start with a year, "undated" or "contract period"`)
+  return problems
+}
+
+const checkFilled = (
+  row: Record<string, string>,
+  columns: readonly string[],
+  at: string,
+) =>
+  columns
+    .filter((column) => (row[column] ?? "").trim() === "")
+    .map((column) => `${at}: ${column} is empty (write "not published", or "not applicable" where it does not apply)`)
+
 export const validateMechanics = (
   header: readonly string[],
   rows: Record<string, string>[],
@@ -435,25 +498,67 @@ export const validateMechanics = (
   const seen = new Set<string>()
   rows.forEach((row, i) => {
     const at = `${file} row ${i + 2}`
-    for (const column of MECHANICS_COLUMNS)
-      if ((row[column] ?? "").trim() === "")
-        problems.push(`${at}: ${column} is empty (write "not published", or "n/a" where it does not apply)`)
+    problems.push(...checkFilled(row, MECHANICS_COLUMNS, at))
     const key = [...MECHANICS_COLUMNS].map((column) => row[column]).join("\u0000")
     if (seen.has(key)) problems.push(`${at}: an identical row already exists`)
     seen.add(key)
-
-    const ids = (row.source_id ?? "").split("|").map((id) => id.trim()).filter(Boolean)
-    if (ids.length === 0) problems.push(`${at}: source_id is empty`)
-    for (const id of ids)
-      if (!sources[id]) problems.push(`${at}: source_id "${id}" is not in sources.yml`)
-    if (new Set(ids).size !== ids.length) problems.push(`${at}: source_id repeats a source`)
-
-    const dates = (row.as_of ?? "").split("|").map((date) => date.trim())
-    if (dates.length !== 1 && dates.length !== ids.length)
-      problems.push(`${at}: as_of has ${dates.length} dates for ${ids.length} sources (give one per source, in order, or a single date for all)`)
-    for (const date of dates)
-      if (!MECHANICS_AS_OF.test(date))
-        problems.push(`${at}: as_of "${date}" must start with a year, "undated" or "contract period"`)
+    problems.push(...checkPagesAndDates(row, sources, at))
   })
+  return problems
+}
+
+// How a bin is left, one row per place: the rule for setting it out, the rule
+// for taking it back, who does it, and what remains on the street. Every cell is
+// filled (a gap is "not published", a rule that does not apply is "not
+// applicable"), and a place appears once, so the matrix stays one row each.
+export const validateLeftBehind = (
+  header: readonly string[],
+  rows: Record<string, string>[],
+  sources: Record<string, Source>,
+) => {
+  const file = "left-behind.csv"
+  const problems = checkHeader(header, LEFT_BEHIND_COLUMNS, file)
+  const cities = new Set<string>()
+  rows.forEach((row, i) => {
+    const at = `${file} row ${i + 2}`
+    problems.push(...checkFilled(row, LEFT_BEHIND_COLUMNS, at))
+    if (cities.has(row.city)) problems.push(`${at}: ${row.city} appears twice; the matrix has one row per place`)
+    cities.add(row.city)
+    if (!(STAYS as readonly string[]).includes(row.stays_on_street))
+      problems.push(`${at}: stays_on_street "${row.stays_on_street}" is not one of ${STAYS.join(", ")}`)
+    problems.push(...checkPagesAndDates(row, sources, at))
+  })
+  return problems
+}
+
+// Which lift interface a place names, if any. A place with several (New York
+// names two) has a row each; a place that names none has one row, status "not
+// published", whose "covers" says what the pages read do and do not say.
+export const validateLiftInterface = (
+  header: readonly string[],
+  rows: Record<string, string>[],
+  sources: Record<string, Source>,
+) => {
+  const file = "lift-interface.csv"
+  const problems = checkHeader(header, LIFT_INTERFACE_COLUMNS, file)
+  const seen = new Set<string>()
+  const gaps = new Set<string>()
+  const named = new Set<string>()
+  rows.forEach((row, i) => {
+    const at = `${file} row ${i + 2}`
+    problems.push(...checkFilled(row, LIFT_INTERFACE_COLUMNS, at))
+    const key = `${row.city}\u0000${row.interface}`
+    if (seen.has(key)) problems.push(`${at}: ${row.city} lists "${row.interface}" twice`)
+    seen.add(key)
+    if (!(LIFT_STATUSES as readonly string[]).includes(row.status))
+      problems.push(`${at}: status "${row.status}" is not one of ${LIFT_STATUSES.join(", ")}`)
+    const gap = row.status === "not published"
+    if (gap !== (row.interface === "not published"))
+      problems.push(`${at}: interface is "not published" exactly when status is "not published"`)
+    ;(gap ? gaps : named).add(row.city)
+    problems.push(...checkPagesAndDates(row, sources, at))
+  })
+  for (const city of gaps)
+    if (named.has(city)) problems.push(`${file}: ${city} is both "not published" and named; keep one`)
   return problems
 }

@@ -118,7 +118,7 @@
 
 /* Above the rail: a wide figure passes over it rather than under it, because
  * the rail is fixed and a 1120px map reaches the right gutter. */
-.body figure[data-chart] {
+.body :is(figure[data-chart], figure[data-illustration]) {
   position: relative;
   z-index: 2;
   margin: 3rem 0;
@@ -133,7 +133,7 @@
     margin-left: calc(50% - var(--lead) / 2 - var(--embed) / 2);
   }
 
-  .body figure[data-chart][data-width="full"] {
+  .body :is(figure[data-chart], figure[data-illustration])[data-width="full"] {
     --frame: min(1120px, 100vw - 36px);
     width: var(--frame);
     margin-left: calc(50% - var(--lead) / 2 - var(--frame) / 2);
@@ -142,7 +142,7 @@
 
 /* A phone has no gutter to give: the map goes edge to edge. */
 @media (max-width: 580px) {
-  .body figure[data-chart][data-width="full"] {
+  .body :is(figure[data-chart], figure[data-illustration])[data-width="full"] {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     padding: 0 18px;
@@ -150,7 +150,7 @@
   }
 }
 
-.body figure[data-chart] [data-role="headline"] {
+.body :is(figure[data-chart], figure[data-illustration]) [data-role="headline"] {
   max-width: 34em;
   margin: 0 0 14px;
   font-size: 19px;
@@ -743,7 +743,7 @@
   }
 }
 
-.body figure[data-chart] figcaption[data-role="source"] {
+.body :is(figure[data-chart], figure[data-illustration]) figcaption[data-role="source"] {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 18px;
@@ -755,20 +755,20 @@
   color: var(--fg-3);
 }
 
-.body figure[data-chart] figcaption[data-role="source"] a {
+.body :is(figure[data-chart], figure[data-illustration]) figcaption[data-role="source"] a {
   text-decoration-color: var(--line-2);
 }
 
-.body figure[data-chart] details[data-role="sources"] {
+.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] {
   display: inline-block;
   vertical-align: top;
 }
 
-.body figure[data-chart] details[data-role="sources"] summary {
+.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] summary {
   cursor: pointer;
 }
 
-.body figure[data-chart] details[data-role="sources"] ul {
+.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] ul {
   max-width: 62ch;
   margin: 6px 0 0;
   padding-left: 1.2em;
@@ -776,7 +776,7 @@
   font-size: 11.5px;
 }
 
-.body figure[data-chart] details[data-role="sources"] li {
+.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] li {
   margin: 0 0 3px;
 }
 
@@ -808,6 +808,197 @@
   margin: 10px 0 0;
   font-family: var(--mono);
   font-size: 12.5px;
+}
+
+/* The text matrices (how the bin is left, which lift interface a place names):
+ * the fleet matrix's grammar for cells that hold a rule. A gap is a hatched
+ * patch carrying the words "not published"; a rule that does not exist says
+ * "not applicable" in plain muted text; nothing relies on colour. */
+.body figure[data-chart] [data-matrix][data-cols="4"] [data-mhead],
+.body figure[data-chart] [data-matrix][data-cols="4"] [data-mrow] {
+  grid-template-columns: 10.5rem repeat(4, minmax(0, 1fr));
+}
+
+.body figure[data-chart] [data-matrix][data-cols="1"] [data-mhead],
+.body figure[data-chart] [data-matrix][data-cols="1"] [data-mrow] {
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+}
+
+.body figure[data-chart] [data-matrix] [data-system] {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-matrix] [data-entry] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.body figure[data-chart] [data-matrix] [data-entry] + [data-entry] {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-quiet] {
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-matrix] [data-patch] {
+  align-self: flex-start;
+  padding: 4px 5px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 5px,
+    var(--hatch) 5px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-patch] > span {
+  display: block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-ids] {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--fg-3);
+}
+
+@media (max-width: 767px) {
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mrow] {
+    grid-template-columns: 1fr;
+  }
+
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mcell]::before {
+    display: none;
+  }
+}
+
+/* Mechanism illustrations -------------------------------------------------- */
+
+/* A row of frames, each its own <svg>: four across from 768px, two from 560px,
+ * one below. The frame's step number and caption are HTML so they reflow; the
+ * drawing keeps one scale for all of them. A "single" figure is one panorama
+ * across the whole width at every breakpoint. */
+.body figure[data-illustration] [data-role="frames"] {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .body figure[data-illustration] [data-role="frames"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .body figure[data-illustration] [data-role="frames"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.body figure[data-illustration][data-layout="single"] [data-role="frames"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.body figure[data-illustration] [data-role="frames"] > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.body figure[data-illustration] [data-role="step"] {
+  max-width: none;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.body figure[data-illustration] [data-role="step"] span {
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--fg-3);
+}
+
+.body figure[data-illustration] svg:not([data-defs]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Part labels only: short, mono, set clear of the drawing. */
+.body figure[data-illustration] svg text {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  fill: var(--fg-2);
+}
+
+.body figure[data-illustration] [data-role="note"] {
+  max-width: none;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+/* The one hidden <svg> of shared <defs>: zero-sized, never display: none (a
+ * pattern in a display: none <svg> is not found by the others). */
+.body svg[data-defs] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* The same three rows under every figure. */
+.body figure[data-illustration] [data-role="legend"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.body figure[data-illustration] [data-role="legend"] li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.body figure[data-illustration] [data-role="legend"] svg {
+  flex: none;
+  width: 28px;
+  height: 14px;
 }
 
 /* Rail ---------------------------------------------------------------------- */
