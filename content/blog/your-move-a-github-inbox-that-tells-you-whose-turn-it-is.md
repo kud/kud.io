@@ -5,7 +5,7 @@ date: "2026-10-07"
 slug: "your-move-a-github-inbox-that-tells-you-whose-turn-it-is"
 tags: ["tools","engineering"]
 cover: "/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/bfbe8d86bb73.png"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:44:00.000Z"
 ---
 
 Most of what GitHub tells me in a day is noise, and the one thing I actually want to know it never says plainly: is it my turn?

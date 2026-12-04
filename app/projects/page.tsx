@@ -19,6 +19,7 @@ import {
 import { ProjectList, type ReleaseSummary } from "@/components/project-list"
 import { MorphArrival } from "@/components/morph-arrival"
 import { getRelease, releaseAge } from "@/lib/release"
+import { releasesBestEffort } from "@/lib/release-policy"
 import { Contributions } from "@/components/contributions"
 import { ProjectsTop } from "@/components/projects-top"
 import { PINNED, RECENT_COUNT } from "@/lib/pinned"
@@ -86,10 +87,12 @@ const ProjectsIndex = async () => {
   // again with a token. Those guard builds set RELEASES_BEST_EFFORT: a GitHub
   // outage must not hold back an unrelated post or edition, and nothing they
   // render ships. They still say so: the workflow turns this line into a
-  // warning. A production build never sets it, so production keeps its last
-  // good deployment instead of shipping an empty column.
+  // warning. A Vercel preview is best-effort too: it builds with no token,
+  // against GitHub's shared anonymous limit, and nothing it renders ships. A
+  // production build is neither, so production keeps its last good deployment
+  // instead of shipping an empty column.
   if (projects.length > 0 && Object.keys(releases).length === 0) {
-    if (process.env.RELEASES_BEST_EFFORT !== "1") {
+    if (!releasesBestEffort(process.env)) {
       throw new Error("No release could be read from GitHub (rate limit?)")
     }
     console.log("releases-unavailable: no release could be read from GitHub, rendered without them")

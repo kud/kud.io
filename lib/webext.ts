@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import type { Project } from "@/lib/projects"
+import { FETCH_TIMEOUT_MS } from "@/lib/fetch-retry"
 
 // `kud-site-webext` projects are Firefox add-ons. Unlike Raycast extensions they
 // own a GitHub repo, so they arrive via the normal topic search — this module
@@ -35,7 +36,11 @@ const fetchAmo = async (
   try {
     const res = await fetch(
       `https://addons.mozilla.org/api/v5/addons/addon/${amoSlug}/`,
-      { headers: { Accept: "application/json" }, next: { revalidate: false } },
+      {
+        headers: { Accept: "application/json" },
+        next: { revalidate: false },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      },
     )
     if (!res.ok) return null
     const data = (await res.json()) as AmoAddon

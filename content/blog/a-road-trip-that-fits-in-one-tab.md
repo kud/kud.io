@@ -5,7 +5,7 @@ date: "2026-10-22"
 slug: "a-road-trip-that-fits-in-one-tab"
 tags: ["engineering","design"]
 cover: "/blog/a-road-trip-that-fits-in-one-tab/43180db41c58.png"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:44:00.000Z"
 ---
 
 Flights were in email. Hotels were in booking apps. The rental car had its own confirmation, door codes arrived in messages, and the itinerary itself lived in Notion.
