@@ -55,3 +55,10 @@ frequency_per_week, source_id, as_of`. `stream` is one of `residual`, `recycling
 `food`, `glass`, `bulky`. `system` is one of `kerbside_bin`, `kerbside_bag`,
 `drop_off`, `underground`, `pneumatic`, `door_to_door`, `informal`. `days` uses
 `Mon;Tue;...;Sun`. `time_window` is `HH:MM-HH:MM` or empty.
+
+## Notes on the fetch script
+
+`scripts/fetch-dataset.js` targets the World Bank Indicators API. It has not been
+run against the live API. The first dataset (`waste-per-capita.csv`) was built
+from the published What a Waste 3.0 spreadsheet instead, so the script is kept
+for a future API-backed dataset and is unused for now.

@@ -148,6 +148,15 @@ describe("validateSources", () => {
     assert.deepEqual(validateSources({ dossier: "x", sources }), [])
   })
 
+  it("accepts a superseded source, which can no longer back a figure", () => {
+    const old = { ...pending, status: "superseded" as const }
+    assert.deepEqual(validateSources({ dossier: "x", sources: { old } }), [])
+    assert.match(
+      validateWorld(WORLD_COLUMNS, [world({ source_id: "old" })], { old }).join(),
+      /superseded, so it cannot back a figure/,
+    )
+  })
+
   it("requires a date and a sha256 once retrieved", () => {
     const problems = validateSources(file({ retrieved: null, sha256: "xyz" })).join("\n")
     assert.match(problems, /retrieved must be/)

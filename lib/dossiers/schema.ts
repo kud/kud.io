@@ -4,7 +4,10 @@
 // a reader. Each function returns the list of problems; empty means valid.
 import isoCountries from "i18n-iso-countries"
 
-export type SourceStatus = "pending" | "retrieved"
+// superseded: a source replaced by another route to the same data (for example
+// a spreadsheet read in place of an API that could not be reached). It is kept
+// for the record and, like a pending one, can back no figure.
+export type SourceStatus = "pending" | "retrieved" | "superseded"
 
 export type Source = {
   publisher: string
@@ -128,7 +131,8 @@ export const validateSources = (file: SourcesFile) => {
     } else if (source.status === "pending") {
       if (source.retrieved || source.sha256)
         problems.push(`${at}: a pending source has no retrieval date or hash`)
-    } else problems.push(`${at}: status must be pending or retrieved`)
+    } else if (source.status !== "superseded")
+      problems.push(`${at}: status must be pending, retrieved or superseded`)
   }
   return problems
 }
