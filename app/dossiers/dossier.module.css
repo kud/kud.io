@@ -255,7 +255,7 @@
   .body
     figure[data-chart][data-width="full"]
     [data-role="plots"]:has([data-plot]:nth-child(2)) {
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr) 400px;
     align-items: start;
   }
 

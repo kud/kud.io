@@ -50,18 +50,19 @@ const loadCountries = () => {
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-GB")
 
-const rankingPlot = (rows: Datum[], label: string, id: string) => {
+// Both twins share one scale, up to the largest figure, so their bars compare.
+const rankingPlot = (rows: Datum[], label: string, id: string, max: number) => {
   const height = rows.length * 21 + 12
   const svg = Plot.plot({
     document: newDocument(),
-    width: 380,
+    width: 430,
     height,
     marginTop: 4,
     marginBottom: 8,
-    marginLeft: 118,
-    marginRight: 44,
+    marginLeft: 156,
+    marginRight: 50,
     style: { background: "transparent", color: "inherit", fontFamily: "var(--mono)", fontSize: "11px", overflow: "visible" },
-    x: { axis: null, domain: [0, 1000] },
+    x: { axis: null, domain: [0, max] },
     y: { label: null, domain: rows.map((row) => row.country), tickSize: 0 },
     marks: [
       Plot.barX(rows, {
@@ -154,6 +155,7 @@ export const buildWorldMap = ({
   const top = ranked.slice(0, 10)
   const bottom = ranked.slice(-10).reverse()
   const hasData = data.length > 0
+  const axisMax = Math.max(1, ...data.map((row) => row.kg))
 
   const years = data.map((row) => row.year)
   const yearText = hasData
@@ -177,11 +179,11 @@ export const buildWorldMap = ({
       ? [
           {
             title: "Highest ten",
-            svg: rankingPlot(top, `The ten countries generating the most waste per person, ${top[0].country} first at ${fmt(top[0].kg)} kg a year.`, id),
+            svg: rankingPlot(top, `The ten countries generating the most waste per person, ${top[0].country} first at ${fmt(top[0].kg)} kg a year.`, id, axisMax),
           },
           {
             title: "Lowest ten",
-            svg: rankingPlot(bottom, `The ten countries generating the least waste per person, ${bottom[0].country} lowest at ${fmt(bottom[0].kg)} kg a year.`, id),
+            svg: rankingPlot(bottom, `The ten countries generating the least waste per person, ${bottom[0].country} lowest at ${fmt(bottom[0].kg)} kg a year.`, id, axisMax),
           },
         ]
       : []),

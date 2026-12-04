@@ -80,6 +80,18 @@ describe("world map", () => {
     assert.ok(chart.table.rows.length > 170)
   })
 
+  it("keeps every bar inside the twin's scale, however large the largest figure", () => {
+    const big = buildWorldMap({
+      dossier: "waste-collection",
+      table: world("FRA,France,2020,1524,test\nIND,India,2019,90,test\n"),
+      sources,
+    })
+    const widths = [...big.plots[1].svg.matchAll(/<rect[^>]* width="([\d.]+)"/g)].map((m) => Number(m[1]))
+    assert.ok(widths.length > 0)
+    // viewBox 430 wide, 156 + 50 of margin: the widest bar is the plot area, never more.
+    assert.ok(Math.max(...widths) <= 430 - 156 - 50 + 0.5, `widest bar ${Math.max(...widths)}`)
+  })
+
   it("adds a ranked bar twin that prints its values", () => {
     assert.equal(chart.plots.length, 3)
     assert.match(chart.plots[1].svg, />500</)
