@@ -1,44 +1,79 @@
 ---
 title: "How the world collects its rubbish"
-description: "London against Paris, then the world: the systems, trucks, drivetrains and timetables that take a bag away from the street."
+description: "How a bin, a bag or a container is lifted, emptied and left: by hand, by lifter, by arm, by crane, by pipe, by bike and by boat."
 date: "2026-12-04"
 slug: "waste-collection"
 dataAsOf: "2026-12"
 draft: true
 ---
 
-# The trigger: London is slow against Paris
+# The kerb in London and Paris
 
-This is placeholder prose, kept only so the layout, the numbered sections and the chart components can be reviewed. The article itself is written in Notion and replaces this file on the next sync.[^1]
+This is placeholder prose, kept only so the layout, the numbered sections and the figure components can be reviewed. The opening scene is Erwann's to write, and the article itself replaces this file when it is published from Notion.[^1]
 
-```chart waste-collection/residual-frequency
+```illustration waste-collection/kerb-diptych
 ```
 
-## World context
+# By hand into the hopper
 
-Placeholder. The map below is the real component, drawn from the World Bank's What a Waste 3.0 country dataset. A country with no reported figure stays hatched and reads No data.
+Placeholder. Cities that use it: to be named. The text opens with one line naming them, then the mechanism, then the figure.
 
-```chart waste-collection/world-map
+```illustration waste-collection/sack-to-hopper
 ```
 
-## When it comes: a weekly clock per city
+# A bin on the lifter
 
-Placeholder. The grid below is drawn from `data/dossiers/waste-collection/cities.csv`. Only a fixed weekly pattern fits a grid; every other published rule (alternatives by section, set-out windows, booking) is a hatched bar reading “in the table”, and the rule itself is in the table beneath.
+Placeholder. Cities that use it: to be named. One mechanism, one figure; a four-wheel variant is named in the note and not drawn.
 
-```chart waste-collection/schedule-strip
+```illustration waste-collection/bin-lifter-rear
 ```
 
-## What each city publishes about its fleet
+# The side arm
 
-Placeholder. Each cell is what a city's own sources publish about its trucks, with the year, or a hatched gap where they say nothing. It is a record of what is published, not a league table: every city counts its fleet differently.
+Placeholder. Cities that use it: to be named. This figure is drawn from behind, because the motion is sideways.
 
-```chart waste-collection/fleet-matrix
+```illustration waste-collection/side-loader-arm
 ```
 
-## The verdict
+# The crane and the buried container
+
+Placeholder. Cities that use it: to be named.
+
+```illustration waste-collection/crane-underground
+```
+
+# Through a pipe
+
+Placeholder. Cities that use it: to be named.
+
+```illustration waste-collection/pneumatic
+```
+
+# Small vehicles and water
+
+Placeholder. Cities that use it: to be named. Neither vehicle has published dimensions, so both are drawn as schematic pictograms.
+
+```illustration waste-collection/small-vehicles-water
+```
+
+# How the bin is left
+
+Placeholder. Each row is one household system in one place, and each cell is the rule as the place words it, or a hatched "not published".
+
+```chart waste-collection/left-behind
+```
+
+# The verdict
 
 Placeholder. The verdict is Erwann's to write.[^2]
 
-[^1]: Placeholder note. A real footnote cites a publisher, a dataset and a year.
+# Method and gaps
+
+Placeholder. The matrix below says which places name their lift interface at all, which is the honest home for a gap that is itself a finding. The [collection schedules](/dossiers/waste-collection/data/cities.csv), the [fleet figures](/dossiers/waste-collection/data/fleet.csv) and the [mechanics table](/dossiers/waste-collection/data/mechanics.csv) stay downloadable as data.
+
+```chart waste-collection/lift-interface
+```
+
+[^1]: Placeholder note. A real footnote cites a publisher, a page and a year.
 
 [^2]: Placeholder note. Footnotes gather here, in this closing section.
