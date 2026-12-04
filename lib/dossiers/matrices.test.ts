@@ -117,7 +117,11 @@ describe("the text matrix", () => {
   })
 
   it("draws a gap as a hatched patch that says so, with what follows as its scope", () => {
-    assert.match(html, /<div data-entry data-gap><span data-patch><span>not published<\/span><\/span><span data-scope>for the ordinary service<\/span>/)
+    assert.match(html, /<div data-entry data-missing><span data-patch><span>not published<\/span><\/span><span data-scope>for the ordinary service<\/span>/)
+  })
+
+  it("does not carry the attribute that hatches a whole fleet-matrix cell", () => {
+    assert.doesNotMatch(html, /data-gap/)
   })
 
   it("draws a rule that does not exist as plain words, never as a hatch", () => {
@@ -228,7 +232,7 @@ describe("lift-interface", () => {
 
   it("marks a specification as one, never as proof of service", () => {
     const html = figureHtml(buildLiftInterface({ dossier: "waste-collection", table: table(rows), sources: file }))
-    assert.match(html, /contract specification, not proof of service\. a contract/)
+    assert.match(html, /contract specification, not proof of service: a contract/)
   })
 
   it("cites only the pages that name an interface in the source line", () => {

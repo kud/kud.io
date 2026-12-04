@@ -37,11 +37,12 @@ const entryHtml = (entry: Entry) => {
   const ids = entry.ids?.length ? `<span data-ids>${e(entry.ids.join(" · "))}</span>` : ""
   const lower = entry.text.toLowerCase()
   for (const [label, attribute] of [
-    [GAP, "data-gap"],
+    [GAP, "data-missing"],
     [NOT_APPLICABLE, "data-na"],
   ] as const) {
     if (!lower.startsWith(label)) continue
     const rest = remainder(entry.text, label) || entry.scope || ""
+    // The marker is not data-gap: that one hatches a whole fleet-matrix cell.
     // A gap is a hatched patch carrying the words; a rule that does not exist is
     // plain muted text. Both say what they are, so neither relies on its look.
     const mark =

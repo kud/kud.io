@@ -83,7 +83,7 @@ export const buildLiftInterface = ({
                   text: row.interface,
                   scope:
                     row.status === "specification"
-                      ? `contract specification, not proof of service. ${row.covers}`
+                      ? `contract specification, not proof of service: ${row.covers}`
                       : row.covers,
                   // Only the page that names the interface: a row of gaps lists what
                   // was searched in the table, not in the cell.

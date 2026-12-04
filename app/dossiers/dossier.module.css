@@ -814,14 +814,16 @@
  * the fleet matrix's grammar for cells that hold a rule. A gap is a hatched
  * patch carrying the words "not published"; a rule that does not exist says
  * "not applicable" in plain muted text; nothing relies on colour. */
-.body figure[data-chart] [data-matrix][data-cols="4"] [data-mhead],
-.body figure[data-chart] [data-matrix][data-cols="4"] [data-mrow] {
-  grid-template-columns: 10.5rem repeat(4, minmax(0, 1fr));
-}
+@media (min-width: 768px) {
+  .body figure[data-chart] [data-matrix][data-cols="4"] [data-mhead],
+  .body figure[data-chart] [data-matrix][data-cols="4"] [data-mrow] {
+    grid-template-columns: 10.5rem repeat(4, minmax(0, 1fr));
+  }
 
-.body figure[data-chart] [data-matrix][data-cols="1"] [data-mhead],
-.body figure[data-chart] [data-matrix][data-cols="1"] [data-mrow] {
-  grid-template-columns: 10.5rem minmax(0, 1fr);
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mhead],
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mrow] {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
 }
 
 .body figure[data-chart] [data-matrix] [data-system] {
