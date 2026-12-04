@@ -25,3 +25,25 @@ sources:
       kind: wb-indicator-api
       indicator: null
       output: waste-per-capita.csv
+
+  wb-what-a-waste-3-country:
+    publisher: World Bank
+    title: What a Waste 3.0, country dataset (What a Waste Global Database, dataset 0039597)
+    url: https://datacatalogfiles.worldbank.org/ddh-published/0039597/DR0095901/What_a_Waste_3.0_COUNTRY_Dataset_%26_Codebook.xlsx
+    indicator: Municipal solid waste generated, kg per person per year (the sheet's kg/capita/day multiplied by 365)
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0), (c) March 2026 World Bank Group
+    retrieved: 2026-12-04
+    sha256: 42ec5fb213bbf79b9f6d860c24da3d19fc7f7e0ed274fdea9d73791e356172ee
+    status: retrieved
+    notes: >
+      Dataset published and last updated on the World Bank Data Catalog on
+      2026-03-20 (catalogue page https://datacatalog.worldbank.org/search/dataset/0039597).
+      Sheet "Country dataset", column "MSW generation (kg/capita/day)", with the
+      year in "MSW generation - year reported" kept per country. Values are the
+      published reported ones, not the 2022 projection. kg per person per year is
+      the published daily figure times 365, rounded to 0.1. 16 of the 217 rows
+      carry no reported year or value (Benin, Burundi, Chad, Djibouti and 12 with
+      a dash) and are left out, not filled, as is the Channel Islands (code CHI,
+      2023, 365 kg), which has no ISO 3166-1 alpha-3 code and so cannot be
+      placed on the map. The workbook was not committed; the hash above
+      identifies the file read.
