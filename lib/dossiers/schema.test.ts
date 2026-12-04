@@ -1,0 +1,164 @@
+import { describe, it } from "node:test"
+import assert from "node:assert/strict"
+import {
+  CITY_COLUMNS,
+  WORLD_COLUMNS,
+  isIso3,
+  numericToIso3,
+  validateCities,
+  validateSources,
+  validateWorld,
+  type Source,
+} from "./schema.ts"
+
+const retrieved: Source = {
+  publisher: "Test publisher",
+  title: "Test dataset",
+  url: "https://example.org/data",
+  indicator: "Test indicator",
+  licence: "CC BY 4.0",
+  retrieved: "2026-01-02",
+  sha256: "a".repeat(64),
+  status: "retrieved",
+}
+const pending: Source = { ...retrieved, retrieved: null, sha256: null, status: "pending" }
+const sources = { ok: retrieved, wait: pending }
+
+const world = (over: Record<string, string> = {}) => ({
+  iso3: "FRA",
+  country: "France",
+  year: "2020",
+  kg_per_person_per_year: "500",
+  source_id: "ok",
+  ...over,
+})
+const city = (over: Record<string, string> = {}) => ({
+  city: "Paris",
+  country_iso3: "FRA",
+  stream: "residual",
+  system: "kerbside_bin",
+  days: "Mon;Thu",
+  time_window: "06:00-10:00",
+  frequency_per_week: "2",
+  source_id: "ok",
+  as_of: "2026-10-01",
+  ...over,
+})
+
+describe("ISO 3166", () => {
+  it("knows real codes, Kosovo, and not aggregates", () => {
+    assert.ok(isIso3("GBR"))
+    assert.ok(isIso3("XKX"))
+    assert.ok(!isIso3("WLD"))
+    assert.ok(!isIso3("EUU"))
+  })
+
+  it("maps a numeric id to alpha-3", () => {
+    assert.equal(numericToIso3("826"), "GBR")
+    assert.equal(numericToIso3("250"), "FRA")
+  })
+})
+
+describe("validateWorld", () => {
+  it("accepts a sourced, in-range row", () => {
+    assert.deepEqual(validateWorld(WORLD_COLUMNS, [world()], sources), [])
+  })
+
+  it("accepts a header with no rows", () => {
+    assert.deepEqual(validateWorld(WORLD_COLUMNS, [], sources), [])
+  })
+
+  it("fails a figure with no source_id", () => {
+    assert.match(validateWorld(WORLD_COLUMNS, [world({ source_id: "" })], sources).join(), /source_id is empty/)
+  })
+
+  it("fails a figure whose source is not in sources.yml", () => {
+    assert.match(validateWorld(WORLD_COLUMNS, [world({ source_id: "ghost" })], sources).join(), /not in sources.yml/)
+  })
+
+  it("fails a figure whose source has not been retrieved", () => {
+    assert.match(validateWorld(WORLD_COLUMNS, [world({ source_id: "wait" })], sources).join(), /cannot back a figure/)
+  })
+
+  it("fails a bad ISO3 code, a duplicate and an impossible value", () => {
+    const problems = validateWorld(
+      WORLD_COLUMNS,
+      [world({ iso3: "WLD" }), world(), world(), world({ iso3: "GBR", kg_per_person_per_year: "5000" })],
+      sources,
+    ).join("\n")
+    assert.match(problems, /not an ISO 3166-1/)
+    assert.match(problems, /appears twice/)
+    assert.match(problems, /outside 1–3000/)
+  })
+
+  it("fails a wrong header", () => {
+    assert.match(validateWorld(["iso3"], [], sources).join(), /header must be/)
+  })
+})
+
+describe("validateCities", () => {
+  it("accepts a sourced row", () => {
+    assert.deepEqual(validateCities(CITY_COLUMNS, [city()], sources), [])
+  })
+
+  it("accepts a fortnightly service on one day", () => {
+    assert.deepEqual(
+      validateCities(CITY_COLUMNS, [city({ days: "Tue", frequency_per_week: "0.5" })], sources),
+      [],
+    )
+  })
+
+  it("fails an unsourced row", () => {
+    assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "ghost" })], sources).join(), /not in sources.yml/)
+  })
+
+  it("fails unknown streams, systems and day codes", () => {
+    const problems = validateCities(
+      CITY_COLUMNS,
+      [city({ stream: "garden", system: "magic", days: "Mon;Funday" })],
+      sources,
+    ).join("\n")
+    assert.match(problems, /stream "garden"/)
+    assert.match(problems, /system "magic"/)
+    assert.match(problems, /Funday/)
+  })
+
+  it("fails a frequency that disagrees with its days", () => {
+    assert.match(validateCities(CITY_COLUMNS, [city({ frequency_per_week: "3" })], sources).join(), /disagrees/)
+  })
+
+  it("fails a malformed time window and date", () => {
+    const problems = validateCities(
+      CITY_COLUMNS,
+      [city({ time_window: "6am-10am", as_of: "October" })],
+      sources,
+    ).join("\n")
+    assert.match(problems, /HH:MM-HH:MM/)
+    assert.match(problems, /YYYY-MM-DD/)
+  })
+})
+
+describe("validateSources", () => {
+  const file = (source: Partial<Source>) => ({
+    dossier: "x",
+    sources: { a: { ...retrieved, ...source } },
+  })
+
+  it("accepts retrieved and pending sources", () => {
+    assert.deepEqual(validateSources({ dossier: "x", sources }), [])
+  })
+
+  it("requires a date and a sha256 once retrieved", () => {
+    const problems = validateSources(file({ retrieved: null, sha256: "xyz" })).join("\n")
+    assert.match(problems, /retrieved must be/)
+    assert.match(problems, /sha256 must be/)
+  })
+
+  it("refuses a pending source that claims a hash", () => {
+    assert.match(validateSources(file({ status: "pending" })).join(), /pending source has no/)
+  })
+
+  it("requires the provenance fields", () => {
+    assert.match(validateSources(file({ licence: "" })).join(), /licence is missing/)
+  })
+})

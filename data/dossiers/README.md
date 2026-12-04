@@ -1,0 +1,57 @@
+# Dossiers: data and writing
+
+A dossier is a frozen, dated snapshot: a "Data as of" line, no changelog. The
+plan and its decisions live in kud/kud.io#50.
+
+## Where things live
+
+| What                | Where                                                                          |
+| ------------------- | ------------------------------------------------------------------------------ |
+| The prose           | Notion, in the Blog database, with `Kind = Dossier`                            |
+| Its Markdown        | `content/dossiers/<slug>.md`, written by `scripts/sync-notion.js`              |
+| The data            | `data/dossiers/<slug>/*.csv`, tidy, one table per file                         |
+| Where it came from  | `data/dossiers/<slug>/sources.yml`                                             |
+| The charts          | `lib/dossiers/charts/`, drawn at build time to inline SVG with Observable Plot |
+
+An empty `Kind` is a blog post. Only `Dossier` rows leave the blog.
+
+## Notion conventions
+
+- **Data as of**: an optional date or text property, shown as "Data as of
+  October 2026". Without it the publication month is used.
+- **A chart**: a code block (any language) whose entire text is one line,
+  `chart <dossier>/<chart-id>`, for example `chart waste-collection/world-map`.
+  Notion has no room for a fence's info string, so the sync rebuilds the fence.
+- **A footnote**: type `[^1]` where it is cited and `[^1]: the source` as its own
+  paragraph. The sync restores the brackets Notion would otherwise escape, and
+  every footnote gathers in a closing "Sources and method" section.
+
+## Charts
+
+| Id               | Data                 | What it shows                                    |
+| ---------------- | -------------------- | ------------------------------------------------ |
+| `world-map`      | `waste-per-capita.csv` | Waste generated per person, by country, with a ranked bar twin |
+| `schedule-strip` | `cities.csv`         | A weekly grid per city, one row per waste stream |
+
+A figure is always the same anatomy: a headline stating the finding, the SVG, a
+mono caption (source, year, unit), a data table built from the same CSV, and a
+download link. Colour never carries meaning alone: the map is a single-hue
+lightness ramp in five bands (each 3:1 against the ground in both themes, tested
+in `lib/dossiers/ramp.test.ts`) with a hatch for "No data", and the schedule
+strip tells systems apart by shape.
+
+## Adding data
+
+1. Add or update the source in `sources.yml` (publisher, URL, indicator, licence).
+2. Fetch it by hand: `node scripts/fetch-dataset.js <dossier> <source-id>`. It
+   writes the raw download, the tidy CSV, and the retrieval date and sha256.
+3. For a hand-researched table such as `cities.csv`, add rows and record the
+   source with `status: retrieved`, a retrieval date and the hash of what was read.
+4. `npm test` must pass: every row needs a `source_id` whose source has been
+   retrieved, ISO3 codes must be real, and values must be in range.
+
+`cities.csv` columns: `city, country_iso3, stream, system, days, time_window,
+frequency_per_week, source_id, as_of`. `stream` is one of `residual`, `recycling`,
+`food`, `glass`, `bulky`. `system` is one of `kerbside_bin`, `kerbside_bag`,
+`drop_off`, `underground`, `pneumatic`, `door_to_door`, `informal`. `days` uses
+`Mon;Tue;...;Sun`. `time_window` is `HH:MM-HH:MM` or empty.

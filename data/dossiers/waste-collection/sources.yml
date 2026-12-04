@@ -1,0 +1,27 @@
+# Where every figure in this dossier comes from. A row in a CSV may cite only a
+# source listed here with status: retrieved, which carries its retrieval date
+# and the sha256 of the raw download. data/dossiers/data.test.ts enforces it.
+#
+# scripts/fetch-dataset.js fills retrieved, sha256 and raw when it runs.
+dossier: waste-collection
+
+sources:
+  wb-what-a-waste-3:
+    publisher: World Bank
+    title: What a Waste 3.0
+    url: https://datacatalog.worldbank.org/search/dataset/0039597
+    # The indicator behind each country's figure is confirmed at the first
+    # fetch, from the catalogue page; it is not guessed here.
+    indicator: Municipal solid waste generated, kg per person per year (2022 baseline)
+    licence: To be confirmed at the first fetch (see issue 50, open items)
+    retrieved: null
+    sha256: null
+    status: pending
+    notes: >
+      Not yet fetched: the sandbox this was built in cannot reach
+      datacatalog.worldbank.org or api.worldbank.org (egress policy, 403), so
+      waste-per-capita.csv ships with its header and no rows.
+    fetch:
+      kind: wb-indicator-api
+      indicator: null
+      output: waste-per-capita.csv
