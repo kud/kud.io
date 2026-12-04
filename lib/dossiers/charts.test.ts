@@ -6,6 +6,7 @@ import { toHtml } from "hast-util-to-html"
 import { unified } from "unified"
 import { parseCsv } from "./csv.ts"
 import { buildChart } from "./charts/index.ts"
+import { buildResidualFrequency } from "./charts/residual-frequency.ts"
 import { buildScheduleStrip } from "./charts/schedule-strip.ts"
 import { BREAKS, bandOf, buildWorldMap } from "./charts/world-map.ts"
 import { figureHtml } from "./figure.ts"
@@ -123,7 +124,10 @@ describe("schedule strip", () => {
   })
 
   it("states the finding in the headline", () => {
-    assert.equal(chart.headline, "Residual waste is collected 2 a week in London, 7 a week in Paris.")
+    assert.equal(
+      chart.headline,
+      "2 of 2 cities publish a fixed weekly pattern that fits a grid; the rest publish set-out windows, sectors or booking rules.",
+    )
   })
 
   it("keeps the key out of the accessibility tree", () => {
@@ -136,6 +140,127 @@ describe("schedule strip", () => {
     assert.match(empty.plots[0].svg, /aria-label="An empty weekly grid/)
     assert.equal(empty.table.rows.length, 0)
     assert.match(figureHtml(empty), /No rows yet\./)
+  })
+})
+
+describe("schedule strip, with rows as published", () => {
+  const rows = [
+    "Paris 11e,FRA,recycling,kerbside_bin,Mon;Wed;Fri|Tue;Thu;Sat,17:00-23:00,3,test,2024-06-06",
+    "Paris 11e,FRA,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri;Sat;Sun,17:00-23:00,7,test,2024-06-06",
+    "Stockholm,SWE,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,1,test,2024-02-19",
+    "Stockholm,SWE,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri,,1,test,2024-02-19",
+    "New York City,USA,residual,kerbside_bin,Mon;Thu|Tue;Fri,after 18:00 until midnight,2-3,test,2026-12-04",
+  ].join("\n")
+  const chart = buildScheduleStrip({ dossier: "waste-collection", table: parseCsv(cityHeader + rows), sources })
+
+  it("draws only fixed weekly patterns, and says how many rows it left for the table", () => {
+    assert.equal(chart.plots.length, 3) // Paris 11e, Stockholm, key
+    assert.match(chart.plots[0].title ?? "", /Paris 11e · as of 2024 · 1 more row in the table/)
+    assert.equal(chart.table.rows.length, 5)
+    assert.ok(chart.table.rows.some((row) => row[3] === "Mon;Wed;Fri|Tue;Thu;Sat"), "alternatives stay verbatim in the table")
+  })
+
+  it("prints a stream's windows once, joined, so they cannot overprint", () => {
+    const two = buildScheduleStrip({
+      dossier: "waste-collection",
+      table: parseCsv(
+        cityHeader +
+          "London - Westminster,GBR,residual,kerbside_bag,Mon;Tue,19:00-20:00,2,test,2026-01-01\n" +
+          "London - Westminster,GBR,residual,kerbside_bag,Mon;Tue,06:00-07:00,2,test,2026-01-01\n",
+      ),
+      sources,
+    })
+    assert.match(two.plots[0].svg, />06:00–07:00 \/ 19:00–20:00</)
+    assert.equal((two.plots[0].svg.match(/>06:00–07:00/g) ?? []).length, 1)
+  })
+
+  it("draws a bin and a bag on the same day side by side", () => {
+    assert.match(chart.plots[1].svg, /Stockholm, residual: Kerbside bin/)
+    assert.match(chart.plots[1].svg, /Stockholm, residual: Kerbside bag/)
+  })
+})
+
+describe("residual frequency", () => {
+  const rows = [
+    "Paris 11e,FRA,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri;Sat;Sun,17:00-23:00,7,test,2024-06-06",
+    "London - Westminster,GBR,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri;Sat;Sun,19:00-20:00,7,test,undated (acc. 2026-12-04)",
+    "London - Westminster,GBR,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00-07:00,7,test,undated (acc. 2026-12-04)",
+    "London - Tower Hamlets,GBR,residual,kerbside_bag,,out by 07:00 (day by postcode),1,test,undated (acc. 2026-12-04)",
+    "London - Tower Hamlets,GBR,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri;Sat;Sun,2-hour set-out band; collected twice daily,14,test,2024-10-30",
+    "New York City,USA,residual,kerbside_bin,Mon;Thu|Tue;Fri,after 18:00 until midnight,2-3,test,2026-12-04",
+    "Barcelona,ESP,residual,kerbside_bin,,20:00-22:00 (resident deposit window),,test,2026-03-06",
+    "Paris 11e,FRA,food,drop_off,,access 24h/24 7j/7,3,test,2025-12-31",
+  ].join("\n")
+  const chart = buildResidualFrequency({ dossier: "waste-collection", table: parseCsv(cityHeader + rows), sources })
+
+  it("puts Paris 11e and London in their own lead panel, ahead of the other cities", () => {
+    assert.deepEqual(chart.plots.map((plot) => plot.title), ["Paris 11e against London", "Other cities"])
+    assert.match(chart.plots[0].svg, /Paris 11e · kerbside bin/)
+    assert.doesNotMatch(chart.plots[0].svg, /Barcelona/)
+  })
+
+  it("folds a long source list into a disclosure and keeps a short one in the line", () => {
+    const many = Array.from({ length: 5 }, (_, i) => ({ name: `Source ${i}`, url: `https://example.org/${i}` }))
+    const long = figureHtml({ ...chart, caption: { ...chart.caption, source: many } })
+    assert.match(long, /<details data-role="sources"><summary>5 published sources<\/summary>/)
+    const short = figureHtml({ ...chart, caption: { ...chart.caption, source: many.slice(0, 2) } })
+    assert.doesNotMatch(short, /data-role="sources"/)
+    assert.match(short, /Source: <a href="https:\/\/example.org\/0">Source 0<\/a>; <a/)
+  })
+
+  it("keeps only the residual stream", () => {
+    assert.equal(chart.table.rows.length, 7)
+    assert.ok(chart.table.rows.every((row) => row[1] === "Residual"))
+  })
+
+  it("labels two schedules of one system apart by what was published", () => {
+    assert.match(chart.plots[0].svg, /Tower Hamlets · kerbside bag · out by 07:00/)
+    assert.match(chart.plots[0].svg, /Tower Hamlets · kerbside bag · 2-hour set-out band/)
+  })
+
+  it("collapses an identical schedule into one bar but keeps one bar per sampled window", () => {
+    // Westminster's two sampled streets differ by window, so two bars; both stay in the table.
+    assert.match(chart.plots[0].svg, /Westminster · kerbside bag · 19:00-20:00/)
+    assert.match(chart.plots[0].svg, /Westminster · kerbside bag · 06:00-07:00/)
+  })
+
+  it("tells two frequencies of one system apart by the frequency when nothing else differs", () => {
+    const stockholm = buildResidualFrequency({
+      dossier: "waste-collection",
+      table: parseCsv(
+        cityHeader +
+          "Stockholm,SWE,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,0.5,test,2024-02-19\n" +
+          "Stockholm,SWE,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,1,test,2024-02-19\n",
+      ),
+      sources,
+    })
+    assert.match(stockholm.plots[0].svg, /Stockholm · kerbside bin · 0.5 a week/)
+    assert.match(stockholm.plots[0].svg, /Stockholm · kerbside bin · 1 a week/)
+  })
+
+  it("draws a range as a solid bar plus a hatched extension, and labels it", () => {
+    const rest = chart.plots[1].svg
+    assert.match(rest, /fill="url\(#waste-collection-residual-frequency-range-1\)"/)
+    assert.match(rest, />2–3</)
+  })
+
+  it("marks a missing frequency not published, with no bar and no estimate", () => {
+    const rest = chart.plots[1].svg
+    assert.match(rest, />not published</)
+    assert.doesNotMatch(rest, /Barcelona[^<]*: \d/)
+  })
+
+  it("states the finding and its gaps in the headline", () => {
+    assert.equal(
+      chart.headline,
+      "Residual waste is collected between 1 and 14 times a week across 6 published schedules; 1 publishes no frequency.",
+    )
+  })
+
+  it("renders from CSS variables only, and an empty state with no rows", () => {
+    assert.match(chart.plots[0].svg, /fill="var\(--seq-3\)"/)
+    const empty = buildResidualFrequency({ dossier: "waste-collection", table: parseCsv(cityHeader), sources })
+    assert.match(empty.empty ?? "", /No residual-waste schedule/)
   })
 })
 

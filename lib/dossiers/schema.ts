@@ -3,8 +3,17 @@
 // figure without a source, or an impossible one, fails CI rather than reaching
 // a reader. Each function returns the list of problems; empty means valid.
 import isoCountries from "i18n-iso-countries"
+import {
+  parseAsOf,
+  parseDays,
+  parseFrequency,
+  parseWindow,
+  sourceIdsOf,
+} from "./city-fields.ts"
 
-export type SourceStatus = "pending" | "retrieved" | "superseded"
+export { DAYS, parseDays } from "./city-fields.ts"
+
+export type SourceStatus = "pending" | "retrieved" | "superseded" | "cited"
 
 export type Source = {
   publisher: string
@@ -24,9 +33,53 @@ export type Source = {
   notes?: string
   // The source that replaced this one; only a superseded source carries it.
   superseded_by?: string
+  // The page's own date, as it states it (cited pages only).
+  date?: string
+  // Press or trade coverage that a row does not rest on alone.
+  secondary?: boolean
 }
 
-export type SourcesFile = { dossier: string; sources: Record<string, Source> }
+// A page, PDF or endpoint read by hand and cited rather than downloaded: it has
+// a publisher, a URL, a title, its own date and a licence, and no sha256,
+// because there is no file to hash. All were read on pages_accessed.
+export type Page = {
+  id: string
+  publisher: string
+  url: string
+  title: string
+  date: string
+  licence: string
+  secondary?: boolean
+}
+
+export type SourcesFile = {
+  dossier: string
+  sources: Record<string, Source>
+  pages_accessed?: string
+  pages?: Page[]
+}
+
+// Downloaded datasets and cited pages as one lookup, by id.
+export const resolveSources = (file: SourcesFile): Record<string, Source> => ({
+  ...file.sources,
+  ...Object.fromEntries(
+    (file.pages ?? []).map((page) => [
+      page.id,
+      {
+        publisher: page.publisher,
+        title: page.title,
+        url: page.url,
+        indicator: page.title,
+        licence: page.licence,
+        retrieved: file.pages_accessed ?? null,
+        sha256: null,
+        status: "cited" as const,
+        date: page.date,
+        secondary: page.secondary,
+      },
+    ]),
+  ),
+})
 
 export const STREAMS = [
   "residual",
@@ -44,7 +97,6 @@ export const SYSTEMS = [
   "door_to_door",
   "informal",
 ] as const
-export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const
 
 export const WORLD_COLUMNS = [
   "iso3",
@@ -101,19 +153,24 @@ const checkHeader = (
     ? []
     : [`${file}: header must be ${expected.join(",")}, found ${header.join(",")}`]
 
-// A source can back a figure only once it has been fetched: a pending source
-// has no retrieval date and no hash, so a row citing it is unsourced.
+// A source can back a figure only once it has been read: a pending or
+// superseded source has no retrieval and no hash, so a row citing it is
+// unsourced. A row may cite several sources, joined by ";", and every one of
+// them has to resolve.
 const checkSource = (
-  id: string,
+  field: string,
   sources: Record<string, Source>,
   where: string,
 ) => {
-  const source = sources[id]
-  if (!id) return [`${where}: source_id is empty`]
-  if (!source) return [`${where}: source_id "${id}" is not in sources.yml`]
-  if (source.status !== "retrieved")
-    return [`${where}: source "${id}" is ${source.status}, so it cannot back a figure`]
-  return []
+  const ids = sourceIdsOf(field)
+  if (ids.length === 0) return [`${where}: source_id is empty`]
+  return ids.flatMap((id) => {
+    const source = sources[id]
+    if (!source) return [`${where}: source_id "${id}" is not in sources.yml`]
+    if (source.status !== "retrieved" && source.status !== "cited")
+      return [`${where}: source "${id}" is ${source.status}, so it cannot back a figure`]
+    return []
+  })
 }
 
 export const validateSources = (file: SourcesFile) => {
@@ -144,6 +201,26 @@ export const validateSources = (file: SourcesFile) => {
       if (!source.superseded_by || !file.sources[source.superseded_by])
         problems.push(`${at}: a superseded source must name the source that replaced it in superseded_by`)
     } else problems.push(`${at}: status must be pending, retrieved or superseded`)
+  }
+  problems.push(...validatePages(file))
+  return problems
+}
+
+const validatePages = (file: SourcesFile) => {
+  const problems: string[] = []
+  const pages = file.pages ?? []
+  if (pages.length > 0 && !isDate(file.pages_accessed ?? ""))
+    problems.push("sources.yml: pages_accessed must be YYYY-MM-DD when pages are listed")
+  const seen = new Set<string>()
+  for (const page of pages) {
+    const at = `sources.yml page ${page.id}`
+    if (!page.id) problems.push("sources.yml: a page has no id")
+    if (seen.has(page.id) || page.id in (file.sources ?? {}))
+      problems.push(`${at}: id is used twice`)
+    seen.add(page.id)
+    for (const field of ["publisher", "title", "url", "date", "licence"] as const)
+      if (!page[field]) problems.push(`${at}: ${field} is missing`)
+    if (!/^https:\/\//.test(page.url ?? "")) problems.push(`${at}: url must be https`)
   }
   return problems
 }
@@ -209,11 +286,11 @@ export const validateCoverage = (
   return problems
 }
 
-export const parseDays = (days: string) =>
-  days.split(";").map((day) => day.trim()).filter(Boolean)
-
-const WINDOW = /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/
-
+// Rows keep what the sources publish (see city-fields.ts): days may be one
+// pattern, alternatives joined by "|", or a sentence; a time window may be a
+// time range or a sentence; a frequency may be a number, a range, or empty
+// ("not published"). What cannot be read as any of those is an error. The one
+// strict rule is the source: every id a row cites has to resolve.
 export const validateCities = (
   header: readonly string[],
   rows: Record<string, string>[],
@@ -228,25 +305,19 @@ export const validateCities = (
     if (!isIso3(row.country_iso3)) problems.push(`${at}: "${row.country_iso3}" is not an ISO 3166-1 alpha-3 code`)
     if (!(STREAMS as readonly string[]).includes(row.stream))
       problems.push(`${at}: stream "${row.stream}" is not one of ${STREAMS.join(", ")}`)
-    if (!(SYSTEMS as readonly string[]).includes(row.system))
-      problems.push(`${at}: system "${row.system}" is not one of ${SYSTEMS.join(", ")}`)
-    const key = `${row.city}|${row.stream}|${row.system}`
-    if (seen.has(key)) problems.push(`${at}: ${row.city} / ${row.stream} / ${row.system} appears twice`)
+    // A system the sources do not name (a bulky pick-up by appointment) is empty.
+    if (row.system !== "" && !(SYSTEMS as readonly string[]).includes(row.system))
+      problems.push(`${at}: system "${row.system}" is not one of ${SYSTEMS.join(", ")} (or empty)`)
+    const key = [...CITY_COLUMNS].map((column) => row[column]).join("\u0000")
+    if (seen.has(key)) problems.push(`${at}: an identical row already exists`)
     seen.add(key)
-    const days = parseDays(row.days)
-    const bad = days.filter((day) => !(DAYS as readonly string[]).includes(day))
-    if (bad.length) problems.push(`${at}: days has unknown codes ${bad.join(", ")} (use ${DAYS.join(";")})`)
-    if (new Set(days).size !== days.length) problems.push(`${at}: days repeats a day`)
-    if (row.time_window && !WINDOW.test(row.time_window))
-      problems.push(`${at}: time_window "${row.time_window}" must be HH:MM-HH:MM`)
-    const frequency = Number(row.frequency_per_week)
-    if (row.frequency_per_week === "" || !Number.isFinite(frequency) || frequency <= 0 || frequency > 14)
-      problems.push(`${at}: frequency_per_week "${row.frequency_per_week}" must be a number above 0 and at most 14`)
-    // A weekly pattern with listed days has to agree with its own count; a
-    // fortnightly service (under 1 a week) lists the day it falls on.
-    if (days.length > 0 && frequency >= 1 && frequency !== days.length)
-      problems.push(`${at}: frequency_per_week ${frequency} disagrees with ${days.length} listed day(s)`)
-    if (!isDate(row.as_of)) problems.push(`${at}: as_of "${row.as_of}" must be YYYY-MM-DD`)
+    for (const [field, parsed] of [
+      ["days", parseDays(row.days)],
+      ["time_window", parseWindow(row.time_window)],
+      ["frequency_per_week", parseFrequency(row.frequency_per_week)],
+      ["as_of", parseAsOf(row.as_of)],
+    ] as const)
+      if (parsed.kind === "invalid") problems.push(`${at}: ${field}: ${parsed.reason}`)
     problems.push(...checkSource(row.source_id, sources, at))
   })
   return problems

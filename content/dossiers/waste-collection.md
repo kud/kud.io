@@ -11,16 +11,19 @@ draft: true
 
 This is placeholder prose, kept only so the layout, the numbered sections and the chart components can be reviewed. The article itself is written in Notion and replaces this file on the next sync.[^1]
 
+```chart waste-collection/residual-frequency
+```
+
 ## World context
 
-Placeholder. The map below is the real component. Its figures come from the World Bank's What a Waste 3.0 once `scripts/fetch-dataset.js` has been run from a network that can reach the World Bank, so until then every country reads as No data.
+Placeholder. The map below is the real component, drawn from the World Bank's What a Waste 3.0 country dataset. A country with no reported figure stays hatched and reads No data.
 
 ```chart waste-collection/world-map
 ```
 
 ## When it comes: a weekly clock per city
 
-Placeholder. The grid below fills from `data/dossiers/waste-collection/cities.csv` as each city is researched and sourced; until then it shows its empty state.
+Placeholder. The grid below is drawn from `data/dossiers/waste-collection/cities.csv`. Only a fixed weekly pattern fits a grid; every other published rule (alternatives by section, set-out windows, booking) is in the table beneath it.
 
 ```chart waste-collection/schedule-strip
 ```

@@ -12,6 +12,7 @@ import { parseCsv } from "../../lib/dossiers/csv.ts"
 import {
   validateCities,
   validateCoverage,
+  resolveSources,
   validateSources,
   validateWorld,
   type SourcesFile,
@@ -38,7 +39,7 @@ for (const slug of slugs) {
     })
 
     it("matches each retrieved source to its raw download by sha256", async () => {
-      for (const [id, source] of Object.entries(sources.sources)) {
+      for (const [id, source] of Object.entries(resolveSources(sources))) {
         if (source.status !== "retrieved" || !source.raw) continue
         const bytes = await readFile(join(ROOT, slug, source.raw))
         assert.equal(createHash("sha256").update(bytes).digest("hex"), source.sha256, `${id}: ${source.raw} does not match its sha256`)
@@ -55,7 +56,7 @@ for (const slug of slugs) {
       it(`${file} is valid and fully sourced`, async () => {
         const table = parseCsv(await readFile(join(ROOT, slug, file), "utf8"))
         const validate = VALIDATORS[file as keyof typeof VALIDATORS]
-        assert.deepEqual(validate(table.header, table.rows, sources.sources), [])
+        assert.deepEqual(validate(table.header, table.rows, resolveSources(sources)), [])
       })
     }
   })

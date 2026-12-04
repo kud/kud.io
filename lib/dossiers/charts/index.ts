@@ -1,3 +1,4 @@
+import { residualFrequency } from "./residual-frequency.ts"
 import { scheduleStrip } from "./schedule-strip.ts"
 import { worldMap } from "./world-map.ts"
 import type { ChartFigure } from "./types.ts"
@@ -7,6 +8,7 @@ import type { ChartFigure } from "./types.ts"
 // build, since a figure that silently vanishes is worse than a red build.
 export const CHARTS: Record<string, (dossier: string) => Promise<ChartFigure>> = {
   "world-map": worldMap,
+  "residual-frequency": residualFrequency,
   "schedule-strip": scheduleStrip,
 }
 

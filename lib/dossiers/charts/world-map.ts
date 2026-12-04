@@ -8,7 +8,7 @@ import { feature } from "topojson-client"
 import type { GeometryCollection, Topology } from "topojson-specification"
 import type { Feature, FeatureCollection, Geometry } from "geojson"
 import { readCsv, readSources } from "../data.ts"
-import { numericToIso3, type Source, type SourcesFile } from "../schema.ts"
+import { numericToIso3, resolveSources, type Source, type SourcesFile } from "../schema.ts"
 import type { CsvTable } from "../csv.ts"
 import { BAND, finishSvg, hatchDefs, newDocument, withDefs } from "./dom.ts"
 import type { ChartFigure } from "./types.ts"
@@ -107,12 +107,13 @@ export const buildWorldMap = ({
   const byIso = new Map(data.map((row) => [row.iso3, row]))
   const countries = loadCountries()
 
+  const all = resolveSources(sources)
   const sourceIds = [...new Set(table.rows.map((row) => row.source_id))]
   const cited: [string, Source][] = (
     sourceIds.length ? sourceIds : Object.keys(sources.sources)
   )
-    .filter((key) => sources.sources[key])
-    .map((key) => [key, sources.sources[key]])
+    .filter((key) => all[key])
+    .map((key) => [key, all[key]])
 
   const nodata = `${dossier}-world-map-nodata`
   const fillOf = (iso3?: string) => {

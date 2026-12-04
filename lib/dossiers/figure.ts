@@ -32,9 +32,16 @@ const tableHtml = (table: ChartFigure["table"]) =>
 export const figureHtml = (chart: ChartFigure) => {
   const slug = chart.id.replace("/", "-")
   const { caption } = chart
-  const sources = caption.source.length
-    ? caption.source.map((s) => `<a href="${e(s.url)}">${e(s.name)}</a>`).join("; ")
-    : "none yet"
+  const link = (s: { name: string; url: string }) => `<a href="${e(s.url)}">${e(s.name)}</a>`
+  // A chart built from a few sources names them in the line; one built from
+  // dozens (every city's own pages) folds them into a list, so the caption stays
+  // a caption.
+  const sources =
+    caption.source.length === 0
+      ? "none yet"
+      : caption.source.length <= 3
+        ? caption.source.map(link).join("; ")
+        : `<details data-role="sources"><summary>${caption.source.length} published sources</summary><ul>${caption.source.map((s) => `<li>${link(s)}</li>`).join("")}</ul></details>`
 
   return [
     `<figure data-chart="${e(chart.id)}" data-width="${chart.width}" id="fig-${e(slug)}" aria-labelledby="fig-${e(slug)}-headline">`,
@@ -47,7 +54,7 @@ export const figureHtml = (chart: ChartFigure) => {
           `<div data-plot>${plot.title ? `<p data-role="panel">${e(plot.title)}</p>` : ""}${plot.svg}</div>`,
       )
       .join("")}</div>`,
-    `<figcaption data-role="source"><span>Source: ${sources}</span> <span>Year: ${e(caption.year)}</span> <span>Unit: ${e(caption.unit)}</span></figcaption>`,
+    `<figcaption data-role="source"><span>Source: ${sources}</span> <span>Year: ${e(caption.year)}</span> <span>Unit: ${e(caption.unit)}</span>${caption.note ? ` <span>${e(caption.note)}</span>` : ""}</figcaption>`,
     `<details data-role="table"><summary>Data table <span>(${chart.table.rows.length} rows)</span></summary><div>${tableHtml(chart.table)}</div></details>`,
     `<p data-role="download"><a href="${e(chart.csv.href)}" download="${e(chart.csv.filename)}">Download the CSV</a></p>`,
     `</figure>`,

@@ -113,18 +113,38 @@ describe("validateCities", () => {
     assert.deepEqual(validateCities(CITY_COLUMNS, [city()], sources), [])
   })
 
-  it("accepts a fortnightly service on one day", () => {
-    assert.deepEqual(
-      validateCities(CITY_COLUMNS, [city({ days: "Tue", frequency_per_week: "0.5" })], sources),
-      [],
-    )
+  it("accepts the shapes the sources publish", () => {
+    const rows = [
+      // fortnightly, a fraction, a range with a note, alternatives, a rule, a sentence for a window
+      city({ days: "Tue", frequency_per_week: "0.5" }),
+      city({ days: "Mon;Thu|Tue;Fri", frequency_per_week: "2-3" }),
+      city({ days: "N:Wed;Sat|S:Tue;Fri", frequency_per_week: "3-7 (2019 wording)" }),
+      city({ days: "recycling day (dataset leaves some blank)", time_window: "set-out window after 18:00 until midnight" }),
+      city({ days: "Mon;Wed;Fri|Tue;Thu;Sat (pilot only)", time_window: "07:30-12:30|14:00-20:00" }),
+      city({ days: "", system: "", time_window: "", frequency_per_week: "" }),
+      // twice daily, seven days
+      city({ stream: "bulky", frequency_per_week: "14", days: "Mon;Tue;Wed;Thu;Fri;Sat;Sun" }),
+    ]
+    assert.deepEqual(validateCities(CITY_COLUMNS, rows, sources), [])
   })
 
-  it("fails an unsourced row", () => {
+  it("accepts several source ids joined by ;", () => {
+    assert.deepEqual(validateCities(CITY_COLUMNS, [city({ source_id: "ok;ok2" })], { ...sources, ok2: retrieved }), [])
+  })
+
+  it("accepts a cited page as a source, and refuses a pending one", () => {
+    const cited: Source = { ...retrieved, status: "cited", sha256: null }
+    assert.deepEqual(validateCities(CITY_COLUMNS, [city({ source_id: "page" })], { page: cited }), [])
+    assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "wait" })], sources).join(), /cannot back a figure/)
+  })
+
+  it("stays strict on the source: unsourced, unknown, or one unresolved among several", () => {
+    assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "" })], sources).join(), /source_id is empty/)
     assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "ghost" })], sources).join(), /not in sources.yml/)
+    assert.match(validateCities(CITY_COLUMNS, [city({ source_id: "ok;ghost" })], sources).join(), /"ghost" is not in sources.yml/)
   })
 
-  it("fails unknown streams, systems and day codes", () => {
+  it("fails unknown streams and systems, and an unreadable day list", () => {
     const problems = validateCities(
       CITY_COLUMNS,
       [city({ stream: "garden", system: "magic", days: "Mon;Funday" })],
@@ -132,21 +152,28 @@ describe("validateCities", () => {
     ).join("\n")
     assert.match(problems, /stream "garden"/)
     assert.match(problems, /system "magic"/)
-    assert.match(problems, /Funday/)
+    assert.match(problems, /days: .*Mon;Funday/)
   })
 
-  it("fails a frequency that disagrees with its days", () => {
-    assert.match(validateCities(CITY_COLUMNS, [city({ frequency_per_week: "3" })], sources).join(), /disagrees/)
-  })
-
-  it("fails a malformed time window and date", () => {
+  it("fails a malformed time window, frequency and date", () => {
     const problems = validateCities(
       CITY_COLUMNS,
-      [city({ time_window: "6am-10am", as_of: "October" })],
+      [city({ time_window: "6am-10am", frequency_per_week: "twice", as_of: "October" })],
       sources,
     ).join("\n")
-    assert.match(problems, /HH:MM-HH:MM/)
-    assert.match(problems, /YYYY-MM-DD/)
+    assert.match(problems, /time_window/)
+    assert.match(problems, /frequency_per_week/)
+    assert.match(problems, /as_of/)
+  })
+
+  it("fails an impossible frequency or a backwards range", () => {
+    assert.match(validateCities(CITY_COLUMNS, [city({ frequency_per_week: "20" })], sources).join(), /outside 0–14/)
+    assert.match(validateCities(CITY_COLUMNS, [city({ frequency_per_week: "0" })], sources).join(), /outside 0–14/)
+    assert.match(validateCities(CITY_COLUMNS, [city({ frequency_per_week: "3-2" })], sources).join(), /must rise/)
+  })
+
+  it("fails an identical duplicate row", () => {
+    assert.match(validateCities(CITY_COLUMNS, [city(), city()], sources).join(), /identical row/)
   })
 })
 
