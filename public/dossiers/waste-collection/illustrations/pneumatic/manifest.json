@@ -1,77 +1,77 @@
 {
   "id": "waste-collection/pneumatic",
-  "duration": 12,
+  "duration": 13,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip.webm",
+        "file": "clip-04af418b.webm",
         "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 170117
+        "bytes": 97007
       },
       {
-        "file": "clip.mp4",
-        "type": "video/mp4; codecs=\"avc1.640028\"",
-        "bytes": 239175
+        "file": "clip-2a073fe8.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 156617
       }
     ]
   },
   "posters": {
-    "716": "poster-716.webp",
-    "1432": "poster-1432.webp"
+    "716": "poster-716-8178bb11.webp",
+    "1432": "poster-1432-696082b9.webp"
   },
   "stills": [
     {
       "n": 1,
-      "t": 2,
+      "t": 1.27,
       "files": {
-        "716": "still-1-716.webp",
-        "1432": "still-1-1432.webp"
+        "716": "still-1-716-08cc9c7f.webp",
+        "1432": "still-1-1432-ff39d004.webp"
       }
     },
     {
       "n": 2,
-      "t": 3.2,
+      "t": 2.22,
       "files": {
-        "716": "still-2-716.webp",
-        "1432": "still-2-1432.webp"
+        "716": "still-2-716-71d63492.webp",
+        "1432": "still-2-1432-8a111147.webp"
       }
     },
     {
       "n": 3,
-      "t": 6.2,
+      "t": 4.65,
       "files": {
-        "716": "still-3-716.webp",
-        "1432": "still-3-1432.webp"
+        "716": "still-3-716-a551dc82.webp",
+        "1432": "still-3-1432-c8e32e2a.webp"
       }
     },
     {
       "n": 4,
-      "t": 10.8,
+      "t": 12.75,
       "files": {
-        "716": "still-4-716.webp",
-        "1432": "still-4-1432.webp"
+        "716": "still-4-716-3be49b70.webp",
+        "1432": "still-4-1432-f1032f46.webp"
       }
     }
   ],
   "steps": [
     [
       0,
-      2.5
+      1.52
     ],
     [
-      2.5,
-      4
+      1.52,
+      2.47
     ],
     [
-      4,
-      8.5
+      2.47,
+      6.4
     ],
     [
-      8.5,
-      12
+      6.4,
+      13
     ]
   ],
   "stage": [
@@ -135,8 +135,8 @@
           "dx": 40,
           "dy": -30,
           "at": [
-            161.57985594194002,
-            133.68676586134447
+            162.21470478474356,
+            133.59526192522128
           ]
         }
       ]
@@ -154,8 +154,8 @@
           "dx": 40,
           "dy": 30,
           "at": [
-            72.92026844273016,
-            327.8444335505482
+            153.75637854656338,
+            349.48281961463437
           ]
         }
       ]
@@ -173,8 +173,8 @@
           "dx": 40,
           "dy": 40,
           "at": [
-            295.5572846055622,
-            320.39789263766147
+            286.42553651457126,
+            287.0404426363733
           ]
         },
         {
@@ -185,8 +185,8 @@
           "dx": -30,
           "dy": -40,
           "at": [
-            23.556676560454477,
-            194.35278388272826
+            92.28294601967798,
+            199.22425715192284
           ]
         }
       ]
@@ -194,7 +194,7 @@
     {
       "n": 4,
       "from": null,
-      "until": 10.4,
+      "until": null,
       "items": [
         {
           "key": "cyclone",
@@ -204,8 +204,8 @@
           "dx": -30,
           "dy": -34,
           "at": [
-            35.49528967257395,
-            199.32628003501117
+            55.646991673332614,
+            188.60683721612764
           ]
         },
         {
@@ -216,8 +216,8 @@
           "dx": 40,
           "dy": 40,
           "at": [
-            263.6322225409967,
-            254.55428083510074
+            295.11595478900614,
+            250.5014901847308
           ]
         }
       ]
@@ -231,5 +231,101 @@
     "STO-05",
     "STO-19"
   ],
-  "hash": "aa8094069f094e065070ec51126ce3a1b0c03e961bfb4f14aa1649d5e3cc7a2a"
+  "hash": "0a9fed8196a96f858427a55a1f75df238ef92986ccc77775dcb722a39ef8c198",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 29.25,
+      "bytes": 156617,
+      "ssim": {
+        "mean": 0.99437,
+        "min": 0.98471
+      },
+      "other": {
+        "crf": 30,
+        "bytes": 173164,
+        "ssim": {
+          "mean": 0.99413,
+          "min": 0.98475
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 48,
+      "bytes": 97007,
+      "ssim": {
+        "mean": 0.99506,
+        "min": 0.98502
+      },
+      "saving": 0.3806,
+      "shipped": true
+    }
+  }
 }
