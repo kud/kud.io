@@ -5,7 +5,7 @@ export const steps = [[0.3, 2.1], [2.1, 5.35], [5.35, 11.5], [11.5, 17.8]]
 export const captions = [
   { n: 1, title: "Hook the head", body: "The crane lowers its chain onto the head of the throw-in column." },
   { n: 2, title: "Lift it out", body: "The bin rises out of the pit and the two halves of the safety floor spring shut behind it." },
-  { n: 3, title: "Empty from below", body: "Over the truck’s hopper the chain slackens and the bottom flaps open." },
+  { n: 3, title: "Empty from below", body: "The bin hangs from the boom tip on a taut line. A separate release opens its bottom flaps over the hopper while the bin stays held." },
   { n: 4, title: "Back into the pit", body: "Lowering presses the safety floor open again. About 5 minutes in reality, driver alone." },
 ]
 // ---------- what the page needs to place the labels and caption the figure ----------
@@ -13,7 +13,7 @@ export const captions = [
 export const callouts = [
   [["head", 1, "Kinshofer head", "schematic", 40, -34], ["pit", 2, "Concrete pit", "1670 × 1670 × 2750 mm", -30, 40]],
   [["floor", 1, "Safety floor", "springs shut", 60, 30], ["cab", 2, "Low-entry cab", "first step about 0.5 m · schematic", -30, 150]],
-  [["flaps", 1, "Bottom flaps", "opened by slack", 40, -30], ["hopper", 2, "Hopper", "front of the body", -20, 44]],
+  [["flaps", 1, "Bottom flaps", "opened by a separate release", 40, -30], ["hopper", 2, "Hopper", "front of the body", -20, 44]],
   [["floor", 1, "Safety floor", "pressed open", 60, 30]],
 ]
 // Step 3's callouts wait until the bin is over the hopper.
