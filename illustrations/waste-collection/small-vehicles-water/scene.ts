@@ -180,7 +180,7 @@ export function build(studio) {
     const barge0 = barge.position
     cam.anchors = {
       bike: V(-1.9, QUAY_Y + 1.2, 6.2),
-      barge: V(-3.0, 1.9, barge0.z + 1.2),
+      barge: V(0.2, 1.0, 3.2),                // the deck beside the hand-over: the barge's stern is out of frame
       handover: V(EDGE.x, 2.0, 4.4),
       lutocar: V(SP.x + lpos.x, 1.0, lpos.z).add(t >= 12.2 ? V(0, 0.4, 0) : V(0, 0, 0)),
       tricycle: V(SP.x + 1.4, 1.3, -0.2),

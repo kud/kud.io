@@ -79,10 +79,6 @@ Placeholder.
 
 Placeholder. Which places name their lift interface at all, and what the household rules say, is data kept beside the page: the [collection schedules](/dossiers/waste-collection/data/cities.csv), the [fleet figures](/dossiers/waste-collection/data/fleet.csv) and the [mechanics table](/dossiers/waste-collection/data/mechanics.csv) stay downloadable. A gap that is itself a finding is shown as a hatch labelled "not published".[^2]
 
-# Sources
-
-Placeholder. The verdict is Erwann's to write; footnotes gather here, in this closing section.
-
 [^1]: Placeholder note. A real footnote cites a publisher, a page and a year.
 
 [^2]: Placeholder note. Footnotes gather here, in this closing section.

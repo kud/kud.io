@@ -13,7 +13,7 @@ import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dos
 import { roadPlinth, rearLoader, person, walkPose, standPose, face, handsAt, bin4, shade, at, CAB } from "../../../lib/dossiers/illustrations/vehicles.ts"
 
 export const duration = 16
-export const stills = [3.0, 5.6, 8.0, 13.6]
+export const stills = [3.0, 5.6, 7.7, 13.6]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const SPOT1 = V(7.6, 0.15, 1.85), DOOR = V(9.8, 0.15, 4.5)
@@ -161,9 +161,10 @@ export function build(studio) {
     const cam = cameraCut(t)
     cam.anchors = {
       engine: ex.clone().add(V(0, 0.3, 0)),
-      dwell: V(-2.0, 0.01, 1.9),
+      lorry: V(6.3, 2.2, 0.6),                // the lorry's tailgate: in frame in steps 1 and 3, where the cab is not
+      dwell: V(6.2, 0.02, 1.4),               // the hatched stop band, at its near end
       door: V(9.7, 1.6, 4.5),
-      obstacle: V(9.5, 1.0, 3.35),
+      obstacle: V(8.55, 0.95, 2.3),           // the bollard, which the container passes
       cab: V(-2.4, 2.1, -1.4),
     }
     return cam

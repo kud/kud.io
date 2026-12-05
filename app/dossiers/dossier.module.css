@@ -897,7 +897,7 @@
  * is one #e9ebed in both themes: Safari has no VP9 transparency, and a render per theme would double the cost
  * for nothing. In the dark theme it reads as a lit inset, as a photograph does. The labels are SVG over the
  * render, in fixed dark ink on pale pills, so they read the same on the plate in either theme. */
-.body figure.ill {
+.body figure:global(.ill) {
   container-type: inline-size;
   position: relative;
   z-index: 2;
@@ -908,7 +908,7 @@
   background: var(--bg);
 }
 
-.body figure.ill .ill-eyebrow {
+.body figure:global(.ill) :global(.ill-eyebrow) {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -922,7 +922,7 @@
   color: var(--fg-2);
 }
 
-.body figure.ill .ill-stills {
+.body figure:global(.ill) :global(.ill-stills) {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
@@ -932,34 +932,36 @@
 }
 
 @container (min-width: 480px) {
-  .body figure.ill .ill-stills {
+  .body figure:global(.ill) :global(.ill-stills) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @container (min-width: 1000px) {
-  .body figure.ill .ill-stills {
+  .body figure:global(.ill) :global(.ill-stills) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.body figure.ill .ill-stills > li {
+.body figure:global(.ill) :global(.ill-stills) > li {
   position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.body figure.ill .ill-stills img {
+.body figure:global(.ill) :global(.ill-stills) img {
   display: block;
   width: 100%;
+  max-width: none;
+  max-height: none;
   height: auto;
   aspect-ratio: 716 / 956;
   border-radius: 6px;
   background: #e9ebed;
 }
 
-.body figure.ill .ill-callouts {
+.body figure:global(.ill) :global(.ill-callouts) {
   position: absolute;
   left: 0;
   top: 0;
@@ -969,56 +971,56 @@
   pointer-events: none;
 }
 
-.body figure.ill .ill-co .lead {
+.body figure:global(.ill) :global(.ill-co) :global(.lead) {
   fill: none;
   stroke: #161b1f;
   stroke-width: 1;
 }
 
-.body figure.ill .ill-co .dot,
-.body figure.ill .ill-co .disc {
+.body figure:global(.ill) :global(.ill-co) :global(.dot),
+.body figure:global(.ill) :global(.ill-co) :global(.disc) {
   fill: #161b1f;
 }
 
-.body figure.ill .ill-co .pill {
+.body figure:global(.ill) :global(.ill-co) :global(.pill) {
   fill: rgba(250, 251, 252, 0.92);
   stroke: rgba(22, 27, 31, 0.08);
 }
 
-.body figure.ill .ill-co text {
+.body figure:global(.ill) :global(.ill-co) text {
   font-family: var(--sans);
   dominant-baseline: central;
 }
 
-.body figure.ill .ill-co .num {
+.body figure:global(.ill) :global(.ill-co) :global(.num) {
   font-size: 11px;
   font-weight: 600;
   fill: #fff;
   text-anchor: middle;
 }
 
-.body figure.ill .ill-co .lab {
+.body figure:global(.ill) :global(.ill-co) :global(.lab) {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: -0.005em;
   fill: #161b1f;
 }
 
-.body figure.ill .ill-co .q {
+.body figure:global(.ill) :global(.ill-co) :global(.q) {
   font-size: 10.5px;
   fill: #4b555d;
 }
 
 /* The caption of a step: its number, its title, its text. */
-.body figure.ill .ill-cap,
-.body figure.ill .ill-steps > li {
+.body figure:global(.ill) :global(.ill-cap),
+.body figure:global(.ill) :global(.ill-steps) > li {
   display: grid;
   grid-template-columns: 34px 1fr;
   column-gap: 0;
   margin: 12px 0 0;
 }
 
-.body figure.ill .ill-n {
+.body figure:global(.ill) :global(.ill-n) {
   grid-row: 1 / span 2;
   font-family: var(--sans);
   font-size: 26px;
@@ -1028,7 +1030,7 @@
   color: var(--fg);
 }
 
-.body figure.ill h3 {
+.body figure:global(.ill) h3 {
   margin: 2px 0 6px;
   font-family: var(--sans);
   font-size: 19px;
@@ -1038,8 +1040,8 @@
   color: var(--fg);
 }
 
-.body figure.ill .ill-cap p,
-.body figure.ill .ill-steps p {
+.body figure:global(.ill) :global(.ill-cap) p,
+.body figure:global(.ill) :global(.ill-steps) p {
   max-width: 32ch;
   margin: 0;
   font-family: var(--sans);
@@ -1048,12 +1050,12 @@
   color: var(--fg-2);
 }
 
-.body figure.ill .ill-cap > div {
+.body figure:global(.ill) :global(.ill-cap) > div {
   grid-column: 2;
 }
 
 /* The text equivalent: read by a screen, shown only by the live figure. */
-.body figure.ill .ill-steps {
+.body figure:global(.ill) :global(.ill-steps) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1065,11 +1067,11 @@
   white-space: nowrap;
 }
 
-.body figure.ill .ill-ticks {
+.body figure:global(.ill) :global(.ill-ticks) {
   display: none;
 }
 
-.body figure.ill .ill-key {
+.body figure:global(.ill) :global(.ill-key) {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
@@ -1081,7 +1083,7 @@
   color: var(--fg-2);
 }
 
-.body figure.ill .ill-key b {
+.body figure:global(.ill) :global(.ill-key) b {
   display: inline-block;
   width: 10px;
   height: 10px;
@@ -1090,21 +1092,21 @@
   vertical-align: -1px;
 }
 
-.body figure.ill .ill-key b[data-mark="accent"] {
+.body figure:global(.ill) :global(.ill-key) b[data-mark="accent"] {
   background: #3f7fc2;
 }
 
-.body figure.ill .ill-key b[data-mark="schematic"] {
+.body figure:global(.ill) :global(.ill-key) b[data-mark="schematic"] {
   background: repeating-linear-gradient(135deg, #3f7fc2 0 2px, #a9c5e6 2px 5px);
 }
 
 /* The noise strip: an SVG of fixed height (72 px) so the figure never jumps. Measured phases are solid with a
  * 1 px outline for the range; what is not measured is hatched and labelled, so colour carries nothing. */
-.body figure.ill .ill-noisebox {
+.body figure:global(.ill) :global(.ill-noisebox) {
   margin: 14px 0 0;
 }
 
-.body figure.ill svg.ill-noise {
+.body figure:global(.ill) svg:global(.ill-noise) {
   display: block;
   width: 100%;
   max-width: 358px;
@@ -1112,43 +1114,43 @@
   overflow: visible;
 }
 
-.body figure.ill .ill-noise .ill-bar {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-bar) {
   fill: var(--fg);
 }
 
-.body figure.ill .ill-noise .ill-range {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-range) {
   fill: none;
   stroke: var(--fg);
   stroke-width: 1;
 }
 
-.body figure.ill .ill-noise pattern line {
+.body figure:global(.ill) :global(.ill-noise) pattern line {
   stroke: var(--fg-2);
   stroke-width: 1;
 }
 
-.body figure.ill .ill-noise .ill-nlab,
-.body figure.ill .ill-noise .ill-nunit {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-nlab),
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-nunit) {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.04em;
   fill: var(--fg);
 }
 
-.body figure.ill .ill-noise .ill-altplate {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-altplate) {
   fill: rgba(250, 251, 252, 0.92);
 }
 
-.body figure.ill .ill-noise .ill-altplate + .ill-nlab {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-altplate) + :global(.ill-nlab) {
   fill: #161b1f;
 }
 
-.body figure.ill .ill-noise .ill-ph {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-ph) {
   stroke: var(--fg);
   stroke-width: 1;
 }
 
-.body figure.ill .ill-nocap {
+.body figure:global(.ill) :global(.ill-nocap) {
   max-width: 358px;
   margin: 8px 0 0;
   font-family: var(--sans);
@@ -1157,7 +1159,7 @@
   color: var(--fg-2);
 }
 
-.body figure.ill .ill-nosrc {
+.body figure:global(.ill) :global(.ill-nosrc) {
   max-width: 358px;
   margin: 4px 0 0;
   font-family: var(--mono);
@@ -1166,7 +1168,7 @@
   color: var(--fg-3);
 }
 
-.body figure.ill footer {
+.body figure:global(.ill) footer {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1176,12 +1178,12 @@
   border-top: 1px solid var(--line);
 }
 
-.body figure.ill .ill-ctl {
+.body figure:global(.ill) :global(.ill-ctl) {
   display: flex;
   gap: 14px;
 }
 
-.body figure.ill .ill-ctl button {
+.body figure:global(.ill) :global(.ill-ctl) button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1196,11 +1198,11 @@
   cursor: pointer;
 }
 
-.body figure.ill .ill-ctl button[hidden] {
+.body figure:global(.ill) :global(.ill-ctl) button[hidden] {
   display: none;
 }
 
-.body figure.ill .ill-src {
+.body figure:global(.ill) :global(.ill-src) {
   margin-left: auto;
   font-family: var(--mono);
   font-size: 10.5px;
@@ -1209,31 +1211,31 @@
   text-align: right;
 }
 
-.body figure.ill details[data-role="sources"] {
+.body figure:global(.ill) details[data-role="sources"] {
   margin-top: 8px;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--fg-3);
 }
 
-.body figure.ill details[data-role="sources"] summary {
+.body figure:global(.ill) details[data-role="sources"] summary {
   cursor: pointer;
 }
 
-.body figure.ill details[data-role="sources"] ul {
+.body figure:global(.ill) details[data-role="sources"] ul {
   margin: 6px 0 0;
   padding-left: 1.2em;
   list-style: disc;
   font-size: 11.5px;
 }
 
-.body figure.ill details[data-role="sources"] li {
+.body figure:global(.ill) details[data-role="sources"] li {
   margin: 0 0 3px;
 }
 
 /* Live: one stage, the clip over the stills, one active step at a time, a caption of fixed height so the
  * figure never jumps. The script adds is-live; without it none of this applies. */
-.body figure.ill.is-live .ill-stills {
+.body figure:global(.ill):global(.is-live) :global(.ill-stills) {
   display: block;
   position: relative;
   aspect-ratio: 358 / 478;
@@ -1242,28 +1244,28 @@
   background: #e9ebed;
 }
 
-.body figure.ill.is-live .ill-stills > li {
+.body figure:global(.ill):global(.is-live) :global(.ill-stills) > li {
   position: absolute;
   inset: 0;
   z-index: 1;
   visibility: hidden;
 }
 
-.body figure.ill.is-live .ill-stills > li.is-active {
+.body figure:global(.ill):global(.is-live) :global(.ill-stills) > li:global(.is-active) {
   visibility: visible;
 }
 
-.body figure.ill.is-live .ill-stills img {
+.body figure:global(.ill):global(.is-live) :global(.ill-stills) img {
   height: 100%;
   border-radius: 0;
 }
 
-.body figure.ill.is-live.has-video .ill-stills img,
-.body figure.ill.is-live .ill-stills > li:not(.is-active) img {
+.body figure:global(.ill):global(.is-live):global(.has-video) :global(.ill-stills) img,
+.body figure:global(.ill):global(.is-live) :global(.ill-stills) > li:not(:global(.is-active)) img {
   visibility: hidden;
 }
 
-.body figure.ill .ill-stills video {
+.body figure:global(.ill) :global(.ill-stills) video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1271,18 +1273,18 @@
   object-fit: cover;
 }
 
-.body figure.ill.is-live .ill-cap {
+.body figure:global(.ill):global(.is-live) :global(.ill-cap) {
   display: none;
 }
 
-.body figure.ill.is-live .ill-ticks {
+.body figure:global(.ill):global(.is-live) :global(.ill-ticks) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   margin: 16px 0 14px;
 }
 
-.body figure.ill.is-live .ill-ticks i {
+.body figure:global(.ill):global(.is-live) :global(.ill-ticks) i {
   position: relative;
   display: block;
   height: 2px;
@@ -1290,7 +1292,7 @@
   background: var(--line-2);
 }
 
-.body figure.ill.is-live .ill-ticks i::after {
+.body figure:global(.ill):global(.is-live) :global(.ill-ticks) i::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1299,7 +1301,7 @@
   transform-origin: left;
 }
 
-.body figure.ill.is-live .ill-steps {
+.body figure:global(.ill):global(.is-live) :global(.ill-steps) {
   position: static;
   display: block;
   width: auto;
@@ -1309,17 +1311,17 @@
   white-space: normal;
 }
 
-.body figure.ill.is-live .ill-steps > li {
+.body figure:global(.ill):global(.is-live) :global(.ill-steps) > li {
   display: none;
   margin: 0;
 }
 
-.body figure.ill.is-live .ill-steps > li.is-active {
+.body figure:global(.ill):global(.is-live) :global(.ill-steps) > li:global(.is-active) {
   display: grid;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .body figure.ill .ill-ctl {
+  .body figure:global(.ill) :global(.ill-ctl) {
     display: none;
   }
 }

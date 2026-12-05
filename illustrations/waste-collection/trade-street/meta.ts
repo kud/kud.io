@@ -9,9 +9,9 @@ export const captions = [
   { n: 4, title: "Back in, and on", body: "He wheels it back in, sits in the cab checking where to go next, engine still running, and the lorry leaves." },
 ]
 export const callouts = [
-  [["engine", 1, "Engine idling", "", 40, -36], ["dwell", 2, "Stop of 2 to 5 min", "observed, not published", -30, 40]],
-  [["engine", 1, "Engine idling", "", 40, -36], ["door", 2, "Shut door", "kept indoors", -30, 40]],
-  [["obstacle", 1, "Obstacle", "stacked tables, bollard, step", -30, -36], ["engine", 2, "Engine idling", "", 40, 40]],
+  [["lorry", 1, "Engine idling", "", 40, -36], ["dwell", 2, "Stop of 2 to 5 min", "observed, not published", -30, 40]],
+  [["door", 1, "Shut door", "kept indoors", -30, 40]],
+  [["obstacle", 1, "Obstacle", "stacked tables, bollard, step", -30, -36], ["lorry", 2, "Engine idling", "", 40, 40]],
   [["cab", 1, "Checking next stop", "engine still idling", 40, -30]],
 ]
 export const meta = {

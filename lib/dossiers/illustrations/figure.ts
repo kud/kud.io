@@ -105,7 +105,7 @@ export const illustrationHtml = ({ id, manifest, sources, base }: BuiltIllustrat
     .map((s, i) => {
       const c = captions[i]
       const overlay = callouts[i].items.map((item) => calloutSvg(item, { width: STAGE.width, height: STAGE.height })).join("")
-      return `<li data-step="${s.n}"><img src="${still(s.n, sizes[0])}" srcset="${sizes.map((w) => `${still(s.n, w)} ${w}w`).join(", ")}" sizes="(min-width: 560px) 340px, 358px" width="${manifest.clip.width}" height="${manifest.clip.height}" loading="lazy" decoding="async" alt="${e(`${c.n}. ${c.title}: ${c.body}`)}"><svg class="ill-callouts" viewBox="0 0 ${STAGE.width} ${STAGE.height}" aria-hidden="true" focusable="false">${overlay}</svg><div class="ill-cap" aria-hidden="true"><span class="ill-n">${c.n}</span><div><h3>${e(c.title)}</h3><p>${e(c.body)}</p></div></div></li>`
+      return `<li data-step="${s.n}"><img data-still src="${still(s.n, sizes[0])}" srcset="${sizes.map((w) => `${still(s.n, w)} ${w}w`).join(", ")}" sizes="(min-width: 560px) 340px, 358px" width="${manifest.clip.width}" height="${manifest.clip.height}" loading="lazy" decoding="async" alt="${e(`${c.n}. ${c.title}: ${c.body}`)}"><svg class="ill-callouts" viewBox="0 0 ${STAGE.width} ${STAGE.height}" aria-hidden="true" focusable="false">${overlay}</svg><div class="ill-cap" aria-hidden="true"><span class="ill-n">${c.n}</span><div><h3>${e(c.title)}</h3><p>${e(c.body)}</p></div></div></li>`
     })
     .join("")
   const text = captions.map((c) => `<li data-step="${c.n}"><span class="ill-n">${c.n}</span><h3>${e(c.title)}</h3><p>${e(c.body)}</p></li>`).join("")

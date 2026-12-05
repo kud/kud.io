@@ -53,9 +53,9 @@ describe("the waste-collection page", () => {
       assert.doesNotMatch(body, new RegExp(`chart waste-collection/${id}`))
   })
 
-  it("has the thirteen sections of the page, with one figure at most in each and none in 03 and 04", () => {
+  it("has the twelve sections of the page before the footnotes, with one figure at most in each and none in 03 and 04", () => {
     const sections = body.split(/^# /m).slice(1)
-    assert.equal(sections.length, 13)
+    assert.equal(sections.length, 12)
     for (const section of sections) assert.ok(dossierFigures(section) <= 1, section.split("\n")[0])
     assert.deepEqual(
       sections.map((section) => section.split("\n")[0]),
@@ -72,7 +72,6 @@ describe("the waste-collection page", () => {
         "Same street, every system",
         "What could change",
         "Method and what isn't published",
-        "Sources",
       ],
     )
     assert.deepEqual(

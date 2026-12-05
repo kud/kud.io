@@ -3,13 +3,13 @@ import {
   isValidElement,
   type ComponentProps,
   type ReactNode,
-} from "react"
-import type { Components } from "hast-util-to-jsx-runtime"
-import { BlogCodeBlock } from "@/components/blog-code-block"
-import { BlogImage } from "@/components/blog-image"
-import { BlogMermaid } from "@/components/blog-mermaid"
-import { imageDimensions } from "@/lib/image-dimensions"
-import styles from "../blog/[year]/[month]/[day]/[slug]/page.module.css"
+} from "react";
+import type { Components } from "hast-util-to-jsx-runtime";
+import { BlogCodeBlock } from "@/components/blog-code-block";
+import { BlogImage } from "@/components/blog-image";
+import { BlogMermaid } from "@/components/blog-mermaid";
+import { imageDimensions } from "@/lib/image-dimensions";
+import styles from "../blog/[year]/[month]/[day]/[slug]/page.module.css";
 
 // The blog's element map, trimmed to what a dossier body uses. The styles are
 // the blog's own (the shell is shared), so a heading, a code card or a table
@@ -18,7 +18,7 @@ import styles from "../blog/[year]/[month]/[day]/[slug]/page.module.css"
 
 const isOutbound = (href?: string) =>
   /^https?:\/\//i.test(href ?? "") &&
-  !/^https?:\/\/(www\.)?kud\.io(\/|$)/i.test(href ?? "")
+  !/^https?:\/\/(www\.)?kud\.io(\/|$)/i.test(href ?? "");
 
 const isTextual = (children: ReactNode) =>
   Children.toArray(children).every(
@@ -28,7 +28,7 @@ const isTextual = (children: ReactNode) =>
       (isValidElement(child) &&
         typeof child.type === "string" &&
         child.type !== "img"),
-  )
+  );
 
 const anchored = (Tag: "h2" | "h3" | "h4") => {
   const Heading = ({ id, children, ...rest }: ComponentProps<"h2">) => (
@@ -41,10 +41,10 @@ const anchored = (Tag: "h2" | "h3" | "h4") => {
         children
       )}
     </Tag>
-  )
-  Heading.displayName = `Anchored(${Tag})`
-  return Heading
-}
+  );
+  Heading.displayName = `Anchored(${Tag})`;
+  return Heading;
+};
 
 export const components = {
   h1: anchored("h2"),
@@ -54,12 +54,12 @@ export const components = {
   div: ({ children, ...rest }) => {
     const source =
       (rest as { "data-mermaid-source"?: string })["data-mermaid-source"] ??
-      (rest as { dataMermaidSource?: string }).dataMermaidSource
+      (rest as { dataMermaidSource?: string }).dataMermaidSource;
     return source === undefined ? (
       <div {...rest}>{children}</div>
     ) : (
       <BlogMermaid source={source} styles={styles} />
-    )
+    );
   },
   pre: ({ children, ...rest }) => (
     <BlogCodeBlock
@@ -93,14 +93,20 @@ export const components = {
       <table {...props} />
     </div>
   ),
-  img: ({ alt, ...props }) => (
-    <BlogImage
-      {...props}
-      alt={alt}
-      dimensions={
-        typeof props.src === "string" ? imageDimensions(props.src) : null
-      }
-      styles={styles}
-    />
-  ),
-} satisfies Partial<Components>
+  // A figure's own stills are plain images: the zoom frame is for body pictures, and an illustration's
+  // stills sit in a grid of their own (data-still marks them in figure.ts).
+  img: ({ alt, ...props }) =>
+    (props as { "data-still"?: string })["data-still"] !== undefined ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img {...props} alt={alt} />
+    ) : (
+      <BlogImage
+        {...props}
+        alt={alt}
+        dimensions={
+          typeof props.src === "string" ? imageDimensions(props.src) : null
+        }
+        styles={styles}
+      />
+    ),
+} satisfies Partial<Components>;
