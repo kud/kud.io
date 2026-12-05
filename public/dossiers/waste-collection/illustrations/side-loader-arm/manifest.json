@@ -1,0 +1,316 @@
+{
+  "id": "waste-collection/side-loader-arm",
+  "duration": 12.45,
+  "fps": 30,
+  "clip": {
+    "width": 716,
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip-95254f85.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 316662
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716-7e342b96.webp",
+    "1432": "poster-1432-5035210b.webp"
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.05,
+      "files": {
+        "716": "still-1-716-dc57781d.webp",
+        "1432": "still-1-1432-f3a9b53a.webp"
+      }
+    },
+    {
+      "n": 2,
+      "t": 3.6,
+      "files": {
+        "716": "still-2-716-a141cab6.webp",
+        "1432": "still-2-1432-a3b25424.webp"
+      }
+    },
+    {
+      "n": 3,
+      "t": 7.6,
+      "files": {
+        "716": "still-3-716-d0b5f78f.webp",
+        "1432": "still-3-1432-938903ff.webp"
+      }
+    },
+    {
+      "n": 4,
+      "t": 12.25,
+      "files": {
+        "716": "still-4-716-eabb692f.webp",
+        "1432": "still-4-1432-5fb9f2d7.webp"
+      }
+    }
+  ],
+  "steps": [
+    [
+      0,
+      1.25
+    ],
+    [
+      1.25,
+      3.8
+    ],
+    [
+      3.8,
+      9.7
+    ],
+    [
+      9.7,
+      12.45
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "The arm from the cab",
+    "place": "São Paulo · New York",
+    "key": [
+      {
+        "label": "Moving: the container",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "About 1 min a lift in reality (São Paulo, New York)",
+    "sources": [
+      "SAO-15",
+      "NYC-13",
+      "NYC-07",
+      "NYC-10",
+      "NYC-15"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Pull alongside",
+      "body": "The truck stops beside the container. The operator stays in the cab and works by joystick and camera."
+    },
+    {
+      "n": 2,
+      "title": "Grip",
+      "body": "The grab closes on the two lifting pins. Where the pins sit is not published, so the grab is drawn as a schematic."
+    },
+    {
+      "n": 3,
+      "title": "Lift and tip",
+      "body": "The arm lifts the container over the side and tips it into the hopper behind the cab. About a minute a lift in reality."
+    },
+    {
+      "n": 4,
+      "title": "Set back",
+      "body": "The container goes back on the same spot and the grab lets go. Nobody has left the cab."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "cab",
+          "n": 1,
+          "label": "Operator stays in the cab",
+          "qualifier": "joystick and camera",
+          "dx": 40,
+          "dy": 170,
+          "at": [
+            99.61721269630398,
+            228.33892070311677
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "grab",
+          "n": 1,
+          "label": "Grab",
+          "qualifier": "lifting points: schematic",
+          "dx": 40,
+          "dy": 150,
+          "at": [
+            170.03448782833988,
+            270.3883296723907
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "container",
+          "n": 1,
+          "label": "Closed container",
+          "qualifier": "São Paulo class",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            176.64592308068464,
+            123.47020347005801
+          ]
+        },
+        {
+          "key": "hopper",
+          "n": 2,
+          "label": "Top hopper",
+          "qualifier": "behind the cab",
+          "dx": -30,
+          "dy": 170,
+          "at": [
+            132.81702302323225,
+            255.16975122987446
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "container",
+          "n": 1,
+          "label": "Set back on its spot",
+          "qualifier": "same place",
+          "dx": -30,
+          "dy": 45,
+          "at": [
+            236.05900695310925,
+            393.47935488349094
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [],
+  "backdrop": "#e2e3e6",
+  "sources": [
+    "SAO-15",
+    "NYC-13",
+    "NYC-07",
+    "NYC-10",
+    "NYC-15"
+  ],
+  "hash": "19dda45334766c9350069a1358fcef7c7c0ede58c37da0b5a80a8cbe500bb3eb",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 29.5,
+      "bytes": 316662,
+      "ssim": {
+        "mean": 0.99158,
+        "min": 0.9846
+      },
+      "other": {
+        "crf": 28.75,
+        "bytes": 358293,
+        "ssim": {
+          "mean": 0.99159,
+          "min": 0.98479
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 47,
+      "bytes": 254412,
+      "ssim": {
+        "mean": 0.9924,
+        "min": 0.98499
+      },
+      "saving": 0.1966,
+      "shipped": false
+    }
+  }
+}

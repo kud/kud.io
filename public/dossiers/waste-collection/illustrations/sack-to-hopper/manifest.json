@@ -1,0 +1,299 @@
+{
+  "id": "waste-collection/sack-to-hopper",
+  "duration": 10,
+  "fps": 30,
+  "clip": {
+    "width": 716,
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip-958fe185.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 106133
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716-690da032.webp",
+    "1432": "poster-1432-b8f42ed2.webp"
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 0.87,
+      "files": {
+        "716": "still-1-716-549af695.webp",
+        "1432": "still-1-1432-3994cf08.webp"
+      }
+    },
+    {
+      "n": 2,
+      "t": 3.22,
+      "files": {
+        "716": "still-2-716-5e0d3c7a.webp",
+        "1432": "still-2-1432-c570a14a.webp"
+      }
+    },
+    {
+      "n": 3,
+      "t": 5.65,
+      "files": {
+        "716": "still-3-716-d94adea5.webp",
+        "1432": "still-3-1432-602c6f62.webp"
+      }
+    },
+    {
+      "n": 4,
+      "t": 9.9,
+      "files": {
+        "716": "still-4-716-205edf87.webp",
+        "1432": "still-4-1432-4603e490.webp"
+      }
+    }
+  ],
+  "steps": [
+    [
+      0,
+      1.15
+    ],
+    [
+      1.15,
+      4.7
+    ],
+    [
+      4.7,
+      6.6
+    ],
+    [
+      6.6,
+      10
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "The household round",
+    "place": "London · Taipei · São Paulo",
+    "key": [
+      {
+        "label": "Moving: the sack, then the plate",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Timing is schematic, not measured",
+    "sources": [
+      "LON-27",
+      "TPE-08",
+      "SAO-09"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Out at the kerb",
+      "body": "The truck reverses to a tied sack left on the pavement."
+    },
+    {
+      "n": 2,
+      "title": "Lifted and thrown",
+      "body": "The loader lifts the sack and throws it over the sill into the hopper mouth."
+    },
+    {
+      "n": 3,
+      "title": "Swept and packed",
+      "body": "The packer plate sweeps the hopper into the body. Its stroke is not published, so it is drawn as a schematic."
+    },
+    {
+      "n": 4,
+      "title": "Nothing left behind",
+      "body": "The truck pulls away and the pavement is empty. In Taipei the bag is handed over at a fixed stop."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "sack",
+          "n": 1,
+          "label": "Tied sack",
+          "qualifier": "on the pavement",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            147.70963953696625,
+            330.46948035316734
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "mouth",
+          "n": 1,
+          "label": "Hopper mouth",
+          "qualifier": "over a low sill",
+          "dx": -30,
+          "dy": -40,
+          "at": [
+            143.646566033422,
+            177.5372173011153
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "plate",
+          "n": 1,
+          "label": "Packer plate",
+          "qualifier": "schematic",
+          "dx": -30,
+          "dy": -40,
+          "at": [
+            76.38624619608241,
+            163.90461505251068
+          ]
+        },
+        {
+          "key": "hopper",
+          "n": 2,
+          "label": "Hopper",
+          "qualifier": "inside the tailgate",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            65.76309469575052,
+            142.095076778362
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "until": null,
+      "items": []
+    }
+  ],
+  "labels": [],
+  "backdrop": "#e2e3e6",
+  "sources": [
+    "LON-27",
+    "TPE-08",
+    "SAO-09"
+  ],
+  "hash": "61df063a3aa38b6dfff3ed084ac7b1593e15ec0849a08054e5be2b5065a7d257",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 33,
+      "bytes": 106133,
+      "ssim": {
+        "mean": 0.99209,
+        "min": 0.98459
+      },
+      "other": {
+        "crf": 32.75,
+        "bytes": 120285,
+        "ssim": {
+          "mean": 0.99204,
+          "min": 0.98494
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 50,
+      "bytes": 91304,
+      "ssim": {
+        "mean": 0.99396,
+        "min": 0.98575
+      },
+      "saving": 0.1397,
+      "shipped": false
+    }
+  }
+}

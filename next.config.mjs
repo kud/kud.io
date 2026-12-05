@@ -112,6 +112,18 @@ const config = {
     })),
   ],
 
+  // A dossier figure's clips, posters and stills are named by their content (clip-<sha8>.mp4, written by
+  // scripts/render-illustrations.mjs and checked by lib/dossiers/illustrations/delivery.test.ts), so a URL never
+  // changes what it serves and can be kept for a year. Only those names: a file without a hash is not immutable.
+  headers: async () => [
+    {
+      source: "/dossiers/:dossier/illustrations/:figure/:file(.+-[0-9a-f]{8}\\.[a-z0-9]+)",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      ],
+    },
+  ],
+
   // Hosted demos (content/projects/demos.json) live in their own Vercel
   // projects and are served under /projects/<slug>/demo. See lib/demos.mjs.
   rewrites: async () => demoRewrites(readDemos()),

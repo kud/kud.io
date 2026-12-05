@@ -11,3 +11,9 @@ export const WRITING_COPY = {
   description:
     "Notes on systems, tooling, and the trade-offs behind them — by Erwann Mest.",
 }
+
+export const DOSSIERS_COPY = {
+  title: "Dossiers",
+  description:
+    "In-depth, data-led pieces with charts and maps. Each is a dated snapshot: the figures, their sources and the method behind them — by Erwann Mest.",
+}

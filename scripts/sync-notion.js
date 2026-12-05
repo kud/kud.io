@@ -14,9 +14,21 @@ import ora from "ora"
 import { writeCoverImages } from "./cover-images.js"
 import { writeShareImages } from "./share-images.js"
 import { richText } from "./lib/notion-markdown.js"
+import { chartFence, kindOf, restoreFootnotes } from "./lib/dossier-sync.js"
 
-const CONTENT_DIR = "content/blog"
-const IMAGE_DIR = "public/blog"
+// One Notion database feeds two sections. A row's Kind select decides which:
+// Dossier goes to /dossiers, everything else (an empty Kind included) stays on
+// the blog. Each has its own markdown directory and its own mirrored-file
+// directory, so a dossier can never surface in the blog's list, feed or sitemap.
+const TARGETS = {
+  blog: { kind: "blog", contentDir: "content/blog", imageDir: "public/blog", urlBase: "/blog" },
+  dossier: {
+    kind: "dossier",
+    contentDir: "content/dossiers",
+    imageDir: "public/dossiers",
+    urlBase: "/dossiers",
+  },
+}
 const REDIRECTS_FILE = "content/blog-redirects.json"
 
 const token = process.env.NOTION_TOKEN
@@ -87,15 +99,15 @@ const extensionOf = (url, contentType, fallback) =>
 // Writing the signed URL itself into the markdown is the same failure with a
 // second edge: the link is dead an hour after the sync that wrote it. Every
 // Notion-hosted file goes through here, whatever the block type.
-const mirrorFile = async (url, slug, fallbackExt) => {
+const mirrorFile = async (url, slug, fallbackExt, target) => {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`${res.status} fetching file`)
   const bytes = Buffer.from(await res.arrayBuffer())
   const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 12)
   const ext = extensionOf(url, res.headers.get("content-type"), fallbackExt)
-  await mkdir(join(IMAGE_DIR, slug), { recursive: true })
-  await writeFile(join(IMAGE_DIR, slug, `${hash}.${ext}`), bytes)
-  return `/blog/${slug}/${hash}.${ext}`
+  await mkdir(join(target.imageDir, slug), { recursive: true })
+  await writeFile(join(target.imageDir, slug, `${hash}.${ext}`), bytes)
+  return `${target.urlBase}/${slug}/${hash}.${ext}`
 }
 
 const fileUrl = (file) =>
@@ -171,7 +183,7 @@ const indent = (markdown, spaces = 2) =>
     .join("\n")
 
 const renderBlock = async (block, context) => {
-  const { slug, depth } = context
+  const { slug, depth, target } = context
   const kids = async (spaces = 2) =>
     block.has_children && depth < 5
       ? indent(
@@ -216,12 +228,17 @@ const renderBlock = async (block, context) => {
       return [`**${richText(block.toggle.rich_text)}**`, await kids(0)]
         .filter(Boolean)
         .join("\n\n")
-    case "code":
+    case "code": {
+      const text = block.code.rich_text.map((node) => node.plain_text).join("")
+      // A dossier's chart is a one-line code block; see scripts/lib/dossier-sync.js.
+      const fence = target.kind === "dossier" ? chartFence(text) : null
+      if (fence) return fence
       return [
         `\`\`\`${shikiLanguage(block.code.language)}`,
-        block.code.rich_text.map((node) => node.plain_text).join(""),
+        text,
         "```",
       ].join("\n")
+    }
     case "divider":
       return "---"
     // An external image is mirrored too, deliberately: the fetch returns real
@@ -230,7 +247,7 @@ const renderBlock = async (block, context) => {
       const url = fileUrl(block.image)
       if (!url) return ""
       const alt = richText(block.image.caption).replace(/[[\]]/g, "")
-      return `![${alt}](${await mirrorFile(url, slug, "png")})`
+      return `![${alt}](${await mirrorFile(url, slug, "png", target)})`
     }
     case "bookmark":
       return `[${block.bookmark.url}](${block.bookmark.url})`
@@ -242,7 +259,7 @@ const renderBlock = async (block, context) => {
       const url = fileUrl(block.video)
       if (!url) return ""
       const href = isNotionHosted(block.video)
-        ? await mirrorFile(url, slug, "mp4")
+        ? await mirrorFile(url, slug, "mp4", target)
         : url
       // The caption rides on the next line of the same paragraph, links and
       // all, so lib/blog.ts can show it as the video's <figcaption>. Inside the
@@ -346,26 +363,44 @@ const resolveDataSourceId = async () => {
   return id
 }
 
-const syncPost = async (page) => {
+const syncPost = async (page, target) => {
   const title = plain(page.properties.Name) || "Untitled"
   const existing = plain(page.properties.Slug)
   const slug = existing || slugify(title)
-  const body = await renderBlocks(page.id, { slug, depth: 0 })
+  const rendered = await renderBlocks(page.id, { slug, depth: 0, target })
+  const dossier = target.kind === "dossier"
+  const body = dossier ? restoreFootnotes(rendered) : rendered
 
-  await mkdir(CONTENT_DIR, { recursive: true })
+  await mkdir(target.contentDir, { recursive: true })
   await writeFile(
-    join(CONTENT_DIR, `${slug}.md`),
-    frontmatter({
-      title,
-      description: plain(page.properties.Summary),
-      date: page.properties.Published?.date?.start ?? "",
-      slug,
-      tags: (page.properties.Tags?.multi_select ?? []).map((tag) => tag.name),
-      cover: fileUrl(page.cover)
-        ? await mirrorFile(fileUrl(page.cover), slug, "png")
-        : undefined,
-      updated: page.last_edited_time,
-    }) + body,
+    join(target.contentDir, `${slug}.md`),
+    frontmatter(
+      dossier
+        ? {
+            title,
+            description: plain(page.properties.Summary),
+            date: page.properties.Published?.date?.start ?? "",
+            slug,
+            kind: "dossier",
+            // "Data as of": an optional date or text property. A dossier is a
+            // frozen snapshot, so this is when its figures were taken.
+            dataAsOf:
+              page.properties["Data as of"]?.date?.start ??
+              plain(page.properties["Data as of"]),
+            updated: page.last_edited_time,
+          }
+        : {
+            title,
+            description: plain(page.properties.Summary),
+            date: page.properties.Published?.date?.start ?? "",
+            slug,
+            tags: (page.properties.Tags?.multi_select ?? []).map((tag) => tag.name),
+            cover: fileUrl(page.cover)
+              ? await mirrorFile(fileUrl(page.cover), slug, "png", target)
+              : undefined,
+            updated: page.last_edited_time,
+          },
+    ) + body,
   )
 
   if (!existing) await writeBackSlug(page, slug)
@@ -379,24 +414,28 @@ const syncPost = async (page) => {
 // AND a stale mirror directory, and nothing but this function ever looks at
 // public/blog — so pruning only the markdown orphans the images permanently, at
 // a few hundred KB a post.
-const pruneStale = async (kept) => {
+//
+// Each kind prunes only its own directories, and only on its own successes: a
+// run that synced no dossier leaves content/dossiers (and the committed
+// placeholder in it) untouched.
+const pruneStale = async (kept, target) => {
   if (!kept.size) return 0
   let removed = 0
 
-  const files = await readdir(CONTENT_DIR).catch(() => [])
+  const files = await readdir(target.contentDir).catch(() => [])
   for (const file of files) {
     if (!file.endsWith(".md")) continue
     if (kept.has(file.replace(/\.md$/, ""))) continue
-    await unlink(join(CONTENT_DIR, file)).catch(() => {})
+    await unlink(join(target.contentDir, file)).catch(() => {})
     removed += 1
   }
 
-  const mirrors = await readdir(IMAGE_DIR, { withFileTypes: true }).catch(
+  const mirrors = await readdir(target.imageDir, { withFileTypes: true }).catch(
     () => [],
   )
   for (const entry of mirrors) {
     if (!entry.isDirectory() || kept.has(entry.name)) continue
-    await rm(join(IMAGE_DIR, entry.name), { recursive: true, force: true })
+    await rm(join(target.imageDir, entry.name), { recursive: true, force: true })
     removed += 1
   }
 
@@ -482,7 +521,7 @@ const main = async () => {
   if (missing.length)
     console.warn(`[blog] not among published posts: ${missing.join(", ")}`)
 
-  const kept = new Set()
+  const kept = { blog: new Set(), dossier: new Set() }
   let skipped = 0
 
   // Per-post isolation: one malformed post is skipped and logged, never allowed
@@ -491,19 +530,23 @@ const main = async () => {
     const label = plain(page.properties.Name) || page.id
     spinner.text = `notion: ${label}`
     try {
-      kept.add(await syncPost(page))
+      const target = TARGETS[kindOf(page)]
+      kept[target.kind].add(await syncPost(page, target))
     } catch (error) {
       skipped += 1
       console.warn(`[blog] ${label} skipped: ${error.message}`)
     }
   }
 
-  const removed = latestOnly ? 0 : await pruneStale(kept)
+  const removed = latestOnly
+    ? 0
+    : (await pruneStale(kept.blog, TARGETS.blog)) +
+      (await pruneStale(kept.dossier, TARGETS.dossier))
   const redirected = await writeRedirects(dataSourceId)
   const shared = await writeShareImages()
   const sized = await writeCoverImages()
   spinner.succeed(
-    `blog: ${kept.size} post(s)${skipped ? `, ${skipped} skipped` : ""}${
+    `blog: ${kept.blog.size} post(s), ${kept.dossier.size} dossier(s)${skipped ? `, ${skipped} skipped` : ""}${
       removed ? `, ${removed} pruned` : ""
     }${redirected ? `, ${redirected} redirected` : ""}${
       shared ? `, ${shared} share image(s)` : ""

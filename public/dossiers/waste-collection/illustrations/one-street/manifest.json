@@ -1,0 +1,412 @@
+{
+  "id": "waste-collection/one-street",
+  "duration": 14.6,
+  "fps": 30,
+  "clip": {
+    "width": 716,
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip-ec5ff0ef.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 54193
+      },
+      {
+        "file": "clip-d572170c.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 72821
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716-bb79e868.webp",
+    "1432": "poster-1432-a49305b7.webp"
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.3,
+      "files": {
+        "716": "still-1-716-138f88df.webp",
+        "1432": "still-1-1432-194dff39.webp"
+      }
+    },
+    {
+      "n": 2,
+      "t": 3.4,
+      "files": {
+        "716": "still-2-716-c40ae763.webp",
+        "1432": "still-2-1432-2716edf1.webp"
+      }
+    },
+    {
+      "n": 3,
+      "t": 7.1,
+      "files": {
+        "716": "still-3-716-f1ab6ae2.webp",
+        "1432": "still-3-1432-6c2bcfa4.webp"
+      }
+    },
+    {
+      "n": 4,
+      "t": 14.3,
+      "files": {
+        "716": "still-4-716-f782599d.webp",
+        "1432": "still-4-1432-958b7ae8.webp"
+      }
+    }
+  ],
+  "steps": [
+    [
+      0,
+      2.7
+    ],
+    [
+      2.7,
+      6
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      9,
+      14.6
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "Same street, every system",
+    "place": "London · Paris · São Paulo · Amsterdam · Stockholm · New York",
+    "key": [
+      {
+        "label": "Moving: the lorry's stops",
+        "mark": "accent"
+      },
+      {
+        "label": "Hatched: not published",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Published: side loader about 60 s a point, New York about 1 min, the crane about 5 min",
+    "sources": [
+      "SAO-15",
+      "NYC-13",
+      "AMS-03",
+      "NYC-07",
+      "NYC-34",
+      "NYC-36",
+      "PAR-01",
+      "PAR-02"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "One street, six systems",
+      "body": "The same street under six systems, seen from above at one scale. The lorries arrive at one end."
+    },
+    {
+      "n": 2,
+      "title": "Stops and trails",
+      "body": "Each band on the carriageway is a stop, as long as the time the lorry stands. Each trail is a crew walking from lorry to bin and back."
+    },
+    {
+      "n": 3,
+      "title": "What is published",
+      "body": "A band is solid where its time is published: about 60 seconds a point for the side loader, about 5 minutes for the crane. The rest is hatched."
+    },
+    {
+      "n": 4,
+      "title": "Trade waste",
+      "body": "Several carriers stop in turn on a trade street. A zone or a public round sends one lorry: New York has 20 commercial waste zones of 3 carters each."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "london",
+          "n": 1,
+          "label": "London household",
+          "qualifier": "the crew fetches the bins",
+          "dx": -30,
+          "dy": -478,
+          "at": [
+            66.89397059290764,
+            240.40530288107584
+          ]
+        },
+        {
+          "key": "pipe",
+          "n": 2,
+          "label": "The pipe",
+          "qualifier": "the lorry leaves the street",
+          "dx": 40,
+          "dy": 478,
+          "at": [
+            293.80457506146956,
+            191.10782676629196
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "paris",
+          "n": 1,
+          "label": "Paris",
+          "qualifier": "bins out, crew on the step",
+          "dx": -30,
+          "dy": -478,
+          "at": [
+            127.06367814919396,
+            198.03688768881696
+          ]
+        },
+        {
+          "key": "underground",
+          "n": 2,
+          "label": "Underground",
+          "qualifier": "one stop a block",
+          "dx": 40,
+          "dy": -478,
+          "at": [
+            243.9735199527481,
+            200.23396310296002
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "side",
+          "n": 1,
+          "label": "Side loader",
+          "qualifier": "about 60 s a point",
+          "dx": -30,
+          "dy": -478,
+          "at": [
+            185.29643490169622,
+            117.12974143684781
+          ]
+        },
+        {
+          "key": "blocked",
+          "n": 2,
+          "label": "Blocked lane",
+          "qualifier": "while the lorry stands",
+          "dx": 40,
+          "dy": -478,
+          "at": [
+            241.24256077795997,
+            147.92179628235317
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "carriers",
+          "n": 1,
+          "label": "Several carriers",
+          "qualifier": "in turn, one street",
+          "dx": -30,
+          "dy": 478,
+          "at": [
+            221.85307011765326,
+            332.669018992736
+          ]
+        },
+        {
+          "key": "zoned",
+          "n": 2,
+          "label": "One lorry",
+          "qualifier": "zone or public round",
+          "dx": 40,
+          "dy": 478,
+          "at": [
+            292.3642090598089,
+            391.99365251747724
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "key": "p-london",
+      "text": "London",
+      "at": [
+        70.1,
+        72.2
+      ]
+    },
+    {
+      "key": "p-paris",
+      "text": "Paris",
+      "at": [
+        124.5,
+        72.2
+      ]
+    },
+    {
+      "key": "p-side",
+      "text": "Side loader",
+      "at": [
+        179,
+        72.2
+      ]
+    },
+    {
+      "key": "p-underground",
+      "text": "Underground",
+      "at": [
+        233.5,
+        72.2
+      ]
+    },
+    {
+      "key": "p-pipe",
+      "text": "Pipe",
+      "at": [
+        287.9,
+        72.2
+      ]
+    },
+    {
+      "key": "p-trade",
+      "text": "Trade waste",
+      "at": [
+        69.5,
+        307.7
+      ]
+    }
+  ],
+  "backdrop": "#e2e3e6",
+  "sources": [
+    "SAO-15",
+    "NYC-13",
+    "AMS-03",
+    "NYC-07",
+    "NYC-34",
+    "NYC-36",
+    "PAR-01",
+    "PAR-02"
+  ],
+  "hash": "3ad30fc09fc25e590b63a7702dac003d2ef9e47be9cb19b6815df16d20720f58",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 29.5,
+      "bytes": 72821,
+      "ssim": {
+        "mean": 0.99169,
+        "min": 0.99048
+      },
+      "other": {
+        "crf": 29.5,
+        "bytes": 87196,
+        "ssim": {
+          "mean": 0.99172,
+          "min": 0.99037
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 49,
+      "bytes": 54193,
+      "ssim": {
+        "mean": 0.99188,
+        "min": 0.99132
+      },
+      "saving": 0.2558,
+      "shipped": true
+    }
+  }
+}
