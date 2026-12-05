@@ -21,7 +21,9 @@
     "check": "node scripts/check-repos.js",
     "share-images": "node scripts/share-images.js",
     "cover-images": "node scripts/cover-images.js",
-    "fetch:dataset": "node scripts/fetch-dataset.js"
+    "fetch:dataset": "node scripts/fetch-dataset.js",
+    "render:illustrations": "node scripts/render-illustrations.mjs",
+    "render:meta": "node scripts/render-illustrations.mjs --meta-only"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -68,11 +70,14 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@types/topojson-client": "3.1.5",
+    "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "ora": "10.0.0",
+    "playwright-core": "1.63.0",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.5",
+    "three": "0.170.0",
     "typescript": "6.0.3",
     "yaml": "2.9.1"
   }

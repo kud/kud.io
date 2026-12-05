@@ -6,6 +6,24 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([".next/**", "out/**", "build/**", ".source/**", ".vercel/**", "next-env.d.ts"]),
+  // The illustration scenes run in headless Chromium through scripts/render-illustrations.mjs, never in
+  // Next or Node: three.js code ported from a prototype, written for a render page, not type-checked.
+  {
+    files: [
+      "illustrations/**/*.ts",
+      "lib/dossiers/illustrations/studio.ts",
+      "lib/dossiers/illustrations/city-chassis.ts",
+      "lib/dossiers/illustrations/motion.ts",
+      "lib/dossiers/illustrations/vehicles.ts",
+    ],
+    rules: {
+      "@typescript-eslint/ban-ts-comment": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+      "prefer-const": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
+    },
+  },
 ])
 
 export default eslintConfig
