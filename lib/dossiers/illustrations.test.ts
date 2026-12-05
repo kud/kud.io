@@ -128,14 +128,29 @@ describe("the illustration markup", () => {
       { phase: "leave", from: 4, to: 8 },
     ]
     const out = illustrationHtml(built(m), 1)
-    assert.match(out, /<svg class="ill-noise" viewBox="0 0 358 72"[^>]*role="img"/)
+    assert.match(out, /<svg class="ill-noise" viewBox="0 0 358 84"[^>]*role="img"/)
     assert.match(out, /<title>Noise during the stop, diesel lorry<\/title><desc>arrive: not measured; idle: 63–64 dB\(A\); lift-tip: 73–75 dB\(A\); leave: not measured<\/desc>/)
     assert.equal(out.match(/class="ill-hatch"/g)?.length, 2)
-    assert.match(out, /IDLE 63–64/)
-    assert.match(out, /LIFT · TIP 73–75/)
+    assert.match(out, />IDLE<\/text>/)
+    assert.match(out, />63–64<\/text>/)
+    assert.match(out, />LIFT · TIP<\/text>/)
     assert.match(out, /ELECTRIC OR ePTO · NOT MEASURED/)
     assert.match(out, /1 dB = |Bars start at 50 dB\(A\)/)
     assert.match(out, /\(N9, N10\)/)
+  })
+
+  it("keeps the four two-line labels 6 px apart and inside the strip, never shrunk", () => {
+    const segs = [
+      { phase: "arrive", from: 0, to: 1 }, { phase: "wheel-wait", from: 1, to: 2.2 }, { phase: "lift-tip", from: 2.2, to: 3 },
+      { phase: "compact", from: 3, to: 3.4 }, { phase: "wheel-wait", from: 3.4, to: 8.6 }, { phase: "lift-tip", from: 8.6, to: 9.4 },
+      { phase: "compact", from: 9.4, to: 9.8 }, { phase: "wheel-wait", from: 9.8, to: 12 }, { phase: "idle", from: 12, to: 14.6 }, { phase: "leave", from: 14.6, to: 16 },
+    ] as const
+    const svg = noiseSvg([...segs], 16)
+    const first = [...svg.matchAll(/class="ill-nlab" x="([\d.]+)" y="53" text-anchor="middle">([^<]+)</g)].map((m) => ({ cx: +m[1], text: m[2] }))
+    assert.deepEqual(first.map((b) => b.text).sort(), ["COMPACT", "IDLE", "LIFT · TIP", "WHEEL · WAIT"])
+    const sorted = first.map((b) => ({ ...b, half: (Math.max(b.text.length, 5) * 6.7) / 2 })).sort((a, b) => a.cx - b.cx)
+    for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i].cx - sorted[i].half - (sorted[i - 1].cx + sorted[i - 1].half) >= 5.8, `${sorted[i - 1].text} / ${sorted[i].text}`)
+    assert.ok(sorted[0].cx - sorted[0].half >= 0 && sorted[3].cx + sorted[3].half <= 358)
   })
 
   it("puts the 50 dB(A) floor at the plot's foot and 80 at its top (1 dB = 4/3 px)", () => {

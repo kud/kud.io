@@ -37,10 +37,11 @@ export const NOISE = {
     "Diesel rear loaders, LAeq,1min at 7 m, from one field measurement for an Australian council (City of Vincent, WA, 2022), not a London street. Bars start at 50 dB(A), the background there. Widths follow the clip, not measured durations. Hatched: not measured. No electric or ePTO figure is published.",
   source: "Noise: City of Vincent Noise Management Plan, Lloyd George Acoustics 22027140-01d, Table 3.1, 7 Apr 2022 (N9, N10).",
 }
-const CHAR = 6.7 // mono 10.5 px, uppercase, 0.04 em tracking
+const CHAR = 6.7 // mono 10.5 px, uppercase, 0.04 em tracking: the advance of one character, measured server side
+const GAP = 6
 
 export const noiseSvg = (segments: { phase: NoisePhase; from: number; to: number }[], duration: number) => {
-  const W = NOISE.width, H = 72, P = NOISE.plot, y = (db: number) => P - ((db - NOISE.floor) * P) / (NOISE.top - NOISE.floor)
+  const W = NOISE.width, H = 84, P = NOISE.plot, y = (db: number) => P - ((db - NOISE.floor) * P) / (NOISE.top - NOISE.floor)
   const x = (t: number) => (t / duration) * W
   const rects: string[] = []
   const desc: string[] = []
@@ -59,12 +60,23 @@ export const noiseSvg = (segments: { phase: NoisePhase; from: number; to: number
     const best = widest[s.phase]
     if (!best || s.to - s.from > best.to - best.from) widest[s.phase] = { from: s.from, to: s.to }
   }
-  const labels = Object.entries(widest)
+  // Each label is a block of two lines (the phase, then its range), centred on one axis under the longest
+  // segment of its phase. Left to right, each block is pushed right until it clears the one before by 6 px; then
+  // right to left, pulled back inside the right edge with the same gap; then clamped to the left edge. Both lines
+  // of a block always move together, and none is shrunk, abbreviated or dropped.
+  const blocks = Object.entries(widest)
     .map(([phase, { from, to }]) => {
-      const lv = NOISE.levels[phase], text = `${lv.label} ${lv.low}–${lv.high}`, half = (text.length * CHAR) / 2
-      const cx = Math.min(W - half, Math.max(half, x((from + to) / 2)))
-      return `<text class="ill-nlab" x="${cx.toFixed(1)}" y="53" text-anchor="middle">${e(text)}</text>`
+      const lv = NOISE.levels[phase], range = `${lv.low}–${lv.high}`
+      return { lines: [lv.label, range], half: (Math.max(lv.label.length, range.length) * CHAR) / 2, cx: x((from + to) / 2) }
     })
+    .sort((a, b) => a.cx - b.cx)
+  for (let i = 1; i < blocks.length; i++) blocks[i].cx = Math.max(blocks[i].cx, blocks[i - 1].cx + blocks[i - 1].half + blocks[i].half + GAP)
+  const last = blocks[blocks.length - 1]
+  if (last) last.cx = Math.min(last.cx, W - last.half)
+  for (let i = blocks.length - 2; i >= 0; i--) blocks[i].cx = Math.min(blocks[i].cx, blocks[i + 1].cx - blocks[i + 1].half - blocks[i].half - GAP)
+  if (blocks[0]) blocks[0].cx = Math.max(blocks[0].cx, blocks[0].half)
+  const labels = blocks
+    .map((b) => b.lines.map((line, k) => `<text class="ill-nlab" x="${b.cx.toFixed(1)}" y="${53 + k * 12}" text-anchor="middle">${e(line)}</text>`).join(""))
     .join("")
   const first = segments[0]?.from ?? 0
   return [
@@ -74,9 +86,9 @@ export const noiseSvg = (segments: { phase: NoisePhase; from: number; to: number
     rects.join(""),
     `<text class="ill-nunit" x="2" y="9">DIESEL · dB(A)</text>`,
     labels,
-    `<rect class="ill-alt" x="0" y="60" width="${W}" height="12" fill="url(#ill-noise-hatch)"/>`,
-    `<rect class="ill-altplate" x="0" y="60" width="${(("ELECTRIC OR ePTO · NOT MEASURED".length * CHAR) + 8).toFixed(0)}" height="12"/>`,
-    `<text class="ill-nlab" x="4" y="69">ELECTRIC OR ePTO · NOT MEASURED</text>`,
+    `<rect class="ill-alt" x="0" y="72" width="${W}" height="12" fill="url(#ill-noise-hatch)"/>`,
+    `<rect class="ill-altplate" x="0" y="72" width="${(("ELECTRIC OR ePTO · NOT MEASURED".length * CHAR) + 8).toFixed(0)}" height="12"/>`,
+    `<text class="ill-nlab" x="4" y="81">ELECTRIC OR ePTO · NOT MEASURED</text>`,
     `<line class="ill-ph" x1="0" y1="0" x2="0" y2="${P}" transform="translate(${x(first)} 0)" hidden/>`,
     `</svg>`,
   ].join("")
