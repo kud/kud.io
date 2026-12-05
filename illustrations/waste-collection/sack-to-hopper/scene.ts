@@ -3,8 +3,8 @@
 // waste-collection/sack-to-hopper: the household round, briefly. The truck reverses to a tied sack on the
 // pavement; the loader lifts it by the knot, carries it into the road behind the truck and throws it over the
 // sill into the hopper; a section through the tailgate shows the packer plate come down behind it and sweep it
-// into the body (drawn schematic: its stroke is not published); he steps onto the crew step, takes the grab
-// handle, and the truck pulls away from an empty pavement. No sill height is drawn or labelled: Westminster
+// into the body (drawn schematic: its stroke is not published); the truck pulls away and he walks on after it
+// along the kerb, leaving the pavement and the road empty. No sill height is drawn or labelled: Westminster
 // publishes none (LON-27).
 import { THREE, M, cutMaterials, boxAt } from "../../../lib/dossiers/illustrations/studio.ts"
 import { V, clamp, lerp, mj, seg, ramp, camAt } from "../../../lib/dossiers/illustrations/motion.ts"
@@ -12,22 +12,22 @@ import { roadPlinth, rearLoader, person, handsAt, sack } from "../../../lib/doss
 import { body, hollow } from "../../../lib/dossiers/illustrations/bodies.ts"
 
 export const duration = 10
-export const stills = [0.87, 3.22, 5.65, 9.75]
+export const stills = [0.87, 3.22, 5.65, 9.9]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const T = {
   reverse: [0, 0.6],
   bend: [1.15, 1.55], lift: [1.55, 1.85], carry: [1.85, 2.95],
-  wind: [3.47, 3.77], swing: [3.82, 4.1], release: 4.1, follow: [4.1, 4.43], lower: [4.43, 5.35],
+  wind: [3.47, 3.77], swing: [3.82, 4.1], release: 4.1, follow: [4.1, 4.43], lower: [4.43, 5.0],
   fadeOut: [4.7, 5.0], down: [4.9, 5.3], sweep: [5.9, 6.5], back: [6.55, 6.95], fadeIn: [6.8, 7.1],
-  walk: [4.45, 5.35], foot: [5.9, 6.25], board: [6.2, 7.0], reach: [5.9, 6.7], away: 7.3,
+  away: 7.15, walk: [7.2, 9.7],
 }
 // [lean, arm angle from the vertical, how far the hands are brought together]: the loader's key poses
 const POSE = { stand: [0, 0, 0], bent: [0.7, 0.27, 1], carry: [0.1, 0.8, 1], wind: [0.45, 0.3, 1], release: [0.1, 0.95, 1], follow: [0, 1.5, 0.6] }
 const G = 9.81
-const HIP = 0.82, SHOULDER = 0.53, UPPER = 0.37, FORE = 0.36, REACH = UPPER + FORE
+const HIP = 0.82, SHOULDER = 0.53, REACH = 0.73
 const KNOT = 0.36 // from the sack's middle to where the hands hold its knot
-const DOWN = V(0, -1, 0), UP = V(0, 1, 0), AXIS_Z = V(0, 0, 1)
+const DOWN = V(0, -1, 0), UP = V(0, 1, 0)
 const smooth = (u) => { u = clamp(u); return u * u * (3 - 2 * u) }
 
 export function build(studio) {
@@ -64,10 +64,7 @@ export function build(studio) {
   const p = person(); body(p.group, "loader", "person"); scene.add(p.group)
 
   // ---- the loader's body: one pose a frame, from a few numbers
-  const orient = (dir, lean = 0) => {
-    p.group.quaternion.setFromAxisAngle(UP, Math.atan2(-dir.z, dir.x))
-    if (lean) p.group.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(AXIS_Z, -lean)) // away from the truck
-  }
+  const orient = (dir) => { p.group.quaternion.setFromAxisAngle(UP, Math.atan2(-dir.z, dir.x)) }
   // lean, arms and hands as in POSE; stride: the legs' angle; raise: how far each sole is above the group's origin
   const setPose = ([lean, a, g], stride = 0, raise = [0, 0], swing = 0) => {
     const hip = HIP * Math.cos(stride)
@@ -80,18 +77,6 @@ export function build(studio) {
       arm.low.quaternion.identity()
     })
   }
-  // One arm bent to put its hand on a point, the elbow kept to the side `out` (both in the torso's own frame).
-  const reachTo = (arm, shoulder, target, out) => {
-    const v = target.clone().sub(shoulder), d = Math.min(v.length(), REACH - 1e-3), n = v.clone().normalize()
-    const e = out.clone().addScaledVector(n, -out.dot(n))
-    if (e.lengthSq() < 1e-6) e.set(1, 0, 0)
-    e.normalize()
-    const bend = Math.acos(clamp((UPPER * UPPER + d * d - FORE * FORE) / (2 * UPPER * d), -1, 1))
-    const u1 = n.clone().multiplyScalar(Math.cos(bend)).addScaledVector(e, Math.sin(bend))
-    arm.up.quaternion.setFromUnitVectors(DOWN, u1)
-    const elbow = shoulder.clone().addScaledVector(u1, UPPER), u2 = shoulder.clone().addScaledVector(n, d).sub(elbow).normalize()
-    arm.low.quaternion.setFromUnitVectors(DOWN, u2.applyQuaternion(arm.up.quaternion.clone().invert()))
-  }
   const mix = (A, B, u) => A.map((x, i) => lerp(x, B[i], u))
   // The handling of the sack: bend to the knot, lift, carry, wind up, swing, follow through, arms down.
   const handling = (t) => {
@@ -103,7 +88,7 @@ export function build(studio) {
     return mix(POSE.follow, POSE.stand, seg(t, ...T.lower))
   }
 
-  // ---- where he goes: from the pavement beside the sack, down the kerb, to the throw; then to the crew step
+  // ---- where he goes: from the pavement beside the sack, down the kerb, to the throw; then after the lorry
   const REST = V(END - 0.7, 1.47, 0.5)          // where the sack comes to lie, in the hopper
   const THROW = V(8.1, 0, 0.9)                  // where he throws from, in the road behind the truck
   const AIM = REST.clone().sub(THROW).setY(0).normalize()
@@ -117,14 +102,11 @@ export function build(studio) {
   const pace = (u, e = 0.18) => (u < e ? u * u / (2 * e) : u > 1 - e ? 1 - e - (1 - u) * (1 - u) / (2 * e) : u - e / 2) / (1 - e)
   // the ground under a foot: the pavement, or the road once the foot is clear of the kerb stone
   const ground = (z) => 0.15 * smooth((z - 1.44) / 0.18)
-  // the kerb-side crew step: he comes up behind it, puts a foot on it, steps up and takes the grab handle above
-  const STEP = V(rl.STEP.x, rl.STEP.y, rl.STEP.z), STRIDE_UP = 0.45
-  const BEHIND = V(STEP.x + 0.06 + HIP * Math.sin(STRIDE_UP), 0, STEP.z), ABOARD = V(STEP.x + 0.02, STEP.y, STEP.z)
-  const HANDLE = V(END + 0.11, 2.15, 1.18)      // where his hand takes the kerb-side grab handle
+  const OFF = V(3.08, 0, 1.25) // where he has walked out of the frame, along the kerb after the lorry
   let carryWay = null, stepWay = null
   const ways = () => {
     carryWay = bezier(base, base.clone().lerp(THROW, 0.5), THROW)
-    stepWay = bezier(THROW, V(7.4, 0, STEP.z), BEHIND)
+    stepWay = bezier(THROW, V(7.2, 0, OFF.z), OFF)
   }
   ways()
   const truckAt = (t) => {
@@ -132,7 +114,8 @@ export function build(studio) {
     const s = t - T.away, ease = 0.8, u = clamp(s / ease)
     return -3.9 * (s < ease ? ease * (u * u * u - u * u * u * u / 2) : ease / 2 + (s - ease))
   }
-  const GONE = T.away + 2.2 // the truck, and he on it, are out of the frame
+  const GONE = T.away + 2.25 // the lorry is out of the frame
+  const LEFT = T.walk[1]     // and so is he
 
   // Puts the loader where he is at t, in his pose.
   const loaderAt = (t) => {
@@ -147,27 +130,14 @@ export function build(studio) {
       const y = ground(at.z)
       p.group.position.set(at.x, y, at.z); orient(facing)
       setPose(handling(t), stride, [ground(at.z + reachZ) - y, ground(at.z - reachZ) - y])
-    } else if (t < T.walk[0]) { // the throw
+    } else if (t < T.walk[0]) { // the throw, and he stands clear of the tail while the plate works
       p.group.position.copy(THROW); orient(AIM); setPose(handling(t))
-    } else if (t < T.foot[0]) { // to the crew step, behind it and facing the lorry
-      const u = pace(ramp(t, ...T.walk)), at = stepWay.at(u)
+    } else { // once the lorry has pulled away he walks on after it along the kerb, out of the frame
+      // he gets into his stride and keeps it: he is still walking when he is out of the frame
+      const s = t - T.walk[0], e = 0.3, u = Math.min(1, (s < e ? s * s / (2 * e) : s - e / 2) / (T.walk[1] - T.walk[0] - e / 2)), at = stepWay.at(u)
       const facing = AIM.clone().lerp(stepWay.dir(u), seg(t, T.walk[0], T.walk[0] + 0.4)).normalize()
-      const amp = seg(t, T.walk[0], T.walk[0] + 0.3) * (1 - seg(t, T.walk[1] - 0.3, T.walk[1]))
-      const stride = Math.sin(u * 8) * 0.5 * amp
-      p.group.position.copy(at); orient(facing); setPose(handling(t), stride, [0, 0], 0.8 * stride * seg(t, ...T.lower))
-    } else { // a foot onto the step, then up onto it, and a hand to the grab handle
-      const rise = seg(t, T.board[0], T.board[0] + 0.7 * (T.board[1] - T.board[0])), across = seg(t, ...T.board)
-      const x = lerp(BEHIND.x, ABOARD.x, across), y = STEP.y * rise
-      // the leading foot stays where it is put on the step while the body comes up over it
-      const planted = lerp(BEHIND.x - HIP * Math.sin(STRIDE_UP), ABOARD.x, across)
-      const stride = t < T.board[0] ? STRIDE_UP * seg(t, lerp(T.foot[0], T.foot[1], 0.35), T.foot[1]) : Math.asin(clamp((x - planted) / HIP, -1, 1))
-      p.group.position.set(tx + x, y, STEP.z); orient(V(-1, 0, 0))
-      setPose(POSE.stand, stride, [STEP.y * seg(t, T.foot[0], lerp(T.foot[0], T.foot[1], 0.55)) - y, 0])
-      p.group.updateMatrixWorld(true)
-      // the arm comes up in front of him towards the handle, and bends as he closes on it
-      const shoulder = V(0, SHOULDER, 0.27), grip = p.torso.worldToLocal(HANDLE.clone().add(V(tx, 0, 0))).sub(shoulder)
-      const u = seg(t, ...T.reach), aim = DOWN.clone().multiplyScalar(1 - u).addScaledVector(grip.clone().normalize(), u).add(V(0.6 * Math.sin(Math.PI * u), 0, 0)).normalize()
-      reachTo(p.arms[1], shoulder, shoulder.clone().addScaledVector(aim, lerp(REACH, grip.length(), u)), V(-1, -0.3, 0)) // the elbow kept back and low
+      const stride = Math.sin(u * 20) * 0.4 * seg(t, T.walk[0], T.walk[0] + 0.3)
+      p.group.position.copy(at); orient(facing); setPose(POSE.stand, stride, [0, 0], 0.8 * stride)
     }
     p.group.updateMatrixWorld(true)
   }
@@ -204,7 +174,7 @@ export function build(studio) {
   function update(t) {
     const tx = truckAt(t)
     truck.position.x = tx
-    truck.visible = p.group.visible = t < GONE
+    truck.visible = t < GONE; p.group.visible = t < LEFT
 
     // the packer plate, in the section: down behind the load, a sweep into the body, back up to rest
     const down = seg(t, ...T.down), sweep = seg(t, ...T.sweep), back = seg(t, ...T.back)
@@ -238,12 +208,12 @@ export function build(studio) {
       { of: ["sack", "lorry"], from: LANDED, inside: true },             // lying in the hopper
       { of: ["lorry", "plate"], inside: true },                           // the plate works inside the tailgate
       { of: ["sack", "plate"], from: T.down[0], to: PACKED },            // the plate pushes it
-      { of: ["loader", "lorry"], from: T.foot[1] - 0.12 },                // a foot on the step, then both, and a hand on the grab handle
     ],
     cuts: [],
     events: [
       { id: "sack", at: PACKED },                                        // swept into the body, behind the plate
-      { id: "lorry", at: GONE }, { id: "plate", at: GONE }, { id: "loader", at: GONE }, // driven out of the frame
+      { id: "lorry", at: GONE }, { id: "plate", at: GONE },                // driven out of the frame
+      { id: "loader", at: LEFT },                                        // walked out of the frame
     ],
     free: [["sack", T.release, LANDED]],                                 // thrown
     subjects: [["sack"], ["sack"], ["plate"], []],
