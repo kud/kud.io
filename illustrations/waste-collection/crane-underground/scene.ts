@@ -9,7 +9,7 @@ import { THREE, M, cutMaterials, rbox, boxAt, cyl, rodBetween } from "../../../l
 import { cityChassis } from "../../../lib/dossiers/illustrations/city-chassis.ts"
 
 export const duration = 16
-export const stills = [1.9, 5.3, 9.2, 15.6]
+export const stills = [1.9, 5.3, 9.5, 15.6]
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z)
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
