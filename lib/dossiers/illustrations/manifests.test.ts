@@ -1,0 +1,82 @@
+import { describe, it } from "node:test"
+import assert from "node:assert/strict"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { join } from "node:path"
+import { execFileSync } from "node:child_process"
+import { readSources } from "../data.ts"
+import { resolveSources } from "../schema.ts"
+import { SETTINGS, hashOf, outputDir } from "./render-config.ts"
+import type { Manifest } from "./index.ts"
+
+// A figure is rendered on a developer's machine and its clips and stills are committed; nothing renders
+// in CI. These tests are what keeps the committed output honest: it must still match the scene it came from
+// (the hash is recomputed here), it must fit the budget, and every file the page links to must exist.
+const ROOT = process.cwd()
+const DOSSIER = "waste-collection"
+const SCENES = join(ROOT, "illustrations", DOSSIER)
+const ids = readdirSync(SCENES).filter((name) => existsSync(join(SCENES, name, "scene.ts")))
+
+const pages = resolveSources(await readSources(DOSSIER))
+
+describe("the committed illustration renders", () => {
+
+  it("covers the eight figures of the page", () => {
+    assert.deepEqual(ids.sort(), [
+      "bin-lifter-rear",
+      "crane-underground",
+      "one-street",
+      "pneumatic",
+      "sack-to-hopper",
+      "side-loader-arm",
+      "small-vehicles-water",
+      "trade-street",
+    ])
+  })
+
+  for (const id of ids) {
+    describe(id, () => {
+      const dir = join(ROOT, outputDir(DOSSIER, id))
+      const manifest: Manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"))
+
+      it("was rendered from the scene as it stands (the hash matches)", () => {
+        assert.equal(manifest.hash, hashOf(ROOT, DOSSIER, id), `re-render with: npm run render:illustrations -- --only ${id}`)
+      })
+
+      it("has a clip within the budget, in both formats", () => {
+        for (const file of [manifest.clip.mp4, manifest.clip.webm]) {
+          assert.ok(existsSync(join(dir, file)), file)
+        }
+        assert.ok(statSync(join(dir, manifest.clip.mp4)).size <= SETTINGS.budgetBytes, "mp4 over budget")
+        assert.ok(statSync(join(dir, manifest.clip.webm)).size <= SETTINGS.budgetBytes * 1.1, "webm over budget")
+      })
+
+      it("has four stills, each rendered natively at both sizes", () => {
+        assert.equal(manifest.stills.length, 4)
+        for (const still of manifest.stills) {
+          assert.deepEqual(still.src, SETTINGS.stills.widths)
+          for (const width of still.src) assert.ok(existsSync(join(dir, `still-${still.n}-${width}.webp`)), `still ${still.n} @${width}`)
+        }
+      })
+
+      it("has four steps, four captions and four callout sets inside the clip", () => {
+        assert.equal(manifest.steps.length, 4)
+        assert.equal(manifest.captions.length, 4)
+        assert.equal(manifest.callouts.length, 4)
+        for (const [from, to] of manifest.steps) assert.ok(from >= 0 && to <= manifest.duration + 1e-6 && to > from)
+        for (const set of manifest.callouts) assert.ok(set.items.length <= 2, "at most two callouts a step")
+      })
+
+      it("cites only sources that sources.yml holds", () => {
+        for (const cited of manifest.sources) assert.ok(pages[cited], cited)
+      })
+    })
+  }
+
+  it("does not commit the relay pack (spec.md, reference/, mock-ups)", () => {
+    const tracked = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n")
+    assert.deepEqual(
+      tracked.filter((file) => /^(spec\.md|reference\/|mockups\/|proof\/)|^(illustrations|public\/dossiers)\/.*(spec\.md|\/reference\/|\/mockups\/|\/proof\/)/.test(file)),
+      [],
+    )
+  })
+})

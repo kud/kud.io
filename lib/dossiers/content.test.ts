@@ -24,14 +24,9 @@ for (const file of readdirSync(DIR).filter((name) => name.endsWith(".md"))) {
 
     it("draws every figure fence it holds", async () => {
       const html = await render()
-      const figures = html.match(/<figure data-(chart|illustration)=/g)?.length ?? 0
+      const figures = html.match(/<figure class="ill"|<figure data-chart=/g)?.length ?? 0
       assert.equal(figures, dossierFigures(body))
       assert.doesNotMatch(html, /<code class="language-(chart|illustration)"/)
-    })
-
-    it("holds the shared illustration defs at most once", async () => {
-      const html = await render()
-      assert.ok((html.match(/<svg data-defs/g)?.length ?? 0) <= 1)
     })
   })
 }
@@ -40,17 +35,16 @@ describe("the waste-collection page", () => {
   const body = readFileSync(join(DIR, "waste-collection.md"), "utf8")
   const fences = [...body.matchAll(/^```(chart|illustration) (\S+)$/gm)].map((m) => `${m[1]} ${m[2]}`)
 
-  it("places the seven illustrations and the two matrices, in the order of the page", () => {
+  it("places the eight illustrations, in the order of the page, and no matrix", () => {
     assert.deepEqual(fences, [
-      "illustration waste-collection/kerb-diptych",
+      "illustration waste-collection/trade-street",
       "illustration waste-collection/sack-to-hopper",
       "illustration waste-collection/bin-lifter-rear",
       "illustration waste-collection/side-loader-arm",
       "illustration waste-collection/crane-underground",
       "illustration waste-collection/pneumatic",
       "illustration waste-collection/small-vehicles-water",
-      "chart waste-collection/left-behind",
-      "chart waste-collection/lift-interface",
+      "illustration waste-collection/one-street",
     ])
   })
 
@@ -66,16 +60,16 @@ describe("the waste-collection page", () => {
     assert.deepEqual(
       sections.map((section) => section.split("\n")[0]),
       [
-        "The kerb in London and Paris",
+        "An inner-London street at dawn",
         "By hand into the hopper",
         "A bin on the lifter",
         "The side arm",
         "The crane and the buried container",
         "Through a pipe",
         "Small vehicles and water",
-        "How the bin is left",
-        "The verdict",
-        "Method and gaps",
+        "One street, five ways",
+        "Method and what isn't published",
+        "Sources",
       ],
     )
   })

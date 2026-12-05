@@ -29,9 +29,6 @@ const fenceOf = (pre: HastNode): { kind: Kind; id: string } | undefined => {
 
 export const rehypeChart = () => async (tree: HastNode) => {
   const jobs: Promise<void>[] = []
-  // The shared <defs> go before the first illustration in the page, once.
-  let defs = true
-
   const walk = (node: HastNode) => {
     const children = node.children
     if (!children) return
@@ -44,11 +41,7 @@ export const rehypeChart = () => async (tree: HastNode) => {
       const html =
         fence.kind === "chart"
           ? buildChart(fence.id).then(figureHtml)
-          : (() => {
-              const first = defs
-              defs = false
-              return buildIllustration(fence.id).then((built) => illustrationHtml(built, { defs: first }))
-            })()
+          : buildIllustration(fence.id).then(illustrationHtml)
       jobs.push(
         html.then((markup) => {
           const fragment = fromHtml(markup, { fragment: true })

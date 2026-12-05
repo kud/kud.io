@@ -24,9 +24,11 @@ An empty `Kind` is a blog post. Only `Dossier` rows leave the blog.
   Notion has no room for a fence's info string, so the sync rebuilds the fence.
 - **An illustration**: the same, with `illustration` for `chart`:
   `illustration <dossier>/<illustration-id>`, for example
-  `illustration waste-collection/sack-to-hopper`. It is drawn at build time to
-  inline SVG, in `lib/dossiers/illustrations/`; until an illustration is drawn,
-  its entry shows a hatched frame that says so.
+  `illustration waste-collection/sack-to-hopper`. It is a clay render of a
+  three.js scene (`illustrations/<dossier>/<id>/`), baked to a clip and four
+  stills by `npm run render:illustrations` on a developer's machine and committed
+  under `public/dossiers/<dossier>/illustrations/<id>/`. A fence with no committed
+  render fails the build.
 - **A footnote**: type `[^1]` where it is cited and `[^1]: the source` as its own
   paragraph. The sync restores the brackets Notion would otherwise escape, and
   every footnote gathers in a closing "Sources and method" section.
@@ -58,14 +60,27 @@ fails the build rather than leaving a blank cell.
 by the same pipeline from `cities.csv`, `waste-per-capita.csv` and `fleet.csv`, and
 their CSVs stay downloadable; the waste-collection page does not place them.
 
-An illustration is a headline that states its claim, a row of frames (each its
-own inline `<svg>`: four across from 768 px, two from 560 px, one below), the same
-three-row legend under every figure, and a source line. A frame body is built from
-the shared parts in `lib/dossiers/illustrations/parts.ts`: structure thin and grey,
-the part that moves in the step the heaviest stroke in the frame, motion a dashed
-arrow, and a part whose geometry is not published the hatch inside a dashed
-outline, labelled "schematic". A source id named in an illustration's source line
-must be a page in `sources.yml`, or the build fails.
+An illustration is one figure of four steps. Its scene (`scene.ts`) is pure in
+time: `update(t)` gives the camera and the anchors, and the render script bakes it
+at 30 fps (eight jittered passes a frame) to `clip.mp4` and `clip.webm` (716 x 956,
+under 500 KB), four stills each rendered natively at 716 and 1432 px, and a
+`manifest.json` (the steps, the captions, the callouts projected onto the stage,
+the sources and a hash of everything the render depends on). Words and labels live
+in `meta.ts`, which changes no pixel and is not part of the hash.
+
+The page builds the figure from the manifest: the four stills with their SVG
+callouts and captions are the figure without JavaScript or with reduced motion;
+otherwise the clip plays once when 60 % of the figure is in view, with Pause and
+Replay, and the steps, the callouts and the noise strip follow its clock. The
+palette is five greys and one accent, the accent for the moving part only, and a
+hatch for geometry or a level that is not published. A source id named in a
+figure must be a page in `sources.yml`, or the build fails.
+
+To change a figure: edit its scene, run `npm run render:illustrations -- --only
+<id>`, and commit the scene and the render together. `npm run render:meta` refreshes
+the words and the callout positions without rendering. CI recomputes each hash
+(`lib/dossiers/illustrations/manifests.test.ts`) and fails when a committed render
+no longer matches its scene; nothing renders on Vercel or in Actions.
 
 ## Files in `waste-collection`
 

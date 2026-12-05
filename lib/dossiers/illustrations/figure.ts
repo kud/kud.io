@@ -1,69 +1,59 @@
-// An illustration as markup: the same <figure> anatomy as a chart (a headline, the
-// graphic, a mono source line), with the graphic a row of frames. Plain HTML and
-// inline SVG, never an <img>, so the page's colour tokens reach every stroke and
-// the dark theme needs no second file. The step number and caption are HTML, so
-// they reflow; only short part labels live inside the SVG.
+// An illustration as markup (spec §2). The baseline needs no JavaScript and carries every fact: four stills,
+// each with its callouts and its caption, a key, the timing note and the source ids. A shared script of about a
+// kilobyte (app/dossiers/illustration-script.tsx) adds the clip on top, only when the visitor has not asked for
+// reduced motion; the stills are what remains without it. Labels are SVG over the render, never in its pixels.
 import { escapeXml as e } from "../charts/dom.ts"
-import { defsMarkup, W } from "./parts.ts"
+import { calloutSvg, STAGE } from "./callouts.ts"
 import type { BuiltIllustration } from "./index.ts"
 
-// Hidden, never display:none (a pattern or marker defined in a display:none <svg>
-// is not found in Chrome or Firefox), and emitted once per page, because an id
-// repeated across inline SVGs is invalid.
-export const defsSvg = `<svg data-defs width="0" height="0" aria-hidden="true" focusable="false">${defsMarkup}</svg>`
+// "AMS-03, AMS-04, AMS-06, STD-33" as "AMS-03 · 04 · 06 · STD-33".
+export const compactIds = (ids: string[]) => {
+  let last = ""
+  return ids
+    .map((id) => {
+      const [prefix, number] = id.split("-")
+      const out = prefix === last ? number : id
+      last = prefix
+      return out
+    })
+    .join(" · ")
+}
 
-const swatch = (inner: string) =>
-  `<svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true" focusable="false">${inner}</svg>`
-
-// The same three rows under every figure.
-const LEGEND = [
-  [
-    swatch('<rect x="2" y="2" width="24" height="10" rx="2" stroke="var(--fg)" stroke-width="2.25" fill="var(--seq-2)"/>'),
-    "What moves in this step",
-  ],
-  [
-    swatch(
-      '<path d="M2 7 H19" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/><path d="M18 3 L26 7 L18 11 z" fill="var(--fg)"/>',
-    ),
-    "Direction of motion",
-  ],
-  [
-    swatch('<rect x="2" y="2" width="24" height="10" rx="2" stroke="var(--hatch)" stroke-width="1.25" stroke-dasharray="3 2" fill="url(#hatch)"/>'),
-    "Schematic: geometry not published",
-  ],
-] as const
-
-const legendHtml = `<ul data-role="legend" aria-label="Key">${LEGEND.map(([mark, text]) => `<li>${mark}${text}</li>`).join("")}</ul>`
-
-export const illustrationHtml = (
-  { id, illustration, sources }: BuiltIllustration,
-  { defs }: { defs: boolean },
-) => {
+export const illustrationHtml = ({ id, manifest, sources, base }: BuiltIllustration) => {
+  const { meta, captions, callouts, steps } = manifest
   const slug = id.replace("/", "-")
-  const layout = illustration.layout ?? "sequence"
-  const width = illustration.viewBox.w ?? W
-  const link = (s: { id: string; name: string; url: string }) =>
-    `<li><a href="${e(s.url)}">${e(s.name)}</a> (${e(s.id)})</li>`
+  const sizes = manifest.stills[0]?.src ?? [716, 1432]
+  const still = (n: number, w: number) => `${base}/still-${n}-${w}.webp`
 
-  const frames = illustration.frames
-    .map((frame, i) => {
-      const step = layout === "sequence" ? i + 1 : undefined
-      const label = [step === undefined ? "" : `${step}. `, frame.caption, frame.note ? `. ${frame.note}` : ""].join("")
-      return `<li><div data-role="step">${step === undefined ? "" : `<span>${step}</span> `}${e(frame.caption)}</div><svg viewBox="0 ${illustration.viewBox.y0} ${width} ${illustration.viewBox.h}" role="img" aria-label="${e(label)}">${frame.body}</svg>${frame.note ? `<p data-role="note">${e(frame.note)}</p>` : ""}</li>`
+  const stills = manifest.stills
+    .map((s, i) => {
+      const c = captions[i]
+      const overlay = callouts[i].items.map((item) => calloutSvg(item, { width: STAGE.width, height: STAGE.height })).join("")
+      return `<li data-step="${s.n}"><img src="${still(s.n, sizes[0])}" srcset="${sizes.map((w) => `${still(s.n, w)} ${w}w`).join(", ")}" sizes="(min-width: 560px) 340px, 358px" width="${manifest.clip.width}" height="${manifest.clip.height}" loading="lazy" decoding="async" alt="${e(`${c.n}. ${c.title}: ${c.body}`)}"><svg class="ill-callouts" viewBox="0 0 ${STAGE.width} ${STAGE.height}" aria-hidden="true" focusable="false">${overlay}</svg><div class="ill-cap" aria-hidden="true"><span class="ill-n">${c.n}</span><div><h3>${e(c.title)}</h3><p>${e(c.body)}</p></div></div></li>`
     })
     .join("")
+  const text = captions.map((c) => `<li data-step="${c.n}"><span class="ill-n">${c.n}</span><h3>${e(c.title)}</h3><p>${e(c.body)}</p></li>`).join("")
+  const key = meta.key.map((k) => `<span><b data-mark="${k.mark}" aria-hidden="true"></b>${e(k.label)}</span>`).join("")
+  const noise = meta.noise?.length
+    ? `<ol class="ill-noise" aria-label="Noise by phase, not published">${meta.noise.map((p) => `<li data-from="${p.from}" data-to="${p.to}"><span>${e(p.label)}</span><i aria-hidden="true"></i><b>dB(A): not published</b></li>`).join("")}</ol>`
+    : ""
+  const ids = compactIds(manifest.sources)
+  const links = sources.length
+    ? `<details data-role="sources"><summary>${sources.length} published ${sources.length === 1 ? "source" : "sources"}</summary><ul>${sources.map((s) => `<li><a href="${e(s.url)}">${e(s.name)}</a> (${e(s.id)})</li>`).join("")}</ul></details>`
+    : ""
 
   return [
-    defs ? defsSvg : "",
-    `<figure data-illustration="${e(id)}" data-width="full" data-layout="${layout}" id="fig-${e(slug)}" aria-labelledby="fig-${e(slug)}-headline">`,
-    `<p data-role="headline" id="fig-${e(slug)}-headline">${e(illustration.headline)}</p>`,
-    `<ol data-role="frames">${frames}</ol>`,
-    legendHtml,
-    `<figcaption data-role="source"><span>${e(illustration.source)}</span>${
-      sources.length
-        ? ` <details data-role="sources"><summary>${sources.length} published ${sources.length === 1 ? "source" : "sources"}</summary><ul>${sources.map(link).join("")}</ul></details>`
-        : ""
-    }</figcaption>`,
+    `<figure class="ill" data-ill="${e(id)}" id="fig-${e(slug)}" aria-labelledby="fig-${e(slug)}-eyebrow"`,
+    ` data-duration="${manifest.duration}" data-steps="${e(JSON.stringify(steps))}" data-still-times="${e(JSON.stringify(manifest.stills.map((s) => s.t)))}"`,
+    ` data-from="${e(JSON.stringify(callouts.map((c) => c.from)))}" data-mp4="${base}/${manifest.clip.mp4}" data-webm="${base}/${manifest.clip.webm}" data-poster="${still(1, sizes[0])}">`,
+    `<header class="ill-eyebrow" id="fig-${e(slug)}-eyebrow"><span>Fig. ${meta.fig} · ${e(meta.title)}</span><span>${e(meta.place)}</span></header>`,
+    `<div class="ill-stage"><ol class="ill-stills">${stills}</ol></div>`,
+    `<div class="ill-ticks" aria-hidden="true">${steps.map(() => "<i></i>").join("")}</div>`,
+    `<ol class="ill-steps">${text}</ol>`,
+    `<p class="ill-key">${key}</p>`,
+    noise,
+    `<footer><span class="ill-ctl"><button type="button" data-act="pause" hidden>Pause</button><button type="button" data-act="replay" hidden>Replay</button></span><span class="ill-src">${e(meta.timing)}${ids ? `<br>${e(ids)}` : ""}</span></footer>`,
+    links,
     `</figure>`,
   ].join("")
 }

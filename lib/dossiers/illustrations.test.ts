@@ -4,179 +4,165 @@ import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
 import { toHtml } from "hast-util-to-html"
 import { unified } from "unified"
-import { ILLUSTRATIONS, buildIllustration } from "./illustrations/index.ts"
-import { defsSvg, illustrationHtml } from "./illustrations/figure.ts"
-import { ACTIVE, STRUCTURE, SCHEMATIC, W, label, placeholder } from "./illustrations/parts.ts"
+import { buildIllustration, type BuiltIllustration, type Manifest } from "./illustrations/index.ts"
+import { compactIds, illustrationHtml } from "./illustrations/figure.ts"
+import { GUTTER, STAGE, calloutSvg, layout, type Callout } from "./illustrations/callouts.ts"
 import { dossierFigures, dossierReadingMinutes } from "./reading-time.ts"
 import { rehypeChart } from "./rehype-chart.ts"
-import type { Illustration } from "./illustrations/types.ts"
 
-const IDS = [
-  "kerb-diptych",
-  "sack-to-hopper",
-  "bin-lifter-rear",
-  "side-loader-arm",
-  "crane-underground",
-  "pneumatic",
-  "small-vehicles-water",
-].map((id) => `waste-collection/${id}`)
-
-const render = async (markdown: string) => {
-  const processor = unified().use(remarkParse).use(remarkRehype).use(rehypeChart)
-  return toHtml(await processor.run(processor.parse(markdown)))
-}
-
-const fence = (id: string) => `\`\`\`illustration ${id}\n\`\`\``
-
-describe("the illustration registry", () => {
-  it("holds the seven figures of the page, each with a headline and frames", () => {
-    assert.deepEqual(Object.keys(ILLUSTRATIONS).sort(), [...IDS].sort())
-    for (const id of IDS) {
-      const { headline, frames, viewBox } = ILLUSTRATIONS[id]
-      assert.ok(headline.length > 20, id)
-      assert.ok(frames.length >= 1, id)
-      assert.ok(viewBox.h > 0, id)
-      for (const frame of frames) assert.ok(frame.caption && frame.body, id)
-    }
-  })
-
-  it("gives the four-step mechanisms four frames and the panoramas one", () => {
-    for (const id of ["sack-to-hopper", "bin-lifter-rear", "side-loader-arm", "crane-underground"])
-      assert.equal(ILLUSTRATIONS[`waste-collection/${id}`].frames.length, 4, id)
-    for (const id of ["kerb-diptych", "pneumatic", "small-vehicles-water"]) {
-      const ill = ILLUSTRATIONS[`waste-collection/${id}`]
-      assert.equal(ill.layout, "single", id)
-      assert.equal(ill.frames.length, 1, id)
-      assert.ok((ill.viewBox.w ?? W) > W, id)
-    }
-  })
-
-  it("states no geometry and no figure while a drawing is to come", () => {
-    for (const id of IDS)
-      for (const frame of ILLUSTRATIONS[id].frames) {
-        assert.match(frame.body, /schematic: drawing to come/, id)
-        assert.doesNotMatch(frame.body, /\d+\s?(mm|cm|m|km\/h|kg|L)\b/, id)
-      }
-  })
-
-  it("fails the build on an unknown illustration or a malformed id", async () => {
-    await assert.rejects(buildIllustration("waste-collection/nope"), /is unknown/)
-    await assert.rejects(buildIllustration("one-part"), /must read/)
-  })
+// SYNTHETIC: a manifest as scripts/render-illustrations.mjs writes it, so the markup is tested without a render.
+const callout = (over: Partial<Callout> = {}): Callout => ({ key: "k", n: 1, label: "Hopper", qualifier: "", dx: 40, dy: -30, at: [100, 200], ...over })
+const manifest = (over: Partial<Manifest> = {}): Manifest => ({
+  id: "waste-collection/test",
+  duration: 8,
+  fps: 30,
+  clip: { mp4: "clip.mp4", webm: "clip.webm", width: 716, height: 956 },
+  stills: [1, 2, 3, 4].map((n) => ({ n, t: n, src: [716, 1432] })),
+  steps: [[0, 2], [2, 4], [4, 6], [6, 8]],
+  stage: [358, 478],
+  meta: {
+    fig: 5,
+    title: "Underground container",
+    place: "Amsterdam",
+    key: [{ label: "Moving: the bin assembly", mark: "accent" }, { label: "Schematic", mark: "schematic" }],
+    timing: "Compressed from ≈ 5 min",
+    sources: ["AMS-03", "AMS-04", "STD-33"],
+  },
+  captions: [1, 2, 3, 4].map((n) => ({ n, title: `Step ${n} <b>`, body: `Body ${n}.` })),
+  callouts: [1, 2, 3, 4].map((n) => ({ n, from: null, items: n === 4 ? [] : [callout({ n: 1, label: `Label ${n}`, qualifier: "schematic" })] })),
+  backdrop: "#e9ebed",
+  sources: ["AMS-03", "AMS-04", "STD-33"],
+  hash: "0".repeat(64),
+  ...over,
+})
+const built = (m = manifest()): BuiltIllustration => ({
+  id: "waste-collection/test",
+  manifest: m,
+  sources: [{ id: "AMS-03", name: "Pub, Page", url: "https://example.org/a" }],
+  base: "/dossiers/waste-collection/illustrations/test",
 })
 
-describe("an illustration's source ids", () => {
-  const drawn = (source: string): Illustration => ({
-    headline: "A drawn figure that states its claim.",
-    viewBox: { y0: 0, h: 100 },
-    frames: [{ caption: "Step", note: "A note.", body: label(10, 10, "x") }],
-    source,
+describe("callouts", () => {
+  it("hangs a pill on the left gutter when dx is negative and on the right otherwise", () => {
+    const left = layout(callout({ dx: -30 }))!
+    const right = layout(callout({ dx: 30 }))!
+    assert.equal(left.bx, GUTTER)
+    assert.equal(left.ex, left.bx + left.w)
+    assert.equal(right.bx + right.w, STAGE.width - GUTTER)
+    assert.equal(right.ex, right.bx)
   })
 
-  it("links each id it names to the page it traces to", async () => {
-    ILLUSTRATIONS["waste-collection/test-drawn"] = drawn("LON-09, PAR-03. Not to scale.")
-    try {
-      const built = await buildIllustration("waste-collection/test-drawn")
-      assert.deepEqual(built.sources.map((s) => s.id), ["LON-09", "PAR-03"])
-      const html = illustrationHtml(built, { defs: false })
-      assert.match(html, /<summary>2 published sources<\/summary>/)
-      assert.match(html, /<a href="https:\/\/[^"]+">[^<]+<\/a> \(LON-09\)/)
-    } finally {
-      delete ILLUSTRATIONS["waste-collection/test-drawn"]
-    }
+  it("keeps the pill 12 px inside the stage, top and bottom", () => {
+    assert.equal(layout(callout({ at: [50, 5], dy: -40 }))!.ly, 22 / 2 + GUTTER)
+    assert.equal(layout(callout({ at: [50, 470], dy: 40, qualifier: "x" }))!.ly, STAGE.height - 34 / 2 - GUTTER)
   })
 
-  it("fails the build on an id that is not a page in sources.yml", async () => {
-    ILLUSTRATIONS["waste-collection/test-ghost"] = drawn("ZZZ-99. Not to scale.")
-    try {
-      await assert.rejects(buildIllustration("waste-collection/test-ghost"), /cites ZZZ-99, which is not in sources\.yml/)
-    } finally {
-      delete ILLUSTRATIONS["waste-collection/test-ghost"]
-    }
+  it("is taller with a qualifier, and draws a leader from the dot to the pill", () => {
+    assert.equal(layout(callout({ qualifier: "" }))!.h, 22)
+    assert.equal(layout(callout({ qualifier: "schematic" }))!.h, 34)
+    const svg = calloutSvg(callout({ qualifier: "schematic" }))
+    assert.match(svg, /<path class="lead" d="M100 200 L/)
+    assert.match(svg, /<circle class="dot" cx="100" cy="200" r="2\.6"\/>/)
+    assert.match(svg, /<text class="q"[^>]*>schematic<\/text>/)
+  })
+
+  it("draws nothing for an anchor the scene did not expose, and escapes its words", () => {
+    assert.equal(calloutSvg(callout({ at: null })), "")
+    assert.doesNotMatch(calloutSvg(callout({ label: "<i>" })), /<i>/)
   })
 })
 
 describe("the illustration markup", () => {
-  it("is one figure: a headline, numbered frames with a caption each, a legend and a source line", async () => {
-    const html = await render(fence("waste-collection/sack-to-hopper"))
-    assert.match(html, /<figure data-illustration="waste-collection\/sack-to-hopper" data-width="full" data-layout="sequence"/)
-    assert.match(html, /<p data-role="headline"[^>]*>By hand:/)
-    assert.equal(html.match(/<li><div data-role="step">/g)?.length, 4)
-    assert.match(html, /<div data-role="step"><span>1<\/span> Out at the kerb<\/div>/)
-    assert.match(html, /<div data-role="step"><span>4<\/span> Nothing left behind<\/div>/)
-    assert.match(html, /<figcaption data-role="source"><span>Drawing to come\. Not to scale\.<\/span>/)
+  const html = illustrationHtml(built())
+
+  it("is one figure: an eyebrow, a stage of four stills, a key, a footer, and the text equivalent", () => {
+    assert.match(html, /<figure class="ill" data-ill="waste-collection\/test"/)
+    assert.match(html, /<header class="ill-eyebrow"[^>]*><span>Fig\. 5 · Underground container<\/span><span>Amsterdam<\/span><\/header>/)
+    assert.equal(html.match(/<li data-step="\d"><img /g)?.length, 4)
+    assert.equal(html.match(/<ol class="ill-steps">/g)?.length, 1)
+    assert.match(html, /<p class="ill-key">/)
   })
 
-  it("names every frame to a screen reader, in order", async () => {
-    const html = await render(fence("waste-collection/crane-underground"))
-    assert.match(html, /role="img" aria-label="1\. Hook the head"/)
-    assert.match(html, /aria-label="4\. Back into the pit"/)
+  it("serves each still at two widths, natively, with the alt text the caption gives", () => {
+    assert.match(html, /srcset="\/dossiers\/waste-collection\/illustrations\/test\/still-1-716\.webp 716w, \/dossiers\/waste-collection\/illustrations\/test\/still-1-1432\.webp 1432w"/)
+    assert.match(html, /alt="1\. Step 1 &lt;b&gt;: Body 1\."/)
+    assert.match(html, /width="716" height="956"/)
   })
 
-  it("is inline <svg> in the page's own tokens: no <img>, no literal colour", async () => {
-    const html = (await Promise.all(IDS.map((id) => render(fence(id))))).join("")
-    assert.doesNotMatch(html, /<img/)
-    assert.doesNotMatch(html, /(fill|stroke)="#[0-9a-f]{3,8}"/i)
-    assert.doesNotMatch(html, /rgba?\(|hsla?\(/i)
-    assert.match(html, /stroke="var\(--hatch\)"/)
+  it("puts the callouts in an SVG over each still, aria-hidden, never in the image", () => {
+    assert.equal(html.match(/<svg class="ill-callouts" viewBox="0 0 358 478" aria-hidden="true"/g)?.length, 4)
+    assert.match(html, /<text class="lab"[^>]*>Label 1<\/text>/)
   })
 
-  it("keeps the same three legend rows under every figure, in words as well as marks", async () => {
-    for (const id of IDS) {
-      const html = await render(fence(id))
-      assert.match(html, /<li><svg[^>]*aria-hidden="true"[^>]*>.*?<\/svg>What moves in this step<\/li>/, id)
-      assert.match(html, /Direction of motion<\/li>/, id)
-      assert.match(html, /Schematic: geometry not published<\/li>/, id)
-    }
+  it("gives the script what it needs and no more: the clip files, the poster, the steps", () => {
+    assert.match(html, /data-webm="\/dossiers\/waste-collection\/illustrations\/test\/clip\.webm"/)
+    assert.match(html, /data-mp4="[^"]*clip\.mp4"/)
+    assert.match(html, /data-poster="[^"]*still-1-716\.webp"/)
+    assert.match(html, /data-steps="\[\[0,2\],\[2,4\],\[4,6\],\[6,8\]\]"/)
+    assert.doesNotMatch(html, /<video|<script/)
   })
 
-  it("draws a panorama as one frame, spanning the width, with no step number", async () => {
-    const html = await render(fence("waste-collection/pneumatic"))
-    assert.match(html, /data-layout="single"/)
-    assert.match(html, /viewBox="0 0 1040 220"/)
-    assert.doesNotMatch(html, /<div data-role="step"><span>/)
-    assert.match(html, /aria-label="A pneumatic system, in section"/)
+  it("keeps the player's buttons hidden until the script makes them real", () => {
+    assert.match(html, /<button type="button" data-act="pause" hidden>Pause<\/button><button type="button" data-act="replay" hidden>Replay<\/button>/)
   })
 
-  it("puts the shared defs in the page once, before the first figure, and never twice", async () => {
-    const html = await render([fence(IDS[1]), "Between.", fence(IDS[2]), fence(IDS[3])].join("\n\n"))
-    assert.equal(html.match(/<svg data-defs/g)?.length, 1)
-    assert.equal(html.match(/id="hatch"/g)?.length, 1)
-    assert.equal(html.match(/id="arrow"/g)?.length, 1)
-    assert.ok(html.indexOf("<svg data-defs") < html.indexOf("<figure data-illustration"))
-    assert.match(defsSvg, /width="0" height="0" aria-hidden="true"/)
-    assert.doesNotMatch(defsSvg, /display:\s*none/)
+  it("says the timing and the source ids in the footer, and links the pages", () => {
+    assert.match(html, /<span class="ill-src">Compressed from ≈ 5 min<br>AMS-03 · 04 · STD-33<\/span>/)
+    assert.match(html, /<summary>1 published source<\/summary>/)
   })
 
-  it("leaves a page's charts and ordinary code alone", async () => {
-    const html = await render(`${fence(IDS[1])}\n\n\`\`\`chart waste-collection/left-behind\n\`\`\`\n\n\`\`\`js\nconst a = 1\n\`\`\``)
-    assert.match(html, /<figure data-chart="waste-collection\/left-behind"/)
-    assert.match(html, /<pre><code class="language-js">/)
-    assert.equal(html.match(/<svg data-defs/g)?.length, 1)
+  it("escapes what it is given", () => {
+    assert.doesNotMatch(html, /Step 1 <b>/)
+  })
+
+  it("draws a noise strip only for a figure that has one, every level 'not published'", () => {
+    assert.doesNotMatch(html, /ill-noise/)
+    const m = manifest()
+    m.meta.noise = [{ label: "Arrive", from: 0, to: 1 }, { label: "Idle", from: 1, to: 3 }]
+    const withNoise = illustrationHtml(built(m))
+    assert.equal(withNoise.match(/dB\(A\): not published/g)?.length, 2)
+    assert.match(withNoise, /<ol class="ill-noise" aria-label="Noise by phase, not published">/)
+  })
+
+  it("lists no sources for a figure that cites none", () => {
+    const m = manifest({ sources: [] }); m.meta.sources = []
+    const out = illustrationHtml({ ...built(m), sources: [] })
+    assert.doesNotMatch(out, /<details/)
+    assert.doesNotMatch(out, /<br>/)
   })
 })
 
-describe("the shared parts", () => {
-  it("draw structure thin and grey, the moving part heavy, the unpublished part hatched", () => {
-    assert.match(STRUCTURE, /stroke="var\(--fg-3\)" stroke-width="1\.25"/)
-    assert.match(ACTIVE, /stroke="var\(--fg\)" stroke-width="2\.25" fill="var\(--seq-2\)"/)
-    assert.match(SCHEMATIC, /stroke-dasharray="3 2" fill="url\(#hatch\)"/)
+describe("source ids", () => {
+  it("are grouped by prefix in the footer", () => {
+    assert.equal(compactIds(["AMS-03", "AMS-04", "AMS-06", "STD-33"]), "AMS-03 · 04 · 06 · STD-33")
+    assert.equal(compactIds(["SAO-15", "NYC-13", "NYC-07"]), "SAO-15 · NYC-13 · 07")
+    assert.equal(compactIds([]), "")
+  })
+})
+
+describe("an illustration fence", () => {
+  const render = async (markdown: string) => {
+    const processor = unified().use(remarkParse).use(remarkRehype).use(rehypeChart)
+    return toHtml(await processor.run(processor.parse(markdown)))
+  }
+
+  it("fails the build with no render, or a malformed id, or an unsafe one", async () => {
+    await assert.rejects(buildIllustration("waste-collection/nope"), /has no render in .*npm run render:illustrations -- --only nope/)
+    await assert.rejects(buildIllustration("one-part"), /must read/)
+    await assert.rejects(render("```illustration waste-collection/nope\n```"), /has no render/)
   })
 
-  it("escape a label", () => {
-    assert.equal(label(1, 2, "a < b"), '<text x="1" y="2" text-anchor="start">a &lt; b</text>')
-  })
-
-  it("draw the placeholder inside the frame, with a label on the ground", () => {
-    const body = placeholder(260, 200, 0)
-    assert.match(body, /<rect x="2" y="2" width="256" height="196"/)
-    assert.match(body, /schematic: drawing to come/)
+  it("leaves a page's charts and ordinary code alone", async () => {
+    const html = await render("```chart waste-collection/left-behind\n```\n\n```js\nconst a = 1\n```")
+    assert.match(html, /<figure data-chart="waste-collection\/left-behind"/)
+    assert.match(html, /<pre><code class="language-js">/)
   })
 })
 
 describe("reading time with illustrations", () => {
+  const fence = "```illustration waste-collection/crane-underground\n```"
   it("counts an illustration fence as a figure and does not read it as prose", () => {
-    const text = ["Some words here.", fence(IDS[1]), "More words.", "```chart waste-collection/left-behind\n```"].join("\n\n")
+    const text = ["Some words here.", fence, "More words.", "```chart waste-collection/left-behind\n```"].join("\n\n")
     assert.equal(dossierFigures(text), 2)
     assert.equal(dossierReadingMinutes(text), 2)
   })

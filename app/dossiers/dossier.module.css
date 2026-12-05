@@ -118,7 +118,7 @@
 
 /* Above the rail: a wide figure passes over it rather than under it, because
  * the rail is fixed and a 1120px map reaches the right gutter. */
-.body :is(figure[data-chart], figure[data-illustration]) {
+.body figure[data-chart] {
   position: relative;
   z-index: 2;
   margin: 3rem 0;
@@ -133,7 +133,7 @@
     margin-left: calc(50% - var(--lead) / 2 - var(--embed) / 2);
   }
 
-  .body :is(figure[data-chart], figure[data-illustration])[data-width="full"] {
+  .body figure[data-chart][data-width="full"] {
     --frame: min(1120px, 100vw - 36px);
     width: var(--frame);
     margin-left: calc(50% - var(--lead) / 2 - var(--frame) / 2);
@@ -142,7 +142,7 @@
 
 /* A phone has no gutter to give: the map goes edge to edge. */
 @media (max-width: 580px) {
-  .body :is(figure[data-chart], figure[data-illustration])[data-width="full"] {
+  .body figure[data-chart][data-width="full"] {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     padding: 0 18px;
@@ -150,7 +150,7 @@
   }
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) [data-role="headline"] {
+.body figure[data-chart] [data-role="headline"] {
   max-width: 34em;
   margin: 0 0 14px;
   font-size: 19px;
@@ -743,7 +743,7 @@
   }
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) figcaption[data-role="source"] {
+.body figure[data-chart] figcaption[data-role="source"] {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 18px;
@@ -755,20 +755,20 @@
   color: var(--fg-3);
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) figcaption[data-role="source"] a {
+.body figure[data-chart] figcaption[data-role="source"] a {
   text-decoration-color: var(--line-2);
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] {
+.body figure[data-chart] details[data-role="sources"] {
   display: inline-block;
   vertical-align: top;
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] summary {
+.body figure[data-chart] details[data-role="sources"] summary {
   cursor: pointer;
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] ul {
+.body figure[data-chart] details[data-role="sources"] ul {
   max-width: 62ch;
   margin: 6px 0 0;
   padding-left: 1.2em;
@@ -776,7 +776,7 @@
   font-size: 11.5px;
 }
 
-.body :is(figure[data-chart], figure[data-illustration]) details[data-role="sources"] li {
+.body figure[data-chart] details[data-role="sources"] li {
   margin: 0 0 3px;
 }
 
@@ -889,118 +889,412 @@
   }
 }
 
-/* Mechanism illustrations -------------------------------------------------- */
+/* Illustrations ------------------------------------------------------------ */
 
-/* A row of frames, each its own <svg>: four across from 768px, two from 560px,
- * one below. The frame's step number and caption are HTML so they reflow; the
- * drawing keeps one scale for all of them. A "single" figure is one panorama
- * across the whole width at every breakpoint. */
-.body figure[data-illustration] [data-role="frames"] {
+/* A mechanism figure (spec §2). Without JavaScript, or with reduced motion, it is four stills, each with its
+ * callouts and its caption, in a grid of one or two columns (four only where the figure is wide enough to hold
+ * them; it never is in the text column). With motion, one stage plays the clip over the same stills. The plate
+ * is one #e9ebed in both themes: Safari has no VP9 transparency, and a render per theme would double the cost
+ * for nothing. In the dark theme it reads as a lit inset, as a photograph does. The labels are SVG over the
+ * render, in fixed dark ink on pale pills, so they read the same on the plate in either theme. */
+.body figure.ill {
+  container-type: inline-size;
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 3rem 0;
+  padding: 0;
+  color: var(--fg-2);
+  background: var(--bg);
+}
+
+.body figure.ill .ill-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.body figure.ill .ill-stills {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  margin: 0 0 16px;
+  gap: 20px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 560px) {
-  .body figure[data-illustration] [data-role="frames"] {
+@container (min-width: 480px) {
+  .body figure.ill .ill-stills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 768px) {
-  .body figure[data-illustration] [data-role="frames"] {
+@container (min-width: 1000px) {
+  .body figure.ill .ill-stills {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
   }
 }
 
-.body figure[data-illustration][data-layout="single"] [data-role="frames"] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.body figure[data-illustration] [data-role="frames"] > li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  margin: 0;
-  padding: 10px 0 0;
-  border-top: 1px solid var(--line-2);
-}
-
-.body figure[data-illustration] [data-role="step"] {
-  max-width: none;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.35;
-  color: var(--fg);
-}
-
-.body figure[data-illustration] [data-role="step"] span {
-  display: inline-block;
-  min-width: 1.5em;
-  color: var(--fg-3);
-}
-
-.body figure[data-illustration] svg:not([data-defs]) {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-/* Part labels only: short, mono, set clear of the drawing. */
-.body figure[data-illustration] svg text {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  fill: var(--fg-2);
-}
-
-.body figure[data-illustration] [data-role="note"] {
-  max-width: none;
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--fg-2);
-}
-
-/* The one hidden <svg> of shared <defs>: zero-sized, never display: none (a
- * pattern in a display: none <svg> is not found by the others). */
-.body svg[data-defs] {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
-/* The same three rows under every figure. */
-.body figure[data-illustration] [data-role="legend"] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
+.body figure.ill .ill-stills > li {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--mono);
-  font-size: 12px;
+}
+
+.body figure.ill .ill-stills img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 716 / 956;
+  border-radius: 6px;
+  background: #e9ebed;
+}
+
+.body figure.ill .ill-callouts {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 358 / 478;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.body figure.ill .ill-co .lead {
+  fill: none;
+  stroke: #161b1f;
+  stroke-width: 1;
+}
+
+.body figure.ill .ill-co .dot,
+.body figure.ill .ill-co .disc {
+  fill: #161b1f;
+}
+
+.body figure.ill .ill-co .pill {
+  fill: rgba(250, 251, 252, 0.92);
+  stroke: rgba(22, 27, 31, 0.08);
+}
+
+.body figure.ill .ill-co text {
+  font-family: var(--sans);
+  dominant-baseline: central;
+}
+
+.body figure.ill .ill-co .num {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #fff;
+  text-anchor: middle;
+}
+
+.body figure.ill .ill-co .lab {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  fill: #161b1f;
+}
+
+.body figure.ill .ill-co .q {
+  font-size: 10.5px;
+  fill: #4b555d;
+}
+
+/* The caption of a step: its number, its title, its text. */
+.body figure.ill .ill-cap,
+.body figure.ill .ill-steps > li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 0;
+  margin: 12px 0 0;
+}
+
+.body figure.ill .ill-n {
+  grid-row: 1 / span 2;
+  font-family: var(--sans);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.body figure.ill h3 {
+  margin: 2px 0 6px;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.body figure.ill .ill-cap p,
+.body figure.ill .ill-steps p {
+  max-width: 32ch;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.45;
   color: var(--fg-2);
 }
 
-.body figure[data-illustration] [data-role="legend"] li {
+.body figure.ill .ill-cap > div {
+  grid-column: 2;
+}
+
+/* The text equivalent: read by a screen, shown only by the live figure. */
+.body figure.ill .ill-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.body figure.ill .ill-ticks {
+  display: none;
+}
+
+.body figure.ill .ill-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  max-width: none;
+  margin: 12px 0 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg-2);
+}
+
+.body figure.ill .ill-key b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.body figure.ill .ill-key b[data-mark="accent"] {
+  background: #3f7fc2;
+}
+
+.body figure.ill .ill-key b[data-mark="schematic"] {
+  background: repeating-linear-gradient(135deg, #3f7fc2 0 2px, #a9c5e6 2px 5px);
+}
+
+/* The noise strip: one segment per phase, never in the render. Every level is "not published" until the
+ * figures are checked at their source, so each bar is a hatch and says so. */
+.body figure.ill .ill-noise {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 8px 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.body figure.ill .ill-noise li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--fg-2);
+}
+
+.body figure.ill .ill-noise i {
+  display: block;
+  height: 14px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(135deg, var(--bg-2) 0 4px, var(--hatch) 4px 5px);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.body figure.ill .ill-noise b {
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.body figure.ill .ill-noise li.is-active span {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.body figure.ill footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.body figure.ill .ill-ctl {
+  display: flex;
+  gap: 14px;
+}
+
+.body figure.ill .ill-ctl button {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.body figure.ill .ill-ctl button[hidden] {
+  display: none;
+}
+
+.body figure.ill .ill-src {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--fg-3);
+  text-align: right;
+}
+
+.body figure.ill details[data-role="sources"] {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.body figure.ill details[data-role="sources"] summary {
+  cursor: pointer;
+}
+
+.body figure.ill details[data-role="sources"] ul {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 11.5px;
+}
+
+.body figure.ill details[data-role="sources"] li {
+  margin: 0 0 3px;
+}
+
+/* Live: one stage, the clip over the stills, one active step at a time, a caption of fixed height so the
+ * figure never jumps. The script adds is-live; without it none of this applies. */
+.body figure.ill.is-live .ill-stills {
+  display: block;
+  position: relative;
+  aspect-ratio: 358 / 478;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9ebed;
+}
+
+.body figure.ill.is-live .ill-stills > li {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  visibility: hidden;
+}
+
+.body figure.ill.is-live .ill-stills > li.is-active {
+  visibility: visible;
+}
+
+.body figure.ill.is-live .ill-stills img {
+  height: 100%;
+  border-radius: 0;
+}
+
+.body figure.ill.is-live.has-video .ill-stills img,
+.body figure.ill.is-live .ill-stills > li:not(.is-active) img {
+  visibility: hidden;
+}
+
+.body figure.ill .ill-stills video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body figure.ill.is-live .ill-cap {
+  display: none;
+}
+
+.body figure.ill.is-live .ill-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 16px 0 14px;
+}
+
+.body figure.ill.is-live .ill-ticks i {
+  position: relative;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line-2);
+}
+
+.body figure.ill.is-live .ill-ticks i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.body figure.ill.is-live .ill-steps {
+  position: static;
+  display: block;
+  width: auto;
+  height: 104px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+.body figure.ill.is-live .ill-steps > li {
+  display: none;
   margin: 0;
 }
 
-.body figure[data-illustration] [data-role="legend"] svg {
-  flex: none;
-  width: 28px;
-  height: 14px;
+.body figure.ill.is-live .ill-steps > li.is-active {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body figure.ill .ill-ctl {
+    display: none;
+  }
 }
 
 /* Rail ---------------------------------------------------------------------- */

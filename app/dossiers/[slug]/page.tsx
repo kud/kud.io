@@ -11,6 +11,7 @@ import {
 import { dossierReadingMinutes } from "@/lib/dossiers/reading-time"
 import { PERSON_ID, SITE_URL, WEBSITE_ID, person } from "@/lib/json-ld"
 import { components } from "../components"
+import { IllustrationScript } from "../illustration-script"
 import post from "../../blog/[year]/[month]/[day]/[slug]/page.module.css"
 import styles from "../dossier.module.css"
 
@@ -100,11 +101,12 @@ const DossierPage = async ({ params }: Params) => {
           <p className={styles.draft} role="note">
             <strong>Draft.</strong> Placeholder text standing in until the
             piece is published from Notion. The charts are real components,
-            drawn from the data in the repository; an illustration shows a
-            hatched frame until it is drawn.
+            drawn from the data in the repository, and the illustrations are
+            rendered figures.
           </p>
         )}
         <div className={`${post.body} ${styles.body}`}>{node}</div>
+        <IllustrationScript />
       </article>
       <div className={styles.rail}>
         <RailToc

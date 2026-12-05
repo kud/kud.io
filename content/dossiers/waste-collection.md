@@ -7,11 +7,11 @@ dataAsOf: "2026-12"
 draft: true
 ---
 
-# The kerb in London and Paris
+# An inner-London street at dawn
 
-This is placeholder prose, kept only so the layout, the numbered sections and the figure components can be reviewed. The opening scene is Erwann's to write, and the article itself replaces this file when it is published from Notion.[^1]
+This is placeholder prose, kept only so the layout, the numbered sections and the figures can be reviewed. The opening scene is Erwann's to write, and the article itself replaces this file when it is published from Notion.[^1]
 
-```illustration waste-collection/kerb-diptych
+```illustration waste-collection/trade-street
 ```
 
 # By hand into the hopper
@@ -30,7 +30,7 @@ Placeholder. Cities that use it: to be named. One mechanism, one figure; a four-
 
 # The side arm
 
-Placeholder. Cities that use it: to be named. This figure is drawn from behind, because the motion is sideways.
+Placeholder. Cities that use it: to be named. The arm reaches sideways from the cab, so the operator never leaves the seat.
 
 ```illustration waste-collection/side-loader-arm
 ```
@@ -56,23 +56,20 @@ Placeholder. Cities that use it: to be named. Neither vehicle has published dime
 ```illustration waste-collection/small-vehicles-water
 ```
 
-# How the bin is left
+# One street, five ways
 
-Placeholder. Each row is one household system in one place, and each cell is the rule as the place words it, or a hatched "not published".
+Placeholder. The same fifty metres of street is collected five ways; only the bands with a published duration are solid, and the others are hatched.
 
-```chart waste-collection/left-behind
+```illustration waste-collection/one-street
 ```
 
-# The verdict
+# Method and what isn't published
 
-Placeholder. The verdict is Erwann's to write.[^2]
+Placeholder. Which places name their lift interface at all, and what the household rules say, is data kept beside the page: the [collection schedules](/dossiers/waste-collection/data/cities.csv), the [fleet figures](/dossiers/waste-collection/data/fleet.csv) and the [mechanics table](/dossiers/waste-collection/data/mechanics.csv) stay downloadable. A gap that is itself a finding is shown as a hatch labelled "not published".[^2]
 
-# Method and gaps
+# Sources
 
-Placeholder. The matrix below says which places name their lift interface at all, which is the honest home for a gap that is itself a finding. The [collection schedules](/dossiers/waste-collection/data/cities.csv), the [fleet figures](/dossiers/waste-collection/data/fleet.csv) and the [mechanics table](/dossiers/waste-collection/data/mechanics.csv) stay downloadable as data.
-
-```chart waste-collection/lift-interface
-```
+Placeholder. The verdict is Erwann's to write; footnotes gather here, in this closing section.
 
 [^1]: Placeholder note. A real footnote cites a publisher, a page and a year.
 
