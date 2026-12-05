@@ -28,7 +28,7 @@ export type Manifest = {
   meta: {
     title: string
     place: string
-    key: { label: string; mark: "accent" | "schematic" }[]
+    key: { label: string; mark: "accent" | "accent-light" | "schematic" }[]
     timing: string
     sources: string[]
     noise?: { phase: NoisePhase; from: number; to: number }[]

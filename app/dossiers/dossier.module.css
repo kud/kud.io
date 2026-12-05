@@ -1118,6 +1118,10 @@
   background: #3f7fc2;
 }
 
+.body figure:global(.ill) :global(.ill-key) b[data-mark="accent-light"] {
+  background: #7fa9d8;
+}
+
 .body figure:global(.ill) :global(.ill-key) b[data-mark="schematic"] {
   background: repeating-linear-gradient(135deg, #3f7fc2 0 2px, #a9c5e6 2px 5px);
 }
