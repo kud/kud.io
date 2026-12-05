@@ -10,7 +10,7 @@ import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dos
 import { sack, shade, at } from "../../../lib/dossiers/illustrations/vehicles.ts"
 
 export const duration = 12
-export const stills = [2.0, 3.6, 6.2, 10.8]
+export const stills = [2.0, 3.2, 6.2, 10.8]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const PX = 1.0                 // the inlet's x
