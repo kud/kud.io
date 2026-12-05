@@ -7,52 +7,47 @@
     "height": 956,
     "variants": [
       {
-        "file": "clip.webm",
-        "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 484410
-      },
-      {
-        "file": "clip.mp4",
-        "type": "video/mp4; codecs=\"avc1.640028\"",
-        "bytes": 464988
+        "file": "clip-f6943b53.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 444519
       }
     ]
   },
   "posters": {
-    "716": "poster-716.webp",
-    "1432": "poster-1432.webp"
+    "716": "poster-716-d1a40c05.webp",
+    "1432": "poster-1432-93b1b815.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 1.9,
       "files": {
-        "716": "still-1-716.webp",
-        "1432": "still-1-1432.webp"
+        "716": "still-1-716-dcd18102.webp",
+        "1432": "still-1-1432-8a700b2d.webp"
       }
     },
     {
       "n": 2,
       "t": 5.3,
       "files": {
-        "716": "still-2-716.webp",
-        "1432": "still-2-1432.webp"
+        "716": "still-2-716-32bf02f8.webp",
+        "1432": "still-2-1432-de954e41.webp"
       }
     },
     {
       "n": 3,
       "t": 9.5,
       "files": {
-        "716": "still-3-716.webp",
-        "1432": "still-3-1432.webp"
+        "716": "still-3-716-c485d7bb.webp",
+        "1432": "still-3-1432-f64ae433.webp"
       }
     },
     {
       "n": 4,
       "t": 15.6,
       "files": {
-        "716": "still-4-716.webp",
-        "1432": "still-4-1432.webp"
+        "716": "still-4-716-b13961c2.webp",
+        "1432": "still-4-1432-6fb32bd5.webp"
       }
     }
   ],
@@ -243,5 +238,101 @@
     "AMS-06",
     "STD-33"
   ],
-  "hash": "1420c6692ffd5be998619f311dc6c4871969d491c16bab7718a25d3f13b2e4a0"
+  "hash": "a7a339bedad5ac903cd76b6262fa56dabe11eb0c03ccdcc92e59fc1d9c8fe5e6",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 29,
+      "bytes": 444519,
+      "ssim": {
+        "mean": 0.99183,
+        "min": 0.98468
+      },
+      "other": {
+        "crf": 28.75,
+        "bytes": 482717,
+        "ssim": {
+          "mean": 0.9918,
+          "min": 0.98472
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 44,
+      "bytes": 401558,
+      "ssim": {
+        "mean": 0.99379,
+        "min": 0.98552
+      },
+      "saving": 0.0966,
+      "shipped": false
+    }
+  }
 }

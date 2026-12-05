@@ -1,28 +1,36 @@
 #!/usr/bin/env node
 // Renders the dossier illustrations, locally and deterministically:
 //
-//   node scripts/render-illustrations.mjs [--only <id>] [--dossier waste-collection] [--jobs 4] [--meta-only]
+//   node scripts/render-illustrations.mjs [--only <id>] [--dossier waste-collection] [--jobs 4]
+//        [--meta-only] [--pixels-only] [--no-vp9] [--preview <dir> [--at t,t | --from a --to b --step s] [--width px]]
+//
+// Each figure is bundled (three.js and the scene, by esbuild), loaded in headless Chromium on the software GPU
+// (SwiftShader), and drawn frame by frame: every frame averages jittered passes (sub-pixel jitter, a jittered key
+// light, a 1/45 s shutter; the jitter is the same for every frame, so a held frame is identical to the next and
+// costs the encoder nothing). The lossless frames, stills and posters are kept in .cache, keyed by the scene's
+// hash, so changing how a clip is encoded never renders it again.
+//
+// The encode: H.264 (and VP9, where it earns its place) at the highest CRF that still meets the quality floor,
+// in tagged BT.709, under the budgets of lib/dossiers/illustrations/budgets.ts; a clip that cannot meet floor
+// and budget stops the run. Files are named by their content hash and listed in the figure's manifest.json,
+// with the encoder settings and the scores. Output goes to public/dossiers/<dossier>/illustrations/<id>/ and is
+// committed. Nothing is rendered in CI or on Vercel; CI recomputes the hash and checks the files.
 //
 // --meta-only refreshes the words and labels in each manifest without rendering (see refreshMeta).
-//
-// Each figure is bundled (three.js and the scene, by esbuild), loaded in headless Chromium on
-// the software GPU (SwiftShader), and drawn frame by frame: every frame averages jittered
-// passes (sub-pixel jitter, a jittered key light, a 1/45 s shutter). Frames are cut into chunks
-// that render in parallel processes, then encoded to MP4 and WebM, and the four stills are
-// rendered natively at 716 and 1432 px (the stage only: the labels are never in the pixels).
-// Output goes to public/dossiers/<dossier>/illustrations/<id>/ and is committed. It is never
-// rendered in CI or on Vercel; CI only recomputes the manifest hash.
 import { build } from "esbuild"
 import { chromium } from "playwright-core"
 import sharp from "sharp"
 import { createServer } from "node:http"
 import { spawn, spawnSync } from "node:child_process"
-import { existsSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, readFileSync } from "node:fs"
 import { copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile, readdir } from "node:fs/promises"
 import { cpus, tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { PLATE, SETTINGS, hashOf, pixelHashOf, metaFile, outputDir, sceneFile } from "../lib/dossiers/illustrations/render-config.ts"
+import { BUDGETS, clipBudget } from "../lib/dossiers/illustrations/budgets.ts"
+import { sourceType } from "../lib/dossiers/illustrations/probe.ts"
+import { ENCODE, PLATE, SETTINGS, hashOf, metaFile, outputDir, sceneFile } from "../lib/dossiers/illustrations/render-config.ts"
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const arg = (name, fallback) => {
@@ -49,6 +57,10 @@ const bundle = async (dossier, id, dir) => {
     import { createStudio, THREE } from ${JSON.stringify(join(ROOT, "lib/dossiers/illustrations/studio.ts"))}
     import * as S from ${JSON.stringify(join(ROOT, sceneFile(dossier, id)))}
     import * as Words from ${JSON.stringify(join(ROOT, metaFile(dossier, id)))}
+    // The ambient-occlusion pass draws its noise from Math.random when it is made. Frames are shared between
+    // processes, so an unseeded page gives each process its own grain and the clip flickers with it, frame to
+    // frame, which no encoder can afford. One seeded generator (mulberry32) makes every process draw the same.
+    { let a = ${SETTINGS.seed}; Math.random = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
     const q = new URLSearchParams(location.search)
     const W = +q.get("w"), H = +q.get("h")
     const canvas = document.getElementById("c")
@@ -216,12 +228,12 @@ const cacheDir = (dossier, id) => join(ROOT, ".cache", "illustrations", dossier,
 const renderPixels = async (dossier, id, jobs) => {
   const scene = await load(dossier, id)
   const dir = cacheDir(dossier, id), frames = join(dir, "frames"), stills = join(dir, "stills")
-  const hash = pixelHashOf(ROOT, dossier, id)
+  const hash = hashOf(ROOT, dossier, id)
   const { fps, clip } = SETTINGS
   const count = Math.ceil(scene.duration * fps)
   try {
     const kept = JSON.parse(await readFile(join(dir, "pixels.json"), "utf8"))
-    if (kept.hash === hash && kept.frames === count) return { scene, dir, frames, stills, count, anchors: kept.anchors, seconds: 0 }
+    if (kept.hash === hash && kept.frames === count) return { scene, dir, frames, stills, count, hash, anchors: kept.anchors, seconds: 0 }
   } catch { /* nothing kept: render */ }
   const t0 = Date.now()
   const work_ = await mkdtemp(join(tmpdir(), `ill-${id}-`))
@@ -241,56 +253,116 @@ const renderPixels = async (dossier, id, jobs) => {
   await copyFile(join(frames, "f-0000.png"), join(stills, `poster-${clip.width}.png`))
   await writeFile(join(dir, "pixels.json"), JSON.stringify({ hash, frames: count, anchors }))
   await rm(work_, { recursive: true, force: true })
-  return { scene, dir, frames, stills, count, anchors, seconds: Math.round((Date.now() - t0) / 1000) }
+  return { scene, dir, frames, stills, count, hash, anchors, seconds: Math.round((Date.now() - t0) / 1000) }
 }
 
-// The posters of a figure that was rendered before it had any: the clip's first frame at both sizes.
-const renderPosters = async (dossier, id) => {
-  const final = join(ROOT, outputDir(dossier, id))
-  const dir = await mkdtemp(join(tmpdir(), `ill-poster-${id}-`))
+// A look at a scene while it is being worked on: frames at chosen times, small and with few passes, as PNG in
+// a directory of the caller's. --preview <dir> with --at "1,2.5" or --from/--to/--step, and --width.
+const preview = async (dossier, id, jobs, out) => {
+  const dir = await mkdtemp(join(tmpdir(), `ill-preview-${id}-`))
   await bundle(dossier, id, dir)
-  const out = join(dir, "o"); await mkdir(out)
-  const { clip } = SETTINGS
-  await runWorkers(dir, out, SETTINGS.stills.widths.map((width) => ({ width, t: 0, passes: clip.passes, shutter: clip.shutter, name: `poster-${width}.png` })), 2)
-  for (const width of SETTINGS.stills.widths) await sharp(join(out, `poster-${width}.png`)).webp({ quality: SETTINGS.stills.webpQuality }).toFile(join(final, `poster-${width}.webp`))
+  await mkdir(out, { recursive: true })
+  const from = Number(arg("from", 0)), to = Number(arg("to", (await load(dossier, id)).duration)), step = Number(arg("step", 0.25))
+  const times = arg("at") ? arg("at").split(",").map(Number) : Array.from({ length: Math.floor((to - from) / step + 1e-6) + 1 }, (_, i) => from + i * step)
+  const width = Number(arg("width", 358))
+  await runWorkers(dir, out, times.map((t) => ({ width, t, passes: Number(arg("passes", 2)), shutter: SETTINGS.clip.shutter, name: `p-${t.toFixed(3).padStart(7, "0")}.png` })), jobs)
   await rm(dir, { recursive: true, force: true })
-  console.log(`${id}: posters rendered`)
+  console.log(`${id}: ${times.length} preview frames in ${out}`)
 }
 
+// ---------------------------------------------------------------- the encode
+const sha8 = async (file) => createHash("sha256").update(await readFile(file)).digest("hex").slice(0, 8)
+const input = (frames) => ["-framerate", String(SETTINGS.fps), "-i", join(frames, "f-%04d.png")]
+
+// SSIM of an encoded clip against its lossless frames, the frames taken through the same conversion as the
+// encoder's: the mean over the clip and the worst frame. Both sides are renumbered by frame first: a WebM keeps
+// its times in milliseconds, and paired by time its frames would each meet the frame before.
+const scoreOf = (clip, frames) => {
+  const stats = `${clip}.ssim`
+  sh("ffmpeg", ["-loglevel", "error", "-i", clip, ...input(frames), "-lavfi", `[0:v]settb=1/${SETTINGS.fps},setpts=N[enc];[1:v]${ENCODE.filter},settb=1/${SETTINGS.fps},setpts=N[ref];[enc][ref]ssim=stats_file=${stats}`, "-f", "null", "-"])
+  const all = readFileSync(stats, "utf8").trim().split("\n").map((line) => Number(/All:([\d.]+)/.exec(line)[1]))
+  return { mean: Number((all.reduce((a, b) => a + b, 0) / all.length).toFixed(5)), min: Number(Math.min(...all).toFixed(5)), frames: all.length }
+}
+const encoders = {
+  h264: (frames, out, crf, tune) =>
+    sh("ffmpeg", ["-y", "-loglevel", "error", ...input(frames), "-vf", ENCODE.filter, ...ENCODE.h264, ...(tune ? ENCODE.h264Tune : []), "-crf", String(crf), ...ENCODE.common, ...ENCODE.mp4, out]),
+  vp9: (frames, out, crf) => {
+    const args = [...input(frames), "-vf", ENCODE.filter, ...ENCODE.vp9, "-crf", String(crf), ...ENCODE.common, "-passlogfile", `${out}.pass`]
+    sh("ffmpeg", ["-y", "-loglevel", "error", ...args, "-pass", "1", "-f", "null", "-"])
+    sh("ffmpeg", ["-y", "-loglevel", "error", ...args, "-pass", "2", out])
+  },
+}
+// The highest CRF on the grid whose clip still meets the floor, by bisection (quality falls as the CRF rises).
+// Null when even the lowest CRF of the range does not meet it.
+const searchCrf = async (codec, frames, work, { tune = false, expect = 0 } = {}) => {
+  const [lo, hi, step] = ENCODE.crf[codec], ext = codec === "h264" ? "mp4" : "webm"
+  const tried = new Map()
+  const attempt = async (crf) => {
+    if (tried.has(crf)) return tried.get(crf)
+    const file = join(work, `${codec}${tune ? "-tune" : ""}-${crf}.${ext}`)
+    encoders[codec](frames, file, crf, tune)
+    const ssim = scoreOf(file, frames)
+    if (expect && ssim.frames !== expect) throw new Error(`${file}: ${ssim.frames} frames scored, ${expect} expected`)
+    const r = { codec, crf, tune, file, bytes: (await stat(file)).size, ssim, ok: ssim.mean >= BUDGETS.floor.mean && ssim.min >= BUDGETS.floor.min }
+    tried.set(crf, r)
+    return r
+  }
+  let a = 0, b = Math.round((hi - lo) / step) // indices on the grid; a is known good once tried
+  if (!(await attempt(lo)).ok) return null
+  if ((await attempt(hi)).ok) return attempt(hi)
+  while (b - a > 1) { const m = (a + b) >> 1; if ((await attempt(lo + m * step)).ok) a = m; else b = m }
+  return attempt(lo + a * step)
+}
+
+// A figure: its pixels (rendered, or kept from the last render of the same scene), then the clips, the posters
+// and the stills under content-hashed names, then the manifest. What was there before is removed.
 const renderFigure = async (dossier, id, jobs) => {
   const t0 = Date.now()
-  const { scene, frames, stills, count, anchors, seconds: pixelSeconds } = await renderPixels(dossier, id, jobs)
+  const { scene, frames, stills, count, hash, anchors, seconds: pixelSeconds } = await renderPixels(dossier, id, jobs)
   if (process.argv.includes("--pixels-only")) return console.log(JSON.stringify({ figure: id, frames: count, pixelSeconds }))
   const final = join(ROOT, outputDir(dossier, id))
-  const { fps } = SETTINGS
+  const work = await mkdtemp(join(tmpdir(), `ill-encode-${id}-`))
+
+  // H.264, with and without the animation tune: each at the highest CRF that meets the floor, the smaller kept.
+  const plain = await searchCrf("h264", frames, work, { expect: count }), tuned = await searchCrf("h264", frames, work, { tune: true, expect: count })
+  const h264 = [plain, tuned].filter(Boolean).sort((x, y) => x.bytes - y.bytes)[0]
+  const refuse = (what) => { throw new Error(`${id}: ${what}. This goes back to whoever owns the figure, not to a higher CRF.`) }
+  if (!h264) refuse(`H.264 does not meet the floor (SSIM mean ${BUDGETS.floor.mean}, worst frame ${BUDGETS.floor.min}) at CRF ${ENCODE.crf.h264[0]}`)
+  if (h264.bytes > clipBudget("h264", scene.duration)) refuse(`H.264 at the floor is ${h264.bytes} B (CRF ${h264.crf}), over its budget of ${clipBudget("h264", scene.duration)} B`)
+  // VP9 at the same floor, kept only where it is at least a fifth smaller than the H.264 and within its own budget.
+  const vp9 = process.argv.includes("--no-vp9") ? null : await searchCrf("vp9", frames, work, { expect: count })
+  const saving = vp9 ? Number((1 - vp9.bytes / h264.bytes).toFixed(4)) : null
+  const keepVp9 = Boolean(vp9) && saving >= BUDGETS.vp9Saving && vp9.bytes <= clipBudget("vp9", scene.duration)
+
   await rm(final, { recursive: true, force: true }); await mkdir(final, { recursive: true })
-  const encode = (args, out) => sh("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(fps), "-i", join(frames, "f-%04d.png"), ...args, out])
-  let crf = SETTINGS.mp4Crf.start
-  for (;;) {
-    encode(["-crf", String(crf), ...SETTINGS.mp4], join(final, "clip.mp4"))
-    if ((await stat(join(final, "clip.mp4"))).size <= SETTINGS.budgetBytes || crf >= SETTINGS.mp4Crf.max) break
-    crf++
+  const place = async (from, stem, ext) => { const name = `${stem}-${await sha8(from)}.${ext}`; await copyFile(from, join(final, name)); return name }
+  const variants = []
+  for (const clip of [keepVp9 ? vp9 : null, h264].filter(Boolean)) {
+    const file = await place(clip.file, "clip", clip.codec === "h264" ? "mp4" : "webm")
+    variants.push({ file, type: sourceType(join(final, file)), bytes: clip.bytes })
   }
-  // The WebM keeps to the same budget: its CRF (40 in SETTINGS) goes up a step at a time while it is over.
-  let webmCrf = Number(SETTINGS.webm[SETTINGS.webm.indexOf("-crf") + 1])
-  for (;;) {
-    const args = SETTINGS.webm.map((a, i) => (SETTINGS.webm[i - 1] === "-crf" ? String(webmCrf) : a))
-    encode(args, join(final, "clip.webm"))
-    if ((await stat(join(final, "clip.webm"))).size <= SETTINGS.budgetBytes || webmCrf >= 52) break
-    webmCrf += 2
+  const webp = async (name, stem) => { const tmp = join(work, `${stem}.webp`); await sharp(join(stills, name)).webp({ quality: SETTINGS.stills.webpQuality }).toFile(tmp); return place(tmp, stem, "webp") }
+  const files = { variants, posters: {}, stills: scene.stills.map(() => ({})) }
+  for (const width of SETTINGS.stills.widths) {
+    files.posters[width] = await webp(`poster-${width}.png`, `poster-${width}`)
+    for (let n = 1; n <= scene.stills.length; n++) files.stills[n - 1][width] = await webp(`still-${n}-${width}.png`, `still-${n}-${width}`)
   }
   for (const width of SETTINGS.stills.widths)
-    for (let n = 1; n <= scene.stills.length; n++)
-      await sharp(join(stills, `still-${n}-${width}.png`)).webp({ quality: SETTINGS.stills.webpQuality }).toFile(join(final, `still-${n}-${width}.webp`))
+    for (const file of [files.posters[width], ...files.stills.map((s) => s[width])])
+      if ((await stat(join(final, file))).size > BUDGETS.image[width]) refuse(`${file} is over the ${BUDGETS.image[width]} B budget of a ${width} px image`)
 
-  const manifest = manifestOf(dossier, id, scene, anchors)
+  const note = (c) => c && { crf: c.crf, bytes: c.bytes, ssim: { mean: c.ssim.mean, min: c.ssim.min } }
+  const encode = {
+    floor: BUDGETS.floor,
+    filter: ENCODE.filter,
+    h264: { args: [...ENCODE.h264, ...(h264.tune ? ENCODE.h264Tune : []), ...ENCODE.common, ...ENCODE.mp4], tune: h264.tune ? "animation" : null, ...note(h264), other: note(h264 === plain ? tuned : plain) },
+    vp9: vp9 ? { args: [...ENCODE.vp9, ...ENCODE.common], ...note(vp9), saving, shipped: keepVp9 } : null,
+  }
+  // The hash is the one the pixels were rendered under, whatever has been edited since.
+  const manifest = manifestOf(dossier, id, scene, anchors, files, { hash, encode })
   await writeFile(join(final, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n")
-  const size = async (f) => (await stat(join(final, f))).size
-  console.log(JSON.stringify({
-    figure: id, seconds: Math.round((Date.now() - t0) / 1000), pixelSeconds,
-    frames: count, crf, webmCrf, mp4: await size("clip.mp4"), webm: await size("clip.webm"),
-    stills716: await size("still-1-716.webp"), stills1432: await size("still-1-1432.webp"), hash: manifest.hash.slice(0, 12),
-  }))
+  await rm(work, { recursive: true, force: true })
+  console.log(JSON.stringify({ figure: id, seconds: Math.round((Date.now() - t0) / 1000), pixelSeconds, frames: count, h264: note(h264), tune: h264.tune, vp9: note(vp9), saving, shipped: variants.map((v) => v.type), hash: manifest.hash.slice(0, 12) }))
 }
 
 if (arg("worker")) await work()
@@ -301,5 +373,6 @@ else {
   const ids = (await readdir(dir, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).filter((id) => !only || id === only)
   if (!ids.length) throw new Error(`no figure to render (${only ?? "none found"})`)
   const jobs = Number(arg("jobs", Math.max(1, cpus().length)))
-  for (const id of ids) await (process.argv.includes("--meta-only") ? refreshMeta(dossier, id) : process.argv.includes("--posters-only") ? renderPosters(dossier, id) : renderFigure(dossier, id, jobs))
+  if (arg("preview")) for (const id of ids) await preview(dossier, id, jobs, resolve(arg("preview")))
+  else for (const id of ids) await (process.argv.includes("--meta-only") ? refreshMeta(dossier, id) : renderFigure(dossier, id, jobs))
 }

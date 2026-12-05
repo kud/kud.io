@@ -6,6 +6,7 @@ import { join } from "node:path"
 import * as THREE from "three"
 import { body, clear, hollow } from "./bodies.ts"
 import { checkFigure, checkScene, overlapOf, sentence } from "./continuity.ts"
+import { PENDING as P } from "./pending.ts"
 
 // The continuity check on every committed scene, and on small scenes broken on purpose, one per rule, so each
 // rule is known to be able to fail.
@@ -14,8 +15,7 @@ const DOSSIER = "waste-collection"
 const SCENES = join(ROOT, "illustrations", DOSSIER)
 const ids = readdirSync(SCENES).filter((name) => existsSync(join(SCENES, name, "scene.ts"))).sort()
 
-// Figures not yet brought under the check. A figure leaves this list when it passes; the list ends empty.
-const PENDING: string[] = ["bin-lifter-rear", "crane-underground", "one-street", "pneumatic", "sack-to-hopper", "side-loader-arm", "small-vehicles-water", "trade-street"]
+const PENDING = P.continuity
 
 describe("the continuity of the scenes", () => {
   for (const id of ids) {

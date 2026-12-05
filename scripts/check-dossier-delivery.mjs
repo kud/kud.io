@@ -44,12 +44,19 @@ const open = async (browser, { reducedMotion }) => {
   await page.waitForTimeout(1500)
   return { context, page, requests, cdp }
 }
-// The pixel nearest the plate among three points along the top of an element, as [r, g, b].
+// The plate as an element shows it: the pixel nearest the plate's colour on a grid of points over the picture
+// (the plate is wherever the scene leaves the backdrop bare; a frame with none of it in view has no plate to
+// compare, and says so by coming back far from it).
 const plateOf = async (locator) => {
   const { data, info } = await sharp(await locator.screenshot()).raw().toBuffer({ resolveWithObject: true })
-  const at = (x, y) => { const i = (Math.round(y) * info.width + Math.round(x)) * info.channels; return [data[i], data[i + 1], data[i + 2]] }
   const off = (p) => Math.max(...p.map((v, k) => Math.abs(v - PLATE[k])))
-  return [at(12, 12), at(info.width / 2, 12), at(info.width - 12, 12)].sort((a, b) => off(a) - off(b))[0]
+  let best = null
+  for (let gy = 1; gy < 24; gy++) for (let gx = 1; gx < 18; gx++) {
+    const i = (Math.round((gy / 24) * info.height) * info.width + Math.round((gx / 18) * info.width)) * info.channels
+    const p = [data[i], data[i + 1], data[i + 2]]
+    if (!best || off(p) < off(best)) best = p
+  }
+  return best
 }
 const spread = (pixels) => Math.max(...[0, 1, 2].map((k) => Math.max(...pixels.map((p) => p[k])) - Math.min(...pixels.map((p) => p[k]))))
 
@@ -71,21 +78,21 @@ try {
     const fig = page.locator(`#${id}`), stage = fig.locator(".ill-stage")
     // Bring the stage fully into view and time from 60 % in view to the first frame on screen.
     await page.evaluate((id) => {
-      const stage = document.querySelector(`#${id} .ill-stage`)
-      window.__t = {}
-      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { window.__t.seen = performance.now(); io.disconnect() } }, { threshold: 0.6 }).observe(stage)
-      new MutationObserver(() => { if (!window.__t.shown && document.querySelector(`#${id}`).classList.contains("has-video")) window.__t.shown = performance.now() }).observe(document.querySelector(`#${id}`), { attributes: true })
+      const fig = document.querySelector(`#${id}`), stage = fig.querySelector(".ill-stage"), mark = (window.__t ??= {})[id] = {}
+      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { mark.seen = performance.now(); io.disconnect() } }, { threshold: 0.6 }).observe(stage)
+      new MutationObserver((_, mo) => { if (fig.classList.contains("has-video")) { mark.shown = performance.now(); mo.disconnect() } }).observe(fig, { attributes: true })
       window.scrollTo(0, stage.getBoundingClientRect().top + scrollY - 40)
     }, id)
     if (!plates[id]) plates[id] = {}
     plates[id].poster = await plateOf(stage)
-    await page.waitForFunction(() => window.__t.shown, null, { timeout: 30000 }).catch(() => {})
-    const t = await page.evaluate(() => window.__t)
+    await page.waitForFunction((id) => window.__t[id].shown, id, { timeout: 30000 }).catch(() => {})
+    const t = await page.evaluate((id) => window.__t[id], id)
     firstFrame.push({ id, ms: t.shown && t.seen ? Math.round(t.shown - t.seen) : null })
     await page.waitForTimeout(150)
     plates[id].first = await plateOf(stage)
-    // Scroll it away: it must pause.
-    await page.evaluate(() => window.scrollBy(0, 1400))
+    // Scroll it away: it must pause. (To the top, in one jump, so no other figure comes into view on the way
+    // and the next one's timing starts from a clip that has not been asked for.)
+    await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForTimeout(400)
     if (!(await fig.locator("video").evaluate((v) => v.paused))) pausedAway = false
   }

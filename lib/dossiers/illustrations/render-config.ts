@@ -1,5 +1,5 @@
 // What a render is made of, in one place: the render script reads it to render and
-// to encode, and the hash that CI recomputes is taken over it. A figure is rendered
+// to encode, and the hash that CI recomputes is taken over the part that makes pixels. A figure is rendered
 // on a developer's machine and its clips and stills are committed; nothing renders on
 // Vercel or in Actions. CI only checks that the committed output still matches the
 // scene it came from (lib/dossiers/illustrations/manifests.test.ts).
@@ -15,14 +15,28 @@ export const SETTINGS = {
   clip: { width: 716, height: 956, passes: 8, shutter: 1 / 45 },
   // Stills are rendered natively at each size (x2 and x4 of the stage), never upscaled.
   stills: { widths: [716, 1432], passes: 10, webpQuality: 82 },
-  mp4: ["-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an"],
-  mp4Crf: { start: 28, max: 40 },
-  webm: ["-c:v", "libvpx-vp9", "-crf", "40", "-b:v", "0", "-row-mt", "1", "-pix_fmt", "yuv420p", "-an"],
-  // Each clip stays under 500 KB: if the MP4 is over, the CRF is raised one step at a time.
-  budgetBytes: 500_000,
   backdrop: "#e9ebed",
+  // The seed of the page's random numbers (the ambient-occlusion noise): the same grain in every frame.
+  seed: 20261205,
   // The stage the callouts are laid out on, in CSS pixels.
   stage: { width: 358, height: 478 },
+}
+
+// How the lossless frames become the clips. The frames are full-range RGB; both codecs get the same explicit
+// conversion to limited-range BT.709 4:2:0 and say so in the stream, so no browser has to guess the matrix (a
+// guess shifts the accent by about 5/255). One keyframe at the start is enough for a clip played once from its
+// beginning. The CRF of each clip is not set here: it is searched, per figure, as the highest that still meets
+// the quality floor (budgets.ts), and written into the manifest with the scores it reached.
+export const ENCODE = {
+  filter: "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+  common: ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-r", "30", "-g", "300", "-an", "-map_metadata", "-1"],
+  h264: ["-c:v", "libx264", "-preset", "veryslow", "-profile:v", "high", "-level", "3.1"],
+  // Tried with and without at each figure; the smaller file at the floor is kept.
+  h264Tune: ["-tune", "animation"],
+  mp4: ["-movflags", "+faststart"],
+  vp9: ["-c:v", "libvpx-vp9", "-b:v", "0", "-deadline", "good", "-cpu-used", "0", "-auto-alt-ref", "1", "-lag-in-frames", "25", "-tile-columns", "0", "-row-mt", "1"],
+  // The CRF range searched, and its step.
+  crf: { h264: [20, 36, 0.25], vp9: [24, 58, 1] },
 }
 
 // The plate as it comes out of the render: the studio's backdrop after tone mapping measures (226, 227, 230)
@@ -57,29 +71,13 @@ export const filesOf = (root: string, dossier: string, id: string) => {
   return [...seen].sort()
 }
 
-// sha256 over those files, the three.js version and the render settings (passes, fps, sizes,
-// encoder arguments).
+// sha256 over what makes the pixels: those files, the three.js version, the sizes, the passes and the frame
+// rate. It is the key of the lossless frames kept in .cache and the hash a manifest carries; how the frames are
+// encoded is not in it (the manifest records that under `encode`), so an encoder setting never forces a render.
 export const hashOf = (root: string, dossier: string, id: string) => {
   const hash = createHash("sha256")
-  for (const file of filesOf(root, dossier, id)) {
-    hash.update(file).update("\0")
-    try {
-      hash.update(readFileSync(join(root, file)))
-    } catch {
-      hash.update("missing")
-    }
-    hash.update("\0")
-  }
-  hash.update(`three@${THREE_VERSION}\0`).update(JSON.stringify(SETTINGS))
-  return hash.digest("hex")
-}
-
-// The same, over what makes the pixels only (the scene's files, three.js, sizes, passes and frame rate): the
-// key of the lossless frames kept in .cache, which an encoder setting must not throw away.
-export const pixelHashOf = (root: string, dossier: string, id: string) => {
-  const hash = createHash("sha256")
   for (const file of filesOf(root, dossier, id)) hash.update(file).update("\0").update(readFileSync(join(root, file))).update("\0")
-  const { fps, clip, stills, stage } = SETTINGS
-  hash.update(`three@${THREE_VERSION}\0`).update(JSON.stringify({ fps, clip, stills: { widths: stills.widths, passes: stills.passes }, stage }))
+  const { fps, clip, stills, stage, seed } = SETTINGS
+  hash.update(`three@${THREE_VERSION}\0`).update(JSON.stringify({ fps, clip, stills: { widths: stills.widths, passes: stills.passes }, stage, seed }))
   return hash.digest("hex")
 }

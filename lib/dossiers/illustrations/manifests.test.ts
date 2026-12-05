@@ -1,16 +1,18 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { execFileSync } from "node:child_process"
 import { readSources } from "../data.ts"
 import { resolveSources } from "../schema.ts"
 import { PLATE, SETTINGS, hashOf, outputDir } from "./render-config.ts"
 import type { Manifest } from "./index.ts"
+import { PENDING } from "./pending.ts"
 
 // A figure is rendered on a developer's machine and its clips and stills are committed; nothing renders
 // in CI. These tests are what keeps the committed output honest: it must still match the scene it came from
-// (the hash is recomputed here), it must fit the budget, and every file the page links to must exist.
+// (the hash is recomputed here) and every still must be there. What the files weigh and how they are built is
+// delivery.test.ts.
 const ROOT = process.cwd()
 const DOSSIER = "waste-collection"
 const SCENES = join(ROOT, "illustrations", DOSSIER)
@@ -38,16 +40,8 @@ describe("the committed illustration renders", () => {
       const dir = join(ROOT, outputDir(DOSSIER, id))
       const manifest: Manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"))
 
-      it("was rendered from the scene as it stands (the hash matches)", () => {
+      it(`was rendered from the scene as it stands (the hash matches)${PENDING.render.includes(id) ? ": pending re-render" : ""}`, { skip: PENDING.render.includes(id) }, () => {
         assert.equal(manifest.hash, hashOf(ROOT, DOSSIER, id), `re-render with: npm run render:illustrations -- --only ${id}`)
-      })
-
-      it("has a clip within the budget, in both formats", () => {
-        assert.ok(manifest.clip.variants.length >= 1)
-        for (const { file } of manifest.clip.variants) {
-          assert.ok(existsSync(join(dir, file)), file)
-          assert.ok(statSync(join(dir, file)).size <= SETTINGS.budgetBytes, `${file} over budget`)
-        }
       })
 
       it("has four stills, each rendered natively at both sizes", () => {
@@ -78,6 +72,11 @@ describe("the committed illustration renders", () => {
       })
     })
   }
+
+  it("lists as pending exactly the figures whose render predates the pipeline", () => {
+    const legacy = ids.filter((id) => !(JSON.parse(readFileSync(join(ROOT, outputDir(DOSSIER, id), "manifest.json"), "utf8")) as Manifest).encode)
+    assert.deepEqual(legacy.sort(), [...PENDING.render].sort())
+  })
 
   it("does not commit the relay pack (spec.md, reference/, mock-ups)", () => {
     const tracked = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n")

@@ -96,8 +96,8 @@ export const noiseSvg = (segments: { phase: NoisePhase; from: number; to: number
 
 // What the browser is told about an image on the stage. In the player the stage is the column, 560 px at most;
 // in the grid a still is the column on a phone and half of it from 480 px up.
-const STAGE_SIZES = "(min-width: 592px) 560px, calc(100vw - 32px)"
-const STILL_SIZES = "(min-width: 592px) 270px, (min-width: 512px) calc(50vw - 26px), calc(100vw - 32px)"
+const STAGE_SIZES = "(min-width: 596px) 560px, calc(100vw - 36px)"
+const STILL_SIZES = "(min-width: 596px) 270px, (min-width: 516px) calc(50vw - 28px), calc(100vw - 36px)"
 
 // n is the figure's place in the page: counted from the fences when the page is built, never stored.
 export const illustrationHtml = ({ id, manifest, sources, base }: BuiltIllustration, n: number) => {

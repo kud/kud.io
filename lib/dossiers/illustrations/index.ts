@@ -1,13 +1,15 @@
 // A figure's render, read at build time. The clips and the stills are committed under
 // public/dossiers/<dossier>/illustrations/<id>/ with a manifest.json (scripts/render-illustrations.mjs writes
 // them, on a developer's machine: nothing renders on Vercel or in Actions). An illustration fence with no
-// committed render fails the build, as an unknown chart does.
+// committed render fails the build, as an unknown chart does; so does one whose files are missing, misnamed or
+// over their budget (delivery.ts).
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { FENCE_ID } from "../charts/index.ts"
 import { SAFE_NAME, readSources } from "../data.ts"
 import { resolveSources } from "../schema.ts"
 import type { Callout } from "./callouts.ts"
+import { figureProblems } from "./delivery.ts"
 import { outputDir } from "./render-config.ts"
 
 export type NoisePhase = "arrive" | "idle" | "wheel-wait" | "lift-tip" | "compact" | "leave"
@@ -61,6 +63,10 @@ export const buildIllustration = async (fence: string): Promise<BuiltIllustratio
   } catch {
     throw new Error(`illustration "${dossier}/${id}" has no render in ${dir}: run \`npm run render:illustrations -- --only ${id}\``)
   }
+  // A figure not yet rendered again through the delivery pipeline has no `encode` record: it is served as it
+  // was (pending.ts names them, and the tests hold that list to account).
+  const problems = manifest.encode ? figureProblems(dir, manifest) : []
+  if (problems.length) throw new Error(`illustration "${dossier}/${id}" cannot be served: ${problems.join("; ")}. Run \`npm run render:illustrations -- --only ${id}\``)
   const ids = [...new Set(manifest.sources)]
   const pages = ids.length ? resolveSources(await readSources(dossier)) : {}
   const unknown = ids.filter((cited) => !pages[cited])
