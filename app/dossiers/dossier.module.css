@@ -1271,6 +1271,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .body figure:global(.ill):global(.is-live) :global(.ill-cap) {
