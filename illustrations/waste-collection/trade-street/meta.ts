@@ -1,7 +1,7 @@
 // The words and the labels of a figure: what the page prints around the render. Editing them does not
 // change a pixel, so this file is not part of the render hash (render-config.ts); `npm run render:meta` refreshes
 // the manifest. The words are drafts until the copy is final.
-export const steps = [[0, 6.52], [6.52, 9.02], [9.02, 440.5 / 30], [440.5 / 30, 632 / 30]]
+export const steps = [[0, 6.52], [6.52, 9.02], [9.02, 440.5 / 30], [440.5 / 30, 642 / 30]]
 export const captions = [
   { n: 1, title: "Fetched from the door", body: "The lorry pulls up and idles. The collector fetches the first container from a restaurant door, tips it and wheels it back in." },
   { n: 2, title: "The next door is shut", body: "Containers are kept indoors. He knocks and waits for someone to open up while the engine runs." },
@@ -27,7 +27,7 @@ export const meta = {
   noise: [
     { phase: "arrive", from: 0, to: 0.55 }, { phase: "wheel-wait", from: 0.55, to: 1.92 }, { phase: "lift-tip", from: 1.92, to: 3.32 },
     { phase: "compact", from: 3.32, to: 4.12 }, { phase: "wheel-wait", from: 4.12, to: 12.6 }, { phase: "lift-tip", from: 12.6, to: 13.58 },
-    { phase: "compact", from: 13.58, to: 14.38 }, { phase: "wheel-wait", from: 14.38, to: 18.067 }, { phase: "idle", from: 18.067, to: 19.467 },
-    { phase: "leave", from: 19.467, to: 20.467 }, { phase: "idle", from: 20.467, to: 632 / 30 },
+    { phase: "compact", from: 13.58, to: 14.38 }, { phase: "wheel-wait", from: 14.38, to: 18.167 }, { phase: "idle", from: 18.167, to: 19.817 },
+    { phase: "leave", from: 19.817, to: 20.817 }, { phase: "idle", from: 20.817, to: 642 / 30 },
   ],
 }

@@ -45,15 +45,15 @@ const T = {
   pull: [19.85, 20.25],         // he pulls the door open: its leaf swings out between him and the camera
   in: [20.2, 21.1],             // up the two steps behind it and into the cab
   sat: [21.2, 21.5],            // he comes up into the doorway, seated, seen through the open leaf's glass
-  reach: [21.5, 21.72],         // his arm goes out to the leaf
-  shut: [21.72, 22.17],         // and pulls it shut
-  tuck: [22.17, 22.4],          // the arm comes back in
-  leave: [22.5, 23.5],          // the lorry eases forward and stops again
+  reach: [21.5, 21.8],          // he leans out and his hand goes to the handle at the leaf's outer edge
+  shut: [21.8, 22.4],           // and pulls it shut
+  tuck: [22.4, 22.65],          // the arm comes back down
+  leave: [22.75, 23.75],        // the lorry eases forward and stops again
 }
-const SKIP2 = 91 / 30            // the seconds the second cut leaves out: after it he is two strides from the door
-const AHEAD = 0.8                // how far the lorry eases forward at the end
-export const duration = 632 / 30
-export const stills = [92 / 30, 244 / 30, 308 / 30, 623 / 30]
+const SKIP2 = 88 / 30            // the seconds the second cut leaves out: after it he is two strides from the door
+const AHEAD = 0.88                // how far the lorry eases forward at the end
+export const duration = 642 / 30
+export const stills = [92 / 30, 244 / 30, 308 / 30, 633 / 30]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const KZ = 1.5                 // the kerb line
@@ -206,10 +206,17 @@ export function build(studio) {
   { const head = shade(cyl(0.115, 0.115, 0.05, M.accent, 24)); head.rotation.x = HP; seated.add(at(head, -0.03, 2.36 - SEAT, 0)) }
   seated.add(at(rbox(0.24, 0.075, 0.05, M.accent, 0.02), -0.17, 2.03 - SEAT, 0))
   seated.add(at(rbox(0.035, 0.18, 0.05, M.white, 0.012), -0.29, 2.08 - SEAT, 0))
-  // his other arm, shoulder to hand: it lies within the torso until he reaches out for the leaf (the pictogram
-  // has no elbow, so a bent arm is drawn shorter)
-  const arm = shade(new THREE.Mesh(new THREE.BoxGeometry(1, 0.07, 0.03), M.accent)); seated.add(arm)
-  const SHOULDER = V(0.02, 2.1 - SEAT, 0), TUCK = V(-0.08, 2.1 - SEAT, 0), GRIP = [0.2, 2.24, -0.035] // the grip: along the leaf from its hinge, its height, just inside it
+  // his other arm, upper and fore: it hangs below the window until he reaches out for the handle on the leaf's
+  // outer edge, the elbow out behind him
+  const ARM = 0.36
+  const arms2 = [0, 1].map(() => { const m = shade(new THREE.Mesh(new THREE.BoxGeometry(ARM, 0.07, 0.03), M.accent)); seated.add(m); return m })
+  const SHOULDER = V(0.05, 2.14 - SEAT, 0), REST = V(-0.05, 1.55 - SEAT, 0), POLE = V(1, 0.05, 0.3), LEAN = 0.1
+  const GRIP = [0.6, 2.06, -0.05] // the grip: along the leaf from its hinge, its height, just inside it
+  leaf.add(at(rbox(0.03, 0.15, 0.02, M.white, 0.008), GRIP[0], GRIP[1], -0.024)) // the handle he pulls it shut by
+  const bone = (m, a, b) => { // a box from a to b
+    const x = b.clone().sub(a).normalize(), z = x.clone().cross(V(0, 1, 0)).normalize(), y = z.clone().cross(x)
+    m.quaternion.setFromRotationMatrix(M2.makeBasis(x, y, z)); m.position.copy(a).add(b).multiplyScalar(0.5)
+  }
   // the hatched dwell band: where the lorry stands, for a time nobody has published
   scene.add(shade(boxAt(-4.7, 6.3, 0.003, 0.008, -2.1, KZ - 0.05, sch.schematic)))
 
@@ -261,7 +268,7 @@ export function build(studio) {
   // that his walk to the cab comes towards the lens; after the second: from the open pavement ahead of the cab,
   // on its kerb side, where it still does
   const DOORS = { pos: V(-1.0, 6.0, 0.8), target: V(8.3, 1.0, 3.3), fov: 22 }
-  const KERB = { pos: V(-7.9, 2.8, 7.2), target: V(CAB.x0 + 1.3, 1.9, 1.3), fov: 22 }
+  const KERB = { pos: V(-7.9, 2.8, 7.2), target: V(CAB.x0 + 1.75, 1.9, 1.3), fov: 22 }
 
   // his grip on a handle: on while he wheels, off while the lifter has the container
   const EASE = 0.4
@@ -326,11 +333,19 @@ export function build(studio) {
     truck.position.x = t < T.leave[0] ? 0.75 * Math.pow(1 - clamp(t / T.stop), 2.5) : -AHEAD * ss((t - T.leave[0]) / (T.leave[1] - T.leave[0]))
     leaf.rotation.y = -HP * (ss((t - T.pull[0]) / (T.pull[1] - T.pull[0])) - ss((t - T.shut[0]) / (T.shut[1] - T.shut[0])))
     { const low = 1 - ss((t - T.sat[0]) / (T.sat[1] - T.sat[0])); seated.visible = t >= APPEAR; seated.position.y = SEAT - 0.75 * low; seated.rotation.z = 0.3 * low } // bent low behind the open leaf's solid half, then up
-    { // his arm: out to the leaf, with it as it shuts, and back
-      const out = ss((t - T.reach[0]) / (T.reach[1] - T.reach[0])) * (1 - ss((t - T.tuck[0]) / (T.tuck[1] - T.tuck[0]))), th = leaf.rotation.y
-      const hand = V(leaf.position.x + GRIP[0] * Math.cos(th) + GRIP[2] * Math.sin(th), GRIP[1], leaf.position.z - GRIP[0] * Math.sin(th) + GRIP[2] * Math.cos(th)).sub(V(DX + 0.1, SEAT, 1.293)).lerp(TUCK, 1 - out)
-      const d = hand.clone().sub(SHOULDER), len = d.length()
-      arm.position.copy(SHOULDER).addScaledVector(d, 0.5); arm.quaternion.setFromUnitVectors(V(-1, 0, 0), d.divideScalar(len)); arm.scale.x = len
+    { // his arm: he leans out, his hand goes to the handle, comes in with the leaf as it shuts, and back down
+      const reach = ss((t - T.reach[0]) / (T.reach[1] - T.reach[0])), out = reach * (1 - ss((t - T.tuck[0]) / (T.tuck[1] - T.tuck[0]))), th = leaf.rotation.y
+      seated.position.z = 1.293 + LEAN * reach * (1 - ss((t - T.shut[0]) / (T.shut[1] - T.shut[0])))
+      const hand = V(leaf.position.x + GRIP[0] * Math.cos(th) + GRIP[2] * Math.sin(th), GRIP[1], leaf.position.z - GRIP[0] * Math.sin(th) + GRIP[2] * Math.cos(th)).sub(seated.position).lerp(REST, 1 - out)
+      const d = hand.clone().sub(SHOULDER), len = Math.min(d.length(), 2 * ARM - 0.005), u = d.clone().normalize()
+      hand.copy(SHOULDER).addScaledVector(u, len)
+      // the elbow: out behind him while he pulls; it comes round from his side as he reaches, and goes back in
+      // past his body as the leaf comes to
+      const e1 = POLE.clone().addScaledVector(u, -POLE.dot(u)).normalize(), e2 = u.clone().cross(e1)
+      const phi = PI * (1 - reach) - HP * (1 - ss(-th / HP / 0.6)) * reach - HP * ss((t - T.tuck[0]) / (T.tuck[1] - T.tuck[0]))
+      const pole = e1.multiplyScalar(Math.cos(phi)).addScaledVector(e2, Math.sin(phi))
+      const elbow = SHOULDER.clone().addScaledVector(u, len / 2).addScaledVector(pole, Math.sqrt(ARM * ARM - (len * len) / 4))
+      bone(arms2[0], SHOULDER, elbow); bone(arms2[1], elbow, hand)
     }
     const c1 = cycle(t, T.f1[1], CYC1), c2 = cycle(t, T.o2b[1], CYC2)
     lifter.setPose(H0, c1.on ? c1.a : c2.on ? c2.a : 0); truck.updateMatrixWorld(true)
