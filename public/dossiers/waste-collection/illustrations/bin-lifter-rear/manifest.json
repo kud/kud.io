@@ -7,47 +7,52 @@
     "height": 956,
     "variants": [
       {
-        "file": "clip-276810c6.mp4",
+        "file": "clip-a0647c6e.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 263786
+      },
+      {
+        "file": "clip-865812ac.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 307853
+        "bytes": 333240
       }
     ]
   },
   "posters": {
-    "716": "poster-716-5b0efa27.webp",
-    "1432": "poster-1432-a93cd8d1.webp"
+    "716": "poster-716-ae493aba.webp",
+    "1432": "poster-1432-0328dc58.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 0.25,
       "files": {
-        "716": "still-1-716-72cc9b78.webp",
-        "1432": "still-1-1432-e8a38f36.webp"
+        "716": "still-1-716-98c14254.webp",
+        "1432": "still-1-1432-f43c7722.webp"
       }
     },
     {
       "n": 2,
       "t": 3.1,
       "files": {
-        "716": "still-2-716-cb7c681a.webp",
-        "1432": "still-2-1432-d774962a.webp"
+        "716": "still-2-716-4b349594.webp",
+        "1432": "still-2-1432-bcbca010.webp"
       }
     },
     {
       "n": 3,
-      "t": 6.05,
+      "t": 7.1,
       "files": {
-        "716": "still-3-716-f0140ffd.webp",
-        "1432": "still-3-1432-08f00159.webp"
+        "716": "still-3-716-c2d5cde0.webp",
+        "1432": "still-3-1432-b23b018f.webp"
       }
     },
     {
       "n": 4,
       "t": 12.25,
       "files": {
-        "716": "still-4-716-48398168.webp",
-        "1432": "still-4-1432-2867c3f5.webp"
+        "716": "still-4-716-a93b7a1a.webp",
+        "1432": "still-4-1432-29f90454.webp"
       }
     }
   ],
@@ -180,8 +185,8 @@
           "dx": -30,
           "dy": 150,
           "at": [
-            122.45852162255916,
-            256.9644577740577
+            122.15341850496553,
+            210.8822279693029
           ]
         }
       ]
@@ -214,7 +219,7 @@
     "STD-05",
     "PAR-03"
   ],
-  "hash": "21374d52b6840954739ee6f3df515b9a30de0bd20a2211859bc351f02482a96a",
+  "hash": "d9797f0eebf614c11cf9e5d3dc5f63681462aa61451d8128f55f3e7c521cbac5",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -252,18 +257,18 @@
         "+faststart"
       ],
       "tune": "animation",
-      "crf": 28,
-      "bytes": 307853,
+      "crf": 27.75,
+      "bytes": 333240,
       "ssim": {
-        "mean": 0.99427,
-        "min": 0.98461
+        "mean": 0.99428,
+        "min": 0.98481
       },
       "other": {
         "crf": 27.5,
-        "bytes": 347001,
+        "bytes": 366201,
         "ssim": {
-          "mean": 0.9942,
-          "min": 0.9847
+          "mean": 0.99405,
+          "min": 0.9849
         }
       }
     },
@@ -301,14 +306,14 @@
         "-map_metadata",
         "-1"
       ],
-      "crf": 43,
-      "bytes": 262637,
+      "crf": 44,
+      "bytes": 263786,
       "ssim": {
-        "mean": 0.99486,
-        "min": 0.98599
+        "mean": 0.99452,
+        "min": 0.98545
       },
-      "saving": 0.1469,
-      "shipped": false
+      "saving": 0.2084,
+      "shipped": true
     }
   }
 }
