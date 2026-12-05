@@ -87,7 +87,7 @@ describe("the continuity check can fail", () => {
 
   it("1. apart: a person inside a container fails, a declared contact does not", () => {
     const inside = { walkerAt: (t) => [1 + 0.5 * t, 0, 0] }
-    assert.deepEqual(kinds(figure(inside)), ["apart: bin in walker"])
+    assert.deepEqual(kinds(figure(inside)).filter((k) => k.startsWith("apart")), ["apart: bin in walker"])
     assert.match(sentence(checkScene(figure(inside))[0]), /apart: bin in walker from 0 to 1\.967 s \(0\.\d\d m deep\)/)
     // a declared grip allows a hand's depth, not a body's; only "inside" allows one within the other
     assert.ok(kinds(figure({ ...inside, check: { contacts: [{ of: ["walker", "bin"] }] } })).includes("apart: bin in walker"))
@@ -153,7 +153,8 @@ describe("the continuity check can fail", () => {
 
   it("6. people: a person hidden behind something fails, a clear pane does not hide, and two people must not merge", () => {
     const screen = (wrap) => ({ extra: ({ scene }) => scene.add(wrap(box(3, 2.4, 0.1, 0.3, 1.2, 2))) })
-    assert.deepEqual([...new Set(kinds(figure(screen((m) => m))))], ["framed: bin", "people: walker"])
+    assert.deepEqual([...new Set(kinds(figure(screen((m) => m))))], ["framed: anchor bin", "framed: bin", "people: walker"])
+    assert.match(checkScene(figure(screen((m) => m))).find((n) => n.who === "anchor bin")!.detail, /hidden behind scenery at still 1/)
     assert.deepEqual(kinds(figure(screen(clear))), [])
     const second = { extra: (s) => { s.other = person("other"); s.scene.add(s.other) }, frame: (t, s) => s.other.position.set(-0.2 + 0.5 * t, 0, -0.9), check: { people: [["walker", "other"], [], [], []] } }
     assert.ok(kinds(figure(second)).includes("people: walker and other"))

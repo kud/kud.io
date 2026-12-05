@@ -78,7 +78,9 @@ const boxOf = (mesh) => {
   const c = g.boundingBox.getCenter(new THREE.Vector3()), s = g.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(0.5)
   const m = mesh.matrixWorld.elements
   const axes = [0, 4, 8].map((k) => new THREE.Vector3(m[k], m[k + 1], m[k + 2]))
-  const half = [s.x, s.y, s.z].map((h, k) => h * axes[k].length())
+  // a ball's bounding box has corners the ball never reaches: its box is drawn in to the ball's own reach
+  const round = /Icosahedron|Sphere|Dodecahedron|Octahedron/.test(g.type) ? 0.72 : 1
+  const half = [s.x, s.y, s.z].map((h, k) => h * axes[k].length() * round)
   axes.forEach((a) => a.normalize())
   const centre = c.applyMatrix4(mesh.matrixWorld)
   const reach = (k) => Math.abs(axes[0].getComponent(k)) * half[0] + Math.abs(axes[1].getComponent(k)) * half[1] + Math.abs(axes[2].getComponent(k)) * half[2]
@@ -174,8 +176,8 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
     }
     return a.boxes.length ? seen / a.boxes.length : 0
   }
-  const seenOf = (frame, b) => unhidden(frame.camera, b, frame.meshes)
   const frames = []
+  const pending = [] // declared appearances and vanishings, judged for sight once every frame is in
   let before = null // the tracked transforms of the previous frame
   const track = []
   scene.traverse((o) => { if (o !== scene) track.push(o) })
@@ -233,12 +235,7 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
         if (!event) note("smooth", a.id, i, a.shown ? "appears with no declared event" : "vanishes with no declared event")
         // A declared event still has to happen out of sight (behind a door, inside a hopper), unless it says
         // it is meant to be seen (`seen: true`: waste that lands and is drawn as part of a heap).
-        else if (!event.seen) {
-          const body = a.shown ? a : before.bodies.get(a.id), cam2 = a.shown ? camera : before.camera, all = a.shown ? list : [...before.bodies.values()]
-          const others = []
-          for (const b of all) for (const q of b.boxes) if (!q.clear) others.push(q.mesh)
-          if (unhidden(cam2, body, others) > 0) note("smooth", a.id, i, a.shown ? "appears in plain sight" : "vanishes in plain sight")
-        }
+        else if (!event.seen) pending.push({ id: a.id, i, appears: a.shown })
       }
     }
 
@@ -248,7 +245,25 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
     for (const b of list) for (const q of b.boxes) if (!q.clear) meshes.push(q.mesh)
     for (const a of list) if (a.kind === "person" && a.shown) people[a.id] = { seen: unhidden(camera, a, meshes), rect: rectOf(camera, a.boxes) }
 
-    frames.push({ t, cam: { pos: cam.pos.clone(), target: cam.target.clone(), fov: cam.fov ?? 20 }, camera, bodies, meshes, anchors: cam.anchors ?? {}, people, now })
+    // Sight lines are cast now, while the scene stands at this frame: each step's subjects and callout anchors at
+    // the step's still, and a body with a declared event around it.
+    const sight = {}, blocked = {}
+    figure.steps.forEach((_, step) => {
+      if (Math.round(figure.stills[step] * fps) !== i) return
+      for (const id of rules.subjects[step] ?? []) { const b = bodies.get(id); if (b?.shown) sight[id] = unhidden(camera, b, meshes) }
+      for (const [key] of figure.callouts[step] ?? []) {
+        const id = rules.anchors[key], fixed = figure.anchors[key], world = (cam.anchors ?? {})[key] ?? (fixed ? new THREE.Vector3(...fixed) : null)
+        if (!id || !world || !bodies.get(id)?.shown) continue
+        const own = new Set(bodies.get(id).boxes.map((q) => q.mesh))
+        const dir = world.clone().sub(camera.position), dist = dir.length()
+        raycaster.set(camera.position, dir.normalize()); raycaster.far = dist - 0.15
+        const hit = raycaster.intersectObjects(meshes.filter((m) => !own.has(m)), false)[0]
+        if (hit) blocked[key] = bodyOf(hit.object).id
+      }
+    })
+    for (const e of rules.events) if (Math.abs(e.at - t) <= 2.5 / fps) { const b = bodies.get(e.id); if (b?.shown) sight[e.id] = unhidden(camera, b, meshes) }
+
+    frames.push({ t, sight, blocked, cam: { pos: cam.pos.clone(), target: cam.target.clone(), fov: cam.fov ?? 20 }, camera, bodies, anchors: cam.anchors ?? {}, people, now })
     before = { bodies, camera }
   }
 
@@ -266,9 +281,18 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       if (!sides.length) continue
       const { jump } = LIMITS
       const kick = Math.min(...sides.map((s) => here.v.distanceTo(s.v)))
-      if (kick > jump.move) note("smooth", b.id, i, `${b.label} jumps ${kick.toFixed(2)} m in one frame`)
+      // something in flight may stop dead where it lands
+      const landing = rules.free.some(([id, from, to]) => id === b.id && between(time(i), from - 2 / fps, to + 2 / fps))
+      if (kick > jump.move && !landing) note("smooth", b.id, i, `${b.label} jumps ${kick.toFixed(2)} m in one frame`)
       else if (here.turn > jump.turn && sides.every((s) => here.turn > jump.ratio * s.turn + 0.02)) note("smooth", b.id, i, `${b.label} turns ${here.turn.toFixed(2)} rad in one frame`)
     }
+  }
+
+  // 3. smooth, appearances: a declared event still has to happen out of sight (behind a door, inside a hopper),
+  // unless it says it is meant to be seen (`seen: true`: waste that lands and is drawn as part of a heap).
+  for (const e of pending) {
+    const seen = frames[e.appears ? e.i : e.i - 1].sight[e.id] ?? 0
+    if (seen > 0) note("smooth", e.id, e.i, e.appears ? "appears in plain sight" : "vanishes in plain sight")
   }
 
   // 4. framed, 5. held, 6. people: per step
@@ -297,7 +321,7 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       const r = rectOf(at.camera, b.boxes)
       if (!centreIn(r) || area(clip(r, FRAME)) < LIMITS.inFrame * area(r)) note("framed", id, si, `the subject of step ${step + 1} is not in frame at its still`)
       else if (Math.min(r.x1 - r.x0, r.y1 - r.y0) < LIMITS.size) note("framed", id, si, `the subject of step ${step + 1} is ${Math.min(r.x1 - r.x0, r.y1 - r.y0).toFixed(0)} px across at its still`)
-      else if (seenOf(at, b) < LIMITS.seen) note("framed", id, si, `the subject of step ${step + 1} is hidden at its still (${Math.round(seenOf(at, b) * 100)} % unhidden)`)
+      else if ((at.sight[id] ?? 0) < LIMITS.seen) note("framed", id, si, `the subject of step ${step + 1} is hidden at its still (${Math.round((at.sight[id] ?? 0) * 100)} % unhidden)`)
       const there = span.filter((f) => f.bodies.get(id)?.shown)
       const ok = there.filter((f) => centreIn(rectOf(f.camera, f.bodies.get(id).boxes)))
       if (there.length && ok.length < LIMITS.window * there.length) note("framed", id, Math.round(from * fps), `in frame for ${Math.round((100 * ok.length) / there.length)} % of step ${step + 1}`)
@@ -316,6 +340,7 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       if (!b?.shown) { note("framed", `anchor ${key}`, si, `its body ${id} is not there at still ${step + 1}`); continue }
       const r = rectOf(at.camera, b.boxes)
       if (p.x < r.x0 - 6 || p.x > r.x1 + 6 || p.y < r.y0 - 6 || p.y > r.y1 + 6) note("framed", `anchor ${key}`, si, `not on ${id} at still ${step + 1}`)
+      else if (at.blocked[key]) note("framed", `anchor ${key}`, si, `hidden behind ${at.blocked[key]} at still ${step + 1}`)
     }
 
     // 6. people
