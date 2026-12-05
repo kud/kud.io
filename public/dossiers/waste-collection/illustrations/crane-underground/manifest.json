@@ -7,52 +7,52 @@
     "height": 956,
     "variants": [
       {
-        "file": "clip-f81e2c0c.webm",
+        "file": "clip-4a1ecb85.webm",
         "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 255323
+        "bytes": 270181
       },
       {
-        "file": "clip-49f4e41e.mp4",
+        "file": "clip-cd218b8a.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 349243
+        "bytes": 359544
       }
     ]
   },
   "posters": {
-    "716": "poster-716-f3d9c41e.webp",
-    "1432": "poster-1432-2bf115cb.webp"
+    "716": "poster-716-99305de2.webp",
+    "1432": "poster-1432-6eff46be.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 1.95,
       "files": {
-        "716": "still-1-716-d6ead673.webp",
-        "1432": "still-1-1432-bb487699.webp"
+        "716": "still-1-716-2ea9e785.webp",
+        "1432": "still-1-1432-fdf0fc52.webp"
       }
     },
     {
       "n": 2,
       "t": 5.05,
       "files": {
-        "716": "still-2-716-b2c8b077.webp",
-        "1432": "still-2-1432-1c9f39c1.webp"
+        "716": "still-2-716-81415763.webp",
+        "1432": "still-2-1432-66b1db68.webp"
       }
     },
     {
       "n": 3,
       "t": 10.35,
       "files": {
-        "716": "still-3-716-b7bcdc18.webp",
-        "1432": "still-3-1432-e4308b26.webp"
+        "716": "still-3-716-4baac1b2.webp",
+        "1432": "still-3-1432-03318999.webp"
       }
     },
     {
       "n": 4,
       "t": 15.3,
       "files": {
-        "716": "still-4-716-22b32e57.webp",
-        "1432": "still-4-1432-9fc41bd4.webp"
+        "716": "still-4-716-f012a0df.webp",
+        "1432": "still-4-1432-164daea6.webp"
       }
     }
   ],
@@ -113,7 +113,7 @@
     {
       "n": 3,
       "title": "Empty from below",
-      "body": "Over the truck’s hopper the chain slackens and the bottom flaps open."
+      "body": "The bin hangs from the boom tip on a taut line. A separate release opens its bottom flaps over the hopper while the bin stays held."
     },
     {
       "n": 4,
@@ -193,12 +193,12 @@
           "key": "flaps",
           "n": 1,
           "label": "Bottom flaps",
-          "qualifier": "opened by slack",
+          "qualifier": "opened by a separate release",
           "dx": 40,
           "dy": -30,
           "at": [
-            195.66069253716887,
-            299.6792032284607
+            196.07871818407625,
+            299.5070376651751
           ]
         },
         {
@@ -243,7 +243,7 @@
     "AMS-06",
     "STD-33"
   ],
-  "hash": "b631e6edb6ef592b0120c1d347704c32d4684b70f52e053a3bf78ee4fd67b282",
+  "hash": "0ce95f7895b90bdee69121dd380d1ea1c876540f2f556286a14d28f2da7414a1",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -281,18 +281,18 @@
         "+faststart"
       ],
       "tune": "animation",
-      "crf": 30.25,
-      "bytes": 349243,
+      "crf": 30,
+      "bytes": 359544,
       "ssim": {
-        "mean": 0.99162,
-        "min": 0.98557
+        "mean": 0.99175,
+        "min": 0.98596
       },
       "other": {
         "crf": 30,
-        "bytes": 383140,
+        "bytes": 384225,
         "ssim": {
-          "mean": 0.99169,
-          "min": 0.98637
+          "mean": 0.99163,
+          "min": 0.98616
         }
       }
     },
@@ -330,13 +330,13 @@
         "-map_metadata",
         "-1"
       ],
-      "crf": 50,
-      "bytes": 255323,
+      "crf": 49,
+      "bytes": 270181,
       "ssim": {
-        "mean": 0.99254,
-        "min": 0.98483
+        "mean": 0.99274,
+        "min": 0.98509
       },
-      "saving": 0.2689,
+      "saving": 0.2485,
       "shipped": true
     }
   }
