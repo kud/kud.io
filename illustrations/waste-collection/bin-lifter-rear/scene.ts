@@ -13,12 +13,12 @@ import { roadPlinth, rearLoader, person, walkPose, standPose, face, bin2, shade 
 import { body, hollow } from "../../../lib/dossiers/illustrations/bodies.ts"
 
 export const duration = 12.45
-export const stills = [0.25, 3.1, 6.05, 12.25]
+export const stills = [0.25, 3.1, 7.1, 12.25]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const T = {
   roll: [0.3, 2.3], offer: [2.4, 2.8], release: [3.35, 3.65], aside: [3.4, 4.1], cutaway: [3.4, 4.0],
-  rise: [4.1, 4.6], tip: [4.55, 5.8], pour: 6.3, untip: [7.3, 8.55], lower: [8.45, 8.95], whole: [8.5, 9.1],
+  rise: [4.1, 4.6], tip: [4.55, 5.8], pour: 5.5, untip: [7.3, 8.55], lower: [8.45, 8.95], whole: [8.5, 9.1],
   comeback: [8.55, 9.25], grip: [9.15, 9.45], tiltBack: [9.45, 9.8], back: [9.75, 11.7], settle: [11.7, 12.0],
 }
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
@@ -26,7 +26,7 @@ const KERB = 0.15       // the pavement above the road
 const LEAN = 0.3        // how far back the bin is tipped on its wheels to be wheeled, radians
 const AXLE = V(0.2, 0.11, 0) // the wheels' axle, in the bin's own frame
 const HANDLE = V(0.34, 0.95, 0)
-const RISE = 0.25, TIP = 2.356 // the lift that brings the lip level with the hopper's sill, and the tip: 135 degrees
+const RISE = 0.6, TIP = 2.356 // the lift that brings the bin's mouth up into the hopper opening, and the tip: 135 degrees
 const STANCE = 0.65     // the loader stands this far behind the axle
 const STRIDE = 1.5      // metres walked in one cycle of the gait
 
@@ -45,13 +45,19 @@ export function build(studio) {
   body(lifter.rise, "lifter", "part")
   truck.traverse((o) => {
     if (!o.isMesh) return
-    // the hopper's dark cavity behind the mouth: a box drawn for the void the lid and the waste fall into
-    if (o.material === M.void) hollow(o)
+    // the hopper's dark cavity behind the mouth: a box drawn for the void the lid and the waste fall into. It is
+    // kept as its far half; the near half is drawn below, to fade with the near half of the tailgate.
+    if (o.material === M.void) { o.scale.z = 0.5; o.position.z = -0.5; hollow(o) }
     // the tailgate's side profile (two extruded halves and the cut face between them): its bounding box also
     // covers the open mouth, a notch 0.32 m deep, which is where the tipped bin puts its mouth and its lid
     const g = o.geometry
     if (g.type === "ExtrudeGeometry" || g.type === "ShapeGeometry") { g.computeBoundingBox(); if (g.boundingBox.max.x > rl.END - 0.1) hollow(o) }
   })
+  // the near half of the same cavity: a box round the space the waste lands in
+  const voidNear = M.void.clone(); voidNear.transparent = true
+  const nearVoid = hollow(new THREE.Mesh(new THREE.BoxGeometry(0.3, rl.MOUTH.y1 - 0.04 - 1.2, 1.0), voidNear)); nearVoid.position.set(rl.END - 0.35, (rl.MOUTH.y1 - 0.04 + 1.2) / 2, 0.5); truck.add(nearVoid)
+  // the hopper on the cut face: a dark panel drawn for the same void, which the waste falls in front of
+  const panel = hollow(new THREE.Mesh(new THREE.BoxGeometry(1.15, rl.MOUTH.y1 - 0.04 - 1.2, 0.007), M.void)); panel.position.set(rl.END - 0.775, (rl.MOUTH.y1 - 0.04 + 1.2) / 2, 0.0085); truck.add(panel)
   // the fittings of the tailgate's near side at the tail (lamps, crew step, grab handle): they go with the near
   // half when it fades to the section, so each gets its own copy of its material to fade with
   const nearFittings = truck.children.filter((o) => o.isMesh && o.position.z > 0.75 && o.position.x > rl.END - 0.6)
@@ -99,12 +105,21 @@ export function build(studio) {
     [0, WIDE], [2.2, WIDE], [2.8, CLOSE], [3.35, CLOSE], [4.05, SIDE], [8.95, SIDE], [9.6, WIDE], [duration, WIDE],
   ])
 
-  // the waste: schematic pieces that slide out of the tipped bin's mouth and fall into the hopper
+  // the waste: schematic pieces that ride in the bin, slide out of its mouth when it is tipped, fall into the
+  // hopper and stay there as a small heap. They are there from the first frame to the last: nothing appears.
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const waste = body(new THREE.Group(), "waste", "bag"); scene.add(waste)
-  const bits = Array.from({ length: 14 }, (_, i) => { const m = shade(new THREE.Mesh(new THREE.IcosahedronGeometry(0.06 + rnd() * 0.05, 0), [M.white, M.steel, M.mid][i % 3])); waste.add(m); return { m, d: rnd() * 0.45, dx: -0.05 + rnd() * 0.25, dz: (rnd() - 0.5) * 0.36 } })
-  const FALL = 0.55 // how long each piece takes from the bin to the hopper
-  const spill = [T.pour + Math.min(...bits.map((b) => b.d)), T.pour + Math.max(...bits.map((b) => b.d)) + FALL]
+  const bits = Array.from({ length: 18 }, (_, i) => {
+    const r = 0.08 + rnd() * 0.05
+    const m = shade(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), [M.white, M.light, M.mid][i % 3])); waste.add(m)
+    return {
+      m, d: (i / 17) * 0.5,
+      inBin: V(-0.12 + rnd() * 0.26, 0.35 + rnd() * 0.5, (rnd() - 0.5) * 0.36), // where it rides, in the bin's own frame
+      heap: V(rl.END - 0.68 + rnd() * 0.38, 1.2 + r + (i > 10 ? 0.15 : 0), 0.1 + rnd() * 0.2), // where it comes to rest, on the hopper's floor
+    }
+  })
+  const FALL = 0.85 // how long each piece takes from the bin to the hopper
+  const spill = [T.pour, T.pour + 0.5 + FALL]
 
   const home = V(E.x + STANCE, 0, 0), aside = V(E.x + STANCE + 0.5, 0, 0.5)
   const AWAY = home.distanceTo(aside)
@@ -114,6 +129,7 @@ export function build(studio) {
     const whole = 1 - seg(t, ...T.cutaway) + seg(t, ...T.whole)
     rl.fade(whole)
     for (const o of nearFittings) { o.material.opacity = whole; o.visible = whole > 0.01 }
+    voidNear.opacity = whole; nearVoid.visible = whole > 0.01
 
     // the lifter, and its rams
     const h = RISE * (seg(t, ...T.rise) - seg(t, ...T.lower))
@@ -163,13 +179,13 @@ export function build(studio) {
       p.arms.forEach((r) => { r.up.rotation.z = lerp(r.up.rotation.z, up, hw); r.low.rotation.z = lerp(r.low.rotation.z, bend, hw) })
     }
 
-    // the waste: out of the bin along its axis, then down and forward into the hopper's dark
+    // the waste: in the bin; then out of its mouth along its axis, down and forward on to the hopper's floor
     for (const b of bits) {
-      const x = t - (T.pour + b.d)
-      if (x < 0 || x > FALL) { b.m.visible = false; continue }
-      b.m.visible = true
-      const u = Math.pow(x / FALL, 1.5), w = 1 - u
-      const from = V(b.dx, 0.72, b.dz).applyMatrix4(M4), mid = V(b.dx, 1.25, b.dz).applyMatrix4(M4), to = V(rl.END - 0.37 + b.dx * 0.3, 1.36, b.dz * 0.8)
+      const x = clamp((t - (T.pour + b.d)) / FALL)
+      const from = b.inBin.clone().applyMatrix4(M4)
+      if (x <= 0) { b.m.position.copy(from); b.m.rotation.set(0, 0, 0); continue }
+      const u = 0.5 * Math.pow(x, 1.5) + 0.5 * smooth(x), w = 1 - u
+      const mid = V(b.inBin.x, 1.3, b.inBin.z).applyMatrix4(M4), to = b.heap
       b.m.position.set(w * w * from.x + 2 * w * u * mid.x + u * u * to.x, w * w * from.y + 2 * w * u * mid.y + u * u * to.y, w * w * from.z + 2 * w * u * mid.z + u * u * to.z)
       b.m.rotation.set(u * 5, u * 3, 0)
     }
@@ -192,14 +208,13 @@ export function build(studio) {
       { of: ["bin", "lifter"], from: T.offer[0], to: T.tiltBack[1] },
       // the lifter is mounted on the tailgate
       { of: ["lorry", "lifter"] },
-      // the waste starts inside the bin and leaves it through its mouth
-      { of: ["waste", "bin"], from: spill[0], to: spill[1], inside: true },
-      // and ends inside the lorry's hopper
-      { of: ["waste", "lorry"], from: spill[0], to: spill[1], inside: true },
+      // the waste rides inside the bin, and leaves it through its mouth
+      { of: ["waste", "bin"], from: 0, to: spill[1], inside: true },
+      // it ends inside the lorry's hopper, and stays there
+      { of: ["waste", "lorry"], from: spill[0], inside: true },
     ],
     cuts: [],
-    // the waste shows inside the bin, hidden by it, and is gone once in the dark of the hopper
-    events: [{ id: "waste", at: spill[0] }, { id: "waste", at: spill[1] }],
+    events: [],
     free: [["waste", spill[0], spill[1]]],
     subjects: [["bin"], ["bin"], ["bin"], ["bin"]],
     people: [["loader"], [], [], ["loader"]],
