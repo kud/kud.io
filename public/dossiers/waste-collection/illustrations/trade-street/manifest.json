@@ -1,77 +1,77 @@
 {
   "id": "waste-collection/trade-street",
-  "duration": 16,
+  "duration": 21.4,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip.webm",
+        "file": "clip-4191e916.webm",
         "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 462615
+        "bytes": 222827
       },
       {
-        "file": "clip.mp4",
-        "type": "video/mp4; codecs=\"avc1.640028\"",
-        "bytes": 468802
+        "file": "clip-79d96b5c.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 327568
       }
     ]
   },
   "posters": {
-    "716": "poster-716.webp",
-    "1432": "poster-1432.webp"
+    "716": "poster-716-5fa8cc34.webp",
+    "1432": "poster-1432-1865f5c0.webp"
   },
   "stills": [
     {
       "n": 1,
-      "t": 3,
+      "t": 3.066666666666667,
       "files": {
-        "716": "still-1-716.webp",
-        "1432": "still-1-1432.webp"
+        "716": "still-1-716-4186f636.webp",
+        "1432": "still-1-1432-bb369894.webp"
       }
     },
     {
       "n": 2,
-      "t": 5.6,
+      "t": 8.133333333333333,
       "files": {
-        "716": "still-2-716.webp",
-        "1432": "still-2-1432.webp"
+        "716": "still-2-716-82574c7d.webp",
+        "1432": "still-2-1432-26d5342a.webp"
       }
     },
     {
       "n": 3,
-      "t": 7.7,
+      "t": 10.266666666666667,
       "files": {
-        "716": "still-3-716.webp",
-        "1432": "still-3-1432.webp"
+        "716": "still-3-716-fad5a227.webp",
+        "1432": "still-3-1432-27e8a45c.webp"
       }
     },
     {
       "n": 4,
-      "t": 13.6,
+      "t": 21.1,
       "files": {
-        "716": "still-4-716.webp",
-        "1432": "still-4-1432.webp"
+        "716": "still-4-716-8e8c86b8.webp",
+        "1432": "still-4-1432-527ab57c.webp"
       }
     }
   ],
   "steps": [
     [
       0,
-      4.2
+      6.52
     ],
     [
-      4.2,
-      6.4
+      6.52,
+      9.02
     ],
     [
-      6.4,
-      9.8
+      9.02,
+      14.683333333333334
     ],
     [
-      9.8,
-      16
+      14.683333333333334,
+      21.4
     ]
   ],
   "stage": [
@@ -97,70 +97,75 @@
       {
         "phase": "arrive",
         "from": 0,
-        "to": 1
+        "to": 0.55
       },
       {
         "phase": "wheel-wait",
-        "from": 1,
-        "to": 2.2
+        "from": 0.55,
+        "to": 1.92
       },
       {
         "phase": "lift-tip",
-        "from": 2.2,
-        "to": 3
+        "from": 1.92,
+        "to": 3.32
       },
       {
         "phase": "compact",
-        "from": 3,
-        "to": 3.4
+        "from": 3.32,
+        "to": 4.12
       },
       {
         "phase": "wheel-wait",
-        "from": 3.4,
-        "to": 8.6
+        "from": 4.12,
+        "to": 12.6
       },
       {
         "phase": "lift-tip",
-        "from": 8.6,
-        "to": 9.4
+        "from": 12.6,
+        "to": 13.58
       },
       {
         "phase": "compact",
-        "from": 9.4,
-        "to": 9.8
+        "from": 13.58,
+        "to": 14.38
       },
       {
         "phase": "wheel-wait",
-        "from": 9.8,
-        "to": 12
+        "from": 14.38,
+        "to": 18.167
       },
       {
         "phase": "idle",
-        "from": 12,
-        "to": 14.6
+        "from": 18.167,
+        "to": 19.817
       },
       {
         "phase": "leave",
-        "from": 14.6,
-        "to": 16
+        "from": 19.817,
+        "to": 20.817
+      },
+      {
+        "phase": "idle",
+        "from": 20.817,
+        "to": 21.4
       }
     ]
   },
   "captions": [
     {
       "n": 1,
-      "title": "One container is out",
-      "body": "The lorry pulls up and idles. The collector wheels out the one container left at the kerb, tips it and puts it back."
+      "title": "Fetched from the door",
+      "body": "The lorry pulls up and idles. The collector fetches the first container from a restaurant door, tips it and wheels it back in."
     },
     {
       "n": 2,
-      "title": "The next is not out",
-      "body": "Containers are kept indoors and are out only if the business remembered. He knocks and waits while the engine runs."
+      "title": "The next door is shut",
+      "body": "Containers are kept indoors. He knocks and waits for someone to open up while the engine runs."
     },
     {
       "n": 3,
       "title": "Wheeled out by hand",
-      "body": "Round stacked café tables, a bollard and a step, to the lifter; lifted and tipped."
+      "body": "He swings the 1100 L container between two bollards and a step, with the stacked café tables just beyond them. Then he starts back with the second one."
     },
     {
       "n": 4,
@@ -182,8 +187,8 @@
           "dx": -30,
           "dy": 150,
           "at": [
-            273.50674315971924,
-            203.54375157706053
+            327.98564154814494,
+            273.24810065765985
           ]
         },
         {
@@ -191,11 +196,11 @@
           "n": 2,
           "label": "Stop of 2 to 5 min",
           "qualifier": "observed, not published",
-          "dx": -30,
-          "dy": 40,
+          "dx": 40,
+          "dy": 70,
           "at": [
-            250.30406058682843,
-            276.0554668220411
+            322.6790805364597,
+            348.433791703672
           ]
         }
       ]
@@ -211,10 +216,10 @@
           "label": "Shut door",
           "qualifier": "kept indoors",
           "dx": -30,
-          "dy": 40,
+          "dy": -110,
           "at": [
-            110.49265963071706,
-            207.24219147601858
+            141.18184065682308,
+            149.8730943841435
           ]
         }
       ]
@@ -230,10 +235,10 @@
           "label": "Obstacle",
           "qualifier": "stacked tables, bollard, step",
           "dx": -30,
-          "dy": -36,
+          "dy": 140,
           "at": [
-            122.24609821530898,
-            271.0554402946193
+            51.64890977016588,
+            228.14699474007634
           ]
         },
         {
@@ -241,11 +246,11 @@
           "n": 2,
           "label": "Engine idling",
           "qualifier": "",
-          "dx": 40,
-          "dy": 40,
+          "dx": -30,
+          "dy": 150,
           "at": [
-            289.88442652174854,
-            195.0922661802943
+            327.98564154814494,
+            273.24810065765985
           ]
         }
       ]
@@ -253,7 +258,7 @@
     {
       "n": 4,
       "from": null,
-      "until": 14.4,
+      "until": null,
       "items": [
         {
           "key": "cab",
@@ -261,10 +266,10 @@
           "label": "Checking next stop",
           "qualifier": "engine still idling",
           "dx": 40,
-          "dy": -30,
+          "dy": -130,
           "at": [
-            169.3215752042217,
-            230.83465260817553
+            43.74094717468084,
+            169.91751870008173
           ]
         }
       ]
@@ -273,5 +278,101 @@
   "labels": [],
   "backdrop": "#e2e3e6",
   "sources": [],
-  "hash": "c1567e1492d17c4dcf1ea2357acdc0653d621f6e202d650764e6ef2743a1c7d8"
+  "hash": "46b8f4c7fc01f102dcc099247902d6430773bbbf8a9172c0610a018a0b65dc15",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 30,
+      "bytes": 327568,
+      "ssim": {
+        "mean": 0.99223,
+        "min": 0.98458
+      },
+      "other": {
+        "crf": 29.25,
+        "bytes": 376940,
+        "ssim": {
+          "mean": 0.99222,
+          "min": 0.98462
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 51,
+      "bytes": 222827,
+      "ssim": {
+        "mean": 0.9922,
+        "min": 0.9852
+      },
+      "saving": 0.3198,
+      "shipped": true
+    }
+  }
 }
