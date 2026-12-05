@@ -1,68 +1,68 @@
 {
   "id": "waste-collection/one-street",
-  "duration": 12,
+  "duration": 14.6,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip-959a03f0.webm",
+        "file": "clip-ad509bde.webm",
         "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 78087
+        "bytes": 44369
       },
       {
-        "file": "clip-bc6ae5d7.mp4",
+        "file": "clip-623741b3.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 109051
+        "bytes": 63439
       }
     ]
   },
   "posters": {
-    "716": "poster-716-8ee5221b.webp",
-    "1432": "poster-1432-e3414bbe.webp"
+    "716": "poster-716-5d4e8f83.webp",
+    "1432": "poster-1432-507b7521.webp"
   },
   "stills": [
     {
       "n": 1,
-      "t": 2.6,
+      "t": 1.3,
       "files": {
-        "716": "still-1-716-68c83549.webp",
-        "1432": "still-1-1432-c75993f7.webp"
+        "716": "still-1-716-a92f77f6.webp",
+        "1432": "still-1-1432-87ee40d1.webp"
       }
     },
     {
       "n": 2,
-      "t": 5.4,
+      "t": 3.4,
       "files": {
-        "716": "still-2-716-d74d8cda.webp",
-        "1432": "still-2-1432-1163d541.webp"
+        "716": "still-2-716-fece859a.webp",
+        "1432": "still-2-1432-6a218504.webp"
       }
     },
     {
       "n": 3,
-      "t": 8.4,
+      "t": 7.1,
       "files": {
-        "716": "still-3-716-14fc2d23.webp",
-        "1432": "still-3-1432-daa2085c.webp"
+        "716": "still-3-716-e952da4e.webp",
+        "1432": "still-3-1432-95124f51.webp"
       }
     },
     {
       "n": 4,
-      "t": 11.6,
+      "t": 14.3,
       "files": {
-        "716": "still-4-716-32823850.webp",
-        "1432": "still-4-1432-99b50c2a.webp"
+        "716": "still-4-716-d64de6e9.webp",
+        "1432": "still-4-1432-cfb6aaae.webp"
       }
     }
   ],
   "steps": [
     [
       0,
-      3
+      2.7
     ],
     [
-      3,
+      2.7,
       6
     ],
     [
@@ -71,7 +71,7 @@
     ],
     [
       9,
-      12
+      14.6
     ]
   ],
   "stage": [
@@ -137,10 +137,10 @@
           "label": "London household",
           "qualifier": "the crew fetches the bins",
           "dx": -30,
-          "dy": -70,
+          "dy": -478,
           "at": [
-            12.322997046129625,
-            215.94789518413617
+            64.49903099782757,
+            233.96088956007873
           ]
         },
         {
@@ -149,10 +149,10 @@
           "label": "The pipe",
           "qualifier": "the truck leaves the street",
           "dx": 40,
-          "dy": 36,
+          "dy": 478,
           "at": [
-            322.4373379561116,
-            149.72578880544162
+            295.62510779963463,
+            184.1692289204157
           ]
         }
       ]
@@ -168,10 +168,10 @@
           "label": "Paris",
           "qualifier": "bins out, crew on the step",
           "dx": -30,
-          "dy": -36,
+          "dy": -478,
           "at": [
-            81.82952789812443,
-            261.7326079526155
+            126.06435564048867,
+            190.88807812136022
           ]
         },
         {
@@ -180,10 +180,10 @@
           "label": "Underground",
           "qualifier": "one stop a block",
           "dx": 40,
-          "dy": 36,
+          "dy": -478,
           "at": [
-            255.7766693150622,
-            261.7326079526155
+            245.2308302378605,
+            193.1172809087223
           ]
         }
       ]
@@ -199,10 +199,10 @@
           "label": "Side loader",
           "qualifier": "about 60 s a point",
           "dx": -30,
-          "dy": -30,
+          "dy": -478,
           "at": [
-            159.80583267123447,
-            261.7326079526155
+            185.39222741617422,
+            109.13103194639001
           ]
         },
         {
@@ -211,10 +211,10 @@
           "label": "Blocked lane",
           "qualifier": "while the truck stands",
           "dx": 40,
-          "dy": 30,
+          "dy": -478,
           "at": [
-            207.8983820647467,
-            273.39173995763485
+            242.09750151501203,
+            140.6054587137493
           ]
         }
       ]
@@ -230,10 +230,10 @@
           "label": "Several carriers",
           "qualifier": "in turn, one street",
           "dx": -30,
-          "dy": -24,
+          "dy": 478,
           "at": [
-            71.84942115549781,
-            380.40893003312726
+            222.96787347127292,
+            328.38185758509496
           ]
         },
         {
@@ -242,10 +242,10 @@
           "label": "One truck",
           "qualifier": "zone or public round",
           "dx": 40,
-          "dy": 24,
+          "dy": 478,
           "at": [
-            283.6587049178859,
-            380.40893003312726
+            295.65492128268465,
+            389.54918164393763
           ]
         }
       ]
@@ -256,16 +256,16 @@
       "key": "p-london",
       "text": "London",
       "at": [
-        38.2,
-        47.5
+        69,
+        64.6
       ]
     },
     {
       "key": "p-paris",
       "text": "Paris",
       "at": [
-        108.6,
-        47.5
+        124,
+        64.6
       ]
     },
     {
@@ -273,31 +273,31 @@
       "text": "Side loader",
       "at": [
         179,
-        47.5
+        64.6
       ]
     },
     {
       "key": "p-underground",
       "text": "Underground",
       "at": [
-        249.4,
-        47.5
+        234,
+        64.6
       ]
     },
     {
       "key": "p-pipe",
       "text": "Pipe",
       "at": [
-        319.8,
-        47.5
+        289,
+        64.6
       ]
     },
     {
       "key": "p-trade",
       "text": "Trade waste",
       "at": [
-        36.2,
-        344
+        67.1,
+        302.7
       ]
     }
   ],
@@ -312,7 +312,7 @@
     "PAR-01",
     "PAR-02"
   ],
-  "hash": "f02e103419c60982d7f68a8e51be82a5af46bb06d6a8cafea987e9ff349e9bc8",
+  "hash": "551844517bdfdede0d2d356de4a533895a7cdefcbb3c7314f31904b0de206556",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -350,18 +350,18 @@
         "+faststart"
       ],
       "tune": "animation",
-      "crf": 29,
-      "bytes": 109051,
+      "crf": 30.75,
+      "bytes": 63439,
       "ssim": {
-        "mean": 0.9916,
-        "min": 0.99008
+        "mean": 0.99182,
+        "min": 0.99067
       },
       "other": {
-        "crf": 29,
-        "bytes": 121883,
+        "crf": 30.75,
+        "bytes": 74536,
         "ssim": {
-          "mean": 0.9916,
-          "min": 0.9901
+          "mean": 0.99159,
+          "min": 0.99033
         }
       }
     },
@@ -399,13 +399,13 @@
         "-map_metadata",
         "-1"
       ],
-      "crf": 49,
-      "bytes": 78087,
+      "crf": 53,
+      "bytes": 44369,
       "ssim": {
-        "mean": 0.99192,
-        "min": 0.99036
+        "mean": 0.99156,
+        "min": 0.99098
       },
-      "saving": 0.2839,
+      "saving": 0.3006,
       "shipped": true
     }
   }
