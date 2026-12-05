@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   globalIgnores([".next/**", "out/**", "build/**", ".source/**", ".vercel/**", "next-env.d.ts"]),
   // The illustration scenes run in headless Chromium through scripts/render-illustrations.mjs, never in
-  // Next or Node: three.js code ported from a prototype, written for a render page, not type-checked.
+  // Next: three.js code ported from a prototype, written for a render page, not type-checked.
   {
     files: [
       "illustrations/**/*.ts",
@@ -15,6 +15,10 @@ const eslintConfig = defineConfig([
       "lib/dossiers/illustrations/city-chassis.ts",
       "lib/dossiers/illustrations/motion.ts",
       "lib/dossiers/illustrations/vehicles.ts",
+      // The continuity check steps the same scenes in Node, on the same untyped three.js objects.
+      "lib/dossiers/illustrations/bodies.ts",
+      "lib/dossiers/illustrations/continuity.ts",
+      "lib/dossiers/illustrations/continuity.test.ts",
     ],
     rules: {
       "@typescript-eslint/ban-ts-comment": "off",
