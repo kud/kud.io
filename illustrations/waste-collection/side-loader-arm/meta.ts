@@ -3,7 +3,7 @@
 // the manifest. The words are drafts until the copy is final.
 export const steps = [[0, 1.15], [1.15, 3.75], [3.75, 9.35], [9.35, 13.3]]
 export const captions = [
-  { n: 1, title: "Pull alongside", body: "The truck stops beside the container. The operator stays in the cab and works by joystick and camera." },
+  { n: 1, title: "Pull alongside", body: "The lorry stops beside the container. The operator stays in the cab and works by joystick and camera." },
   { n: 2, title: "Grip", body: "The fork closes on the two lifting pins. Where the pins sit is not published, so the fork is drawn as a schematic." },
   { n: 3, title: "Lift and tip", body: "The arm lifts the container over the side and tips it into the hopper behind the cab. About a minute a lift in reality." },
   { n: 4, title: "Set back", body: "The container goes back on the same spot and the fork lets go. Nobody has left the cab." },
