@@ -1,77 +1,72 @@
 {
   "id": "waste-collection/small-vehicles-water",
-  "duration": 16,
+  "duration": 16.7,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip.webm",
-        "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 440986
-      },
-      {
-        "file": "clip.mp4",
-        "type": "video/mp4; codecs=\"avc1.640028\"",
-        "bytes": 356994
+        "file": "clip-b8e57c19.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 102464
       }
     ]
   },
   "posters": {
-    "716": "poster-716.webp",
-    "1432": "poster-1432.webp"
+    "716": "poster-716-934d3684.webp",
+    "1432": "poster-1432-d3a8fe1b.webp"
   },
   "stills": [
     {
       "n": 1,
-      "t": 3.4,
+      "t": 1.6,
       "files": {
-        "716": "still-1-716.webp",
-        "1432": "still-1-1432.webp"
+        "716": "still-1-716-40310153.webp",
+        "1432": "still-1-1432-ed2d615e.webp"
       }
     },
     {
       "n": 2,
-      "t": 6.6,
+      "t": 5.85,
       "files": {
-        "716": "still-2-716.webp",
-        "1432": "still-2-1432.webp"
+        "716": "still-2-716-9a31f66c.webp",
+        "1432": "still-2-1432-2c2e5205.webp"
       }
     },
     {
       "n": 3,
-      "t": 10.6,
+      "t": 11.1,
       "files": {
-        "716": "still-3-716.webp",
-        "1432": "still-3-1432.webp"
+        "716": "still-3-716-ba3bb119.webp",
+        "1432": "still-3-1432-28889160.webp"
       }
     },
     {
       "n": 4,
-      "t": 14.2,
+      "t": 14.6,
       "files": {
-        "716": "still-4-716.webp",
-        "1432": "still-4-1432.webp"
+        "716": "still-4-716-6a2c69bf.webp",
+        "1432": "still-4-1432-7fcd0947.webp"
       }
     }
   ],
   "steps": [
     [
       0,
-      4
+      2.45
     ],
     [
-      4,
-      8
+      2.45,
+      8.65
     ],
     [
-      8,
-      12
+      8.65,
+      11.55
     ],
     [
-      12,
-      16
+      11.55,
+      16.7
     ]
   ],
   "stage": [
@@ -85,13 +80,9 @@
       {
         "label": "Moving: the bags, then the lutocar",
         "mark": "accent"
-      },
-      {
-        "label": "Schematic",
-        "mark": "schematic"
       }
     ],
-    "timing": "Timing is schematic, not measured",
+    "timing": "Vehicles and timing are schematic, not measured",
     "sources": [
       "AMS-19",
       "SAO-25",
@@ -132,10 +123,10 @@
           "label": "Cargo bike",
           "qualifier": "schematic",
           "dx": 40,
-          "dy": -36,
+          "dy": 100,
           "at": [
-            43.50742432223222,
-            227.38984731993963
+            295.84713309976024,
+            323.505539464266
           ]
         }
       ]
@@ -153,20 +144,20 @@
           "dx": -30,
           "dy": 40,
           "at": [
-            152.70182828614136,
-            288.5161715399435
+            52.94035459775397,
+            404.2831481353006
           ]
         },
         {
           "key": "handover",
           "n": 2,
           "label": "Hand-over",
-          "qualifier": "quay to deck",
-          "dx": 40,
-          "dy": -30,
+          "qualifier": "courier to the boat's crew",
+          "dx": -30,
+          "dy": 180,
           "at": [
-            174.1090169235304,
-            227.35713380079287
+            124.82783935620819,
+            196.83380645699776
           ]
         }
       ]
@@ -181,11 +172,11 @@
           "n": 1,
           "label": "Lutocar",
           "qualifier": "240 L · schematic",
-          "dx": 40,
-          "dy": -30,
+          "dx": -30,
+          "dy": 65,
           "at": [
-            122.56266753816611,
-            346.2590477227352
+            169.11989294074417,
+            270.85051046257547
           ]
         }
       ]
@@ -200,11 +191,11 @@
           "n": 1,
           "label": "Electric tricycle",
           "qualifier": "280 kg · schematic",
-          "dx": -30,
-          "dy": 40,
+          "dx": 40,
+          "dy": 85,
           "at": [
-            262.93773475855585,
-            272.1498291145223
+            97.93300683793976,
+            256.1108767235357
           ]
         }
       ]
@@ -217,5 +208,101 @@
     "SAO-25",
     "SAO-22"
   ],
-  "hash": "9b9777efbeab5b6cff82d79c8646e99a0a36ec682a27d9f5bb35e2f0e470dd00"
+  "hash": "ed56d2e291c43f85b40aeb646eba0a7a13ea0239d3c8ee70a85603b3b5bc5ddc",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 34.75,
+      "bytes": 102464,
+      "ssim": {
+        "mean": 0.99159,
+        "min": 0.98725
+      },
+      "other": {
+        "crf": 34,
+        "bytes": 113381,
+        "ssim": {
+          "mean": 0.99155,
+          "min": 0.987
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 58,
+      "bytes": 83287,
+      "ssim": {
+        "mean": 0.99219,
+        "min": 0.98821
+      },
+      "saving": 0.1872,
+      "shipped": false
+    }
+  }
 }

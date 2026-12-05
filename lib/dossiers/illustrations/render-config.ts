@@ -36,7 +36,7 @@ export const ENCODE = {
   mp4: ["-movflags", "+faststart"],
   vp9: ["-c:v", "libvpx-vp9", "-b:v", "0", "-deadline", "good", "-cpu-used", "0", "-auto-alt-ref", "1", "-lag-in-frames", "25", "-tile-columns", "0", "-row-mt", "1"],
   // The CRF range searched, and its step.
-  crf: { h264: [20, 36, 0.25], vp9: [24, 58, 1] },
+  crf: { h264: [20, 40, 0.25], vp9: [24, 63, 1] },
 }
 
 // The plate as it comes out of the render: the studio's backdrop after tone mapping measures (226, 227, 230)
