@@ -5,26 +5,27 @@ export const steps = [[0, 4.2], [4.2, 6.4], [6.4, 9.8], [9.8, 16]]
 export const captions = [
   { n: 1, title: "One container is out", body: "The lorry pulls up and idles. The collector wheels out the one container left at the kerb, tips it and puts it back." },
   { n: 2, title: "The next is not out", body: "Containers are kept indoors and are out only if the business remembered. He knocks and waits while the engine runs." },
-  { n: 3, title: "Wheeled out by hand", body: "Round café tables, an A-board, a bollard and a step, to the lifter; lifted and tipped." },
+  { n: 3, title: "Wheeled out by hand", body: "Round stacked café tables, a bollard and a step, to the lifter; lifted and tipped." },
   { n: 4, title: "Back in, and on", body: "He wheels it back in, sits in the cab checking where to go next, engine still running, and the lorry leaves." },
 ]
 export const callouts = [
   [["engine", 1, "Engine idling", "", 40, -36], ["dwell", 2, "Stop of 2 to 5 min", "observed, not published", -30, 40]],
-  [["engine", 1, "Engine idling", "", 40, -36], ["door", 2, "Not put out", "kept indoors", -30, 40]],
-  [["obstacle", 1, "Obstacle", "A-board and bollard", -30, -36], ["engine", 2, "Engine idling", "", 40, 40]],
+  [["engine", 1, "Engine idling", "", 40, -36], ["door", 2, "Shut door", "kept indoors", -30, 40]],
+  [["obstacle", 1, "Obstacle", "stacked tables, bollard, step", -30, -36], ["engine", 2, "Engine idling", "", 40, 40]],
   [["cab", 1, "Checking next stop", "engine still idling", 40, -30]],
 ]
 export const meta = {
-  fig: 1,
   title: "A street at dawn",
   place: "an inner-London street",
   key: [{ label: "Moving: the collector and the container", mark: "accent" }, { label: "Hatched: observed, not published", mark: "schematic" }],
   timing: "The stop's duration is observed, not published; schematic, not measured",
   sources: [],
-  // The noise strip under the stage: one segment per phase, never in the pixels. Every level is
-  // "not published" until the figures are verified at their source.
+  // The noise strip under the stage (figure.ts draws it from these segments, in clip seconds; the levels and
+  // the labels live there): one segment per phase in the order the clip plays them. Arrive and leave are not measured.
   noise: [
-    { label: "Arrive", from: 0, to: 1.0 }, { label: "Idle and wait", from: 4.2, to: 6.4 }, { label: "Wheel", from: 6.4, to: 8.6 },
-    { label: "Lift and tip", from: 8.6, to: 9.8 }, { label: "Compact", from: 9.8, to: 11.0 }, { label: "Idle in cab", from: 12.4, to: 14.6 }, { label: "Leave", from: 14.6, to: 16 },
+    { phase: "arrive", from: 0, to: 1.0 }, { phase: "wheel-wait", from: 1.0, to: 2.2 }, { phase: "lift-tip", from: 2.2, to: 3.0 },
+    { phase: "compact", from: 3.0, to: 3.4 }, { phase: "wheel-wait", from: 3.4, to: 8.6 }, { phase: "lift-tip", from: 8.6, to: 9.4 },
+    { phase: "compact", from: 9.4, to: 9.8 }, { phase: "wheel-wait", from: 9.8, to: 12.0 }, { phase: "idle", from: 12.0, to: 14.6 },
+    { phase: "leave", from: 14.6, to: 16 },
   ],
 }

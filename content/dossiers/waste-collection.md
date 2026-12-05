@@ -16,52 +16,64 @@ This is placeholder prose, kept only so the layout, the numbered sections and th
 
 # By hand into the hopper
 
-Placeholder. Cities that use it: to be named. The text opens with one line naming them, then the mechanism, then the figure.
+Placeholder. The household round, briefly: the case that works. Cities that use it: to be named. The text opens with one line naming them, then the mechanism, then the figure.
 
 ```illustration waste-collection/sack-to-hopper
 ```
 
-# A bin on the lifter
+# Many carriers: one street, one collector
 
-Placeholder. Cities that use it: to be named. One mechanism, one figure; a four-wheel variant is named in the note and not drawn.
+Placeholder. No figure of its own: its picture is the trade panel of the closing street figure. The cards (problem, crew, street, where, trade-off) go here.
+
+# Noise at dawn, ranked by evidence
+
+Placeholder. No figure of its own: its picture is the noise strip under the opening figure, and the labels on the vehicles drawn below. The ranking is an inference from measurements, not a published result.
+
+# The indoor fetch
+
+Placeholder. Cities that use it: to be named. How the waste is presented, and the bin on the lifter. One mechanism, one figure; a four-wheel variant is named in the note and not drawn.
 
 ```illustration waste-collection/bin-lifter-rear
 ```
 
-# The side arm
-
-Placeholder. Cities that use it: to be named. The arm reaches sideways from the cab, so the operator never leaves the seat.
-
-```illustration waste-collection/side-loader-arm
-```
-
-# The crane and the buried container
+# The crane over a hole in the ground
 
 Placeholder. Cities that use it: to be named.
 
 ```illustration waste-collection/crane-underground
 ```
 
-# Through a pipe
+# The crew alone
+
+Placeholder. Cities that use it: to be named. The arm reaches sideways from the cab, so the operator never leaves the seat.
+
+```illustration waste-collection/side-loader-arm
+```
+
+# The truck leaves the street
 
 Placeholder. Cities that use it: to be named.
 
 ```illustration waste-collection/pneumatic
 ```
 
-# Small vehicles and water
+# Small vehicles, and a boat
 
 Placeholder. Cities that use it: to be named. Neither vehicle has published dimensions, so both are drawn as schematic pictograms.
 
 ```illustration waste-collection/small-vehicles-water
 ```
 
-# One street, five ways
+# Same street, every system
 
 Placeholder. The same fifty metres of street is collected five ways; only the bands with a published duration are solid, and the others are hatched.
 
 ```illustration waste-collection/one-street
 ```
+
+# What could change
+
+Placeholder.
 
 # Method and what isn't published
 

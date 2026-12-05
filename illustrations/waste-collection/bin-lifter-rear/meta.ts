@@ -15,7 +15,6 @@ export const callouts = [
   [["bin", 1, "Bin back on its spot", "Paris: in within 15 min", 40, -36]],
 ]
 export const meta = {
-  fig: 3,
   title: "The bin on the lifter",
   place: "Paris · London",
   key: [{ label: "Moving: the bin", mark: "accent" }, { label: "Schematic", mark: "schematic" }],

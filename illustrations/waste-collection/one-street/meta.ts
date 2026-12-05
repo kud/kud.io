@@ -15,7 +15,6 @@ export const callouts = [
   [["carriers", 1, "Several carriers", "in turn, one street", -30, -24], ["zoned", 2, "One truck", "zone or public round", 40, 24]],
 ]
 export const meta = {
-  fig: 8,
   title: "Same street, every system",
   place: "London · Paris · São Paulo · Amsterdam · Stockholm · New York",
   key: [{ label: "Moving: the truck's stops", mark: "accent" }, { label: "Hatched: not published", mark: "schematic" }],

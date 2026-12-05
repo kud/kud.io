@@ -15,7 +15,6 @@ export const callouts = [
   [["cyclone", 1, "Cyclone", "separates waste from air", -30, -34], ["truck", 2, "Swap truck", "takes the container", 40, 40]],
 ]
 export const meta = {
-  fig: 6,
   title: "The pipe",
   place: "Stockholm",
   key: [{ label: "Moving: a bag", mark: "accent" }, { label: "Schematic", mark: "schematic" }],

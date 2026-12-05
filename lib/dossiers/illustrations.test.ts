@@ -5,7 +5,7 @@ import remarkRehype from "remark-rehype"
 import { toHtml } from "hast-util-to-html"
 import { unified } from "unified"
 import { buildIllustration, type BuiltIllustration, type Manifest } from "./illustrations/index.ts"
-import { compactIds, illustrationHtml } from "./illustrations/figure.ts"
+import { compactIds, illustrationHtml, noiseSvg } from "./illustrations/figure.ts"
 import { GUTTER, STAGE, calloutSvg, layout, type Callout } from "./illustrations/callouts.ts"
 import { dossierFigures, dossierReadingMinutes } from "./reading-time.ts"
 import { rehypeChart } from "./rehype-chart.ts"
@@ -21,7 +21,6 @@ const manifest = (over: Partial<Manifest> = {}): Manifest => ({
   steps: [[0, 2], [2, 4], [4, 6], [6, 8]],
   stage: [358, 478],
   meta: {
-    fig: 5,
     title: "Underground container",
     place: "Amsterdam",
     key: [{ label: "Moving: the bin assembly", mark: "accent" }, { label: "Schematic", mark: "schematic" }],
@@ -73,11 +72,11 @@ describe("callouts", () => {
 })
 
 describe("the illustration markup", () => {
-  const html = illustrationHtml(built())
+  const html = illustrationHtml(built(), 4)
 
   it("is one figure: an eyebrow, a stage of four stills, a key, a footer, and the text equivalent", () => {
     assert.match(html, /<figure class="ill" data-ill="waste-collection\/test"/)
-    assert.match(html, /<header class="ill-eyebrow"[^>]*><span>Fig\. 5 · Underground container<\/span><span>Amsterdam<\/span><\/header>/)
+    assert.match(html, /<header class="ill-eyebrow"[^>]*><span>Fig\. 4 · Underground container<\/span><span>Amsterdam<\/span><\/header>/)
     assert.equal(html.match(/<li data-step="\d"><img /g)?.length, 4)
     assert.equal(html.match(/<ol class="ill-steps">/g)?.length, 1)
     assert.match(html, /<p class="ill-key">/)
@@ -115,18 +114,40 @@ describe("the illustration markup", () => {
     assert.doesNotMatch(html, /Step 1 <b>/)
   })
 
-  it("draws a noise strip only for a figure that has one, every level 'not published'", () => {
+  it("numbers the figure from its place in the page, never from the manifest", () => {
+    assert.match(illustrationHtml(built(), 7), /Fig\. 7 · Underground container/)
+  })
+
+  it("draws the noise strip only for a figure that has one: measured bars solid, the rest hatched and labelled", () => {
     assert.doesNotMatch(html, /ill-noise/)
     const m = manifest()
-    m.meta.noise = [{ label: "Arrive", from: 0, to: 1 }, { label: "Idle", from: 1, to: 3 }]
-    const withNoise = illustrationHtml(built(m))
-    assert.equal(withNoise.match(/dB\(A\): not published/g)?.length, 2)
-    assert.match(withNoise, /<ol class="ill-noise" aria-label="Noise by phase, not published">/)
+    m.meta.noise = [
+      { phase: "arrive", from: 0, to: 1 },
+      { phase: "idle", from: 1, to: 3 },
+      { phase: "lift-tip", from: 3, to: 4 },
+      { phase: "leave", from: 4, to: 8 },
+    ]
+    const out = illustrationHtml(built(m), 1)
+    assert.match(out, /<svg class="ill-noise" viewBox="0 0 358 72"[^>]*role="img"/)
+    assert.match(out, /<title>Noise during the stop, diesel lorry<\/title><desc>arrive: not measured; idle: 63–64 dB\(A\); lift-tip: 73–75 dB\(A\); leave: not measured<\/desc>/)
+    assert.equal(out.match(/class="ill-hatch"/g)?.length, 2)
+    assert.match(out, /IDLE 63–64/)
+    assert.match(out, /LIFT · TIP 73–75/)
+    assert.match(out, /ELECTRIC OR ePTO · NOT MEASURED/)
+    assert.match(out, /1 dB = |Bars start at 50 dB\(A\)/)
+    assert.match(out, /\(N9, N10\)/)
+  })
+
+  it("puts the 50 dB(A) floor at the plot's foot and 80 at its top (1 dB = 4/3 px)", () => {
+    const svg = noiseSvg([{ phase: "idle", from: 0, to: 8 }], 8)
+    // 63 dB: 13 above the floor, 17.33 px; the range 63 to 64 is 1.33 px
+    assert.match(svg, /class="ill-bar" x="0\.00" y="22\.67" width="358\.00" height="17\.33"/)
+    assert.match(svg, /class="ill-range"[^>]*y="21\.33"[^>]*height="1\.33"/)
   })
 
   it("lists no sources for a figure that cites none", () => {
     const m = manifest({ sources: [] }); m.meta.sources = []
-    const out = illustrationHtml({ ...built(m), sources: [] })
+    const out = illustrationHtml({ ...built(m), sources: [] }, 1)
     assert.doesNotMatch(out, /<details/)
     assert.doesNotMatch(out, /<br>/)
   })

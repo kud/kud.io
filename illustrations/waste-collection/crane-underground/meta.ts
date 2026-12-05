@@ -19,7 +19,6 @@ export const callouts = [
 // Step 3's callouts wait until the bin is over the hopper.
 export const calloutFrom = [null, null, 8.2, null]
 export const meta = {
-  fig: 5,
   title: "Underground container",
   place: "Amsterdam",
   key: [{ label: "Moving: the bin assembly", mark: "accent" }, { label: "Schematic", mark: "schematic" }],

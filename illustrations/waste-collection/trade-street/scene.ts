@@ -3,7 +3,7 @@
 // waste-collection/trade-street: an inner-London street at dawn, the problem case (commercial collection). One
 // firm, one lorry, idling the whole time. The commercial containers are kept indoors and are out at the kerb only
 // if the business remembered: one is out (the collector wheels it to the lifter, tips it, puts it back); the next
-// is not, so he knocks and waits while the lorry idles; he wheels it out by hand, round café tables, an A-board, a
+// is not, so he knocks and waits while the lorry idles; he wheels it out by hand, round stacked café tables, a
 // bollard and a step, to the lifter; then wheels it back in, climbs into the cab and sits checking where to go next,
 // engine still running, and the lorry leaves. The dawn is implied by closed shutters and an empty street, never by
 // the light. The stop's duration is not published: its band on the carriageway is hatched, "observed, not published".
@@ -37,13 +37,14 @@ export function build(studio) {
   const door = boxAt(0, 1.2, 0.0, 2.2, 4.84, 4.9, M.white); door.position.x = 0; scene.add(door)
   door.geometry.translate(9.0 + 0.6, 0, 0); door.position.set(0, 1.1, 4.87); door.geometry.translate(0, -1.1, 0)
   scene.add(boxAt(8.9, 10.5, 0.0, 0.15, 4.1, 4.9, M.light))            // the step at the door
-  // café tables, an A-board and a bollard
-  for (const [x, z] of [[9.5, 3.35], [12.2, 3.6]]) {
-    scene.add(at(cyl(0.45, 0.45, 0.05, M.light, 28), x, 0.78, z)); scene.add(at(cyl(0.05, 0.05, 0.62, M.dark, 10), x, 0.46, z)); scene.add(at(cyl(0.22, 0.22, 0.03, M.dark, 20), x, 0.17, z))
-    for (const a of [0.6, 2.7]) scene.add(at(rbox(0.38, 0.05, 0.38, M.mid, 0.02), x + Math.cos(a) * 0.75, 0.46, z + Math.sin(a) * 0.75))
+  // before anything opens: the café tables are stacked and chained by the shutters, there is no A-board out; a bollard
+  // and a step stand between the doors and the kerb, with one stack in the way of the wheeled container
+  for (const [x, z, n] of [[9.5, 3.35, 4], [12.2, 4.5, 5]]) {
+    for (let i = 0; i < n; i++) scene.add(at(cyl(0.45, 0.45, 0.05, M.light, 28), x, 0.9 + i * 0.07, z)) // tops, stacked
+    scene.add(at(cyl(0.05, 0.05, 0.82, M.dark, 10), x, 0.45, z))                                          // the pedestals, stacked
+    scene.add(at(cyl(0.22, 0.22, 0.03, M.dark, 20), x, 0.03, z))
+    scene.add(at(cyl(0.2, 0.2, 0.05, M.steel, 20), x, 0.62, z))                                            // the chain round them
   }
-  const ab = new THREE.Group(); ab.position.set(9.7, 0.15, 2.55); scene.add(ab)
-  for (const s of [-1, 1]) { const b = rbox(0.6, 0.95, 0.04, M.white, 0.01); b.rotation.x = s * 0.2; ab.add(at(b, 0, 0.48, s * 0.15)) }
   scene.add(at(cyl(0.09, 0.09, 0.95, M.dark, 14), 8.55, 0.62, 2.3))
 
   // ---- the lorry: one firm, idling the whole time
@@ -162,7 +163,7 @@ export function build(studio) {
       engine: ex.clone().add(V(0, 0.3, 0)),
       dwell: V(-2.0, 0.01, 1.9),
       door: V(9.7, 1.6, 4.5),
-      obstacle: V(9.1, 0.9, 2.5),
+      obstacle: V(9.5, 1.0, 3.35),
       cab: V(-2.4, 2.1, -1.4),
     }
     return cam

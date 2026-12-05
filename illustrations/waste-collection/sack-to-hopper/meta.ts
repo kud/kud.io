@@ -15,7 +15,6 @@ export const callouts = [
   [],
 ]
 export const meta = {
-  fig: 2,
   title: "The household round",
   place: "London · Taipei · São Paulo",
   key: [{ label: "Moving: the sack, then the plate", mark: "accent" }, { label: "Schematic", mark: "schematic" }],

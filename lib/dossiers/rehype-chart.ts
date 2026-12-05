@@ -29,6 +29,8 @@ const fenceOf = (pre: HastNode): { kind: Kind; id: string } | undefined => {
 
 export const rehypeChart = () => async (tree: HastNode) => {
   const jobs: Promise<void>[] = []
+  // "Fig. n" follows page order: the n-th illustration fence of the document, counted here and never stored.
+  let figures = 0
   const walk = (node: HastNode) => {
     const children = node.children
     if (!children) return
@@ -41,7 +43,7 @@ export const rehypeChart = () => async (tree: HastNode) => {
       const html =
         fence.kind === "chart"
           ? buildChart(fence.id).then(figureHtml)
-          : buildIllustration(fence.id).then(illustrationHtml)
+          : ((n) => buildIllustration(fence.id).then((built) => illustrationHtml(built, n)))(++figures)
       jobs.push(
         html.then((markup) => {
           const fragment = fromHtml(markup, { fragment: true })

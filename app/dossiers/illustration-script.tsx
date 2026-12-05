@@ -4,7 +4,7 @@ import { useEffect } from "react"
 
 // The one script of a dossier's illustrations. Each figure is four stills without it (and with reduced motion).
 // With motion this puts the clip on the stage once 60 % of the figure is in view, plays it once, pauses it
-// off-screen, drives Pause and Replay (WCAG 2.2.2), and follows the step, the callouts and the noise phase from
+// off-screen, drives Pause and Replay (WCAG 2.2.2), and follows the step, the callouts and the noise playhead from
 // the clip's own time. When the clip ends it stays on its last frame, which is still 4. The text, the stills
 // and the callouts are already in the page; nothing depends on this running.
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
@@ -25,10 +25,11 @@ export const IllustrationScript = () => {
       const lis = [...fig.querySelectorAll<HTMLElement>(".ill-stills > li")]
       const texts = [...fig.querySelectorAll<HTMLElement>(".ill-steps > li")]
       const ticks = [...fig.querySelectorAll<HTMLElement>(".ill-ticks i")]
-      const noise = [...fig.querySelectorAll<HTMLElement>(".ill-noise li")]
+      const playhead = fig.querySelector<SVGLineElement>(".ill-ph")
       const [pause, replay] = [...fig.querySelectorAll<HTMLButtonElement>("button[data-act]")]
       if (!stage || !steps.length) return
       fig.classList.add("is-live")
+      playhead?.removeAttribute("hidden")
       if (pause) pause.hidden = false
       if (replay) replay.hidden = false
       let video: HTMLVideoElement | undefined
@@ -52,7 +53,7 @@ export const IllustrationScript = () => {
         })
         texts.forEach((li, i) => li.classList.toggle("is-active", i === step))
         ticks.forEach((el, i) => el.style.setProperty("--p", String(clamp((t - steps[i][0]) / (steps[i][1] - steps[i][0])))))
-        noise.forEach((li) => li.classList.toggle("is-active", t >= Number(li.dataset.from) && t < Number(li.dataset.to)))
+        playhead?.setAttribute("transform", `translate(${(t / Number(fig.dataset.duration)) * 358} 0)`)
       }
       const tick = () => {
         if (video) show(video.currentTime)

@@ -40,8 +40,8 @@ describe("the waste-collection page", () => {
       "illustration waste-collection/trade-street",
       "illustration waste-collection/sack-to-hopper",
       "illustration waste-collection/bin-lifter-rear",
-      "illustration waste-collection/side-loader-arm",
       "illustration waste-collection/crane-underground",
+      "illustration waste-collection/side-loader-arm",
       "illustration waste-collection/pneumatic",
       "illustration waste-collection/small-vehicles-water",
       "illustration waste-collection/one-street",
@@ -53,24 +53,31 @@ describe("the waste-collection page", () => {
       assert.doesNotMatch(body, new RegExp(`chart waste-collection/${id}`))
   })
 
-  it("has the ten sections of the page before the footnotes, with one figure at most in each", () => {
+  it("has the thirteen sections of the page, with one figure at most in each and none in 03 and 04", () => {
     const sections = body.split(/^# /m).slice(1)
-    assert.equal(sections.length, 10)
+    assert.equal(sections.length, 13)
     for (const section of sections) assert.ok(dossierFigures(section) <= 1, section.split("\n")[0])
     assert.deepEqual(
       sections.map((section) => section.split("\n")[0]),
       [
         "An inner-London street at dawn",
         "By hand into the hopper",
-        "A bin on the lifter",
-        "The side arm",
-        "The crane and the buried container",
-        "Through a pipe",
-        "Small vehicles and water",
-        "One street, five ways",
+        "Many carriers: one street, one collector",
+        "Noise at dawn, ranked by evidence",
+        "The indoor fetch",
+        "The crane over a hole in the ground",
+        "The crew alone",
+        "The truck leaves the street",
+        "Small vehicles, and a boat",
+        "Same street, every system",
+        "What could change",
         "Method and what isn't published",
         "Sources",
       ],
+    )
+    assert.deepEqual(
+      [2, 3].map((i) => dossierFigures(sections[i])),
+      [0, 0],
     )
   })
 })

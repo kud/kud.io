@@ -15,7 +15,6 @@ export const callouts = [
   [["tricycle", 1, "Electric tricycle", "280 kg · schematic", -30, 40]],
 ]
 export const meta = {
-  fig: 7,
   title: "Small vehicles, and a boat",
   place: "Amsterdam · São Paulo",
   key: [{ label: "Moving: the bags, then the lutocar", mark: "accent" }, { label: "Schematic", mark: "schematic" }],

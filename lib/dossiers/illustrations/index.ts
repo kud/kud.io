@@ -10,6 +10,8 @@ import { resolveSources } from "../schema.ts"
 import type { Callout } from "./callouts.ts"
 import { outputDir } from "./render-config.ts"
 
+export type NoisePhase = "arrive" | "idle" | "wheel-wait" | "lift-tip" | "compact" | "leave"
+
 export type Manifest = {
   id: string
   duration: number
@@ -19,13 +21,12 @@ export type Manifest = {
   steps: [number, number][]
   stage: [number, number]
   meta: {
-    fig: number
     title: string
     place: string
     key: { label: string; mark: "accent" | "schematic" }[]
     timing: string
     sources: string[]
-    noise?: { label: string; from: number; to: number }[]
+    noise?: { phase: NoisePhase; from: number; to: number }[]
   }
   captions: { n: number; title: string; body: string }[]
   callouts: { n: number; from: number | null; items: Callout[] }[]

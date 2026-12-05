@@ -15,7 +15,6 @@ export const callouts = [
   [["container", 1, "Set back on its spot", "same place", 40, -36]],
 ]
 export const meta = {
-  fig: 4,
   title: "The arm from the cab",
   place: "São Paulo · New York",
   key: [{ label: "Moving: the container", mark: "accent" }, { label: "Schematic", mark: "schematic" }],

@@ -1098,45 +1098,72 @@
   background: repeating-linear-gradient(135deg, #3f7fc2 0 2px, #a9c5e6 2px 5px);
 }
 
-/* The noise strip: one segment per phase, never in the render. Every level is "not published" until the
- * figures are checked at their source, so each bar is a hatch and says so. */
-.body figure.ill .ill-noise {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
-  gap: 8px 6px;
+/* The noise strip: an SVG of fixed height (72 px) so the figure never jumps. Measured phases are solid with a
+ * 1 px outline for the range; what is not measured is hatched and labelled, so colour carries nothing. */
+.body figure.ill .ill-noisebox {
   margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
 }
 
-.body figure.ill .ill-noise li {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  margin: 0;
+.body figure.ill svg.ill-noise {
+  display: block;
+  width: 100%;
+  max-width: 358px;
+  height: auto;
+  overflow: visible;
+}
+
+.body figure.ill .ill-noise .ill-bar {
+  fill: var(--fg);
+}
+
+.body figure.ill .ill-noise .ill-range {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.body figure.ill .ill-noise pattern line {
+  stroke: var(--fg-2);
+  stroke-width: 1;
+}
+
+.body figure.ill .ill-noise .ill-nlab,
+.body figure.ill .ill-noise .ill-nunit {
   font-family: var(--mono);
-  font-size: 10px;
-  line-height: 1.2;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  fill: var(--fg);
+}
+
+.body figure.ill .ill-noise .ill-altplate {
+  fill: rgba(250, 251, 252, 0.92);
+}
+
+.body figure.ill .ill-noise .ill-altplate + .ill-nlab {
+  fill: #161b1f;
+}
+
+.body figure.ill .ill-noise .ill-ph {
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.body figure.ill .ill-nocap {
+  max-width: 358px;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--fg-2);
 }
 
-.body figure.ill .ill-noise i {
-  display: block;
-  height: 14px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(135deg, var(--bg-2) 0 4px, var(--hatch) 4px 5px);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-}
-
-.body figure.ill .ill-noise b {
-  font-weight: 400;
+.body figure.ill .ill-nosrc {
+  max-width: 358px;
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.35;
   color: var(--fg-3);
-}
-
-.body figure.ill .ill-noise li.is-active span {
-  color: var(--fg);
-  font-weight: 600;
 }
 
 .body figure.ill footer {
