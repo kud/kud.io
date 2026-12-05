@@ -1,6 +1,6 @@
 // The words and the labels of a figure: what the page prints around the render. Editing them does not
 // change a pixel, so this file is not part of the render hash (render-config.ts); `npm run render:meta` refreshes
-// the manifest. Tamsin owns the words; these are drafts.
+// the manifest. The words are drafts until the copy is final.
 export const steps = [[0, 2.1], [2.1, 2.9], [2.9, 7.1], [7.1, 9]]
 export const captions = [
   { n: 1, title: "Pulled to the rear", body: "The loader wheels a two-wheel bin from the pavement to the lifter at the tailgate." },
@@ -11,7 +11,7 @@ export const captions = [
 export const callouts = [
   [["bin", 1, "Two-wheel bin", "up to 400 L", 40, -40]],
   [["comb", 1, "Comb", "schematic", -30, -36], ["lip", 2, "Bin lip", "locks on the comb", 40, 30]],
-  [["lifter", 1, "Lifter", "quiet lift: to verify", -30, -30]],
+  [["lifter", 1, "Lifter", "electric <57 or <61 dB(A) · manufacturer, conflicting", -30, -30]],
   [["bin", 1, "Bin back on its spot", "Paris: in within 15 min", 40, -36]],
 ]
 export const meta = {

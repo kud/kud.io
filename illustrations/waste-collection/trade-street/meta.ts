@@ -1,6 +1,6 @@
 // The words and the labels of a figure: what the page prints around the render. Editing them does not
 // change a pixel, so this file is not part of the render hash (render-config.ts); `npm run render:meta` refreshes
-// the manifest. Tamsin owns the words; these are drafts.
+// the manifest. The words are drafts until the copy is final.
 export const steps = [[0, 4.2], [4.2, 6.4], [6.4, 9.8], [9.8, 16]]
 export const captions = [
   { n: 1, title: "One container is out", body: "The lorry pulls up and idles. The collector wheels out the one container left at the kerb, tips it and puts it back." },
@@ -9,11 +9,13 @@ export const captions = [
   { n: 4, title: "Back in, and on", body: "He wheels it back in, sits in the cab checking where to go next, engine still running, and the lorry leaves." },
 ]
 export const callouts = [
-  [["lorry", 1, "Engine idling", "", 40, -36], ["dwell", 2, "Stop of 2 to 5 min", "observed, not published", -30, 40]],
+  [["lorry", 1, "Engine idling", "", -30, 150], ["dwell", 2, "Stop of 2 to 5 min", "observed, not published", -30, 40]],
   [["door", 1, "Shut door", "kept indoors", -30, 40]],
   [["obstacle", 1, "Obstacle", "stacked tables, bollard, step", -30, -36], ["lorry", 2, "Engine idling", "", 40, 40]],
   [["cab", 1, "Checking next stop", "engine still idling", 40, -30]],
 ]
+// The last callout goes before the lorry does: it never sits on an empty street.
+export const calloutUntil = [null, null, null, 14.4]
 export const meta = {
   title: "A street at dawn",
   place: "an inner-London street",
