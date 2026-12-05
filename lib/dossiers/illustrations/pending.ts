@@ -6,6 +6,6 @@
 //               delivery pipeline (no `encode` in its manifest), neither are its files and budgets.
 //   continuity  its scene has not yet passed the continuity check (continuity.ts).
 export const PENDING = {
-  render: ["one-street", "pneumatic", "sack-to-hopper", "side-loader-arm"],
+  render: ["one-street", "pneumatic", "side-loader-arm"],
   continuity: [],
 }
