@@ -1,138 +1,252 @@
 // @ts-nocheck
 // Render-page code: runs in headless Chromium through scripts/render-illustrations.mjs, never in Next or Node.
 // waste-collection/sack-to-hopper: the household round, briefly. The truck reverses to a tied sack on the
-// pavement; the loader lifts it and throws it over the sill into the hopper mouth; the packer plate sweeps the
-// hopper (drawn schematic: its stroke is not published) in a section through the tailgate; the truck pulls
-// away and the pavement is empty. No sill height is drawn or labelled: Westminster publishes none (LON-27).
-import { THREE, M, cutMaterials } from "../../../lib/dossiers/illustrations/studio.ts"
-import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dossiers/illustrations/motion.ts"
-import { roadPlinth, rearLoader, person, walkPose, standPose, face, handsAt, sack } from "../../../lib/dossiers/illustrations/vehicles.ts"
+// pavement; the loader lifts it by the knot, carries it into the road behind the truck and throws it over the
+// sill into the hopper; a section through the tailgate shows the packer plate come down behind it and sweep it
+// into the body (drawn schematic: its stroke is not published); he steps onto the crew step, takes the grab
+// handle, and the truck pulls away from an empty pavement. No sill height is drawn or labelled: Westminster
+// publishes none (LON-27).
+import { THREE, M, cutMaterials, boxAt } from "../../../lib/dossiers/illustrations/studio.ts"
+import { V, clamp, lerp, mj, seg, ramp, camAt } from "../../../lib/dossiers/illustrations/motion.ts"
+import { roadPlinth, rearLoader, person, handsAt, sack } from "../../../lib/dossiers/illustrations/vehicles.ts"
+import { body, hollow } from "../../../lib/dossiers/illustrations/bodies.ts"
 
-export const duration = 8
-export const stills = [1.5, 2.3, 4.58, 7.9]
+export const duration = 10
+export const stills = [0.87, 3.22, 5.65, 9.75]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const T = {
-  reverse: [0, 1.4], bend: [1.65, 1.95], lift: [1.95, 2.2], wind: [2.4, 2.5], swing: [2.5, 2.6], release: 2.6, follow: [2.6, 2.74], lower: [2.74, 3.3],
-  fadeOut: [3.4, 3.7], down: [3.6, 3.95], sweep: [3.95, 4.45], back: [4.7, 5.05], fadeIn: [4.9, 5.2],
-  walk: [4.7, 5.7], board: [5.7, 6.05], grip: [5.95, 6.15], away: [6.15, 7.7],
+  reverse: [0, 0.6],
+  bend: [1.15, 1.55], lift: [1.55, 1.85], carry: [1.85, 2.95],
+  wind: [3.47, 3.77], swing: [3.82, 4.1], release: 4.1, follow: [4.1, 4.43], lower: [4.43, 5.25],
+  fadeOut: [4.7, 5.0], down: [4.9, 5.3], sweep: [5.9, 6.5], back: [6.55, 6.95], fadeIn: [6.8, 7.1],
+  walk: [4.45, 5.4], turn: [5.1, 5.4], reach: [5.9, 6.65], foot: [6.6, 6.8], board: [6.75, 7.25], away: 7.3,
 }
-// [lean, arm angle from the vertical, forearm bend]: the loader's key poses
-const POSE = { stand: [0, 0, 0.05], bent: [1.35, 0.15, 0], hold: [0.2, 0.7, 0], wind: [0.5, 0.2, 0], release: [0.1, 0.8, 0], follow: [0, 1.5, 0.1] }
+// [lean, arm angle from the vertical, how far the hands are brought together]: the loader's key poses
+const POSE = { stand: [0, 0, 0], bent: [0.7, 0.27, 1], carry: [0.1, 0.8, 1], wind: [0.45, 0.3, 1], release: [0.1, 0.95, 1], follow: [0, 1.5, 0.6] }
 const G = 9.81
+const HIP = 0.82, SHOULDER = 0.53, UPPER = 0.37, FORE = 0.36, REACH = UPPER + FORE
+const KNOT = 0.36 // from the sack's middle to where the hands hold its knot
+const DOWN = V(0, -1, 0), UP = V(0, 1, 0), AXIS_Z = V(0, 0, 1)
+const smooth = (u) => { u = clamp(u); return u * u * (3 - 2 * u) }
 
 export function build(studio) {
   const { scene } = studio
-  const C = roadPlinth(scene, -17, 14, { paveDepth: 4 })
+  roadPlinth(scene, -17, 14, { paveDepth: 4 })
   const cut = cutMaterials()
 
-  const truck = new THREE.Group(); scene.add(truck)
+  const truck = body(new THREE.Group(), "lorry", "vehicle"); scene.add(truck)
   const rl = rearLoader(truck, { schematic: cut.schematic, cut: cut.concreteCut })
   const END = rl.END
+  body(rl.plate, "plate", "part")
+  // The hopper is drawn in the two halves the tailgate is: the far half of its dark cavity stays, the near half
+  // fades with the near half of the tailgate, and on the cut face the cavity is a dark panel, so that what lies
+  // in the hopper shows in the section.
+  const voidNear = M.void.clone(); voidNear.transparent = true
+  truck.traverse((o) => {
+    if (!o.isMesh) return
+    // the hopper's dark cavity behind the mouth: a box that stands for the space the sack is thrown into
+    if (o.material === M.void) { o.scale.z = 0.5; o.position.z = -0.5; hollow(o) }
+    // the tailgate's two extruded halves and the cut face between them: their boxes fill the mouth, a notch
+    // in the profile that the sack goes through, and the hopper behind it
+    o.geometry.computeBoundingBox()
+    if ((o.geometry.type === "ExtrudeGeometry" || o.geometry.type === "ShapeGeometry") && Math.abs(o.geometry.boundingBox.max.x - END) < 0.01) hollow(o)
+  })
+  // the near half of the same cavity: a box round the space the sack lands in
+  const nearVoid = hollow(boxAt(END - 0.5, END - 0.2, 1.2, 1.86, 0, 1.0, voidNear)); nearVoid.castShadow = false; truck.add(nearVoid)
+  truck.add(boxAt(END - 1.35, END - 0.2, 1.2, 1.86, 0.005, 0.012, M.void)) // the hopper, on the cut face
+  truck.add(boxAt(END - 1.35, END - 0.2, 1.14, 1.2, 0.012, 0.95, M.steel)) // and its floor, which the sack lies on
 
   // the sack turns about its middle: the group's origin is the sack's centre
   const S0 = V(7.9, 0.45, 2.1)
-  const bag = new THREE.Group(); scene.add(bag)
+  const bag = body(new THREE.Group(), "sack", "bag"); scene.add(bag)
   const bagBody = sack(); bagBody.position.y = -0.3; bag.add(bagBody)
-  const p = person(); scene.add(p.group)
-  // he takes the sack facing the road, beside it as the lens sees him, and turns to the truck as he swings
-  const BASE = V(S0.x, 0.15, S0.z + 0.63), PICK = V(0, 0, -1)
-  const apex = V(END - 0.1, 1.56, 0.25)
-  face(p.group, PICK.x, PICK.z)
+  const p = person(); body(p.group, "loader", "person"); scene.add(p.group)
 
-  const setPose = ([lean, a, low]) => { p.torso.rotation.z = -lean; for (const r of p.arms) { r.up.rotation.z = lean + a; r.low.rotation.z = low } }
-  const mixPose = (A, B, u) => setPose([lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)])
-  // The loader's pose while he handles the sack: bend, lift and hold, wind up, swing, follow through.
-  const handle = (t) => {
-    standPose(p)
-    if (t < T.bend[0]) return
-    if (t < T.bend[1]) return mixPose(POSE.stand, POSE.bent, seg(t, ...T.bend))
-    if (t < T.wind[0]) return mixPose(POSE.bent, POSE.hold, seg(t, ...T.lift))
-    if (t < T.wind[1]) return mixPose(POSE.hold, POSE.wind, seg(t, ...T.wind))
-    if (t < T.swing[1]) return mixPose(POSE.wind, POSE.release, ramp(t, ...T.swing))
-    if (t < T.follow[1]) return mixPose(POSE.release, POSE.follow, ramp(t, ...T.follow))
-    mixPose(POSE.follow, POSE.stand, seg(t, ...T.lower))
+  // ---- the loader's body: one pose a frame, from a few numbers
+  const orient = (dir, lean = 0) => {
+    p.group.quaternion.setFromAxisAngle(UP, Math.atan2(-dir.z, dir.x))
+    if (lean) p.group.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(AXIS_Z, -lean)) // away from the truck
   }
-  // Where he stands is solved once at build time, so the hands meet the sack where it lies.
-  const handsFor = (t, at) => { handle(t); p.group.position.copy(at); p.group.updateMatrixWorld(true); return handsAt(p) }
-  const fix = S0.clone().sub(handsFor(T.bend[1], BASE)); const slack = fix.y; fix.y = 0
-  const base = BASE.clone().add(fix)
-  const THROW = apex.clone().sub(base).setY(0).normalize()
-  const facing = (t) => PICK.clone().lerp(THROW, seg(t, T.wind[0], T.swing[1])).normalize()
-  face(p.group, THROW.x, THROW.z)
-  const releaseAt = handsFor(T.release, base)
+  // lean, arms and hands as in POSE; stride: the legs' angle; raise: how far each sole is above the group's origin
+  const setPose = ([lean, a, g], stride = 0, raise = [0, 0], swing = 0) => {
+    const hip = HIP * Math.cos(stride)
+    p.torso.position.y = hip; p.torso.rotation.set(0, 0, -lean)
+    p.legs.forEach((leg, i) => { leg.rotation.set(0, 0, i ? -stride : stride); leg.position.y = hip + raise[i] })
+    const side = 0.24 * g, rho = Math.sqrt(REACH * REACH - side * side)
+    p.arms.forEach((arm, i) => {
+      const k = i ? 1 : -1, A = lean + a + k * swing
+      arm.up.quaternion.setFromUnitVectors(DOWN, V(rho * Math.sin(A), -rho * Math.cos(A), -k * side).multiplyScalar(1 / REACH))
+      arm.low.quaternion.identity()
+    })
+  }
+  // One arm bent to put its hand on a point, the elbow kept to the side `out` (both in the torso's own frame).
+  const reachTo = (arm, shoulder, target, out) => {
+    const v = target.clone().sub(shoulder), d = Math.min(v.length(), REACH - 1e-3), n = v.clone().normalize()
+    const e = out.clone().addScaledVector(n, -out.dot(n))
+    if (e.lengthSq() < 1e-6) e.set(1, 0, 0)
+    e.normalize()
+    const bend = Math.acos(clamp((UPPER * UPPER + d * d - FORE * FORE) / (2 * UPPER * d), -1, 1))
+    const u1 = n.clone().multiplyScalar(Math.cos(bend)).addScaledVector(e, Math.sin(bend))
+    arm.up.quaternion.setFromUnitVectors(DOWN, u1)
+    const elbow = shoulder.clone().addScaledVector(u1, UPPER), u2 = shoulder.clone().addScaledVector(n, d).sub(elbow).normalize()
+    arm.low.quaternion.setFromUnitVectors(DOWN, u2.applyQuaternion(arm.up.quaternion.clone().invert()))
+  }
+  const mix = (A, B, u) => A.map((x, i) => lerp(x, B[i], u))
+  // The handling of the sack: bend to the knot, lift, carry, wind up, swing, follow through, arms down.
+  const handling = (t) => {
+    if (t < T.bend[1]) return mix(POSE.stand, POSE.bent, seg(t, ...T.bend))
+    if (t < T.wind[0]) return mix(POSE.bent, POSE.carry, seg(t, ...T.lift))
+    if (t < T.swing[0]) return mix(POSE.carry, POSE.wind, seg(t, ...T.wind))
+    if (t < T.release) { const u = ramp(t, ...T.swing); return mix(POSE.wind, POSE.release, u * u) }
+    if (t < T.follow[1]) { const u = ramp(t, ...T.follow); return mix(POSE.release, POSE.follow, 1 - (1 - u) * (1 - u)) }
+    return mix(POSE.follow, POSE.stand, seg(t, ...T.lower))
+  }
 
-  // The throw: one gravity arc from the hands, whose top is in the hopper mouth, over the sill.
-  const tA = Math.sqrt(2 * (apex.y - releaseAt.y) / G)
-  const vh = apex.clone().sub(releaseAt).setY(0).multiplyScalar(1 / tA)
-  const tumble = V(vh.x, 0, vh.z).normalize().cross(V(0, 1, 0)) // the knot tips back, to trail the sack
-  const flightAt = (s) => releaseAt.clone().addScaledVector(vh, s).add(V(0, G * tA * s - 0.5 * G * s * s, 0))
-
-  // After the round he walks to the kerb-side crew step, steps up and rides away holding on.
-  const STEP = V(END + 0.1, 0.445, 1.21)
-  const W0 = base.clone().setY(0), W1 = V(END + 1.3, 0, 1.3), W2 = V(END + 0.55, 0, STEP.z)
-  const way = (u) => { const a = 1 - u; return V(a * a * W0.x + 2 * a * u * W1.x + u * u * W2.x, 0, a * a * W0.z + 2 * a * u * W1.z + u * u * W2.z) }
-  const wayDir = (u) => { const a = 1 - u; return V(a * (W1.x - W0.x) + u * (W2.x - W1.x), 0, a * (W1.z - W0.z) + u * (W2.z - W1.z)).normalize() }
+  // ---- where he goes: from the pavement beside the sack, down the kerb, to the throw; then to the crew step
+  const REST = V(END - 0.7, 1.47, 0.5)          // where the sack comes to lie, in the hopper
+  const THROW = V(8.1, 0, 0.9)                  // where he throws from, in the road behind the truck
+  const AIM = REST.clone().sub(THROW).setY(0).normalize()
+  const PICK = V(0, 0, -1)
+  let base = V(S0.x, 0.15, S0.z + 0.6)
+  const bezier = (A, B, C) => ({
+    at: (u) => { const a = 1 - u; return V(a * a * A.x + 2 * a * u * B.x + u * u * C.x, 0, a * a * A.z + 2 * a * u * B.z + u * u * C.z) },
+    dir: (u) => { const a = 1 - u; return V(a * (B.x - A.x) + u * (C.x - B.x), 0, a * (B.z - A.z) + u * (C.z - B.z)).normalize() },
+  })
   // a steady pace, eased over the first and the last strides
-  const pace = (u, e = 0.2) => (u < e ? u * u / (2 * e) : u > 1 - e ? 1 - e - (1 - u) * (1 - u) / (2 * e) : u - e / 2) / (1 - e)
-  const kerb = (z) => 0.15 * clamp((z - 1.6) / 0.25)
-  const RIDE = [0, -0.3, 2.0]
+  const pace = (u, e = 0.18) => (u < e ? u * u / (2 * e) : u > 1 - e ? 1 - e - (1 - u) * (1 - u) / (2 * e) : u - e / 2) / (1 - e)
+  // the ground under a foot: the pavement, or the road once the foot is clear of the kerb stone
+  const ground = (z) => 0.15 * smooth((z - 1.44) / 0.18)
+  const STEP_Y = 0.445
+  const ALONGSIDE = V(END + 0.45, 0, 1.3), ABOARD = V(END + 0.03, STEP_Y, 1.13), TILT = 0.27
+  const HANDLE = V(END + 0.05, 2.05, 1.18)      // where his hand takes the kerb-side grab handle
+  let carryWay = null, stepWay = null
+  const ways = () => {
+    carryWay = bezier(base, base.clone().lerp(THROW, 0.5), THROW)
+    stepWay = bezier(THROW, V(7.2, 0, 1.2), ALONGSIDE)
+  }
+  ways()
+  const truckAt = (t) => {
+    if (t < T.away) return lerp(-2, 0, seg(t, ...T.reverse))
+    const s = t - T.away, ease = 0.8, u = clamp(s / ease)
+    return -3.9 * (s < ease ? ease * (u * u * u - u * u * u * u / 2) : ease / 2 + (s - ease))
+  }
+  const GONE = T.away + 2.2 // the truck, and he on it, are out of the frame
 
-  const wide = camAt(V(6.2, 1.5, 2.0), 27, 52, 22), close = camAt(V(6.5, 1.7, 1.0), 14.5, 50, 17)
-  const camera = cameraOf([[0, wide], [1.5, wide], [2.2, close], [4.9, close], [5.8, wide], [8, wide]])
+  // Puts the loader where he is at t, in his pose.
+  const loaderAt = (t) => {
+    const tx = truckAt(t)
+    if (t < T.carry[0]) { // at the sack
+      p.group.position.copy(base); orient(PICK); setPose(handling(t))
+    } else if (t < T.carry[1]) { // carrying it to the throw: strides shortened at the kerb, each foot down in turn
+      const u = pace(ramp(t, ...T.carry)), at = carryWay.at(u), dir = carryWay.dir(u)
+      const facing = PICK.clone().lerp(dir, seg(t, T.carry[0], T.carry[0] + 0.4)).lerp(AIM, seg(t, T.carry[1] - 0.45, T.carry[1])).normalize()
+      const amp = seg(t, T.carry[0], T.carry[0] + 0.3) * (1 - seg(t, T.carry[1] - 0.3, T.carry[1])) * (1 - 0.8 * smooth(1 - Math.abs(at.z - 1.55) / 0.45))
+      const stride = Math.sin(u * 9) * 0.42 * amp, reachZ = facing.z * HIP * Math.sin(stride)
+      const y = ground(at.z)
+      p.group.position.set(at.x, y, at.z); orient(facing)
+      setPose(handling(t), stride, [ground(at.z + reachZ) - y, ground(at.z - reachZ) - y])
+    } else if (t < T.walk[0]) { // the throw
+      p.group.position.copy(THROW); orient(AIM); setPose(handling(t))
+    } else if (t < T.reach[0]) { // to the crew step, and a turn to stand alongside it, facing the kerb
+      const u = pace(ramp(t, ...T.walk)), at = stepWay.at(u)
+      const facing = AIM.clone().lerp(stepWay.dir(u), seg(t, T.walk[0], T.walk[0] + 0.4)).lerp(V(0, 0, 1), seg(t, ...T.turn)).normalize()
+      const amp = seg(t, T.walk[0], T.walk[0] + 0.3) * (1 - seg(t, T.walk[1] - 0.3, T.walk[1]))
+      const stride = Math.sin(u * 8) * 0.5 * amp
+      p.group.position.copy(at); orient(facing); setPose(handling(t), stride, [0, 0], 0.8 * stride)
+    } else { // a hand to the grab handle, a foot on the step, then up, leaning off the handle
+      const foot = seg(t, ...T.foot), rise = seg(t, T.board[0], T.board[1] - 0.2), across = seg(t, T.board[0] + 0.15, T.board[1])
+      const y = STEP_Y * rise
+      p.group.position.set(tx + lerp(ALONGSIDE.x, ABOARD.x, across), y, lerp(ALONGSIDE.z, ABOARD.z, across)); orient(V(0, 0, 1), TILT * across)
+      setPose(POSE.stand, 0, [0, Math.max(STEP_Y * foot - y, 0)])
+      p.group.updateMatrixWorld(true)
+      const shoulder = V(0, SHOULDER, 0.27)
+      const grip = p.torso.worldToLocal(HANDLE.clone().add(V(tx, 0, 0)))
+      // the arm swings up in front of him, nearly straight, and closes on the handle
+      const u = seg(t, ...T.reach), sweep = V(Math.sin(Math.PI * u), -Math.cos(Math.PI * u), 0).multiplyScalar(REACH - 0.005)
+      const out = V(1, -0.4, 0).transformDirection(p.torso.matrixWorld.clone().invert()) // the elbow away from the truck
+      reachTo(p.arms[1], shoulder, shoulder.clone().add(sweep.lerp(grip.sub(shoulder), u * u * u)), out)
+    }
+    p.group.updateMatrixWorld(true)
+  }
+  // Where the sack is while he holds it: under the hands by its knot, swung out along the arms in the throw.
+  const held = (t) => {
+    loaderAt(t)
+    const hands = handsAt(p), out = p.torso.localToWorld(V(0, SHOULDER, 0)).sub(hands).normalize().negate()
+    const u = ramp(t, ...T.swing), d = DOWN.clone().lerp(out, u * u).normalize()
+    return { at: hands.addScaledVector(d, KNOT), turn: new THREE.Quaternion().setFromUnitVectors(UP, d.clone().negate()) }
+  }
+  // He stands where his hands, bent to it, meet the knot of the sack as it lies.
+  { const off = S0.clone().sub(held(T.bend[1]).at); base = base.clone().add(V(off.x, 0, off.z)); ways() }
+  const lie = S0.y - held(T.bend[1]).at.y // what is left between the hands and the knot, taken up as he lifts
+  const letGo = held(T.release)
+
+  // The throw: one gravity arc from the hands to its top in the hopper mouth, over the sill; then the sack
+  // drops onto the hopper floor and slides to rest.
+  const APEX = THROW.clone().addScaledVector(AIM, (END - 0.05 - THROW.x) / AIM.x).setY(1.6)
+  const tA = Math.sqrt(2 * (APEX.y - letGo.at.y) / G)
+  const L0 = APEX.clone().sub(letGo.at).setY(0).length(), vh = L0 / tA, L1 = REST.clone().sub(APEX).setY(0).length(), tD = 2 * L1 / vh
+  const LANDED = T.release + tA + tD
+  const lying = new THREE.Quaternion().setFromUnitVectors(UP, V(0.98, 0.2, 0).normalize()) // on its side, the knot to the mouth
+  const flight = (s) => {
+    const along = s < tA ? vh * s : L0 + vh * ((s - tA) - (s - tA) * (s - tA) / (2 * tD))
+    const y = s < tA ? letGo.at.y + G * tA * s - 0.5 * G * s * s : Math.max(REST.y, APEX.y - 0.5 * G * (s - tA) * (s - tA))
+    return { at: V(letGo.at.x + AIM.x * along, y, letGo.at.z + AIM.z * along), turn: letGo.turn.clone().slerp(lying, mj(s / (tA + tD))) }
+  }
+  const PACKED = T.sweep[1] // behind the plate, in the body
+
+  // one held shot, from behind and the kerb
+  const close = camAt(V(7.65, 1.35, 1.3), 14.5, 40, 17)
+  const camera = () => ({ pos: close.pos.clone(), target: close.target.clone(), fov: close.fov })
 
   function update(t) {
-    const tx = t < T.away[0] ? lerp(-5, 0, seg(t, ...T.reverse)) : lerp(0, -20, seg(t, ...T.away))
+    const tx = truckAt(t)
     truck.position.x = tx
-
-    // the loader: at the sack, then along the way to the step, then on it
-    handle(t)
-    p.group.rotation.set(0, 0, 0)
-    let dir = facing(t)
-    if (t < T.walk[0]) p.group.position.copy(base)
-    else if (t < T.walk[1]) {
-      const u = pace(ramp(t, ...T.walk)), at = way(u)
-      p.group.position.set(at.x, kerb(at.z), at.z)
-      dir = THROW.clone().lerp(wayDir(u), seg(t, T.walk[0], T.walk[0] + 0.25)).normalize()
-      walkPose(p, (t - T.walk[0]) * 7.5, seg(t, T.walk[0], T.walk[0] + 0.2) * (1 - seg(t, T.walk[1] - 0.2, T.walk[1])))
-    } else {
-      const u = seg(t, ...T.board), k = seg(t, ...T.grip)
-      p.group.position.set(tx + lerp(W2.x, STEP.x, u), lerp(0, STEP.y, seg(t, T.board[0], T.board[1] - 0.08)), STEP.z)
-      dir = wayDir(1).lerp(V(-1, 0, 0), u).normalize()
-      // one long stride up, then he leans back off his arms
-      const stride = Math.sin(Math.PI * u) * 0.5
-      p.legs[0].rotation.z = stride; p.legs[1].rotation.z = -stride * 0.4
-      mixPose(POSE.stand, RIDE, k)
-      p.group.rotation.z = 0.16 * k
-    }
-    face(p.group, dir.x, dir.z)
-    p.group.updateMatrixWorld(true)
-
-    // the sack: on the pavement, in the hands, then one arc into the hopper
-    bag.visible = true; bag.quaternion.identity()
-    if (t < T.bend[1]) bag.position.copy(S0)
-    else if (t < T.release) bag.position.copy(handsAt(p)).add(V(0, slack * (1 - seg(t, ...T.lift)), 0))
-    else {
-      const s = t - T.release
-      bag.position.copy(flightAt(s)); bag.quaternion.setFromAxisAngle(tumble, -1.7 * s / tA)
-      if (bag.position.x < END - 0.55) bag.visible = false // inside, behind the mouth
-    }
+    truck.visible = p.group.visible = t < GONE
 
     // the packer plate, in the section: down behind the load, a sweep into the body, back up to rest
     const down = seg(t, ...T.down), sweep = seg(t, ...T.sweep), back = seg(t, ...T.back)
-    const px = lerp(lerp(lerp(END - 0.45, END - 0.2, down), END - 1.2, sweep), END - 0.45, back)
-    const py = lerp(lerp(lerp(2.3, 1.55, down), 1.85, sweep), 2.3, back)
+    const px = lerp(lerp(lerp(END - 0.45, END - 0.2, down), END - 1.1, sweep), END - 0.45, back)
+    const py = lerp(lerp(2.3, 1.6, down), 2.3, back)
     rl.plate.position.set(px, py, 0)
-    rl.fade(t < T.fadeOut[0] ? 1 : t < T.fadeOut[1] ? 1 - ramp(t, ...T.fadeOut) : t < T.fadeIn[0] ? 0 : ramp(t, ...T.fadeIn))
+    const whole = t < T.fadeOut[0] ? 1 : t < T.fadeOut[1] ? 1 - ramp(t, ...T.fadeOut) : t < T.fadeIn[0] ? 0 : ramp(t, ...T.fadeIn)
+    rl.fade(whole); voidNear.opacity = whole; nearVoid.visible = whole > 0.01
 
-    const cam = camera(t)
+    // the sack: on the pavement, in the hands, one arc into the hopper, pushed into the body by the plate
+    bag.visible = t < PACKED
+    if (t < T.bend[1]) { bag.position.copy(S0); bag.quaternion.identity() }
+    else if (t < T.release) { const h = held(t); bag.position.copy(h.at).add(V(0, lie * (1 - seg(t, ...T.lift)), 0)); bag.quaternion.copy(h.turn) }
+    else if (t < LANDED) { const f = flight(t - T.release); bag.position.copy(f.at); bag.quaternion.copy(f.turn) }
+    else { bag.position.set(Math.min(REST.x, px - 0.42), REST.y, lerp(REST.z, 0.25, sweep)); bag.quaternion.copy(lying) }
+    loaderAt(t)
+
+    const cam = camera()
     cam.anchors = {
       sack: S0.clone().add(V(0, 0.15, 0)),
       mouth: V(tx + END + 0.05, 1.5, 0),
       plate: V(tx + px, py + 0.2, 0.9),
-      hopper: V(tx + END - 0.35, 1.55, 1.0),
+      hopper: V(tx + END - 1.25, 1.75, 0.012),
     }
     return cam
   }
-  return { update }
+  // What the continuity check may take as meant.
+  const check = {
+    contacts: [
+      { of: ["loader", "sack"], from: T.bend[1] - 0.25, to: T.release }, // his hands on its knot
+      { of: ["sack", "lorry"], from: LANDED, inside: true },             // lying in the hopper
+      { of: ["lorry", "plate"], inside: true },                           // the plate works inside the tailgate
+      { of: ["sack", "plate"], from: T.down[0], to: PACKED },            // the plate pushes it
+      { of: ["loader", "lorry"], from: T.reach[1] - 0.3 },               // a hand on the grab handle, then his feet on the step
+    ],
+    cuts: [],
+    events: [
+      { id: "sack", at: PACKED },                                        // swept into the body, behind the plate
+      { id: "lorry", at: GONE }, { id: "plate", at: GONE }, { id: "loader", at: GONE }, // driven out of the frame
+    ],
+    free: [["sack", T.release, LANDED]],                                 // thrown
+    subjects: [["sack"], ["sack"], ["plate"], []],
+    people: [[], ["loader"], [], []],
+    anchors: { sack: "sack", mouth: "lorry", plate: "plate", hopper: "lorry" },
+  }
+  return { update, check }
 }
