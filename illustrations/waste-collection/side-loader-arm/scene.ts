@@ -4,20 +4,20 @@
 // and stops; only then does the arm leave its stow. The arm stands between the cab and the hopper and carries a
 // fork: a beam with two prongs that slide along the container's ends and close on its two lifting pins (where
 // they sit is not published, so the prongs are a schematic). The arm lifts the container over the side and the
-// fork tips it about the pins, mouth down over the top hopper; the lid falls open and the waste falls in. It
-// comes back, sets the container down on the same spot and lets go. The operator stays in the cab throughout.
+// fork tips it about the pins, mouth down over the top hopper; the lid falls open and the bags of waste fall in. It
+// comes back, sets the container down on the same spot, lets go and goes back to its stow. The operator stays in the cab throughout.
 import { THREE, M, cutMaterials, rodBetween } from "../../../lib/dossiers/illustrations/studio.ts"
 import { V, clamp, seg, camAt, cameraOf } from "../../../lib/dossiers/illustrations/motion.ts"
-import { roadPlinth, sideLoader, streetContainer, shade, CAB } from "../../../lib/dossiers/illustrations/vehicles.ts"
+import { roadPlinth, sideLoader, streetContainer, sack, CAB } from "../../../lib/dossiers/illustrations/vehicles.ts"
 import { body } from "../../../lib/dossiers/illustrations/bodies.ts"
 
-export const duration = 12.45
-export const stills = [1.05, 3.6, 7.6, 12.25]
+export const duration = 13.3
+export const stills = [0.95, 3.5, 8.35, 13.1]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const T = {
-  arrive: [0, 0.8], approach: [1.8, 3.05], close: [3.05, 3.35], lift: [4.35, 6.35], tip: [6.05, 7.35], pour: 7.85,
-  untip: [8.7, 10.0], back: [9.7, 11.7], open: [11.7, 12.0],
+  arrive: [0, 0.7], approach: [1.7, 2.95], close: [2.95, 3.25], lift: [3.75, 5.75], tip: [5.3, 6.6], pour: 6.05,
+  untip: [8.55, 9.85], back: [9.35, 11.35], open: [11.35, 11.6], restow: [11.6, 12.85],
 }
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
 const SPOT = V(-0.15, 0.15, 3.05) // the container's spot on the pavement
@@ -83,23 +83,42 @@ export function build(studio) {
   const bez = (p, c, q, u) => { const w = 1 - u; return [w * w * p[0] + 2 * w * u * c[0] + u * u * q[0], w * w * p[1] + 2 * w * u * c[1] + u * u * q[1]] }
   const tipAt = (t) => TIP * (seg(t, ...T.tip) - seg(t, ...T.untip))
   const beamAt = (t) => {
-    const out = bez(STOW, OUT, GRIP, seg(t, ...T.approach))
+    // the way back to the stow is the way out run backwards, so it leaves the pins as gently as it came to them
+    const out = bez(STOW, OUT, GRIP, seg(t, ...T.approach) - (1 - seg(T.restow[0] + T.restow[1] - t, ...T.restow)))
     const pin = bez(A, C, B, seg(t, ...T.lift) - seg(t, ...T.back)), th = tipAt(t)
     return [out[0] + (pin[0] - A[0]) + FORK * (1 - Math.cos(th)), out[1] + (pin[1] - A[1]) - FORK * Math.sin(th)]
   }
   const prongsAt = (t) => 1.13 - 0.12 * (seg(t, ...T.close) - seg(t, ...T.open))
   const holding = (t) => t >= T.close[1] && t <= T.open[0]
 
-  // waste that slides out of the tipped container's mouth and falls into the hopper
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  // the waste: bags that ride in the container, slide out of its mouth when it is tipped, fall into the hopper
+  // and stay there. They are there from the first frame to the last, inside one or the other: nothing appears.
   const waste = body(new THREE.Group(), "waste", "bag"); scene.add(waste)
-  const bits = Array.from({ length: 16 }, (_, i) => { const m = shade(new THREE.Mesh(new THREE.IcosahedronGeometry(0.07 + rnd() * 0.06, 0), [M.white, M.light, M.mid][i % 3])); waste.add(m); return { m, d: rnd() * 0.35, dx: (rnd() - 0.5) * 1.0, dz: (rnd() - 0.5) * 0.2 } })
-  const FALL = 0.5 // how long each piece takes from the container to the hopper
-  const spill = [T.pour + Math.min(...bits.map((b) => b.d)), T.pour + Math.max(...bits.map((b) => b.d)) + FALL]
+  const bags = Array.from({ length: 6 }, (_, i) => {
+    const g = sack({ mat: M.dark }); g.scale.setScalar(0.8); waste.add(g)
+    const x = -0.65 + 0.26 * i
+    return {
+      g, d: [0, 3, 1, 4, 2, 5][i] * 0.12, // one after another, from alternate ends, so each is seen on its own
+      inBox: V(x, 0.35, 0),                                     // where it rides, in the container's own frame
+      rest: V(SPOT.x - 0.2 + x * 0.6, 1.9, 0.45 + (i % 2) * 0.2), // where it ends, below the hopper's rim
+    }
+  })
+  // How far along its way a bag is at each share of its time: quick out of the container, where it is hidden,
+  // then steady and unhurried through the open air between the mouth and the hopper's rim, where it is seen.
+  const KEYS = [[0, 0, 1.3], [0.29, 0.48, 0.9], [0.8, 0.87, 0.7], [1, 1, 0.4]] // [time, way, pace]
+  const fallAt = (x) => {
+    let i = 0; while (i < KEYS.length - 2 && x > KEYS[i + 1][0]) i++
+    const [x0, y0, m0] = KEYS[i], [x1, y1, m1] = KEYS[i + 1], h = x1 - x0, s = (x - x0) / h
+    return (2 * s * s * s - 3 * s * s + 1) * y0 + (s * s * s - 2 * s * s + s) * h * m0 + (-2 * s * s * s + 3 * s * s) * y1 + (s * s * s - s * s) * h * m1
+  }
+  const FALL = 1.45 // how long each bag takes from the container to the hopper
+  const spill = [T.pour, T.pour + 0.6 + FALL]
 
-  const CAB_VIEW = camAt(V(-1.2, 1.8, 1.5), 19, -15, 12, 26), GRIP_VIEW = camAt(V(-0.6, 1.7, 2.4), 13, -40, 16, 28), LIFT_VIEW = camAt(V(-0.3, 3.0, 1.6), 16, -30, 18, 26)
+  // one view for the grip, the lift, the tip and the set-down: from the front and level, so that the tipped
+  // container shows in profile, with its mouth, its hanging lid and the bags that fall between them
+  const CAB_VIEW = camAt(V(-1.2, 1.8, 1.5), 19, -15, 12, 26), ARM_VIEW = camAt(V(-0.3, 3.2, 1.3), 15, -60, 3, 26)
   const camera = cameraOf([
-    [0, CAB_VIEW], [1.25, CAB_VIEW], [1.8, GRIP_VIEW], [3.8, GRIP_VIEW], [4.35, LIFT_VIEW], [duration, LIFT_VIEW],
+    [0, CAB_VIEW], [1.15, CAB_VIEW], [1.7, ARM_VIEW], [duration, ARM_VIEW],
   ])
   const M4 = new THREE.Matrix4()
 
@@ -116,18 +135,18 @@ export function build(studio) {
     if (holding(t)) M4.copy(arm.grab.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(OFF, -PIN, FORK))
     else M4.makeTranslation(SPOT.x, SPOT.y, SPOT.z)
     box.group.matrix.copy(M4); box.group.matrixWorldNeedsUpdate = true
-    // past the horizontal the lid falls open and hangs
-    box.lid.rotation.x = (TIP - Math.PI / 2) * smooth((tip - 1.45) / (TIP - 1.45))
+    // past the horizontal the lid falls open; it swings a little past the vertical and hangs over the hopper
+    box.lid.rotation.x = (TIP - Math.PI / 2 + 0.35) * smooth((tip - 1.45) / (TIP - 1.45))
 
-    // the waste: out of the mouth along the container's own axis, then down into the hopper
-    for (const b of bits) {
-      const s = t - (T.pour + b.d)
-      if (s < 0 || s > FALL) { b.m.visible = false; continue }
-      b.m.visible = true
-      const u = Math.pow(s / FALL, 1.5), w = 1 - u
-      const from = V(b.dx * 0.9, 1.2, -0.25).applyMatrix4(M4), mid = V(b.dx, 1.8, -0.45).applyMatrix4(M4), to = V(SPOT.x - 0.2 + b.dx * 0.8, 2.2, 0.65 + b.dz)
-      b.m.position.set(w * w * from.x + 2 * w * u * mid.x + u * u * to.x, w * w * from.y + 2 * w * u * mid.y + u * u * to.y, w * w * from.z + 2 * w * u * mid.z + u * u * to.z)
-      b.m.rotation.set(u * 5, u * 3, 0)
+    // the bags: in the container; then out of its mouth along its own axis and down into the hopper
+    for (const b of bags) {
+      const x = clamp((t - (T.pour + b.d)) / FALL)
+      const from = b.inBox.clone().applyMatrix4(M4)
+      const u = fallAt(x), w = 1 - u
+      const mid = V(b.inBox.x, 1.75, -0.35).applyMatrix4(M4), to = b.rest
+      b.g.position.set(w * w * from.x + 2 * w * u * mid.x + u * u * to.x, w * w * from.y + 2 * w * u * mid.y + u * u * to.y, w * w * from.z + 2 * w * u * mid.z + u * u * to.z)
+      // a bag lies as the container does until it leaves it, then turns upright as it falls
+      b.g.rotation.set(-tip * (1 - u), 0, 0)
     }
 
     const cam = camera(t)
@@ -147,14 +166,13 @@ export function build(studio) {
       { of: ["lorry", "arm"] },
       // the prongs on the two lifting pins: from when they start to close until they have let go
       { of: ["container", "arm"], from: T.close[0], to: T.open[1] },
-      // the waste starts inside the container and leaves it through its mouth
-      { of: ["waste", "container"], from: spill[0], to: spill[1], inside: true },
-      // and ends inside the lorry's hopper
-      { of: ["waste", "lorry"], from: spill[0], to: spill[1], inside: true },
+      // the bags ride inside the container, and leave it through its mouth
+      { of: ["waste", "container"], from: 0, to: spill[1], inside: true },
+      // they end inside the lorry's hopper, below its rim, and stay there
+      { of: ["waste", "lorry"], from: spill[0], inside: true },
     ],
     cuts: [],
-    // the waste shows inside the container, hidden by it, and is gone once below the hopper's rim
-    events: [{ id: "waste", at: spill[0] }, { id: "waste", at: spill[1] }],
+    events: [],
     free: [["waste", spill[0], spill[1]]],
     subjects: [["container"], ["arm", "container"], ["container"], ["container"]],
     people: [["operator"], [], [], []],
