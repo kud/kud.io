@@ -7,52 +7,52 @@
     "height": 956,
     "variants": [
       {
-        "file": "clip-ad509bde.webm",
+        "file": "clip-ec5ff0ef.webm",
         "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 44369
+        "bytes": 54193
       },
       {
-        "file": "clip-623741b3.mp4",
+        "file": "clip-d572170c.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 63439
+        "bytes": 72821
       }
     ]
   },
   "posters": {
-    "716": "poster-716-5d4e8f83.webp",
-    "1432": "poster-1432-507b7521.webp"
+    "716": "poster-716-bb79e868.webp",
+    "1432": "poster-1432-a49305b7.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 1.3,
       "files": {
-        "716": "still-1-716-a92f77f6.webp",
-        "1432": "still-1-1432-87ee40d1.webp"
+        "716": "still-1-716-138f88df.webp",
+        "1432": "still-1-1432-194dff39.webp"
       }
     },
     {
       "n": 2,
       "t": 3.4,
       "files": {
-        "716": "still-2-716-fece859a.webp",
-        "1432": "still-2-1432-6a218504.webp"
+        "716": "still-2-716-c40ae763.webp",
+        "1432": "still-2-1432-2716edf1.webp"
       }
     },
     {
       "n": 3,
       "t": 7.1,
       "files": {
-        "716": "still-3-716-e952da4e.webp",
-        "1432": "still-3-1432-95124f51.webp"
+        "716": "still-3-716-f1ab6ae2.webp",
+        "1432": "still-3-1432-6c2bcfa4.webp"
       }
     },
     {
       "n": 4,
       "t": 14.3,
       "files": {
-        "716": "still-4-716-d64de6e9.webp",
-        "1432": "still-4-1432-cfb6aaae.webp"
+        "716": "still-4-716-f782599d.webp",
+        "1432": "still-4-1432-958b7ae8.webp"
       }
     }
   ],
@@ -83,7 +83,7 @@
     "place": "London · Paris · São Paulo · Amsterdam · Stockholm · New York",
     "key": [
       {
-        "label": "Moving: the truck's stops",
+        "label": "Moving: the lorry's stops",
         "mark": "accent"
       },
       {
@@ -107,12 +107,12 @@
     {
       "n": 1,
       "title": "One street, six systems",
-      "body": "The same street under six systems, seen from above at one scale. The trucks arrive at one end."
+      "body": "The same street under six systems, seen from above at one scale. The lorries arrive at one end."
     },
     {
       "n": 2,
       "title": "Stops and trails",
-      "body": "Each band on the carriageway is a stop, as long as the time the truck stands. Each trail is a crew walking from truck to bin and back."
+      "body": "Each band on the carriageway is a stop, as long as the time the lorry stands. Each trail is a crew walking from lorry to bin and back."
     },
     {
       "n": 3,
@@ -122,7 +122,7 @@
     {
       "n": 4,
       "title": "Trade waste",
-      "body": "Several carriers stop in turn on a trade street. A zone or a public round sends one truck: New York has 20 commercial waste zones of 3 carters each."
+      "body": "Several carriers stop in turn on a trade street. A zone or a public round sends one lorry: New York has 20 commercial waste zones of 3 carters each."
     }
   ],
   "callouts": [
@@ -139,20 +139,20 @@
           "dx": -30,
           "dy": -478,
           "at": [
-            64.49903099782757,
-            233.96088956007873
+            66.89397059290764,
+            240.40530288107584
           ]
         },
         {
           "key": "pipe",
           "n": 2,
           "label": "The pipe",
-          "qualifier": "the truck leaves the street",
+          "qualifier": "the lorry leaves the street",
           "dx": 40,
           "dy": 478,
           "at": [
-            295.62510779963463,
-            184.1692289204157
+            293.80457506146956,
+            191.10782676629196
           ]
         }
       ]
@@ -170,8 +170,8 @@
           "dx": -30,
           "dy": -478,
           "at": [
-            126.06435564048867,
-            190.88807812136022
+            127.06367814919396,
+            198.03688768881696
           ]
         },
         {
@@ -182,8 +182,8 @@
           "dx": 40,
           "dy": -478,
           "at": [
-            245.2308302378605,
-            193.1172809087223
+            243.9735199527481,
+            200.23396310296002
           ]
         }
       ]
@@ -201,20 +201,20 @@
           "dx": -30,
           "dy": -478,
           "at": [
-            185.39222741617422,
-            109.13103194639001
+            185.29643490169622,
+            117.12974143684781
           ]
         },
         {
           "key": "blocked",
           "n": 2,
           "label": "Blocked lane",
-          "qualifier": "while the truck stands",
+          "qualifier": "while the lorry stands",
           "dx": 40,
           "dy": -478,
           "at": [
-            242.09750151501203,
-            140.6054587137493
+            241.24256077795997,
+            147.92179628235317
           ]
         }
       ]
@@ -232,20 +232,20 @@
           "dx": -30,
           "dy": 478,
           "at": [
-            222.96787347127292,
-            328.38185758509496
+            221.85307011765326,
+            332.669018992736
           ]
         },
         {
           "key": "zoned",
           "n": 2,
-          "label": "One truck",
+          "label": "One lorry",
           "qualifier": "zone or public round",
           "dx": 40,
           "dy": 478,
           "at": [
-            295.65492128268465,
-            389.54918164393763
+            292.3642090598089,
+            391.99365251747724
           ]
         }
       ]
@@ -256,16 +256,16 @@
       "key": "p-london",
       "text": "London",
       "at": [
-        69,
-        64.6
+        70.1,
+        72.2
       ]
     },
     {
       "key": "p-paris",
       "text": "Paris",
       "at": [
-        124,
-        64.6
+        124.5,
+        72.2
       ]
     },
     {
@@ -273,31 +273,31 @@
       "text": "Side loader",
       "at": [
         179,
-        64.6
+        72.2
       ]
     },
     {
       "key": "p-underground",
       "text": "Underground",
       "at": [
-        234,
-        64.6
+        233.5,
+        72.2
       ]
     },
     {
       "key": "p-pipe",
       "text": "Pipe",
       "at": [
-        289,
-        64.6
+        287.9,
+        72.2
       ]
     },
     {
       "key": "p-trade",
       "text": "Trade waste",
       "at": [
-        67.1,
-        302.7
+        69.5,
+        307.7
       ]
     }
   ],
@@ -312,7 +312,7 @@
     "PAR-01",
     "PAR-02"
   ],
-  "hash": "551844517bdfdede0d2d356de4a533895a7cdefcbb3c7314f31904b0de206556",
+  "hash": "3ad30fc09fc25e590b63a7702dac003d2ef9e47be9cb19b6815df16d20720f58",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -350,18 +350,18 @@
         "+faststart"
       ],
       "tune": "animation",
-      "crf": 30.75,
-      "bytes": 63439,
+      "crf": 29.5,
+      "bytes": 72821,
       "ssim": {
-        "mean": 0.99182,
-        "min": 0.99067
+        "mean": 0.99169,
+        "min": 0.99048
       },
       "other": {
-        "crf": 30.75,
-        "bytes": 74536,
+        "crf": 29.5,
+        "bytes": 87196,
         "ssim": {
-          "mean": 0.99159,
-          "min": 0.99033
+          "mean": 0.99172,
+          "min": 0.99037
         }
       }
     },
@@ -399,13 +399,13 @@
         "-map_metadata",
         "-1"
       ],
-      "crf": 53,
-      "bytes": 44369,
+      "crf": 49,
+      "bytes": 54193,
       "ssim": {
-        "mean": 0.99156,
-        "min": 0.99098
+        "mean": 0.99188,
+        "min": 0.99132
       },
-      "saving": 0.3006,
+      "saving": 0.2558,
       "shipped": true
     }
   }
