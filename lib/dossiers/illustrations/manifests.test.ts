@@ -67,6 +67,13 @@ describe("the committed illustration renders", () => {
         for (const set of manifest.callouts) for (const item of set.items) assert.doesNotMatch(`${item.label} ${item.qualifier}`, /to verify|todo|tbc/i)
       })
 
+      it(`says lorry, not truck, in the words a reader sees${PENDING.render.includes(id) ? ": pending re-render" : ""}`, { skip: PENDING.render.includes(id) }, () => {
+        // The site writes British English and the figures say "lorry" throughout. "Vacuum truck" stands until the
+        // term its source uses is settled.
+        const words = JSON.stringify([manifest.meta, manifest.captions, manifest.callouts.map((set) => set.items.map((item) => [item.label, item.qualifier])), (manifest.labels ?? []).map((label) => label.text)])
+        assert.doesNotMatch(words.replace(/vacuum truck/gi, ""), /\btrucks?\b/i, "a figure's captions, callouts, labels and key say lorry: the site's copy is British English")
+      })
+
       it("cites only sources that sources.yml holds", () => {
         for (const cited of manifest.sources) assert.ok(pages[cited], cited)
       })
