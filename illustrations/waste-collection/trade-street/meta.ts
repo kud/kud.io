@@ -1,11 +1,11 @@
 // The words and the labels of a figure: what the page prints around the render. Editing them does not
 // change a pixel, so this file is not part of the render hash (render-config.ts); `npm run render:meta` refreshes
 // the manifest. The words are drafts until the copy is final.
-export const steps = [[0, 6.8], [6.8, 9.45], [9.45, 14.02], [14.02, 18]]
+export const steps = [[0, 6.52], [6.52, 9.02], [9.02, 440.5 / 30], [440.5 / 30, 598 / 30]]
 export const captions = [
   { n: 1, title: "Fetched from the door", body: "The lorry pulls up and idles. The collector fetches the first container from a restaurant door, tips it and wheels it back in." },
   { n: 2, title: "The next door is shut", body: "Containers are kept indoors. He knocks and waits for someone to open up while the engine runs." },
-  { n: 3, title: "Wheeled out by hand", body: "Round stacked café tables, a bollard and a step, to the lifter; lifted and tipped." },
+  { n: 3, title: "Wheeled out by hand", body: "He swings the 1100 L container between two bollards and a step, with the stacked café tables just beyond them. Then he starts back with the second one." },
   { n: 4, title: "Back in, and on", body: "He wheels it back in, sits in the cab checking where to go next, engine still running, and the lorry leaves." },
 ]
 export const callouts = [
@@ -15,7 +15,7 @@ export const callouts = [
   [["cab", 1, "Checking next stop", "engine still idling", 40, -130]],
 ]
 // The last callout goes before the lorry does: it never sits on an empty street.
-export const calloutUntil = [null, null, null, 17.66]
+export const calloutUntil = [null, null, null, 568 / 30]
 export const meta = {
   title: "A street at dawn",
   place: "an inner-London street",
@@ -26,8 +26,8 @@ export const meta = {
   // the labels live there): one segment per phase in the order the clip plays them. Arrive and leave are not measured.
   noise: [
     { phase: "arrive", from: 0, to: 0.55 }, { phase: "wheel-wait", from: 0.55, to: 1.92 }, { phase: "lift-tip", from: 1.92, to: 3.32 },
-    { phase: "compact", from: 3.32, to: 4.1 }, { phase: "wheel-wait", from: 4.1, to: 12.62 }, { phase: "lift-tip", from: 12.62, to: 14.02 },
-    { phase: "compact", from: 14.02, to: 14.8 }, { phase: "wheel-wait", from: 14.8, to: 17.15 }, { phase: "idle", from: 17.15, to: 17.66 },
-    { phase: "leave", from: 17.66, to: 18 },
+    { phase: "compact", from: 3.32, to: 4.12 }, { phase: "wheel-wait", from: 4.12, to: 12.6 }, { phase: "lift-tip", from: 12.6, to: 13.58 },
+    { phase: "compact", from: 13.58, to: 14.38 }, { phase: "wheel-wait", from: 14.38, to: 18.36 }, { phase: "idle", from: 18.36, to: 568 / 30 },
+    { phase: "leave", from: 568 / 30, to: 598 / 30 },
   ],
 }

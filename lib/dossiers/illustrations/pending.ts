@@ -7,5 +7,5 @@
 //   continuity  its scene has not yet passed the continuity check (continuity.ts).
 export const PENDING = {
   render: ["bin-lifter-rear", "crane-underground", "one-street", "pneumatic", "sack-to-hopper", "side-loader-arm", "small-vehicles-water", "trade-street"],
-  continuity: ["trade-street"],
+  continuity: [],
 }
