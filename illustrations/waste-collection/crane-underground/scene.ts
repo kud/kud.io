@@ -353,10 +353,12 @@ export function build(studio, opts = {}) {
 
     // waste: rides in the bin, then falls into the hopper
     asm.updateMatrixWorld(true)
-    const relPose = assemblyPose(T.flapsOpen + 0.12)
-    tmpM.compose(relPose.pos, relPose.q, V(1, 1, 1))
     for (const p of pieces) {
       const tr = T.flapsOpen + 0.12 + p.delay
+      // The release point is the piece's place in the bin at its own release time. One pose for all of them
+      // (taken at the earliest release) moved every later piece sideways by the bin's sway, through the wall.
+      const relPose = assemblyPose(tr)
+      tmpM.compose(relPose.pos, relPose.q, V(1, 1, 1))
       if (t < tr) {
         p.m.position.copy(p.local).applyMatrix4(asm.matrixWorld)
         p.m.rotation.set(p.rot.x, p.rot.y, p.rot.z)
@@ -365,7 +367,11 @@ export function build(studio, opts = {}) {
         const floor = HOPPER.y0 + 0.04 + p.r * 0.8
         const fall = 0.5 * 9.81 * s * s, tLand = Math.sqrt(2 * Math.max(0, w0.y - floor) / 9.81)
         const ss = Math.min(s, tLand)
-        const spread = V(w0.x - HOPPER.x, 0, w0.z - HOPPER.z).multiplyScalar(-0.25 * ss)
+        // The piece falls straight down until it is below the bin's floor, and only then drifts towards the hopper:
+        // drifting inside the bin pushed it through the walls (the bin is not centred over the hopper).
+        const yOut = relPose.pos.y + binTop - binH - 0.05
+        const tOut = Math.sqrt(2 * Math.max(0, w0.y - yOut) / 9.81)
+        const spread = V(w0.x - HOPPER.x, 0, w0.z - HOPPER.z).multiplyScalar(-0.25 * Math.max(0, ss - tOut))
         p.m.position.set(w0.x + spread.x, Math.max(floor, w0.y - fall), w0.z + spread.z)
         p.m.rotation.set(p.rot.x + p.spin.x * ss, p.rot.y + p.spin.y * ss, p.rot.z + p.spin.z * ss)
       }
