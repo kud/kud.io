@@ -116,7 +116,7 @@ export function sack({ mat = M.accent } = {}) {
 
 // ---------------------------------------------------------------- the rear loader, with a live bin lifter
 // Seen from behind and the kerb, the hopper mouth is a true notch in the tailgate profile, low at the
-// rear over a steel sill. The lifter hangs below the lip: a comb in the middle for 2-wheel bins, trunnion
+// rear over a steel sill and 1.09 m tall (y 1.18 to 2.27), so an 1100 L container's mouth fits in it. The lifter hangs below the lip: a comb in the middle for 2-wheel bins, trunnion
 // arms each side for 4-wheel bins. `lifter.setPose(h, tilt)` raises it h metres and tips it by tilt
 // radians; the near-side cheek fades (the near half of the tailgate, `fade`) to show the packer plate working inside.
 export function rearLoader(t, { schematic, cut, comb } = {}) {
@@ -130,7 +130,7 @@ export function rearLoader(t, { schematic, cut, comb } = {}) {
     t.add(boxAt(BODY.x0 + 0.1, TG - 0.05, y0 + 0.08, y0 + 0.2, s * bz - 0.04, s * bz + 0.04, M.mid))
     t.add(at(rbox(0.12, ROOF - y0 - 0.1, 0.08, M.light, 0.03), BODY.x0 + 0.08, (y0 + ROOF) / 2, s * (bz + 0.01)))
   }
-  const TGP = [[TG, 0.92], [TG, ROOF], [5.05, ROOF], [5.6, 3.05], [END, 2.05], [END, 1.9], [END - 0.32, 1.9], [END - 0.32, 1.18], [END, 1.18], [END, 1.12], [5.7, 0.92]]
+  const TGP = [[TG, 0.92], [TG, ROOF], [5.05, ROOF], [5.6, 3.05], [END, 2.42], [END, 2.27], [END - 0.32, 2.27], [END - 0.32, 1.18], [END, 1.18], [END, 1.12], [5.7, 0.92]]
   // The tailgate is two halves. The near one fades to show a section through the tailgate: a hatched cut face
   // at z = 0 with the packer plate working in the hopper.
   const nearMat = M.light.clone(); nearMat.transparent = true
@@ -143,9 +143,9 @@ export function rearLoader(t, { schematic, cut, comb } = {}) {
   const hinge = cyl(0.07, 0.07, 2.5, M.steel, 16); hinge.rotation.x = Math.PI / 2; t.add(at(hinge, TG + 0.05, ROOF + 0.02, 0))
   for (const s of [-1, 1]) ram(t, V(TG - 0.55, 1.35, s * (bz + 0.1)), V(TG + 0.55, 2.55, s * (bz + 0.1)), 0.075)
   // the hopper: a dark cavity behind the mouth, a steel sill, side cheeks (the near one fades)
-  t.add(boxAt(END - 0.5, END - 0.2, 1.2, 1.86, -1.0, 1.0, M.void))
-  t.add(shade(boxAt(END - 0.36, END + 0.06, 1.12, 1.96, -bz - 0.06, -1.0, M.light)))
-  nearGroup.add(shade(boxAt(END - 0.36, END + 0.06, 1.12, 1.96, 1.0, bz + 0.06, nearMat)))
+  t.add(boxAt(END - 0.5, END - 0.2, 1.2, 2.23, -1.0, 1.0, M.void))
+  t.add(shade(boxAt(END - 0.36, END + 0.06, 1.12, 2.33, -bz - 0.06, -1.0, M.light)))
+  nearGroup.add(shade(boxAt(END - 0.36, END + 0.06, 1.12, 2.33, 1.0, bz + 0.06, nearMat)))
   t.add(at(rbox(0.22, 0.1, 2.15, M.steel, 0.03), END + 0.02, 1.15, 0)) // sill
   // the packer plate, inside the tailgate: stroke not published, so it is the schematic hatch
   const plate = shade(boxAt(-0.05, 0.05, -0.42, 0.42, -0.92, 0.92, schematic ?? M.steel)); plate.position.set(END - 0.2, 1.55, 0); t.add(plate)
@@ -177,14 +177,15 @@ export function rearLoader(t, { schematic, cut, comb } = {}) {
     t.add(at(rbox(0.08, 0.62, 0.24, M.dark, 0.03), END + 0.01, 1.55, s * 1.12))
     for (const y of [1.36, 1.55, 1.74]) t.add(at(rbox(0.04, 0.13, 0.18, y === 1.74 ? M.white : M.light, 0.02), END + 0.05, y, s * 1.12))
     t.add(at(rbox(0.06, 0.1, 0.16, M.dark, 0.02), 5.45, ROOF - 0.15, s * 1.05))
-    // the crew step, hung from the tailgate on two brackets
-    t.add(at(rbox(0.4, 0.05, 0.42, M.dark, 0.02), END - 0.05, 0.42, s * 1.0))
-    for (const dz of [-0.17, 0.17]) t.add(shade(boxAt(END - 0.2, END - 0.14, 0.42, 1.14, s * 1.0 + dz - 0.03, s * 1.0 + dz + 0.03, M.dark)))
+    // the crew step: behind the tail at each corner, outboard of the lifter, hung on two brackets, so somebody
+    // can stand on it facing the lorry with a hand on the grab handle above
+    t.add(at(rbox(0.44, 0.05, 0.44, M.dark, 0.02), END + 0.28, 0.42, s * 1.27))
+    for (const dz of [-0.17, 0.02]) t.add(shade(boxAt(END + 0.02, END + 0.08, 0.42, 1.14, s * (1.27 + dz) - 0.03, s * (1.27 + dz) + 0.03, M.dark)))
     t.add(at(cyl(0.025, 0.025, 0.9, M.dark, 10), END + 0.03, 2.4, s * 1.18))
   }
   // 1 = the tailgate whole, 0 = cut away to the section.
   const fade = (u) => { nearMat.opacity = u; nearGroup.visible = u > 0.01 }
-  return { END, ROOF, lifter, plate, fade, mouth: V(END - 0.1, 1.55, 0), L }
+  return { END, ROOF, lifter, plate, fade, mouth: V(END - 0.1, 1.72, 0), L, MOUTH: { y0: 1.18, y1: 2.27 }, STEP: { x: END + 0.28, y: 0.445, z: 1.27 } }
 }
 
 // ---------------------------------------------------------------- the 3.2 m³ street container (São Paulo class)
