@@ -29,16 +29,23 @@ export const LIMITS = {
   grip: 0.12, // metres two bodies in a declared contact may: a hand round a handle, a lip on a comb
   support: 0.15, // metres a foot may be above what it stands on
   touch: 0.1, // metres within which a declared contact counts as holding
-  speed: 36, // metres a second, unless the body says otherwise
-  jump: { move: 0.06, turn: 0.3, ratio: 4 }, // a step this large (m, rad) and this many times its neighbours is a pop
+  speed: 36, // metres a second any part may move, unless its body says otherwise
+  pace: { person: 4, container: 4, vehicle: 20 }, // metres a second a body of that kind may travel as a whole
+  jump: { move: 0.06, turn: 0.3, ratio: 4 }, // a kick this large (m), or a turn this large (rad) and this many times its neighbours, is a pop
+  still: { move: 0.02, turn: 0.05 }, // what a named body may move in one frame (m, rad) at a still
   margin: 8, // stage pixels a subject's centre keeps from the frame's edge
-  inFrame: 0.6, // share of a subject's projected box that must be in frame at the still
+  inFrame: 0.9, // share of a subject's projected box that must be in frame at the still
+  size: 12, // stage pixels a subject is at least across at its still
   window: 0.8, // share of a step's window a subject (or a person) must satisfy its rule
   hold: 0.2, // seconds of camera rest either side of a still
   seen: 0.5, // share of a person's parts that must be unhidden
-  merged: 0.5, // share of the smaller silhouette another person's may cover
+  gone: 3, // frames a person a step is about may be wholly hidden or absent
+  merged: 0.25, // share of the smaller silhouette another person's may cover
 }
-const DYNAMIC = new Set(["person", "container", "bag"])
+const DYNAMIC = new Set(["person", "container", "bag", "vehicle"])
+// What may carry what: a contact holds a body up only when the other is of a kind that can bear it (a bag in a
+// hand does not hold the person up).
+const BEARS = { person: ["vehicle", "part", "prop"], container: ["vehicle", "part", "person"], vehicle: ["vehicle", "part", "prop"] }
 const ASPECT = SETTINGS.clip.width / SETTINGS.clip.height
 const STAGE = SETTINGS.stage
 
@@ -52,7 +59,7 @@ export const loadFigure = async (root, dossier, id) => {
   stubDocument()
   const scene = await import(pathToFileURL(join(root, sceneFile(dossier, id))).href)
   const words = await import(pathToFileURL(join(root, metaFile(dossier, id))).href)
-  return { id, build: scene.build, duration: scene.duration, stills: scene.stills, steps: words.steps, callouts: words.callouts, anchors: words.anchors ?? {} }
+  return { id, build: scene.build, duration: scene.duration, stills: scene.stills, steps: words.steps, callouts: words.callouts, anchors: words.anchors ?? {}, labels: words.labels ?? [] }
 }
 
 // ---------------------------------------------------------------- boxes
@@ -152,7 +159,22 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
   const contact = (a, b, t) => Boolean(contactOf(a, b, t))
   const cutAt = (i) => rules.cuts.some((t) => t > time(i - 1) + 1e-9 && t <= time(i) + 1e-9)
 
+  // The share of a body's parts whose centres the camera sees: in frame, and with nothing of another body in
+  // the way (a clear pane is not in the way).
   const raycaster = new THREE.Raycaster()
+  const unhidden = (camera, a, meshes) => {
+    const own = new Set(a.boxes.map((p) => p.mesh)), others = meshes.filter((m) => !own.has(m))
+    let seen = 0
+    for (const part of a.boxes) {
+      const at = project(camera, part.centre)
+      if (!at.front || at.x < 0 || at.x > STAGE.width || at.y < 0 || at.y > STAGE.height) continue
+      const dir = part.centre.clone().sub(camera.position), dist = dir.length()
+      raycaster.set(camera.position, dir.normalize()); raycaster.far = dist - 0.05
+      if (!raycaster.intersectObjects(others, false).length) seen++
+    }
+    return a.boxes.length ? seen / a.boxes.length : 0
+  }
+  const seenOf = (frame, b) => unhidden(frame.camera, b, frame.meshes)
   const frames = []
   let before = null // the tracked transforms of the previous frame
   const track = []
@@ -183,7 +205,7 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       if (!a.shown || a.id === SCENERY.id || a.kind === "part" || a.rests === false) continue
       if (rules.free.some(([id, from, to]) => id === a.id && between(t, from, to))) continue
       const low = Math.min(...a.boxes.map((p) => p.min[1]))
-      const held = list.some((b) => b !== a && b.shown && contact(a.id, b.id, t) && a.boxes.some((p) => b.boxes.some((q) => !apartAabb(p, q, LIMITS.touch) && overlapOf(p, q) > -LIMITS.touch)))
+      const held = list.some((b) => b !== a && b.shown && (BEARS[a.kind] ?? [b.kind]).includes(b.kind) && contact(a.id, b.id, t) && a.boxes.some((p) => b.boxes.some((q) => !apartAabb(p, q, LIMITS.touch) && overlapOf(p, q) > -LIMITS.touch)))
       if (held) continue
       for (const foot of a.boxes.filter((p) => p.min[1] <= low + 0.05)) {
         let under = -Infinity
@@ -201,13 +223,22 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       const tag = bodyOf(o)
       const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3()
       o.matrixWorld.decompose(p, q, s)
-      now.set(o, { p, q, shown: visible(o), id: tag.id, speed: tag.speed ?? LIMITS.speed, label: o.name || (o.isMesh ? `a ${o.geometry.type.replace("Geometry", "").toLowerCase()}` : "a group") })
+      now.set(o, { p, q, shown: visible(o), id: tag.id, speed: tag.speed ?? (o.userData.body ? LIMITS.pace[tag.kind] ?? LIMITS.speed : LIMITS.speed), label: o.name || (o.isMesh ? `a ${o.geometry.type.replace("Geometry", "").toLowerCase()}` : "a group") })
     }
     if (before && !cutAt(i)) {
       for (const a of list) {
         const was = before.bodies.get(a.id)?.shown ?? false
         if (was === a.shown || a.id === SCENERY.id) continue
-        if (!rules.events.some((e) => e.id === a.id && Math.abs(e.at - t) <= 1.5 / fps)) note("smooth", a.id, i, a.shown ? "appears with no declared event" : "vanishes with no declared event")
+        const event = rules.events.find((e) => e.id === a.id && Math.abs(e.at - t) <= 1.5 / fps)
+        if (!event) note("smooth", a.id, i, a.shown ? "appears with no declared event" : "vanishes with no declared event")
+        // A declared event still has to happen out of sight (behind a door, inside a hopper), unless it says
+        // it is meant to be seen (`seen: true`: waste that lands and is drawn as part of a heap).
+        else if (!event.seen) {
+          const body = a.shown ? a : before.bodies.get(a.id), cam2 = a.shown ? camera : before.camera, all = a.shown ? list : [...before.bodies.values()]
+          const others = []
+          for (const b of all) for (const q of b.boxes) if (!q.clear) others.push(q.mesh)
+          if (unhidden(cam2, body, others) > 0) note("smooth", a.id, i, a.shown ? "appears in plain sight" : "vanishes in plain sight")
+        }
       }
     }
 
@@ -215,38 +246,28 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
     const people = {}
     const meshes = []
     for (const b of list) for (const q of b.boxes) if (!q.clear) meshes.push(q.mesh)
-    for (const a of list) {
-      if (a.kind !== "person" || !a.shown) continue
-      let seen = 0
-      for (const part of a.boxes) {
-        const at = project(camera, part.centre)
-        if (!at.front || at.x < 0 || at.x > STAGE.width || at.y < 0 || at.y > STAGE.height) continue
-        const dir = part.centre.clone().sub(camera.position), dist = dir.length()
-        raycaster.set(camera.position, dir.normalize()); raycaster.far = dist - 0.05
-        const own = new Set(a.boxes.map((p) => p.mesh))
-        if (!raycaster.intersectObjects(meshes.filter((m) => !own.has(m)), false).length) seen++
-      }
-      people[a.id] = { seen: a.boxes.length ? seen / a.boxes.length : 0, rect: rectOf(camera, a.boxes) }
-    }
+    for (const a of list) if (a.kind === "person" && a.shown) people[a.id] = { seen: unhidden(camera, a, meshes), rect: rectOf(camera, a.boxes) }
 
-    frames.push({ t, cam: { pos: cam.pos.clone(), target: cam.target.clone(), fov: cam.fov ?? 20 }, camera, bodies, anchors: cam.anchors ?? {}, people, now })
-    before = { bodies }
+    frames.push({ t, cam: { pos: cam.pos.clone(), target: cam.target.clone(), fov: cam.fov ?? 20 }, camera, bodies, meshes, anchors: cam.anchors ?? {}, people, now })
+    before = { bodies, camera }
   }
 
-  // 3. smooth, second half: a step out of proportion to its neighbours, or faster than the body may go
+  // 3. smooth, second half: faster than the body may go, or a step that is not the motion on either side of it:
+  // the change of an object's displacement from the frame before AND to the frame after is large (a teleport,
+  // a 15 cm drop off a kerb in one frame), or it turns many times more than its neighbours do.
+  const stepOfObject = (o, j) => { if (j < 1 || j >= count || cutAt(j)) return null; const x = frames[j - 1].now.get(o), y = frames[j].now.get(o); return x.shown && y.shown ? { v: y.p.clone().sub(x.p), turn: x.q.angleTo(y.q) } : null }
   for (const o of track) {
     for (let i = 1; i < count; i++) {
-      if (cutAt(i)) continue
-      const a = frames[i - 1].now.get(o), b = frames[i].now.get(o)
-      if (!a.shown || !b.shown) continue
-      const move = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q)
+      const here = stepOfObject(o, i)
+      if (!here) continue
+      const b = frames[i].now.get(o), move = here.v.length()
       if (move * fps > b.speed) { note("smooth", b.id, i, `${b.label} moves at ${(move * fps).toFixed(0)} m/s`); continue }
-      const near = (j) => { if (j < 1 || j >= count || cutAt(j)) return null; const x = frames[j - 1].now.get(o), y = frames[j].now.get(o); return x.shown && y.shown ? { move: x.p.distanceTo(y.p), turn: x.q.angleTo(y.q) } : null }
-      const sides = [near(i - 1), near(i + 1)].filter(Boolean)
+      const sides = [stepOfObject(o, i - 1), stepOfObject(o, i + 1)].filter(Boolean)
       if (!sides.length) continue
       const { jump } = LIMITS
-      if (move > jump.move && sides.every((s) => move > jump.ratio * s.move + 0.01)) note("smooth", b.id, i, `${b.label} jumps ${move.toFixed(2)} m in one frame`)
-      else if (turn > jump.turn && sides.every((s) => turn > jump.ratio * s.turn + 0.02)) note("smooth", b.id, i, `${b.label} turns ${turn.toFixed(2)} rad in one frame`)
+      const kick = Math.min(...sides.map((s) => here.v.distanceTo(s.v)))
+      if (kick > jump.move) note("smooth", b.id, i, `${b.label} jumps ${kick.toFixed(2)} m in one frame`)
+      else if (here.turn > jump.turn && sides.every((s) => here.turn > jump.ratio * s.turn + 0.02)) note("smooth", b.id, i, `${b.label} turns ${here.turn.toFixed(2)} rad in one frame`)
     }
   }
 
@@ -263,12 +284,20 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       if (f.cam.pos.distanceTo(at.cam.pos) > 1e-4 || f.cam.target.distanceTo(at.cam.target) > 1e-4 || Math.abs(f.cam.fov - at.cam.fov) > 1e-4) { note("held", `still ${step + 1}`, si, `the camera moves within ${LIMITS.hold} s of ${still} s`); break }
     }
 
+    // 5. held, the scene too: a still is a settled frame, so nothing named is moving through it
+    for (const j of [si, si + 1]) {
+      const moving = track.map((o) => ({ o, s: stepOfObject(o, j) })).find(({ o, s }) => s && frames[j].now.get(o).id !== SCENERY.id && (s.v.length() > LIMITS.still.move || s.turn > LIMITS.still.turn))
+      if (moving) { note("held", `still ${step + 1}`, si, `${frames[j].now.get(moving.o).id} is moving at ${still} s`); break }
+    }
+
     // 4. framed: the subjects
     for (const id of rules.subjects[step] ?? []) {
       const b = at.bodies.get(id)
       if (!b?.shown) { note("framed", id, si, `the subject of step ${step + 1} is not there at its still`); continue }
       const r = rectOf(at.camera, b.boxes)
       if (!centreIn(r) || area(clip(r, FRAME)) < LIMITS.inFrame * area(r)) note("framed", id, si, `the subject of step ${step + 1} is not in frame at its still`)
+      else if (Math.min(r.x1 - r.x0, r.y1 - r.y0) < LIMITS.size) note("framed", id, si, `the subject of step ${step + 1} is ${Math.min(r.x1 - r.x0, r.y1 - r.y0).toFixed(0)} px across at its still`)
+      else if (seenOf(at, b) < LIMITS.seen) note("framed", id, si, `the subject of step ${step + 1} is hidden at its still (${Math.round(seenOf(at, b) * 100)} % unhidden)`)
       const there = span.filter((f) => f.bodies.get(id)?.shown)
       const ok = there.filter((f) => centreIn(rectOf(f.camera, f.bodies.get(id).boxes)))
       if (there.length && ok.length < LIMITS.window * there.length) note("framed", id, Math.round(from * fps), `in frame for ${Math.round((100 * ok.length) / there.length)} % of step ${step + 1}`)
@@ -298,6 +327,12 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       const there = span.filter((f) => f.people[id])
       const ok = there.filter((f) => f.people[id].seen >= LIMITS.seen)
       if (there.length && ok.length < LIMITS.window * there.length) note("people", id, Math.round(from * fps), `mostly unhidden for only ${Math.round((100 * ok.length) / there.length)} % of step ${step + 1}`)
+      // never wholly out of sight for more than a blink, unless an event says he leaves or enters there
+      let run = 0
+      for (const f of span) {
+        run = (f.people[id]?.seen ?? 0) > 0 ? 0 : run + 1
+        if (run === LIMITS.gone + 1 && !rules.events.some((e) => e.id === id && Math.abs(e.at - f.t) <= (LIMITS.gone + 2) / fps)) note("people", id, Math.round(f.t * fps), `out of sight during step ${step + 1}`)
+      }
     }
     for (let a = 0; a < named.length; a++) for (let b = a + 1; b < named.length; b++) {
       const merged = (f) => { const x = f.people[named[a]], y = f.people[named[b]]; return x && y && area(clip(x.rect, y.rect)) > LIMITS.merged * Math.min(area(x.rect), area(y.rect)) }
@@ -306,6 +341,15 @@ export const checkScene = (figure, { fps = SETTINGS.fps } = {}) => {
       if (both.length && both.filter(merged).length > (1 - LIMITS.window) * both.length) note("people", `${named[a]} and ${named[b]}`, Math.round(from * fps), `one silhouette for much of step ${step + 1}`)
     }
   })
+
+  // 4. framed: the labels that stay for the whole figure sit inside the frame (they are placed at the first still)
+  for (const [key, text, dx = 0, dy = 0] of figure.labels ?? []) {
+    const at = frameAt(figure.stills[0]), fixed = figure.anchors[key]
+    const world = at.anchors[key] ?? (fixed ? new THREE.Vector3(...fixed) : null)
+    if (!world) { note("framed", `label ${text}`, 0, "hangs on an anchor the scene does not give"); continue }
+    const p = project(at.camera, world)
+    if (!p.front || p.x + dx < 12 || p.x + dx > STAGE.width - 12 || p.y + dy < 8 || p.y + dy > STAGE.height - 8) note("framed", `label ${text}`, 0, `off the frame (${(p.x + dx).toFixed(0)}, ${(p.y + dy).toFixed(0)})`)
+  }
 
   // Findings that follow each other frame to frame are one incident.
   const incidents = []

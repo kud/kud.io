@@ -18,9 +18,10 @@
 // Nothing here draws, lights or moves anything; it only labels, so it runs in the render page and in Node alike.
 
 // kind: "person" | "container" | "bag" | "vehicle" | "part" | "prop"
-//   person, container, bag   are tested against every other body: they must not pass through anything
-//   vehicle, part, prop      are solids the others meet; a vehicle must also stand on something
-// opts.speed    the most this body may move, metres a second (default 36)
+//   person, container, bag, vehicle   are tested against every other body: they must not pass through anything
+//   part, prop                        are solids the others meet (a lifter, a door leaf, a stack of tables)
+//   a person or a container as a whole may travel at 4 m/s, a vehicle at 20, unless opts.speed says otherwise
+// opts.speed    the most this body and its parts may move, metres a second (a plan drawn at a compressed scale)
 // opts.rests    false for a body that hangs or floats by design and needs no support under it
 export const body = (object, id, kind, opts = {}) => {
   object.userData.body = { id, kind, ...opts }

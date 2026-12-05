@@ -111,18 +111,30 @@ describe("the continuity check can fail", () => {
     assert.deepEqual(kinds(figure({ binAt: (t) => [1 + 0.5 * t, 0.6, 0], check: { free: [["bin", 0, 2]] } })), [])
     const carried = { binAt: (t) => [0.3 + 0.5 * t, 0.6, 0], check: { contacts: [{ of: ["walker", "bin"], inside: true }] } }
     assert.ok(!kinds(figure(carried)).some((k) => k.startsWith("ground")))
+    // what is carried does not hold its carrier up
+    const hovering = { ...carried, walkerAt: (t) => [-0.2 + 0.5 * t, 0.6, 0] }
+    assert.ok(kinds(figure(hovering)).includes("ground: walker"))
   })
 
   it("3. smooth: a jump in one frame fails, and so does vanishing with no event; a cut or an event allows them", () => {
     const jump = { binAt: (t) => [1 + 0.5 * t, 0, t < 1.21 ? 0 : 1.05] }
     assert.deepEqual(kinds(figure(jump)), ["smooth: bin"])
-    assert.match(checkScene(figure(jump))[0].detail, /jumps 1\.0\d m in one frame/)
+    assert.match(checkScene(figure(jump))[0].detail, /moves at 3\d m\/s/)
+    const hop = { binAt: (t) => [1 + 0.5 * t, 0, t < 1.21 ? 0 : 0.1] }
+    assert.match(checkScene(figure(hop))[0].detail, /jumps 0\.10 m in one frame/)
+    assert.ok(kinds(figure({ walkerAt: (t) => [-0.2 + 0.5 * t + (t > 1.25 ? 6 * (t - 1.25) : 0), 0, 1.5], check: { people: [] } })).includes("smooth: walker"))
     assert.deepEqual(kinds(figure({ ...jump, check: { cuts: [1.21] } })), [])
     const gone = { frame: (t, { bin }) => { bin.visible = t < 1.5 }, stills: [0.5, 1.0, 1.4, 1.45] }
     assert.ok(kinds(figure(gone)).includes("smooth: bin"))
-    assert.ok(!kinds(figure({ ...gone, check: { events: [{ id: "bin", at: 1.5 }] } })).includes("smooth: bin"))
-    const spin = { frame: (t, { walker }) => { walker.rotation.y = t < 1.0 ? 0 : 1.5 } }
+    // a declared event must still happen out of sight, unless it says it is meant to be seen
+    assert.match(checkScene(figure({ ...gone, check: { events: [{ id: "bin", at: 1.5 }] } })).find((n) => n.kind === "smooth")!.detail, /vanishes in plain sight/)
+    assert.ok(!kinds(figure({ ...gone, check: { events: [{ id: "bin", at: 1.5, seen: true }] } })).includes("smooth: bin"))
+    const behind = { ...gone, extra: ({ scene }) => scene.add(box(1.4, 2.4, 0.1, 1.75, 1.2, 2)), check: { events: [{ id: "bin", at: 1.5 }], subjects: [], anchors: { bin: null } } }
+    assert.ok(!kinds(figure(behind)).includes("smooth: bin"))
+    const spin = { frame: (t, { walker }) => { walker.rotation.y = t < 1.2 ? 0 : 1.5 } }
     assert.deepEqual(kinds(figure(spin)), ["smooth: walker"])
+    // and a still taken while something named is moving is not a held frame
+    assert.deepEqual(kinds(figure({ frame: (t, { walker }) => { walker.rotation.y = t < 1.0 ? 0 : 1.5 } })), ["held: still 2", "smooth: walker"])
     assert.ok(kinds(figure({ binAt: (t) => [1 + 50 * t, 0, 0], check: { subjects: [] } })).includes("smooth: bin"))
   })
 
@@ -141,7 +153,7 @@ describe("the continuity check can fail", () => {
 
   it("6. people: a person hidden behind something fails, a clear pane does not hide, and two people must not merge", () => {
     const screen = (wrap) => ({ extra: ({ scene }) => scene.add(wrap(box(3, 2.4, 0.1, 0.3, 1.2, 2))) })
-    assert.deepEqual([...new Set(kinds(figure(screen((m) => m))))], ["people: walker"])
+    assert.deepEqual([...new Set(kinds(figure(screen((m) => m))))], ["framed: bin", "people: walker"])
     assert.deepEqual(kinds(figure(screen(clear))), [])
     const second = { extra: (s) => { s.other = person("other"); s.scene.add(s.other) }, frame: (t, s) => s.other.position.set(-0.2 + 0.5 * t, 0, -0.9), check: { people: [["walker", "other"], [], [], []] } }
     assert.ok(kinds(figure(second)).includes("people: walker and other"))
