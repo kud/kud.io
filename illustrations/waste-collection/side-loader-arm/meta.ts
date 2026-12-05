@@ -10,7 +10,7 @@ export const captions = [
 ]
 export const callouts = [
   [["cab", 1, "Operator stays in the cab", "joystick and camera", 40, 170]],
-  [["grab", 1, "Grab", "lifting points: schematic", 40, -330]],
+  [["grab", 1, "Fork", "lifting points: schematic", 40, -330]],
   [["container", 1, "Closed container", "São Paulo class", 40, -105], ["hopper", 2, "Top hopper", "behind the cab", 40, 160]],
   [["container", 1, "Set back on its spot", "same place", 40, -360]],
 ]
