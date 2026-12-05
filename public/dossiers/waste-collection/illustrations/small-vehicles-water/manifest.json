@@ -1,0 +1,202 @@
+{
+  "id": "waste-collection/small-vehicles-water",
+  "duration": 16,
+  "fps": 30,
+  "clip": {
+    "mp4": "clip.mp4",
+    "webm": "clip.webm",
+    "width": 716,
+    "height": 956
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 3.4,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 2,
+      "t": 6.6,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 3,
+      "t": 10.6,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 4,
+      "t": 14.2,
+      "src": [
+        716,
+        1432
+      ]
+    }
+  ],
+  "steps": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      12,
+      16
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "Small vehicles, and a boat",
+    "place": "Amsterdam · São Paulo",
+    "key": [
+      {
+        "label": "Moving: the bags, then the lutocar",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Timing is schematic, not measured",
+    "sources": [
+      "AMS-19",
+      "SAO-25",
+      "SAO-22"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Bags leave the bike",
+      "body": "In Amsterdam a courier carries the bags from a cargo bike along the quay. Nothing is put out on the street."
+    },
+    {
+      "n": 2,
+      "title": "Handed to the boat",
+      "body": "At the quay edge the courier hands each bag to the crew of the waste barge moored on the Singel."
+    },
+    {
+      "n": 3,
+      "title": "Pushed along the lane",
+      "body": "In São Paulo's narrow lanes a lutocar of 240 litres is pushed to an electric tricycle."
+    },
+    {
+      "n": 4,
+      "title": "Tipped into the tricycle",
+      "body": "The lutocar is tipped into the tricycle, which takes 280 kilograms. None of these vehicles has published dimensions."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "items": [
+        {
+          "key": "bike",
+          "n": 1,
+          "label": "Cargo bike",
+          "qualifier": "schematic",
+          "dx": 40,
+          "dy": -36,
+          "at": [
+            43.50742432223222,
+            227.38984731993963
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "items": [
+        {
+          "key": "barge",
+          "n": 1,
+          "label": "Waste barge",
+          "qualifier": "schematic",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            -114.27472453998983,
+            175.48874768930102
+          ]
+        },
+        {
+          "key": "handover",
+          "n": 2,
+          "label": "Hand-over",
+          "qualifier": "quay to deck",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            174.1090169235304,
+            227.35713380079287
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "items": [
+        {
+          "key": "lutocar",
+          "n": 1,
+          "label": "Lutocar",
+          "qualifier": "240 L · schematic",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            122.56266753816611,
+            346.2590477227352
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "items": [
+        {
+          "key": "tricycle",
+          "n": 1,
+          "label": "Electric tricycle",
+          "qualifier": "280 kg · schematic",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            262.93773475855585,
+            272.1498291145223
+          ]
+        }
+      ]
+    }
+  ],
+  "backdrop": "#e9ebed",
+  "sources": [
+    "AMS-19",
+    "SAO-25",
+    "SAO-22"
+  ],
+  "hash": "d117b0f6cfb6923707a7fba92603b72e0bef1395abfaa95195d6f0dcfd43bd27"
+}

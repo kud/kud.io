@@ -1,0 +1,189 @@
+{
+  "id": "waste-collection/sack-to-hopper",
+  "duration": 7.5,
+  "fps": 30,
+  "clip": {
+    "mp4": "clip.mp4",
+    "webm": "clip.webm",
+    "width": 716,
+    "height": 956
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.5,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 2,
+      "t": 2.6,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 3,
+      "t": 4.5,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 4,
+      "t": 7.4,
+      "src": [
+        716,
+        1432
+      ]
+    }
+  ],
+  "steps": [
+    [
+      0,
+      1.7
+    ],
+    [
+      1.7,
+      3.5
+    ],
+    [
+      3.5,
+      5.3
+    ],
+    [
+      5.3,
+      7.5
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "The household round",
+    "place": "London · Taipei · São Paulo",
+    "key": [
+      {
+        "label": "Moving: the sack, then the plate",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Timing is schematic, not measured",
+    "sources": [
+      "LON-27",
+      "TPE-08",
+      "SAO-09"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Out at the kerb",
+      "body": "The truck reverses to a tied sack left on the pavement."
+    },
+    {
+      "n": 2,
+      "title": "Lifted and thrown",
+      "body": "The loader lifts the sack and throws it over the sill into the hopper mouth."
+    },
+    {
+      "n": 3,
+      "title": "Swept and packed",
+      "body": "The packer plate sweeps the hopper into the body. Its stroke is not published, so it is drawn as a schematic."
+    },
+    {
+      "n": 4,
+      "title": "Nothing left behind",
+      "body": "The truck pulls away and the pavement is empty. In Taipei the bag is handed over at a fixed stop."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "items": [
+        {
+          "key": "sack",
+          "n": 1,
+          "label": "Tied sack",
+          "qualifier": "on the pavement",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            185.20455019798953,
+            302.0784637954165
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "items": [
+        {
+          "key": "mouth",
+          "n": 1,
+          "label": "Hopper mouth",
+          "qualifier": "over a low sill",
+          "dx": -30,
+          "dy": -40,
+          "at": [
+            217.78484807730158,
+            229.52236112653705
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "items": [
+        {
+          "key": "plate",
+          "n": 1,
+          "label": "Packer plate",
+          "qualifier": "schematic",
+          "dx": -30,
+          "dy": -40,
+          "at": [
+            93.07080939327238,
+            178.28274085736422
+          ]
+        },
+        {
+          "key": "hopper",
+          "n": 2,
+          "label": "Hopper",
+          "qualifier": "inside the tailgate",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            184.7968276275613,
+            188.43312942133736
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "items": []
+    }
+  ],
+  "backdrop": "#e9ebed",
+  "sources": [
+    "LON-27",
+    "TPE-08",
+    "SAO-09"
+  ],
+  "hash": "76ec87ab6cf182884726866d12b8343751607393599908ae3d7d29f05d28c766"
+}

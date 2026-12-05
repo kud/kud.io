@@ -1,0 +1,216 @@
+{
+  "id": "waste-collection/pneumatic",
+  "duration": 12,
+  "fps": 30,
+  "clip": {
+    "mp4": "clip.mp4",
+    "webm": "clip.webm",
+    "width": 716,
+    "height": 956
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 2,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 2,
+      "t": 3.2,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 3,
+      "t": 6.2,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 4,
+      "t": 10.8,
+      "src": [
+        716,
+        1432
+      ]
+    }
+  ],
+  "steps": [
+    [
+      0,
+      2.5
+    ],
+    [
+      2.5,
+      4
+    ],
+    [
+      4,
+      8.5
+    ],
+    [
+      8.5,
+      12
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "The pipe",
+    "place": "Stockholm",
+    "key": [
+      {
+        "label": "Moving: a bag",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Compressed; about 70 km/h in the pipe (manufacturer). *Generic range",
+    "sources": [
+      "STO-06",
+      "STO-18",
+      "STO-05",
+      "STO-19"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Into the inlet",
+      "body": "The bag drops through a hatch 300 by 300 millimetres and rests on the closed valve."
+    },
+    {
+      "n": 2,
+      "title": "The valve opens",
+      "body": "The waste valve opens under the bag and the bag goes into the pipe."
+    },
+    {
+      "n": 3,
+      "title": "Along the pipe",
+      "body": "Along a 400 millimetre pipe under the street, at about 70 km/h according to the manufacturer."
+    },
+    {
+      "n": 4,
+      "title": "Cyclone, compactor, container",
+      "body": "A cyclone parts the waste from the air, a compactor packs it, and a swap truck takes the full container away. A mobile variant docks a vacuum truck at a tank."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "items": [
+        {
+          "key": "inlet",
+          "n": 1,
+          "label": "Inlet hatch",
+          "qualifier": "300 × 300 mm",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            161.57985594194002,
+            133.68676586134447
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "items": [
+        {
+          "key": "valve",
+          "n": 1,
+          "label": "Waste valve",
+          "qualifier": "opens under the bag",
+          "dx": 40,
+          "dy": 30,
+          "at": [
+            72.92026844273016,
+            327.8444335505482
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "items": [
+        {
+          "key": "pipe",
+          "n": 1,
+          "label": "Buried pipe",
+          "qualifier": "400 mm · Stockholm rule",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            295.5572846055622,
+            320.39789263766147
+          ]
+        },
+        {
+          "key": "band",
+          "n": 2,
+          "label": "Depth band",
+          "qualifier": "generic 1–2.5 m*, schematic",
+          "dx": -30,
+          "dy": -40,
+          "at": [
+            23.556676560454477,
+            194.35278388272826
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "items": [
+        {
+          "key": "cyclone",
+          "n": 1,
+          "label": "Cyclone",
+          "qualifier": "separates waste from air",
+          "dx": -30,
+          "dy": -34,
+          "at": [
+            35.49528967257395,
+            199.32628003501117
+          ]
+        },
+        {
+          "key": "truck",
+          "n": 2,
+          "label": "Swap truck",
+          "qualifier": "takes the container",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            263.6322225409967,
+            254.55428083510074
+          ]
+        }
+      ]
+    }
+  ],
+  "backdrop": "#e9ebed",
+  "sources": [
+    "STO-06",
+    "STO-18",
+    "STO-05",
+    "STO-19"
+  ],
+  "hash": "aa8094069f094e065070ec51126ce3a1b0c03e961bfb4f14aa1649d5e3cc7a2a"
+}

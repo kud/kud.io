@@ -1,0 +1,216 @@
+{
+  "id": "waste-collection/crane-underground",
+  "duration": 16,
+  "fps": 30,
+  "clip": {
+    "mp4": "clip.mp4",
+    "webm": "clip.webm",
+    "width": 716,
+    "height": 956
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.9,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 2,
+      "t": 5.3,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 3,
+      "t": 9.2,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 4,
+      "t": 15.6,
+      "src": [
+        716,
+        1432
+      ]
+    }
+  ],
+  "steps": [
+    [
+      0.3,
+      2.3
+    ],
+    [
+      2.3,
+      5.6
+    ],
+    [
+      5.6,
+      10.6
+    ],
+    [
+      10.6,
+      16
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "Underground container",
+    "place": "Amsterdam",
+    "key": [
+      {
+        "label": "Moving: the bin assembly",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Compressed from ≈ 5 min, driver alone",
+    "sources": [
+      "AMS-03",
+      "AMS-04",
+      "AMS-06",
+      "STD-33"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Hook the head",
+      "body": "The crane lowers its chain onto the head of the throw-in column."
+    },
+    {
+      "n": 2,
+      "title": "Lift it out",
+      "body": "The bin rises out of the pit and the two halves of the safety floor spring shut behind it."
+    },
+    {
+      "n": 3,
+      "title": "Empty from below",
+      "body": "Over the truck’s hopper the chain slackens and the bottom flaps open."
+    },
+    {
+      "n": 4,
+      "title": "Back into the pit",
+      "body": "Lowering presses the safety floor open again. About 5 minutes in reality, driver alone."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "items": [
+        {
+          "key": "head",
+          "n": 1,
+          "label": "Kinshofer head",
+          "qualifier": "schematic",
+          "dx": 40,
+          "dy": -34,
+          "at": [
+            137.04733996399764,
+            282.58192600420307
+          ]
+        },
+        {
+          "key": "pit",
+          "n": 2,
+          "label": "Concrete pit",
+          "qualifier": "1670 × 1670 × 2750 mm",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            136.02005954155436,
+            374.22201221444226
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "items": [
+        {
+          "key": "floor",
+          "n": 1,
+          "label": "Safety floor",
+          "qualifier": "springs shut",
+          "dx": 34,
+          "dy": -40,
+          "at": [
+            149.96215212212687,
+            305.8656054983046
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": 8.2,
+      "items": [
+        {
+          "key": "flaps",
+          "n": 1,
+          "label": "Bottom flaps",
+          "qualifier": "opened by slack",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            194.05134682015498,
+            279.94172305624636
+          ]
+        },
+        {
+          "key": "hopper",
+          "n": 2,
+          "label": "Hopper",
+          "qualifier": "front of the body",
+          "dx": -20,
+          "dy": 44,
+          "at": [
+            146.25278418966042,
+            305.1876281262406
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "items": [
+        {
+          "key": "floor",
+          "n": 1,
+          "label": "Safety floor",
+          "qualifier": "pressed open",
+          "dx": 34,
+          "dy": -40,
+          "at": [
+            135.71847485515394,
+            227.12991420064452
+          ]
+        }
+      ]
+    }
+  ],
+  "backdrop": "#e9ebed",
+  "sources": [
+    "AMS-03",
+    "AMS-04",
+    "AMS-06",
+    "STD-33"
+  ],
+  "hash": "d08d41980f40164335b1fdca7c622e32ec62ce8b7d228dbe668f6b04747c8907"
+}

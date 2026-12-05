@@ -1,0 +1,206 @@
+{
+  "id": "waste-collection/side-loader-arm",
+  "duration": 9.5,
+  "fps": 30,
+  "clip": {
+    "mp4": "clip.mp4",
+    "webm": "clip.webm",
+    "width": 716,
+    "height": 956
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.5,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 2,
+      "t": 2.55,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 3,
+      "t": 6.4,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 4,
+      "t": 9.4,
+      "src": [
+        716,
+        1432
+      ]
+    }
+  ],
+  "steps": [
+    [
+      0,
+      1.75
+    ],
+    [
+      1.75,
+      2.7
+    ],
+    [
+      2.7,
+      8.1
+    ],
+    [
+      8.1,
+      9.5
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "The arm from the cab",
+    "place": "São Paulo · New York",
+    "key": [
+      {
+        "label": "Moving: the container",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "About 1 min a lift in reality (São Paulo, New York)",
+    "sources": [
+      "SAO-15",
+      "NYC-13",
+      "NYC-07",
+      "NYC-10",
+      "NYC-15"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Pull alongside",
+      "body": "The truck stops beside the container. The operator stays in the cab and works by joystick and camera."
+    },
+    {
+      "n": 2,
+      "title": "Grip",
+      "body": "The grab closes on the two lifting pins. Where the pins sit is not published, so the grab is drawn as a schematic."
+    },
+    {
+      "n": 3,
+      "title": "Lift and tip",
+      "body": "The arm lifts the container over the side and tips it into the hopper behind the cab. About a minute a lift in reality."
+    },
+    {
+      "n": 4,
+      "title": "Set back",
+      "body": "The container goes back on the same spot and the grab lets go. Nobody has left the cab."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "items": [
+        {
+          "key": "cab",
+          "n": 1,
+          "label": "Operator in the cab",
+          "qualifier": "joystick and camera",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            150.71147625726962,
+            224.35606775382928
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "items": [
+        {
+          "key": "grab",
+          "n": 1,
+          "label": "Grab",
+          "qualifier": "lifting points: schematic",
+          "dx": 40,
+          "dy": -36,
+          "at": [
+            190.24409484088264,
+            273.67286021568145
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "items": [
+        {
+          "key": "container",
+          "n": 1,
+          "label": "Closed container",
+          "qualifier": "São Paulo class",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            187.7172570316767,
+            191.21824198804816
+          ]
+        },
+        {
+          "key": "hopper",
+          "n": 2,
+          "label": "Top hopper",
+          "qualifier": "behind the cab",
+          "dx": -30,
+          "dy": -20,
+          "at": [
+            217.40401829012762,
+            281.7847650125361
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "items": [
+        {
+          "key": "container",
+          "n": 1,
+          "label": "Set back on its spot",
+          "qualifier": "same place",
+          "dx": 40,
+          "dy": -36,
+          "at": [
+            169.49139689118354,
+            297.28771061353996
+          ]
+        }
+      ]
+    }
+  ],
+  "backdrop": "#e9ebed",
+  "sources": [
+    "SAO-15",
+    "NYC-13",
+    "NYC-07",
+    "NYC-10",
+    "NYC-15"
+  ],
+  "hash": "fe6320d6a86189aa87d17af2e58acc0d27022458027555c49a3b45bbcc7c2f30"
+}

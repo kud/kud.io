@@ -1,0 +1,270 @@
+{
+  "id": "waste-collection/trade-street",
+  "duration": 16,
+  "fps": 30,
+  "clip": {
+    "mp4": "clip.mp4",
+    "webm": "clip.webm",
+    "width": 716,
+    "height": 956
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 3,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 2,
+      "t": 5.6,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 3,
+      "t": 8,
+      "src": [
+        716,
+        1432
+      ]
+    },
+    {
+      "n": 4,
+      "t": 13.6,
+      "src": [
+        716,
+        1432
+      ]
+    }
+  ],
+  "steps": [
+    [
+      0,
+      4.2
+    ],
+    [
+      4.2,
+      6.4
+    ],
+    [
+      6.4,
+      9.8
+    ],
+    [
+      9.8,
+      16
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "A street at dawn",
+    "place": "an inner-London street",
+    "key": [
+      {
+        "label": "Moving: the collector and the container",
+        "mark": "accent"
+      },
+      {
+        "label": "Hatched: observed, not published",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "The stop's duration is observed, not published; schematic, not measured",
+    "sources": [],
+    "noise": [
+      {
+        "phase": "arrive",
+        "from": 0,
+        "to": 1
+      },
+      {
+        "phase": "wheel-wait",
+        "from": 1,
+        "to": 2.2
+      },
+      {
+        "phase": "lift-tip",
+        "from": 2.2,
+        "to": 3
+      },
+      {
+        "phase": "compact",
+        "from": 3,
+        "to": 3.4
+      },
+      {
+        "phase": "wheel-wait",
+        "from": 3.4,
+        "to": 8.6
+      },
+      {
+        "phase": "lift-tip",
+        "from": 8.6,
+        "to": 9.4
+      },
+      {
+        "phase": "compact",
+        "from": 9.4,
+        "to": 9.8
+      },
+      {
+        "phase": "wheel-wait",
+        "from": 9.8,
+        "to": 12
+      },
+      {
+        "phase": "idle",
+        "from": 12,
+        "to": 14.6
+      },
+      {
+        "phase": "leave",
+        "from": 14.6,
+        "to": 16
+      }
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "One container is out",
+      "body": "The lorry pulls up and idles. The collector wheels out the one container left at the kerb, tips it and puts it back."
+    },
+    {
+      "n": 2,
+      "title": "The next is not out",
+      "body": "Containers are kept indoors and are out only if the business remembered. He knocks and waits while the engine runs."
+    },
+    {
+      "n": 3,
+      "title": "Wheeled out by hand",
+      "body": "Round stacked café tables, a bollard and a step, to the lifter; lifted and tipped."
+    },
+    {
+      "n": 4,
+      "title": "Back in, and on",
+      "body": "He wheels it back in, sits in the cab checking where to go next, engine still running, and the lorry leaves."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "items": [
+        {
+          "key": "engine",
+          "n": 1,
+          "label": "Engine idling",
+          "qualifier": "",
+          "dx": 40,
+          "dy": -36,
+          "at": [
+            511.0398502827143,
+            114.21851309548086
+          ]
+        },
+        {
+          "key": "dwell",
+          "n": 2,
+          "label": "Stop of 2 to 5 min",
+          "qualifier": "observed, not published",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            417.8874270251748,
+            201.6335605039132
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "items": [
+        {
+          "key": "engine",
+          "n": 1,
+          "label": "Engine idling",
+          "qualifier": "",
+          "dx": 40,
+          "dy": -36,
+          "at": [
+            926.4160244879324,
+            43.85993608464261
+          ]
+        },
+        {
+          "key": "door",
+          "n": 2,
+          "label": "Shut door",
+          "qualifier": "kept indoors",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            110.49265963071706,
+            207.24219147601858
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "items": [
+        {
+          "key": "obstacle",
+          "n": 1,
+          "label": "Obstacle",
+          "qualifier": "stacked tables, bollard, step",
+          "dx": -30,
+          "dy": -36,
+          "at": [
+            -92.79559544027266,
+            274.0879162186703
+          ]
+        },
+        {
+          "key": "engine",
+          "n": 2,
+          "label": "Engine idling",
+          "qualifier": "",
+          "dx": 40,
+          "dy": 40,
+          "at": [
+            686.0107949533458,
+            65.05490538611124
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "items": [
+        {
+          "key": "cab",
+          "n": 1,
+          "label": "Checking next stop",
+          "qualifier": "engine still idling",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            169.3215752042217,
+            230.83465260817553
+          ]
+        }
+      ]
+    }
+  ],
+  "backdrop": "#e9ebed",
+  "sources": [],
+  "hash": "96b0fd27294e4e3d6ad8fecc4ef384cb8a881a0dac350d791336f333318ea330"
+}
