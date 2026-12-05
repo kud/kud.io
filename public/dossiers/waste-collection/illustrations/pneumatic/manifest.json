@@ -1,20 +1,20 @@
 {
   "id": "waste-collection/pneumatic",
-  "duration": 13,
+  "duration": 13.6,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip-04af418b.webm",
+        "file": "clip-625aadaf.webm",
         "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 97007
+        "bytes": 216690
       },
       {
-        "file": "clip-2a073fe8.mp4",
+        "file": "clip-c384d1cf.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 156617
+        "bytes": 339978
       }
     ]
   },
@@ -49,10 +49,10 @@
     },
     {
       "n": 4,
-      "t": 12.75,
+      "t": 13.35,
       "files": {
-        "716": "still-4-716-3be49b70.webp",
-        "1432": "still-4-1432-f1032f46.webp"
+        "716": "still-4-716-b0b3d8ac.webp",
+        "1432": "still-4-1432-2863221d.webp"
       }
     }
   ],
@@ -71,7 +71,7 @@
     ],
     [
       6.4,
-      13
+      13.6
     ]
   ],
   "stage": [
@@ -85,6 +85,10 @@
       {
         "label": "Moving: a bag",
         "mark": "accent"
+      },
+      {
+        "label": "Compacted: bags",
+        "mark": "accent-light"
       },
       {
         "label": "Schematic",
@@ -204,8 +208,8 @@
           "dx": -30,
           "dy": -34,
           "at": [
-            55.646991673332614,
-            188.60683721612764
+            65.06080743033893,
+            192.85709311579032
           ]
         },
         {
@@ -216,8 +220,8 @@
           "dx": 40,
           "dy": 40,
           "at": [
-            295.11595478900614,
-            250.5014901847308
+            310.0433421966992,
+            248.41603369565996
           ]
         }
       ]
@@ -231,7 +235,7 @@
     "STO-05",
     "STO-19"
   ],
-  "hash": "0a9fed8196a96f858427a55a1f75df238ef92986ccc77775dcb722a39ef8c198",
+  "hash": "db4a4f6fe20ef508daf0392ab0e3b65ce24a3b853cd8012d67a85dcf8ad1d977",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -269,18 +273,18 @@
         "+faststart"
       ],
       "tune": "animation",
-      "crf": 29.25,
-      "bytes": 156617,
+      "crf": 25.5,
+      "bytes": 339978,
       "ssim": {
-        "mean": 0.99437,
-        "min": 0.98471
+        "mean": 0.99435,
+        "min": 0.98458
       },
       "other": {
-        "crf": 30,
-        "bytes": 173164,
+        "crf": 26.25,
+        "bytes": 378946,
         "ssim": {
           "mean": 0.99413,
-          "min": 0.98475
+          "min": 0.98463
         }
       }
     },
@@ -318,13 +322,13 @@
         "-map_metadata",
         "-1"
       ],
-      "crf": 48,
-      "bytes": 97007,
+      "crf": 40,
+      "bytes": 216690,
       "ssim": {
-        "mean": 0.99506,
-        "min": 0.98502
+        "mean": 0.99492,
+        "min": 0.98463
       },
-      "saving": 0.3806,
+      "saving": 0.3626,
       "shipped": true
     }
   }
