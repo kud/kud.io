@@ -30,8 +30,9 @@ export function build(studio) {
   const C = cutMaterials()
   const sch = C.schematic
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.1 })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.62; shadow.receiveShadow = true; scene.add(shadow)
-  // the ground runs past the frame on every side, so nothing drawn on it ends in mid-air
-  scene.add(boxAt(-60, 122, -0.6, 0, -40, 110, [C.earthCut, C.earthCut, M.earth, M.earth, C.earthCut, M.earth]))
+  // the plinth: one block of ground, cut at its edges, that every street ends on and no truck leaves
+  const PX0 = -1.6, PX1 = 64, PZ0 = -6.4, PZ1 = 78
+  scene.add(boxAt(PX0, PX1, -0.6, 0, PZ0, PZ1, [C.earthCut, C.earthCut, M.earth, M.earth, C.earthCut, M.earth]))
 
   // ---- a street: pavement, carriageway, pavement, 50 m long along z (z = 50 is the entrance, at the bottom of the frame)
   const street = (x0, len = STREET_LEN) => {
@@ -124,13 +125,13 @@ export function build(studio) {
     for (let z = 1; z < 49; z += 2.4) scene.add(boxAt(x0 + 5.8, x0 + 6.2, 0.03, 0.08, z, z + 1.2, M.dark))
   }
 
-  // Trade: two streets across the bottom, running past the frame at both ends, with the same three customers.
+  // Trade: two streets across the bottom, from one edge of the plinth to the other, with the same three customers.
   // On the first, three carriers each drive up to their own customer, one after the other; on the second, one
   // truck of a zone or a public round serves all three in one pass.
   const CUSTOMERS = [26, 40, 54], T_HOP = 1.4, T_DWELL = 0.6, T0 = 9.1
   const tradeStreet = (z0) => {
-    scene.add(boxAt(-60, 122, 0, 0.18, z0, z0 + 2.4, M.pave)); scene.add(boxAt(-60, 122, 0, 0.02, z0 + 2.4, z0 + 8.4, M.road)); scene.add(boxAt(-60, 122, 0, 0.18, z0 + 8.4, z0 + 10.8, M.pave))
-    for (let x = -58; x < 120; x += 4) scene.add(boxAt(x, x + 2, 0.02, 0.025, z0 + 5.35, z0 + 5.45, M.white))
+    scene.add(boxAt(PX0, PX1, 0, 0.18, z0, z0 + 2.4, M.pave)); scene.add(boxAt(PX0, PX1, 0, 0.02, z0 + 2.4, z0 + 8.4, M.road)); scene.add(boxAt(PX0, PX1, 0, 0.18, z0 + 8.4, z0 + 10.8, M.pave))
+    for (let x = 0; x < PX1 - 2; x += 4) scene.add(boxAt(x, x + 2, 0.02, 0.025, z0 + 5.35, z0 + 5.45, M.white))
     for (const x of CUSTOMERS) scene.add(at(rbox(0.8, 1.0, 0.8, M.mid, 0.08), x - 1, 0.7, z0 + 1.3))
     return z0 + 4.1   // the lane the trucks keep, heading +x
   }
@@ -153,7 +154,7 @@ export function build(studio) {
   }
   const truck = Object.fromEntries(trucks.map((k) => [k.id, k.mesh])), band = Object.fromEntries(bands.map((b) => [b.id, b.m]))
 
-  const cam = camAt(V(31.2, 0, 38), 150, 0, 74, 37.5)
+  const cam = camAt(V(31.2, 0, 36.6), 170, 0, 74, 34)
   function update(t) {
     for (const k of trucks) k.place(along(k.legs, t))
     for (const b of bands) { const grown = Math.max(0.001, b.len * clamp((t - b.t0) / (b.t1 - b.t0))); if (b.alongX) b.m.scale.x = grown; else b.m.scale.z = grown }
