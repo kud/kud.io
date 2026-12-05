@@ -6,7 +6,7 @@ export const captions = [
   { n: 1, title: "Into the inlet", body: "The bag drops through a hatch 300 by 300 millimetres and rests on the closed valve." },
   { n: 2, title: "The valve opens", body: "The waste valve opens under the bag and the bag goes into the pipe." },
   { n: 3, title: "Along the pipe", body: "Along a 400 millimetre pipe under the street, at about 70 km/h according to the manufacturer." },
-  { n: 4, title: "Cyclone, compactor, container", body: "A cyclone parts the waste from the air, a compactor packs it, and a lorry takes the full container away. A mobile variant docks a vacuum truck at a tank." },
+  { n: 4, title: "Cyclone, compactor, container", body: "A cyclone parts the waste from the air, a compactor packs it, and a lorry takes the full container away. A mobile variant docks a vacuum lorry at a tank." },
 ]
 export const callouts = [
   [["inlet", 1, "Inlet hatch", "300 × 300 mm", 40, -30]],

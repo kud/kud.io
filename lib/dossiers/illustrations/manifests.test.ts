@@ -68,10 +68,9 @@ describe("the committed illustration renders", () => {
       })
 
       it(`says lorry, not truck, in the words a reader sees${PENDING.render.includes(id) ? ": pending re-render" : ""}`, { skip: PENDING.render.includes(id) }, () => {
-        // The site writes British English and the figures say "lorry" throughout. "Vacuum truck" stands until the
-        // term its source uses is settled.
+        // The site writes British English and the figures say "lorry" throughout.
         const words = JSON.stringify([manifest.meta, manifest.captions, manifest.callouts.map((set) => set.items.map((item) => [item.label, item.qualifier])), (manifest.labels ?? []).map((label) => label.text)])
-        assert.doesNotMatch(words.replace(/vacuum truck/gi, ""), /\btrucks?\b/i, "a figure's captions, callouts, labels and key say lorry: the site's copy is British English")
+        assert.doesNotMatch(words, /\btrucks?\b/i, "a figure's captions, callouts, labels and key say lorry: the site's copy is British English")
       })
 
       it("cites only sources that sources.yml holds", () => {
