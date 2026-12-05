@@ -6,7 +6,7 @@ export const captions = [
   { n: 1, title: "Out at the kerb", body: "The truck reverses to a tied sack left on the pavement." },
   { n: 2, title: "Lifted and thrown", body: "The loader lifts the sack and throws it over the sill into the hopper mouth." },
   { n: 3, title: "Swept and packed", body: "The packer plate sweeps the hopper into the body. Its stroke is not published, so it is drawn as a schematic." },
-  { n: 4, title: "Nothing left behind", body: "The truck pulls away and the pavement is empty. In Taipei the bag is handed over at a fixed stop." },
+  { n: 4, title: "Nothing left behind", body: "The lorry eases up to the next stop and the loader walks after it. Where the sack stood, the pavement is empty." },
 ]
 export const callouts = [
   [["sack", 1, "Tied sack", "on the pavement", 40, -30]],
