@@ -9,7 +9,7 @@ import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dos
 import { roadPlinth, rearLoader, person, walkPose, standPose, face, handsAt, sack } from "../../../lib/dossiers/illustrations/vehicles.ts"
 
 export const duration = 7.5
-export const stills = [1.5, 3.1, 4.5, 7.4]
+export const stills = [1.5, 2.6, 4.5, 7.4]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const T = { reverse: [0, 1.6], bend: [1.7, 2.2], lift: [2.2, 2.62], release: 2.62, flight: 0.55, sweep: [3.7, 4.4], back: [4.4, 5.0], fadeOut: [3.4, 3.7], fadeIn: [5.0, 5.3], away: [5.4, 7.0], walk: 5.0 }
