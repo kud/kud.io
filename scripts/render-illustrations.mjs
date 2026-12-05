@@ -285,11 +285,12 @@ const scoreOf = (clip, frames) => {
   const stats = `${clip}.ssim`
   sh("ffmpeg", ["-loglevel", "error", "-i", clip, ...input(frames), "-lavfi", `[0:v]settb=1/${SETTINGS.fps},setpts=N[enc];[1:v]${ENCODE.filter},settb=1/${SETTINGS.fps},setpts=N[ref];[enc][ref]ssim=stats_file=${stats}`, "-f", "null", "-"])
   const all = readFileSync(stats, "utf8").trim().split("\n").map((line) => Number(/All:([\d.]+)/.exec(line)[1]))
-  return { mean: Number((all.reduce((a, b) => a + b, 0) / all.length).toFixed(5)), min: Number(Math.min(...all).toFixed(5)), frames: all.length }
+  return { mean: Number((all.reduce((a, b) => a + b, 0) / all.length).toFixed(5)), min: Number(Math.min(...all).toFixed(5)), frames: all.length, all }
 }
+const zoneArgs = (zones) => (zones ? ["-x264-params", `zones=${zones}`] : [])
 const encoders = {
-  h264: (frames, out, crf, tune) =>
-    sh("ffmpeg", ["-y", "-loglevel", "error", ...input(frames), "-vf", ENCODE.filter, ...ENCODE.h264, ...(tune ? ENCODE.h264Tune : []), "-crf", String(crf), ...ENCODE.common, ...ENCODE.mp4, out]),
+  h264: (frames, out, crf, tune, zones) =>
+    sh("ffmpeg", ["-y", "-loglevel", "error", ...input(frames), "-vf", ENCODE.filter, ...ENCODE.h264, ...(tune ? ENCODE.h264Tune : []), "-crf", String(crf), ...zoneArgs(zones), ...ENCODE.common, ...ENCODE.mp4, out]),
   vp9: (frames, out, crf) => {
     const args = [...input(frames), "-vf", ENCODE.filter, ...ENCODE.vp9, "-crf", String(crf), ...ENCODE.common, "-passlogfile", `${out}.pass`]
     sh("ffmpeg", ["-y", "-loglevel", "error", ...args, "-pass", "1", "-f", "null", "-"])
@@ -298,16 +299,17 @@ const encoders = {
 }
 // The highest CRF on the grid whose clip still meets the floor, by bisection (quality falls as the CRF rises).
 // Null when even the lowest CRF of the range does not meet it.
-const searchCrf = async (codec, frames, work, { tune = false, expect = 0 } = {}) => {
+// `zones` (H.264 only) gives named frame ranges a larger share of the bitrate; `floor` is the floor to meet.
+const searchCrf = async (codec, frames, work, { tune = false, expect = 0, zones = "", floor = BUDGETS.floor } = {}) => {
   const [lo, hi, step] = ENCODE.crf[codec], ext = codec === "h264" ? "mp4" : "webm"
   const tried = new Map()
   const attempt = async (crf) => {
     if (tried.has(crf)) return tried.get(crf)
-    const file = join(work, `${codec}${tune ? "-tune" : ""}-${crf}.${ext}`)
-    encoders[codec](frames, file, crf, tune)
+    const file = join(work, `${codec}${tune ? "-tune" : ""}${zones ? `-z${createHash("sha256").update(zones + JSON.stringify(floor)).digest("hex").slice(0, 6)}` : floor === BUDGETS.floor ? "" : "-mean"}-${crf}.${ext}`)
+    encoders[codec](frames, file, crf, tune, zones)
     const ssim = scoreOf(file, frames)
     if (expect && ssim.frames !== expect) throw new Error(`${file}: ${ssim.frames} frames scored, ${expect} expected`)
-    const r = { codec, crf, tune, file, bytes: (await stat(file)).size, ssim, ok: ssim.mean >= BUDGETS.floor.mean && ssim.min >= BUDGETS.floor.min }
+    const r = { codec, crf, tune, zones, file, bytes: (await stat(file)).size, ssim, ok: ssim.mean >= floor.mean && ssim.min >= floor.min }
     tried.set(crf, r)
     return r
   }
@@ -316,6 +318,26 @@ const searchCrf = async (codec, frames, work, { tune = false, expect = 0 } = {})
   if ((await attempt(hi)).ok) return attempt(hi)
   while (b - a > 1) { const m = (a + b) >> 1; if ((await attempt(lo + m * step)).ok) a = m; else b = m }
   return attempt(lo + a * step)
+}
+
+// A clip whose mean is fine but whose few hardest frames (a fast camera move, say) hold the whole clip down to
+// a low CRF is given help where it is hard, not everywhere: the frames under the worst-frame floor at the CRF
+// the mean alone would allow, with a margin either side, get a larger share of the bitrate (x264 zones), by the
+// smallest factor that brings them over the floor. The floor itself is unchanged. Null when no factor does it.
+const ZONE = { margin: 4, join: 8, factors: [1.5, 2, 2.5, 3, 4] }
+const searchZoned = async (frames, work, tune, expect) => {
+  const byMean = await searchCrf("h264", frames, work, { tune, expect, floor: { mean: BUDGETS.floor.mean, min: 0 } })
+  if (!byMean) return null
+  const hard = byMean.ssim.all.map((v, i) => (v < BUDGETS.floor.min ? i : -1)).filter((i) => i >= 0)
+  if (!hard.length || hard.length > expect / 5) return null
+  const ranges = []
+  for (const i of hard) { const last = ranges.at(-1); if (last && i - last[1] <= ZONE.join) last[1] = i; else ranges.push([i, i]) }
+  for (const factor of ZONE.factors) {
+    const zones = ranges.map(([a, b]) => `${Math.max(0, a - ZONE.margin)},${Math.min(expect - 1, b + ZONE.margin)},b=${factor}`).join("/")
+    const found = await searchCrf("h264", frames, work, { tune, expect, zones })
+    if (found && found.crf >= byMean.crf - 1) return found
+  }
+  return null
 }
 
 // A figure: its pixels (rendered, or kept from the last render of the same scene), then the clips, the posters
@@ -332,7 +354,8 @@ const renderFigure = async (dossier, id, jobs) => {
 
   // H.264, with and without the animation tune: each at the highest CRF that meets the floor, the smaller kept.
   const plain = await searchCrf("h264", frames, work, { expect: count }), tuned = await searchCrf("h264", frames, work, { tune: true, expect: count })
-  const h264 = [plain, tuned].filter(Boolean).sort((x, y) => x.bytes - y.bytes)[0]
+  let h264 = [plain, tuned].filter(Boolean).sort((x, y) => x.bytes - y.bytes)[0]
+  if (h264 && h264.bytes > clipBudget("h264", scene.duration)) h264 = (await searchZoned(frames, work, h264.tune, count)) ?? h264
   const refuse = (what) => { throw new Error(`${id}: ${what}. This goes back to whoever owns the figure, not to a higher CRF.`) }
   if (!h264) refuse(`H.264 does not meet the floor (SSIM mean ${BUDGETS.floor.mean}, worst frame ${BUDGETS.floor.min}) at CRF ${ENCODE.crf.h264[0]}`)
   if (h264.bytes > clipBudget("h264", scene.duration)) refuse(`H.264 at the floor is ${h264.bytes} B (CRF ${h264.crf}), over its budget of ${clipBudget("h264", scene.duration)} B`)
@@ -362,14 +385,14 @@ const renderFigure = async (dossier, id, jobs) => {
   const encode = {
     floor: BUDGETS.floor,
     filter: ENCODE.filter,
-    h264: { args: [...ENCODE.h264, ...(h264.tune ? ENCODE.h264Tune : []), ...ENCODE.common, ...ENCODE.mp4], tune: h264.tune ? "animation" : null, ...note(h264), other: note(h264 === plain ? tuned : plain) },
+    h264: { args: [...ENCODE.h264, ...(h264.tune ? ENCODE.h264Tune : []), ...zoneArgs(h264.zones), ...ENCODE.common, ...ENCODE.mp4], tune: h264.tune ? "animation" : null, ...(h264.zones ? { zones: h264.zones } : {}), ...note(h264), other: note([plain, tuned].find((c) => c && c.tune !== h264.tune) ?? null) },
     vp9: vp9 ? { args: [...ENCODE.vp9, ...ENCODE.common], ...note(vp9), saving, shipped: keepVp9 } : null,
   }
   // The hash is the one the pixels were rendered under, whatever has been edited since.
   const manifest = manifestOf(dossier, id, scene, anchors, files, { hash, encode })
   await writeFile(join(final, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n")
   await rm(work, { recursive: true, force: true })
-  console.log(JSON.stringify({ figure: id, seconds: Math.round((Date.now() - t0) / 1000), pixelSeconds, frames: count, h264: note(h264), tune: h264.tune, vp9: note(vp9), saving, shipped: variants.map((v) => v.type), hash: manifest.hash.slice(0, 12) }))
+  console.log(JSON.stringify({ figure: id, seconds: Math.round((Date.now() - t0) / 1000), pixelSeconds, frames: count, h264: note(h264), tune: h264.tune, zones: h264.zones || undefined, vp9: note(vp9), saving, shipped: variants.map((v) => v.type), hash: manifest.hash.slice(0, 12) }))
 }
 
 if (arg("worker")) await work()
