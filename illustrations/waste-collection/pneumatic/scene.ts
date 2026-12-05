@@ -10,15 +10,19 @@ import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dos
 import { sack, shade, at } from "../../../lib/dossiers/illustrations/vehicles.ts"
 
 export const duration = 12
-export const stills = [2.0, 3.2, 6.2, 10.8]
+export const stills = [2.0, 2.9, 6.2, 11.8]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const PX = 1.0                 // the inlet's x
 const PIPE_Y = -2.3, PIPE_R = 0.2
 const TX = 33.0                // the riser into the cyclone
 const CONT_X = 37.2
-const XT0 = 42.8, XT1 = 66, XT_ARR = 60
+const XT0 = 42.3, XT1 = 42.9, XT_ARR = 54
 const VALVE_Y = -1.95
+const START_Y = 2.45           // where the bag is let go, above the hatch
+const FLOOR_Y = PIPE_Y - PIPE_R + 0.135 // the bag's centre when it lies in the pipe
+const T = { drop: [0.25, 1.31], open: [2.5, 2.75], fall: [2.52, 2.82], run: [3.1, 8.5], rise: [8.5, 9.3], spin: [9.3, 10.0], sink: [10.0, 10.4] }
+const SPEED = (TX - PX) / (T.run[1] - T.run[0] - 0.3) // steady, after 0.6 s of getting away
 
 export function build(studio) {
   const { scene } = studio
@@ -79,53 +83,50 @@ export function build(studio) {
   const bag = sack(); bag.scale.setScalar(0.45); scene.add(bag)
 
   // the bag's centre along its way
+  const runX = (t) => { const s = clamp(t, ...T.run) - T.run[0]; return PX + SPEED * (s < 0.6 ? s * s / 1.2 : s - 0.3) }
   const bagAt = (t) => {
-    if (t < 0.25) return V(PX, 3.0, 0.15)
-    if (t < 1.15) { const s = t - 0.25; return V(PX, 3.0 - 0.5 * 9.81 * s * s * 0.75, 0.15) }
-    if (t < 2.5) return V(PX, VALVE_Y + 0.28, 0.15)
-    if (t < 3.1) { const u = seg(t, 2.5, 3.1); return V(PX + 0.3 * u, lerp(VALVE_Y + 0.28, PIPE_Y + 0.16, u * u), 0.15) }
-    if (t < 3.4) return V(PX + 0.3 + (t - 3.1) * 2, PIPE_Y + 0.16, 0.15)
-    if (t < 8.5) { const u = ramp(t, 3.4, 8.5); return V(lerp(PX + 0.9, TX, u), PIPE_Y + 0.16, 0.15) }
-    if (t < 9.3) { const u = seg(t, 8.5, 9.3); return V(TX, lerp(PIPE_Y + 0.16, 3.3, u), 0.15) }
-    if (t < 10.0) { const u = ramp(t, 9.3, 10.0), a = u * Math.PI * 3; return V(TX + 0.9 + 0.7 * Math.cos(a) * (1 - u * 0.7), lerp(3.2, 1.5, u), 0.6 * Math.sin(a) * (1 - u * 0.7)) }
-    if (t < 10.4) { const u = ramp(t, 10.0, 10.4); return V(lerp(TX + 0.9, TX + 0.9, u), lerp(1.5, 0.35, u * u), 0.0) }
-    return V(TX + 0.9 + 1.9 * seg(t, 10.4, 11.2), 0.35, 0.0)
+    if (t < T.drop[0]) return V(PX, START_Y, 0.15)
+    if (t < T.drop[1]) { const u = ramp(t, ...T.drop); return V(PX, lerp(START_Y, VALVE_Y + 0.28, u * u), 0.15) }
+    if (t < T.fall[0]) return V(PX, VALVE_Y + 0.28, 0.15)
+    if (t < T.fall[1]) { const u = ramp(t, ...T.fall); return V(PX, lerp(VALVE_Y + 0.28, FLOOR_Y, u * u), 0.15) }
+    if (t < T.run[1]) return V(runX(t), FLOOR_Y, 0.15)
+    if (t < T.rise[1]) return V(TX, lerp(FLOOR_Y, 3.3, ramp(t, ...T.rise)), 0.15)
+    // round the cyclone and down its cone, starting where the riser comes in
+    const u = ramp(t, ...T.spin), a = Math.PI + u * Math.PI * 3, r = 0.9 * (1 - u * 0.7), k = 1 - ramp(t, ...T.sink)
+    const d = ramp(t, ...T.sink)
+    return V(TX + 0.9 + r * Math.cos(a) * k, t < T.sink[0] ? lerp(3.3, 1.5, u) : lerp(1.5, 0.35, d * d), 0.67 * r * Math.sin(a) * k + 0.15 * (1 - u))
   }
-  const camera = cameraOf([
-    [0, camAt(V(1.25, -0.4, 0), 20, 10, 6)], [2.8, camAt(V(1.25, -0.4, 0), 20, 10, 6)],
-    [4.2, camAt(V(7, -1.6, 0), 14, 8, 5)], [8.0, camAt(V(TX - 3, -1.6, 0), 14, 8, 5)],
-    [9.0, camAt(V(TX + 4, 2.0, 0), 38, 12, 10)], [12, camAt(V(39.5, 2.2, 0), 40, 12, 10)],
-  ])
-  // during the run the camera rides with the bag at a steady pace
-  const track = (t) => { const c = camera(t); if (t >= 4.0 && t < 8.5) { const b = bagAt(t); const u = ramp(t, 4.0, 8.5); c.target = V(lerp(7, TX - 3, u), -1.6, 0); c.pos = c.target.clone().add(V(Math.sin(0.14) * 13.8, 1.2, Math.cos(0.14) * 13.8)); void b } return c }
+  // three shots: the inlet, held; a ride along the pipe with the bag; the terminal, held
+  const inlet = camAt(V(1.25, -0.4, 0), 20, 10, 6), terminal = camAt(V(40.3, 1.6, 0), 60, 12, 10)
+  const rideX = (t) => runX(t) + 0.45
+  const ride = (t) => { const target = V(rideX(t), -1.6, 0); return { pos: target.clone().add(V(Math.sin(0.14) * 13.8, 1.2, Math.cos(0.14) * 13.8)), target, fov: 20 } }
+  const blend = (A, B, u) => ({ pos: A.pos.clone().lerp(B.pos, u), target: A.target.clone().lerp(B.target, u), fov: lerp(A.fov, B.fov, u) })
+  const track = (t) => (t < 4.3 ? blend(inlet, ride(t), seg(t, 3.1, 4.3)) : blend(ride(t), terminal, seg(t, 8.3, 9.2)))
 
   function update(t) {
     const b = bagAt(t)
     bag.position.copy(b).sub(V(0, 0.135, 0))
-    bag.rotation.set(0, 0, t > 3.4 && t < 8.5 ? 0 : 0)
-    bag.visible = t < 10.5 || t >= 10.5
-    if (t >= 11.2) bag.visible = false // inside the container
-    valve.rotation.z = -1.35 * seg(t, 2.5, 3.0) * (t < 4.0 ? 1 : 1 - seg(t, 4.0, 4.6))
+    bag.visible = t < T.sink[1] // then it is in the compactor
+    const open = seg(t, ...T.open) - seg(t, 4.0, 4.6)
+    valve.rotation.z = -1.35 * open
     // compactor plunger: pushes the load across to the container
     const push = seg(t, 10.4, 11.2) - seg(t, 11.2, 11.8)
     ramCompactor.position.set(TX + 1.5 + 1.8 * push, 0.35, 0)
-    // the truck backs up to the container, takes it and drives away
-    let xt = t < 9.0 ? XT_ARR : t < 10.4 ? lerp(XT_ARR, XT0, seg(t, 9.0, 10.4)) : t < 10.9 ? XT0 : lerp(XT0, XT1, seg(t, 10.9, 12))
+    // the truck backs up to the container, takes it and pulls forward a length, whole in the frame
+    const xt = t < 10.4 ? lerp(XT_ARR, XT0, seg(t, 8.6, 10.4)) : lerp(XT0, XT1, seg(t, 10.9, 11.6))
     truck.position.set(xt, 0, 0.1)
     const load = seg(t, 10.4, 10.9)
     const cx = t < 10.4 ? CONT_X : lerp(CONT_X, xt - 1.6, load), cy = t < 10.4 ? 0.0 : t < 10.9 ? lerp(0, 1.4, load) : 1.4
     cont.position.set(cx + 0, cy + 0.8, 0.2); contLid.position.set(cx, cy + 1.65, 0.2)
     const cam = track(t)
-    const pipeX = clamp(b.x, PX + 1.2, TX - 0.5)
     cam.anchors = {
       inlet: V(PX, 1.15, 0.05),
-      valve: V(PX + 0.2, VALVE_Y, 0.1),
-      pipe: V(clamp(lerp(7, TX - 3, ramp(t, 4.0, 8.5)) + 1.2, PX + 2, TX - 2), PIPE_Y - 0.1, 0.1),
-      band: V(clamp(lerp(7, TX - 3, ramp(t, 4.0, 8.5)) - 1.6, PX + 2, TX - 4), -1.15, 0.1),
+      valve: V(PX - 0.17 + 0.2 * Math.cos(1.35 * open), VALVE_Y - 0.2 * Math.sin(1.35 * open), 0.1),
+      pipe: V(clamp(rideX(t) + 0.9, PX + 2, TX - 2), PIPE_Y - 0.1, 0.1),
+      band: V(clamp(rideX(t) - 1.1, PX + 2, TX - 4), -1.15, 0.1),
       cyclone: V(TX + 1.6, 3.2, 0.05),
-      truck: V(xt - 1.2, 2.0, 1.1),
+      truck: V(xt + 3.1, 2.1, 1.25),
     }
-    void pipeX
     return cam
   }
   return { update }

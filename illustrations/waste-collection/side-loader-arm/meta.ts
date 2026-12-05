@@ -1,7 +1,7 @@
 // The words and the labels of a figure: what the page prints around the render. Editing them does not
 // change a pixel, so this file is not part of the render hash (render-config.ts); `npm run render:meta` refreshes
 // the manifest. The words are drafts until the copy is final.
-export const steps = [[0, 1.75], [1.75, 2.7], [2.7, 8.1], [8.1, 9.5]]
+export const steps = [[0, 1.75], [1.75, 2.7], [2.7, 8.1], [8.1, 10]]
 export const captions = [
   { n: 1, title: "Pull alongside", body: "The truck stops beside the container. The operator stays in the cab and works by joystick and camera." },
   { n: 2, title: "Grip", body: "The grab closes on the two lifting pins. Where the pins sit is not published, so the grab is drawn as a schematic." },

@@ -1,7 +1,8 @@
 // The words and the labels of a figure: what the page prints around the render. Editing them does not
 // change a pixel, so this file is not part of the render hash (render-config.ts); `npm run render:meta` refreshes
 // the manifest. The words are drafts until the copy is final.
-export const steps = [[0, 4], [4, 8], [8, 12], [12, 16]]
+// The second step ends on the cut between the two cities (scene.ts, CUT).
+export const steps = [[0, 3.6], [3.6, 7.9833], [7.9833, 10.9], [10.9, 16]]
 export const captions = [
   { n: 1, title: "Bags leave the bike", body: "In Amsterdam a courier carries the bags from a cargo bike along the quay. Nothing is put out on the street." },
   { n: 2, title: "Handed to the boat", body: "At the quay edge the courier hands each bag to the crew of the waste barge moored on the Singel." },
@@ -9,15 +10,15 @@ export const captions = [
   { n: 4, title: "Tipped into the tricycle", body: "The lutocar is tipped into the tricycle, which takes 280 kilograms. None of these vehicles has published dimensions." },
 ]
 export const callouts = [
-  [["bike", 1, "Cargo bike", "schematic", 40, -36]],
-  [["barge", 1, "Waste barge", "schematic", -30, 40], ["handover", 2, "Hand-over", "quay to deck", 40, -30]],
-  [["lutocar", 1, "Lutocar", "240 L · schematic", 40, -30]],
-  [["tricycle", 1, "Electric tricycle", "280 kg · schematic", -30, 40]],
+  [["bike", 1, "Cargo bike", "schematic", 40, -90]],
+  [["barge", 1, "Waste barge", "schematic", -30, 12], ["handover", 2, "Hand-over", "quay to deck", -30, -44]],
+  [["lutocar", 1, "Lutocar", "240 L · schematic", -30, 65]],
+  [["tricycle", 1, "Electric tricycle", "280 kg · schematic", 40, 85]],
 ]
 export const meta = {
   title: "Small vehicles, and a boat",
   place: "Amsterdam · São Paulo",
-  key: [{ label: "Moving: the bags, then the lutocar", mark: "accent" }, { label: "Schematic", mark: "schematic" }],
-  timing: "Timing is schematic, not measured",
+  key: [{ label: "Moving: the bags, then the lutocar", mark: "accent" }],
+  timing: "Vehicles and timing are schematic, not measured",
   sources: ["AMS-19", "SAO-25", "SAO-22"],
 }

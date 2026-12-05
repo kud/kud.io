@@ -79,7 +79,7 @@ export function build(studio) {
     const handleW = handleLocal.clone().applyMatrix4(M4)
     let pos, yaw
     const behind = (u, sgn) => { const g = bez(u), tg = tan(u).multiplyScalar(sgn); return { pos: V(g.x - tg.x * 0.95, 0, g.z - tg.z * 0.95), dir: tg } }
-    const aside = V(PIV.x + 1.5, 0, 1.55)
+    const aside = V(PIV.x + 1.45, 0, 0.2)
     let walking = 0
     // yaw and stride are eased in and out, so no frame turns the loader or changes his gait at once
     const turn = (from, to, u) => from.clone().lerp(to, u).normalize()

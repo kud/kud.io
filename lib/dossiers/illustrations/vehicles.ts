@@ -172,7 +172,9 @@ export function rearLoader(t, { schematic, cut, comb } = {}) {
     t.add(at(rbox(0.08, 0.62, 0.24, M.dark, 0.03), END + 0.01, 1.55, s * 1.12))
     for (const y of [1.36, 1.55, 1.74]) t.add(at(rbox(0.04, 0.13, 0.18, y === 1.74 ? M.white : M.light, 0.02), END + 0.05, y, s * 1.12))
     t.add(at(rbox(0.06, 0.1, 0.16, M.dark, 0.02), 5.45, ROOF - 0.15, s * 1.05))
+    // the crew step, hung from the tailgate on two brackets
     t.add(at(rbox(0.4, 0.05, 0.42, M.dark, 0.02), END - 0.05, 0.42, s * 1.0))
+    for (const dz of [-0.17, 0.17]) t.add(shade(boxAt(END - 0.2, END - 0.14, 0.42, 1.14, s * 1.0 + dz - 0.03, s * 1.0 + dz + 0.03, M.dark)))
     t.add(at(cyl(0.025, 0.025, 0.9, M.dark, 10), END + 0.03, 2.4, s * 1.18))
   }
   // 1 = the tailgate whole, 0 = cut away to the section.

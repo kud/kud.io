@@ -8,8 +8,8 @@ import { THREE, M, cutMaterials } from "../../../lib/dossiers/illustrations/stud
 import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dossiers/illustrations/motion.ts"
 import { roadPlinth, sideLoader, streetContainer, shade } from "../../../lib/dossiers/illustrations/vehicles.ts"
 
-export const duration = 9.5
-export const stills = [1.5, 2.55, 6.4, 9.4]
+export const duration = 10
+export const stills = [1.5, 2.55, 6.4, 9.9]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const SPOT = V(-0.15, 0.15, 3.05) // the container's spot on the pavement
@@ -44,12 +44,12 @@ export function build(studio) {
     if (t < 7.1) return POS.over
     if (t < 7.9) return mix(POS.over, POS.high, seg(t, 7.1, 7.9))
     if (t < 8.9) return mix(POS.high, POS.on, seg(t, 7.9, 8.9))
-    if (t < 9.1) return POS.on
-    return mix(POS.on, POS.stow, seg(t, 9.1, 9.5))
+    if (t < 9.2) return POS.on
+    return mix(POS.on, POS.stow, seg(t, 9.2, 9.75)) // stowed, then held to the end
   }
   const tipAt = (t) => 2.0 * (seg(t, 5.5, 6.6) - seg(t, 7.1, 7.7))
-  const hooksAt = (t) => (t < 2.0 ? 1.13 : t < 2.6 ? lerp(1.13, 0.99, seg(t, 2.0, 2.6)) : t < 8.7 ? 0.99 : lerp(0.99, 1.13, seg(t, 8.7, 9.1)))
-  const holding = (t) => t >= 2.6 && t < 8.7
+  const hooksAt = (t) => (t < 2.0 ? 1.13 : t < 2.6 ? lerp(1.13, 0.99, seg(t, 2.0, 2.6)) : t < 8.9 ? 0.99 : lerp(0.99, 1.13, seg(t, 8.9, 9.2)))
+  const holding = (t) => t >= 2.6 && t < 8.9
 
   // waste that falls from the tipped container into the hopper
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647

@@ -14,8 +14,8 @@ export const callouts = [
   [["pipe", 1, "Buried pipe", "400 mm · Stockholm rule", 40, 40], ["band", 2, "Depth band", "generic 1–2.5 m*, schematic", -30, -40]],
   [["cyclone", 1, "Cyclone", "separates waste from air", -30, -34], ["truck", 2, "Swap truck", "takes the container", 40, 40]],
 ]
-// The last callouts go before the swap truck leaves the frame.
-export const calloutUntil = [null, null, null, 10.4]
+// The cyclone and the swap truck are both in the last frame, so the last callouts stay.
+export const calloutUntil = [null, null, null, null]
 export const meta = {
   title: "The pipe",
   place: "Stockholm",
