@@ -53,7 +53,7 @@ const HEAD_OVER = V(HOPPER.x, HOPPER.rim + 1.05 + BIN_DROP, 0)
 // ---------- timeline ----------
 const T = {
   hookDown: [0.4, 1.8], take: [2.15, 2.5], lift: [2.5, 4.65],
-  swing: [5.35, 8.4], slack: [8.5, 8.9], flapsOpen: 8.85, flapsClose: [10.6, 11.2], taut: [11.2, 11.45],
+  swing: [5.35, 8.4], sleeve: [8.5, 8.9], flapsOpen: 8.85, flapsClose: [10.6, 11.2],
   back: [11.5, 14.2], press: [14.2, 15.0], lower: [15.6, 16.8], release: [16.9, 17.3],
 }
 // The bin pauses with its floor just under the safety floor's hinges: the two halves pressed half open.
@@ -83,15 +83,13 @@ function headPath(t) {
   return HEAD_PRESS.clone().lerp(HEAD_SEATED, ez((t - T.lower[0]) / (T.lower[1] - T.lower[0])))
 }
 const dropAt = (t) => lerp(DROP_PIT, DROP_HOP, carry(t)[0])
-// Hook eye position: above the head by the chain, except when the chain is slack
-// or not yet engaged.
+// Hook eye position: above the head by the chain for the whole hang (the chain stays taut)
 function hookPath(t) {
   if (t < T.hookDown[1] + 0.35) {
     const start = HEAD_SEATED.clone().add(V(0.1, 2.6, 0.3))
     return start.lerp(HEAD_SEATED.clone().add(V(0, CHAIN, 0)), seg(t, ...T.hookDown))
   }
   const h = headPath(t).add(V(0, CHAIN, 0))
-  if (t > T.slack[0] && t < T.taut[1]) h.y -= 0.22 * (seg(t, ...T.slack) - seg(t, ...T.taut))
   if (t > T.release[0]) {
     h.y -= 0.08 * seg(t, T.release[0], T.release[0] + 0.25)
     h.y += 0.68 * ez((t - T.release[0] - 0.3) / (duration - 0.2 - T.release[0] - 0.3))
@@ -129,7 +127,7 @@ function assemblyPose(t) {
   const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(sz, 0, -sx))
   if (!hung(t)) q.identity()
   // hanging from the chain: rotate about the hook eye
-  const hook = hung(t) && !(t > T.slack[0] && t < T.taut[1]) ? head.clone().add(V(0, CHAIN, 0)) : head.clone()
+  const hook = hung(t) ? head.clone().add(V(0, CHAIN, 0)) : head.clone()
   const pos = head.clone().sub(hook).applyQuaternion(q).add(hook)
   return { pos, q, binBottom }
 }
@@ -251,6 +249,9 @@ export function build(studio, opts = {}) {
   const stem = cyl(0.055, 0.055, 0.12, C.schematic, 20); stem.position.y = -0.17; asm.add(stem)
   const column = rbox(0.44, 1.0, 0.44, M.accentLight, 0.05); column.position.y = -0.73; asm.add(column)
   const slot = rbox(0.3, 0.1, 0.03, M.void, 0.02); slot.position.set(0, -0.48, 0.225); asm.add(slot)
+  // release sleeve: a collar on the column that slides down to let the bottom flaps go, the chain staying taut
+  const SLEEVE = { up: -0.72, travel: 0.34 }
+  const sleeve = rbox(0.54, 0.16, 0.54, M.steel, 0.03); sleeve.position.y = SLEEVE.up; asm.add(sleeve)
   const plat = rbox(1.6, 0.06, 1.6, M.accentLight, 0.02); plat.position.y = -1.23; asm.add(plat)
   const binTop = -1.75, binH = 2.2, BW = 1.5, th = 0.045
   for (const [x, z] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) { const p = boxAt(x - 0.03, x + 0.03, binTop, -1.26, z - 0.03, z + 0.03, M.steel); asm.add(p) }
@@ -429,6 +430,8 @@ export function build(studio, opts = {}) {
     const openA = t < T.swing[0] ? Math.max(tangent, Math.PI / 2 * (1 - spring(t, tLeave, 9))) : tangent
     for (const g of floorHalves) g.rotation.z = g.userData.s * openA
 
+    // release sleeve: down before the flaps open, back up as they close
+    sleeve.position.y = SLEEVE.up - SLEEVE.travel * (seg(t, ...T.sleeve) - seg(t, ...T.flapsClose))
     // bottom flaps
     const open = spring(t, T.flapsOpen, 7) * (1 - seg(t, ...T.flapsClose))
     flaps[0].rotation.z = -FLAP_OPEN * open; flaps[1].rotation.z = FLAP_OPEN * open
