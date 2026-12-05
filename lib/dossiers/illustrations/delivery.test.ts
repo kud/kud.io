@@ -13,7 +13,6 @@ import { BUDGETS, clipBudget, codecOf } from "./budgets.ts"
 import { clipProblems, figureProblems, filesOf, mp4Problems, pageClipBytes } from "./delivery.ts"
 import type { Manifest } from "./index.ts"
 import { readMp4 } from "./mp4.ts"
-import { PENDING } from "./pending.ts"
 import { outputDir } from "./render-config.ts"
 
 // What a reader's browser is sent for the figures, checked on the committed files: nothing here renders or
@@ -25,10 +24,10 @@ const ids = readdirSync(SCENES).filter((name) => existsSync(join(SCENES, name, "
 const dirOf = (id: string) => join(ROOT, outputDir(DOSSIER, id))
 const manifests = new Map<string, Manifest>(ids.map((id) => [id, JSON.parse(readFileSync(join(dirOf(id), "manifest.json"), "utf8"))]))
 // Figures still carrying their previous render (pending.ts) are not held to the delivery rules yet.
-const delivered = ids.filter((id) => !PENDING.render.includes(id))
+const delivered = ids.filter((id) => manifests.get(id)!.encode)
 
 describe("the delivery of the figures", () => {
-  for (const id of PENDING.render) it(`${id}: pending re-render through the pipeline`, { skip: true }, () => {})
+  for (const id of ids.filter((id) => !delivered.includes(id))) it(`${id}: pending re-render through the pipeline`, { skip: true }, () => {})
 
   for (const id of delivered) {
     describe(id, () => {
@@ -150,7 +149,7 @@ describe("the page's markup for the figures", async () => {
         assert.match(img, /decoding="async"/)
         assert.match(img, / sizes="[^"]+"/)
         assert.match(img, / alt=""/)
-        if (!PENDING.render.some((id) => figure.includes(`data-ill="${DOSSIER}/${id}"`))) assert.match(img, /srcset="[^"]+-[0-9a-f]{8}\.webp 716w, [^"]+-[0-9a-f]{8}\.webp 1432w"/)
+        if (delivered.some((id) => figure.includes(`data-ill="${DOSSIER}/${id}"`))) assert.match(img, /srcset="[^"]+-[0-9a-f]{8}\.webp 716w, [^"]+-[0-9a-f]{8}\.webp 1432w"/)
       }
     }
   })

@@ -16,6 +16,9 @@
 // with the encoder settings and the scores. Output goes to public/dossiers/<dossier>/illustrations/<id>/ and is
 // committed. Nothing is rendered in CI or on Vercel; CI recomputes the hash and checks the files.
 //
+// A figure whose scene fails the continuity check (lib/dossiers/illustrations/continuity.ts) is refused before
+// a frame is drawn.
+//
 // --meta-only refreshes the words and labels in each manifest without rendering (see refreshMeta).
 import { build } from "esbuild"
 import { chromium } from "playwright-core"
@@ -29,6 +32,7 @@ import { cpus, tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { BUDGETS, clipBudget } from "../lib/dossiers/illustrations/budgets.ts"
+import { checkFigure, sentence } from "../lib/dossiers/illustrations/continuity.ts"
 import { sourceType } from "../lib/dossiers/illustrations/probe.ts"
 import { ENCODE, PLATE, SETTINGS, hashOf, metaFile, outputDir, sceneFile } from "../lib/dossiers/illustrations/render-config.ts"
 
@@ -318,6 +322,9 @@ const searchCrf = async (codec, frames, work, { tune = false, expect = 0 } = {})
 // and the stills under content-hashed names, then the manifest. What was there before is removed.
 const renderFigure = async (dossier, id, jobs) => {
   const t0 = Date.now()
+  // No figure is rendered or encoded while its scene fails the continuity check.
+  const incidents = await checkFigure(ROOT, dossier, id)
+  if (incidents.length && !process.argv.includes("--pixels-only")) throw new Error(`${id} fails the continuity check and is not rendered:\n  ${incidents.map(sentence).join("\n  ")}\n(node scripts/check-continuity.mjs --only ${id})`)
   const { scene, frames, stills, count, hash, anchors, seconds: pixelSeconds } = await renderPixels(dossier, id, jobs)
   if (process.argv.includes("--pixels-only")) return console.log(JSON.stringify({ figure: id, frames: count, pixelSeconds }))
   const final = join(ROOT, outputDir(dossier, id))

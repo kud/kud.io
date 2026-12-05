@@ -44,14 +44,16 @@ export function roadPlinth(scene, x0, x1, { kerbZ = 1.7, roadZ0 = -3.2, paveDept
 // ---------------------------------------------------------------- people: a pictogram, never a face
 // Faces +x. legs/arms are pivots rotating about z: a positive angle swings a limb forwards. The
 // torso (with head and arms) pivots at the hip: p.torso.rotation.z = -lean leans it forwards.
+const HIP = 0.82
 export function person({ mat = M.light, height = 1.75 } = {}) {
   const g = new THREE.Group()
   const s = height / 1.75
   const limb = (r, len, m = mat) => { const l = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 14), m); l.position.y = -(len / 2 + r); l.castShadow = true; l.receiveShadow = true; return l }
-  const torso = new THREE.Group(); torso.position.y = 0.92; g.add(torso)
+  // The legs are 0.82 long (a 0.68 capsule and its two caps), so the hip stands 0.82 above the soles.
+  const torso = new THREE.Group(); torso.position.y = HIP; g.add(torso)
   torso.add(at(rbox(0.26, 0.6, 0.42, mat, 0.12, 4), 0, 0.28, 0))
   torso.add(at(shade(new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16), mat)), 0, 0.75, 0))
-  const legs = [-1, 1].map((k) => { const p = new THREE.Group(); p.position.set(0, 0.92, k * 0.1); p.add(limb(0.07, 0.68)); g.add(p); return p })
+  const legs = [-1, 1].map((k) => { const p = new THREE.Group(); p.position.set(0, HIP, k * 0.1); p.add(limb(0.07, 0.68)); g.add(p); return p })
   const arms = [-1, 1].map((k) => {
     const up = new THREE.Group(); up.position.set(0, 0.53, k * 0.27); up.add(limb(0.055, 0.26))
     const low = new THREE.Group(); low.position.y = -0.37; low.add(limb(0.05, 0.24))
@@ -66,6 +68,9 @@ export function person({ mat = M.light, height = 1.75 } = {}) {
 export function walkPose(p, phase, amp = 1) {
   const a = Math.sin(phase) * 0.55 * amp
   p.legs[0].rotation.z = a; p.legs[1].rotation.z = -a
+  // the hip drops as the legs open, so the soles stay on the ground through the stride
+  const hip = HIP * Math.cos(a)
+  p.torso.position.y = hip; p.legs[0].position.y = hip; p.legs[1].position.y = hip
   p.arms[0].up.rotation.z = -a * 0.8; p.arms[1].up.rotation.z = a * 0.8
   p.arms[0].low.rotation.z = p.arms[1].low.rotation.z = 0.2 * amp
 }

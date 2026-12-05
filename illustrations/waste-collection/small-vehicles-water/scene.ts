@@ -9,24 +9,27 @@
 import { THREE, M, cutMaterials, rbox, boxAt, cyl } from "../../../lib/dossiers/illustrations/studio.ts"
 import { V, clamp, lerp, seg, camAt } from "../../../lib/dossiers/illustrations/motion.ts"
 import { person, walkPose, standPose, face, handsAt, bin2, sack, shade, at } from "../../../lib/dossiers/illustrations/vehicles.ts"
+import { body } from "../../../lib/dossiers/illustrations/bodies.ts"
 
-export const duration = 16
-// The city changes between two frames: frame 239 shows Amsterdam and frame 240 São Paulo. The switch sits midway
+export const duration = 16.7
+// The city changes between two frames: frame 259 shows Amsterdam and frame 260 São Paulo. The switch sits midway
 // between their times, so neither frame's shutter straddles it.
-const CUT = 239.5 / 30
-export const stills = [2.9, 5.1, 10.5, 13.9]
+const CUT = 259.5 / 30
+export const stills = [1.6, 5.85, 11.1, 14.6]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const SP = V(60, 0, 0)
-const QUAY_Y = 1.1, DECK_Y = 0.75
+// The deck is the top of the hull's rounded edge (0.75 + 0.06). A sack's belly hangs 4 cm under its own origin,
+// so it is stood SINK above a floor to rest on it.
+const QUAY_Y = 1.1, DECK_Y = 0.81, SINK = 0.03
 
 // ---------------------------------------------------------------- the people's arms
-// A person's shoulder sits SH above the hip, the hip HIP above the feet; the arm is two links, UP and LOW.
-const HIP = 0.92, SH = 0.53, UP = 0.37, LOW = 0.36
+// A person's shoulder sits SH above the hip (which the pose sets: it drops with a stride); the arm is two links, UP and LOW.
+const SH = 0.53, UP = 0.37, LOW = 0.36
 // Puts both hands fx metres ahead of the feet and fy above them, the torso leaning `lean` radians forwards.
 const reach = (p, fx, fy, lean = 0) => {
   p.torso.rotation.z = -lean
-  const dx = fx - SH * Math.sin(lean), dy = fy - HIP - SH * Math.cos(lean)
+  const dx = fx - SH * Math.sin(lean), dy = fy - p.torso.position.y - SH * Math.cos(lean)
   const r = Math.min(Math.hypot(dx, dy), UP + LOW - 1e-3)
   const b = Math.acos(clamp((r * r - UP * UP - LOW * LOW) / (2 * UP * LOW), -1, 1))
   const a = Math.atan2(dx, -dy) - Math.atan2(LOW * Math.sin(b), UP + LOW * Math.cos(b)) + lean
@@ -34,6 +37,7 @@ const reach = (p, fx, fy, lean = 0) => {
 }
 const REST = [0.05, 0.74]      // hands hanging by the hips
 const CARRY = [0.45, 0.95]     // a bag held in front of the belly
+const HIGH = [0.5, 1.42]       // and held up at the chest, to clear the rim of the bike's box
 const GRIP = 0.12              // a held bag's centre is this far ahead of the two hands, which take it by its sides
 const BAG_R = 0.25, BAG_C = 0.26
 
@@ -59,7 +63,7 @@ export function build(studio) {
   ams.add(boxAt(-12, 14, 0.95, 1.12, 4.38, 4.62, M.light))    // quay coping
   ams.add(boxAt(-12, 14, 0.0, 0.95, 4.38, 4.41, M.concrete))   // quay wall face above the water
   ams.add(boxAt(-12, 14, 0.0, 0.012, 4.3, 4.38, M.dark))       // tide line at the foot of the wall
-  const barge = new THREE.Group(); barge.position.set(4.0, 0, 2.92); ams.add(barge)   // bow towards -x, in the foreground
+  const barge = body(new THREE.Group(), "barge", "vehicle", { rests: false }); barge.position.set(4.0, 0, 2.7); ams.add(barge)   // bow towards -x, in the foreground
   {
     const L = 17, B = 3.0, FB = 0.75, DR = 0.9, t = barge
     const plan = new THREE.Shape()
@@ -94,36 +98,41 @@ export function build(studio) {
     t.add(at(rbox(0.3, 0.2, 0.05, M.dark, 0.02), WX1 - 0.4, FB + 0.5, 1.12))
     t.add(boxAt(-L / 2 + 1.6, L / 2 - 0.5, 0.0, 0.02, -B / 2 - 0.03, B / 2 + 0.03, M.dark))   // the waterline, along the straight sides
   }
-  // a generic cargo bike: a frame, three small wheels, a saddle, an open grey box with the bags still to go
-  const BIKE = V(-1.6, QUAY_Y, 6.2), BOX_FLOOR = 0.78
-  const bike = new THREE.Group(); bike.position.copy(BIKE); ams.add(bike)
-  tub(bike, -0.3, 1.0, 0.5, 1.05, 0.475, BOX_FLOOR, M.mid)
+  // a generic cargo bike: a frame, three small wheels, a saddle, an open grey box with one bag still to go
+  const BIKE = V(-1.6, QUAY_Y, 6.2), BOX_FLOOR = 0.78, BOX_Z = 0.475, TAKE_X = 0.56
+  const bike = body(new THREE.Group(), "bike", "vehicle"); bike.position.copy(BIKE); ams.add(bike)
+  tub(bike, -0.3, 1.0, 0.5, 1.05, BOX_Z, BOX_FLOOR, M.mid)
   bike.add(boxAt(-0.85, 1.0, 0.38, 0.46, -0.4, 0.4, M.dark))
   for (const [x, z] of [[1.0, -0.42], [1.0, 0.42], [-1.0, 0]]) { const w = cyl(0.28, 0.28, 0.06, M.dark, 20); w.rotation.x = Math.PI / 2; bike.add(shade(at(w, x, 0.28, z))) }
   bike.add(boxAt(-1.0, -0.9, 0.6, 1.2, -0.04, 0.04, M.dark)); bike.add(boxAt(-1.1, -0.8, 1.15, 1.2, -0.3, 0.3, M.dark))
   bike.add(boxAt(-0.62, -0.56, 0.46, 0.96, -0.03, 0.03, M.dark)); bike.add(at(rbox(0.3, 0.07, 0.2, M.dark, 0.03), -0.6, 0.98, 0))
-  for (const x of [0.0, 0.56]) bike.add(at(bag(), x, BOX_FLOOR, 0))
+  bike.add(body(at(bag(), 0.0, BOX_FLOOR + SINK, 0), "bike-bag", "bag"))
 
-  // the courier, the crew, the bag that changes hands, and two bags already on the deck
+  // the courier (a dark cap) and the barge's crew (a dark band round the chest), so the two read apart
   const courier = person(), crew = person()
+  courier.torso.add(at(cyl(0.11, 0.112, 0.08, M.dark, 20), 0, 0.84, 0), at(rbox(0.1, 0.025, 0.14, M.dark, 0.01), 0.13, 0.815, 0))
+  crew.torso.add(at(rbox(0.275, 0.13, 0.43, M.dark, 0.05), 0, 0.33, 0))
+  body(courier.group, "courier", "person"); body(crew.group, "crew", "person")
   ams.add(courier.group, crew.group)
+  // the bag that changes hands starts in the bike's box; two more are already on the deck
+  const moving = body(bag(), "bag", "bag"); ams.add(moving)
   const HX = 1.6                                                   // the hand-over, along the quay
-  const EDGE = V(HX, QUAY_Y, 4.95), CREW = V(HX, DECK_Y, 3.7)
-  const GIVE = V(HX, 2.1, (EDGE.z + CREW.z) / 2)                   // the bag's centre when both hold it
-  const SET = V(HX - 0.7 - GRIP, DECK_Y + BAG_C, CREW.z)           // and when it is set down on the deck
-  for (const [x, z] of [[HX - 0.95, 3.12], [HX - 1.45, 3.5]]) ams.add(at(bag(), x, DECK_Y, z))
-  const moving = bag(); ams.add(moving)
-  // the courier's path: along the quay, a quarter turn, and up to the edge
-  const START = V(0, QUAY_Y, 6.2), TURN_R = 1.0
-  const S1 = HX - TURN_R - START.x, S2 = S1 + TURN_R * Math.PI / 2, PATH = S2 + (START.z - TURN_R - EDGE.z)
-  const along = (s) => {
-    if (s <= S1) return [START.x + s, START.z, 1, 0]
-    if (s <= S2) { const a = (s - S1) / TURN_R; return [HX - TURN_R + TURN_R * Math.sin(a), START.z - TURN_R + TURN_R * Math.cos(a), Math.cos(a), -Math.sin(a)] }
-    return [HX, START.z - TURN_R - (s - S2), 0, -1]
+  const AT_BOX = V(BIKE.x + TAKE_X, QUAY_Y, BIKE.z - BOX_Z - 0.4) // the courier beside the box, on its canal side
+  const EDGE = V(HX, QUAY_Y, 4.85), CREW = V(HX, DECK_Y, 3.6)
+  const GIVE = V(HX, 2.0, (EDGE.z + CREW.z) / 2)                   // the bag's centre when both hold it
+  const SET_AHEAD = 0.68                                           // how far ahead of his feet the crew sets it down
+  const SET = V(CREW.x - SET_AHEAD, DECK_Y + SINK, CREW.z)
+  for (const [i, [x, z]] of [[0.9, 2.95], [0.35, 3.3]].entries()) ams.add(body(at(bag(), x, DECK_Y + SINK, z), `deck-bag-${i + 1}`, "bag"))
+  // the courier's way: a straight line from the box to the quay edge, a turn on the spot at each end
+  const WAY = EDGE.clone().sub(AT_BOX), WAY_LEN = WAY.length(), STEPS = 4
+  const A_BOX = -Math.PI / 2, A_WAY = Math.atan2(-WAY.z, WAY.x), A_EDGE = Math.PI / 2   // facing the box, the way, the canal
+  const T = {
+    lift: [0.35, 1.15], turnA: [1.9, 2.45], walk: [2.45, 4.5], lower: [2.45, 3.2], turnB: [4.5, 5.0], give: [5.0, 5.6],
+    let: [6.1, 6.6], draw: [6.1, 6.6], turn: [6.6, 7.1], bow: [7.1, 7.7], rise: [7.9, 8.45],
   }
-  const T = { walk: [0.4, 2.5], give: [4.0, 4.8], let: [5.5, 6.0], draw: [5.5, 5.95], turn: [5.95, 6.45], lower: [6.45, 7.05], rise: [7.1, 7.7] }
+  const IN_BOX = [BIKE.z - AT_BOX.z - GRIP, BOX_FLOOR + SINK + BAG_C]   // the hands on the bag where it lies in the box
   const GIVE_C = [EDGE.z - GIVE.z - GRIP, GIVE.y - QUAY_Y], GIVE_W = [GIVE.z - CREW.z - GRIP, GIVE.y - DECK_Y]
-  const LUNGE = 0.5, BOW = 1.0, LEG = 0.82, LET_GO = 0.18   // she lets go a hand's breadth above the deck
+  const LUNGE = 0.25, BOW = 1.05, LEG = 0.82, LET_GO = 0.07, DROP = 0.12   // the crew lets go a hand's breadth above the deck
   const held = (p) => { p.group.updateWorldMatrix(true, true); const a = p.group.rotation.y; return handsAt(p).add(V(Math.cos(a) * GRIP, -BAG_C, -Math.sin(a) * GRIP)) }
 
   // ---------------------------------------------------------------- São Paulo: a lane, a tricycle, a lutocar
@@ -135,7 +144,7 @@ export function build(studio) {
   lane.add(boxAt(-12, 12, 0, 0.14, 1.9, 3.5, [C.concreteCut, C.concreteCut, M.concrete, M.concrete, tiled(C.concreteCut, 24, 0.14), M.light]))
   // the electric tricycle: three wheels, a small cab, an open box part-filled (280 kg, no published dimensions)
   const TRI = V(-1.2, 0, -0.3), RIM = 0.95, LOAD = 0.78
-  const tri = new THREE.Group(); tri.position.copy(TRI); lane.add(tri)
+  const tri = body(new THREE.Group(), "tricycle", "vehicle"); tri.position.copy(TRI); lane.add(tri)
   tri.add(shade(at(rbox(0.9, 0.9, 0.95, M.light, 0.1), -0.95, 0.85, 0)))
   tri.add(at(rbox(0.5, 0.4, 0.9, M.glass, 0.06), -1.25, 1.05, 0))
   tri.add(boxAt(-1.4, 1.38, 0.3, 0.42, -0.4, 0.4, M.dark))
@@ -144,66 +153,79 @@ export function build(studio) {
   for (const [x, z] of [[-1.15, 0], [1.0, -0.5], [1.0, 0.5]]) { const w = cyl(0.3, 0.3, 0.1, M.dark, 20); w.rotation.x = Math.PI / 2; tri.add(shade(at(w, x, 0.3, z))) }
   const XR = TRI.x + 1.4                                           // the rear wall of the box, where the lutocar tips
   const lut = bin2({ body: M.accent, lid: M.accentLight }); lane.add(lut.group); lut.group.matrixAutoUpdate = false
-  const walker = person(); lane.add(walker.group)
+  body(lut.group, "lutocar", "container")
+  const walker = person(); lane.add(body(walker.group, "pusher", "person"))
   // the lutocar: rolled tilted back on its two wheels, stood up with its lip on the rim, tipped about the rim
-  const AXLE = [0.2, 0.11], LIP = [-0.27, 0.96], PARK = XR - LIP[0], RUN = 1.85, ROLL_END = 10.0, TILT = 0.3, TIP = 1.95
-  const STAND = [10.9, 11.3], TIP_UP = [11.5, 12.9], TIP_DOWN = [14.2, 15.4]
+  const AXLE = [0.2, 0.11], LIP = [-0.27, 0.96], PARK = XR - LIP[0], RUN = 1.85, ROLL_END = CUT + 2.02, TILT = 0.3, TIP = 1.95
+  const STAND = [CUT + 2.92, CUT + 3.32], TIP_UP = [CUT + 3.52, CUT + 4.92], TIP_DOWN = [CUT + 6.22, CUT + 7.42]
   // where the hands hold it, in the lutocar's own frame: the handle, then down its back to the base as it goes over
   const HOLD = [[0.34, 0.95], [0.34, 0.05], [0.1, -0.03]]
-  // the waste that falls out, and where each piece comes to rest on the load
-  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  const bits = Array.from({ length: 10 }, (_, i) => {
-    const m = shade(new THREE.Mesh(new THREE.IcosahedronGeometry(0.06 + rnd() * 0.04, 0), [M.white, M.light, M.mid][i % 3])); lane.add(m)
-    return { m, t0: 12.6 + rnd() * 0.5, z0: (rnd() - 0.5) * 0.3, end: V(XR - 0.22 - rnd() * 0.5, LOAD + 0.05, TRI.z + (rnd() - 0.5) * 0.7), spin: 2 + rnd() * 3 }
-  })
-
-  const WIDE = camAt(V(-0.45, 1.9, 5.1), 25.5, 225, 20, 18), CLOSE = camAt(V(1.2, 1.05, 3.67), 14.8, 225, 20, 18)
-  const LANE = camAt(V(SP.x + 0.6, 1.1, -0.3), 24.5, 38, 18, 18)
-  const MOVE = [3.2, 4.0]
-  const camera = (t) => {
-    if (t >= CUT) return { pos: LANE.pos.clone(), target: LANE.target.clone(), fov: LANE.fov }
-    const u = seg(t, ...MOVE)
-    return { pos: WIDE.pos.clone().lerp(CLOSE.pos, u), target: WIDE.target.clone().lerp(CLOSE.target, u), fov: lerp(WIDE.fov, CLOSE.fov, u) }
+  // the lutocar's place at t: rolled tilted back on its two wheels, stood up, then turned about its lip on the rim
+  const tipAt = (t) => TIP * (seg(t, ...TIP_UP) - seg(t, ...TIP_DOWN))
+  const runAt = (t) => { const r = clamp((t - CUT) / (ROLL_END - CUT)); return r < 0.6 ? 1.25 * r : 1.25 * r - 1.25 * (r - 0.6) * (r - 0.6) / 0.8 }
+  const R4 = new THREE.Matrix4(), T4 = new THREE.Matrix4()
+  const place = (t, m) => {
+    if (t < STAND[1]) return m.makeTranslation(PARK + RUN * (1 - runAt(t)) + AXLE[0], AXLE[1], TRI.z).multiply(R4.makeRotationZ(-TILT * (1 - seg(t, ...STAND)))).multiply(T4.makeTranslation(-AXLE[0], -AXLE[1], 0))
+    return m.makeTranslation(XR, LIP[1], TRI.z).multiply(R4.makeRotationZ(tipAt(t))).multiply(T4.makeTranslation(-LIP[0], -LIP[1], 0))
   }
+  // the waste: ten pieces that ride inside the lutocar, slide out of its mouth once it is over the box, and fall
+  // to the load. One body: the pieces of a heap lie against each other.
+  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const SLIDE = 0.3, FALL = 0.45, MOUTH = 1.14
+  const waste = body(new THREE.Group(), "waste", "bag"); lane.add(waste)
+  const OVER = place(TIP_UP[1], new THREE.Matrix4()).clone()
+  const bits = Array.from({ length: 10 }, (_, i) => {
+    const m = shade(new THREE.Mesh(new THREE.IcosahedronGeometry(0.06 + rnd() * 0.03, 0), [M.white, M.light, M.mid][i % 3])); waste.add(m)
+    const z = (rnd() - 0.5) * 0.32, x = (rnd() - 0.5) * 0.2
+    const inside = V(x, 0.3 + 0.5 * rnd(), z), mouth = V(0.8 * x, MOUTH, z)
+    return { m, inside, mouth, out: TIP_UP[1] + 0.045 * i, from: mouth.clone().applyMatrix4(OVER), end: V(XR - 0.3 - 0.11 * ((i * 3) % 5) - 0.04 * rnd(), LOAD + 0.08, TRI.z - 0.32 + 0.32 * (i % 3) + 0.06 * rnd()), spin: 2 + rnd() * 3 }
+  })
+  const FIRST_OUT = bits[0].out, LAST_DOWN = bits.at(-1).out + FALL
 
-  const M4 = new THREE.Matrix4(), R4 = new THREE.Matrix4(), T4 = new THREE.Matrix4()
+  // One held view of the quay from over the water, the bike in the foreground; one of the lane.
+  const QUAY = camAt(V(1.2, 1.9, 5.0), 19.5, 278, 21, 18)
+  const LANE = camAt(V(SP.x + 0.6, 1.1, -0.3), 24.5, 38, 18, 18)
+  const camera = (t) => { const c = t >= CUT ? LANE : QUAY; return { pos: c.pos.clone(), target: c.target.clone(), fov: c.fov } }
+
+  const M4 = new THREE.Matrix4(), P = new THREE.Vector3()
   function update(t) {
     const inLane = t >= CUT
     ams.visible = !inLane; lane.visible = inLane
 
     // ---- Amsterdam
-    // the courier walks the bag to the edge, holds it out, lets go when the crew has it
-    const u = clamp((t - T.walk[0]) / (T.walk[1] - T.walk[0])), s = PATH * u * u * (3 - 2 * u)
-    const [cx, cz, hx, hz] = along(s)
-    courier.group.position.set(cx, QUAY_Y, cz); face(courier.group, hx, hz)
-    standPose(courier); walkPose(courier, 3 * Math.PI * s / PATH, 1)
+    // the courier lifts a bag out of the bike's box, turns, walks it to the edge, turns to the barge and holds it out
     {
-      const g = seg(t, ...T.give), l = seg(t, ...T.let)
-      reach(courier, lerp(lerp(CARRY[0], GIVE_C[0], g), REST[0], l), lerp(lerp(CARRY[1], GIVE_C[1], g), REST[1], l), lerp(0.05, 0.22, g) * (1 - l))
+      const up = seg(t, ...T.lift), a = seg(t, ...T.turnA), b = seg(t, ...T.turnB), low = seg(t, ...T.lower), g = seg(t, ...T.give), l = seg(t, ...T.let)
+      const u = clamp((t - T.walk[0]) / (T.walk[1] - T.walk[0])), s = u * u * (3 - 2 * u)
+      courier.group.position.copy(AT_BOX).addScaledVector(WAY, s)
+      courier.group.rotation.y = lerp(lerp(A_BOX, A_WAY, a), A_EDGE, b)
+      standPose(courier); walkPose(courier, STEPS * Math.PI * s, 1)
+      let fx = lerp(IN_BOX[0], HIGH[0], a), fy = lerp(IN_BOX[1], HIGH[1], up)
+      fx = lerp(fx, CARRY[0], low); fy = lerp(fy, CARRY[1], low)
+      fx = lerp(lerp(fx, GIVE_C[0], g), REST[0], l); fy = lerp(lerp(fy, GIVE_C[1], g), REST[1], l)
+      reach(courier, fx, fy, lerp(lerp(lerp(0.25, 0.08, up), 0.22, g), 0, l))
     }
     // the crew takes it, draws it in, turns, bows to set it on the deck, and stands up again
     {
-      const g = seg(t, ...T.give), draw = seg(t, ...T.draw), turn = seg(t, ...T.turn), low = seg(t, ...T.lower), rise = seg(t, ...T.rise)
+      const g = seg(t, ...T.give), draw = seg(t, ...T.draw), turn = seg(t, ...T.turn), low = seg(t, ...T.bow), rise = seg(t, ...T.rise)
       const down = low * (1 - rise), splay = LUNGE * down, drop = LEG * (1 - Math.cos(splay))
       crew.group.position.set(CREW.x, DECK_Y - drop, CREW.z); crew.group.rotation.y = -Math.PI / 2 * (1 + turn)
       standPose(crew); crew.legs[0].rotation.z = splay; crew.legs[1].rotation.z = -splay
       let fx = lerp(REST[0], GIVE_W[0], g), fy = lerp(REST[1], GIVE_W[1], g)
       fx = lerp(fx, CARRY[0], draw); fy = lerp(fy, CARRY[1], draw)
-      fx = lerp(fx, CREW.x - SET.x - GRIP, low); fy = lerp(fy, BAG_C + LET_GO, low) + drop
+      fx = lerp(fx, SET_AHEAD - GRIP, low); fy = lerp(fy, SINK + BAG_C + LET_GO, low) + drop
       fx = lerp(fx, REST[0], rise); fy = lerp(fy, REST[1], rise)
       reach(crew, fx, fy, lerp(0.1 * g, BOW, low) * (1 - rise))
     }
     if (t < T.give[1]) moving.position.copy(held(courier))
-    else if (t < T.lower[1]) moving.position.copy(held(crew))
-    else { const f = clamp((t - T.lower[1]) / 0.19); moving.position.set(SET.x, DECK_Y + LET_GO * (1 - f * f), SET.z) }
+    else if (t < T.bow[1]) moving.position.copy(held(crew))
+    else { const f = clamp((t - T.bow[1]) / DROP); moving.position.set(SET.x, SET.y + LET_GO * (1 - f * f), SET.z) }
 
     // ---- São Paulo
     // rolled in at a steady pace, slowing over the last stretch
-    const r = clamp((t - CUT) / (ROLL_END - CUT)), run = r < 0.6 ? 1.25 * r : 1.25 * r - 1.25 * (r - 0.6) * (r - 0.6) / 0.8
-    const ox = PARK + RUN * (1 - run)
-    const tilt = TILT * (1 - seg(t, ...STAND)), tip = TIP * (seg(t, ...TIP_UP) - seg(t, ...TIP_DOWN)), over = tip / TIP
-    if (t < STAND[1]) M4.makeTranslation(ox + AXLE[0], AXLE[1], TRI.z).multiply(R4.makeRotationZ(-tilt)).multiply(T4.makeTranslation(-AXLE[0], -AXLE[1], 0))
-    else M4.makeTranslation(XR, LIP[1], TRI.z).multiply(R4.makeRotationZ(tip)).multiply(T4.makeTranslation(-LIP[0], -LIP[1], 0))
+    const run = runAt(t), ox = PARK + RUN * (1 - run)
+    const tilt = TILT * (1 - seg(t, ...STAND)), tip = tipAt(t), over = tip / TIP
+    place(t, M4)
     lut.group.matrix.copy(M4); lut.group.matrixWorldNeedsUpdate = true
     lut.lid.rotation.z = -1.1 * clamp((tip - 0.9) / 0.8)
     // the pusher walks behind the handle, then stands and lifts, giving the base room as it swings past
@@ -213,20 +235,40 @@ export function build(studio) {
     const hold = V(k[0] * HOLD[0][0] + k[1] * HOLD[1][0] + k[2] * HOLD[2][0], k[0] * HOLD[0][1] + k[1] * HOLD[1][1] + k[2] * HOLD[2][1], 0).applyMatrix4(M4)
     reach(walker, walker.group.position.x - hold.x, hold.y, lerp(lerp(0.3, 0.1, tilt / TILT), 0.15, over))
     for (const b of bits) {
-      const f = clamp((t - b.t0) / 0.45)
-      b.m.visible = inLane && t >= b.t0
-      b.m.position.set(lerp(XR - 0.15, b.end.x, f), lerp(1.2, b.end.y, f * f), lerp(TRI.z + b.z0, b.end.z, f)); b.m.rotation.set(f * b.spin, f * 3, 0)
+      const slide = clamp((t - (b.out - SLIDE)) / SLIDE), f = clamp((t - b.out) / FALL)
+      if (t < b.out) b.m.position.copy(P.copy(b.inside).lerp(b.mouth, slide * slide).applyMatrix4(M4))
+      else b.m.position.set(lerp(b.from.x, b.end.x, f), lerp(b.from.y, b.end.y, f * f), lerp(b.from.z, b.end.z, f))
+      b.m.rotation.set(f * b.spin, f * 3, 0)
     }
 
     const cam = camera(t)
     cam.anchors = {
-      bike: V(BIKE.x + 0.35, QUAY_Y + 0.8, BIKE.z - 0.475),      // the canal side of the box
-      barge: V(-0.6, 0.3, 1.4),                                   // the hull, on the water side
+      bike: V(BIKE.x + 0.35, QUAY_Y + 0.8, BIKE.z + BOX_Z),      // the street side of the box
+      barge: V(-1.5, DECK_Y, 3.9),                                // the open working deck, towards the bow
       handover: V(GIVE.x, GIVE.y + 0.3, GIVE.z),                  // the bag, between the two pairs of hands
       lutocar: V(0, 0.6, 0.29).applyMatrix4(M4).add(SP),         // the near side of its body
       tricycle: V(SP.x + TRI.x + 0.55, 0.7, TRI.z + 0.575),      // the near side of its box
     }
     return cam
   }
-  return { update }
+  // What the continuity check may take as given (lib/dossiers/illustrations/bodies.ts).
+  const check = {
+    cuts: [CUT],
+    contacts: [
+      { of: ["barge", "scenery"], inside: true },                                  // the hull floats in the canal's water
+      { of: ["bike-bag", "bike"], inside: true },                                  // the bag still to go lies in the bike's box
+      { of: ["bag", "bike"], to: T.lift[1], inside: true },                        // and so does this one, until it is lifted clear
+      { of: ["courier", "bag"], to: T.let[0] },                                    // two hands on its sides until the courier lets go
+      { of: ["crew", "bag"], from: T.give[1], to: T.bow[1] },                      // from the hand-over until it is let go over the deck
+      { of: ["pusher", "lutocar"], from: CUT },                                    // his hands stay on it: the handle, then its back
+      { of: ["lutocar", "tricycle"], from: STAND[1] },                             // its lip on the rim of the box
+      { of: ["waste", "lutocar"], from: CUT, to: LAST_DOWN, inside: true },        // the waste rides in the lutocar until the last piece has left its mouth
+      { of: ["waste", "tricycle"], from: FIRST_OUT, inside: true },                // and lies in the tricycle's load once fallen
+    ],
+    free: [["waste", FIRST_OUT, LAST_DOWN]],                                       // the pieces fall from the mouth to the load
+    subjects: [["bag"], ["bag"], ["lutocar"], ["lutocar"]],
+    people: [["courier"], ["courier", "crew"], ["pusher"], ["pusher"]],
+    anchors: { bike: "bike", barge: "barge", handover: "bag", lutocar: "lutocar", tricycle: "tricycle" },
+  }
+  return { update, check }
 }

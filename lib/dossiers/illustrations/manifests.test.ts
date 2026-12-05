@@ -73,9 +73,10 @@ describe("the committed illustration renders", () => {
     })
   }
 
-  it("lists as pending exactly the figures whose render predates the pipeline", () => {
+  it("lists as pending every figure whose render predates the pipeline, and no figure that does not exist", () => {
     const legacy = ids.filter((id) => !(JSON.parse(readFileSync(join(ROOT, outputDir(DOSSIER, id), "manifest.json"), "utf8")) as Manifest).encode)
-    assert.deepEqual(legacy.sort(), [...PENDING.render].sort())
+    for (const id of legacy) assert.ok(PENDING.render.includes(id), `${id} has no encode record and is not listed as pending`)
+    for (const id of [...PENDING.render, ...PENDING.continuity]) assert.ok(ids.includes(id), id)
   })
 
   it("does not commit the relay pack (spec.md, reference/, mock-ups)", () => {
