@@ -1,0 +1,201 @@
+iso3,country,year,kg_per_person_per_year,source_id
+ABW,Aruba,2019,635.1,wb-what-a-waste-3-country
+AFG,Afghanistan,2017,117.9,wb-what-a-waste-3-country
+AGO,Angola,2014,292,wb-what-a-waste-3-country
+ALB,Albania,2021,263.1,wb-what-a-waste-3-country
+AND,Andorra,2021,489,wb-what-a-waste-3-country
+ARE,United Arab Emirates,2022,460,wb-what-a-waste-3-country
+ARG,Argentina,2022,426.5,wb-what-a-waste-3-country
+ARM,Armenia,2022,186.3,wb-what-a-waste-3-country
+ASM,American Samoa,2019,343.1,wb-what-a-waste-3-country
+ATG,Antigua and Barbuda,2012,349,wb-what-a-waste-3-country
+AUS,Australia,2021,540,wb-what-a-waste-3-country
+AUT,Austria,2022,807.4,wb-what-a-waste-3-country
+AZE,Azerbaijan,2020,383.1,wb-what-a-waste-3-country
+BEL,Belgium,2022,683.2,wb-what-a-waste-3-country
+BFA,Burkina Faso,2021,21.1,wb-what-a-waste-3-country
+BGD,Bangladesh,2021,182.5,wb-what-a-waste-3-country
+BGR,Bulgaria,2018,451.1,wb-what-a-waste-3-country
+BHR,Bahrain,2022,1031.7,wb-what-a-waste-3-country
+BHS,"Bahamas, The",2021,1271.4,wb-what-a-waste-3-country
+BIH,Bosnia and Herzegovina,2022,368.4,wb-what-a-waste-3-country
+BLR,Belarus,2022,434.1,wb-what-a-waste-3-country
+BLZ,Belize,2015,283.6,wb-what-a-waste-3-country
+BMU,Bermuda,2021,1134.5,wb-what-a-waste-3-country
+BOL,Bolivia,2022,252.1,wb-what-a-waste-3-country
+BRA,Brazil,2022,389.8,wb-what-a-waste-3-country
+BRB,Barbados,2021,1401.5,wb-what-a-waste-3-country
+BRN,Brunei Darussalam,2019,675.1,wb-what-a-waste-3-country
+BTN,Bhutan,2019,79.2,wb-what-a-waste-3-country
+BWA,Botswana,2017,107.1,wb-what-a-waste-3-country
+CAF,Central African Republic,2014,247.7,wb-what-a-waste-3-country
+CAN,Canada,2018,822.1,wb-what-a-waste-3-country
+CHE,Switzerland,2022,679.5,wb-what-a-waste-3-country
+CHL,Chile,2022,445.4,wb-what-a-waste-3-country
+CHN,China,2022,352.4,wb-what-a-waste-3-country
+CIV,Côte d’Ivoire,2021,170.8,wb-what-a-waste-3-country
+CMR,Cameroon,2022,220,wb-what-a-waste-3-country
+COD,"Congo, Dem. Rep.",2012,182.5,wb-what-a-waste-3-country
+COG,"Congo, Rep.",2012,189.8,wb-what-a-waste-3-country
+COL,Colombia,2022,280.4,wb-what-a-waste-3-country
+COM,Comoros,2023,131.4,wb-what-a-waste-3-country
+CPV,Cabo Verde,2015,319,wb-what-a-waste-3-country
+CRI,Costa Rica,2021,320,wb-what-a-waste-3-country
+CUB,Cuba,2021,409.5,wb-what-a-waste-3-country
+CUW,Curaçao,2023,1148.9,wb-what-a-waste-3-country
+CYM,Cayman Islands,2022,1179.6,wb-what-a-waste-3-country
+CYP,Cyprus,2022,464,wb-what-a-waste-3-country
+CZE,Czech Republic,2021,560,wb-what-a-waste-3-country
+DEU,Germany,2022,593.3,wb-what-a-waste-3-country
+DMA,Dominica,2022,194.1,wb-what-a-waste-3-country
+DNK,Denmark,2021,771,wb-what-a-waste-3-country
+DOM,Dominican Republic,2021,388,wb-what-a-waste-3-country
+DZA,Algeria,2020,309,wb-what-a-waste-3-country
+ECU,Ecuador,2022,296.1,wb-what-a-waste-3-country
+EGY,"Egypt, Arab Rep.",2021,234.5,wb-what-a-waste-3-country
+ESP,Spain,2021,588.6,wb-what-a-waste-3-country
+EST,Estonia,2022,371.3,wb-what-a-waste-3-country
+ETH,Ethiopia,2020,38,wb-what-a-waste-3-country
+FIN,Finland,2022,522.3,wb-what-a-waste-3-country
+FJI,Fiji,2021,193.5,wb-what-a-waste-3-country
+FRA,France,2022,553.2,wb-what-a-waste-3-country
+FRO,Faroe Islands,2014,1157.4,wb-what-a-waste-3-country
+FSM,"Micronesia, Fed. Sts.",2022,244.7,wb-what-a-waste-3-country
+GAB,Gabon,2017,181.5,wb-what-a-waste-3-country
+GBR,United Kingdom,2021,466,wb-what-a-waste-3-country
+GEO,Georgia,2019,294.3,wb-what-a-waste-3-country
+GHA,Ghana,2017,110.8,wb-what-a-waste-3-country
+GIB,Gibraltar,2021,449.5,wb-what-a-waste-3-country
+GMB,"Gambia, The",2014,132.3,wb-what-a-waste-3-country
+GNQ,Equatorial Guinea,2016,134,wb-what-a-waste-3-country
+GRC,Greece,2021,503.7,wb-what-a-waste-3-country
+GRD,Grenada,2022,291,wb-what-a-waste-3-country
+GRL,Greenland,2022,749,wb-what-a-waste-3-country
+GTM,Guatemala,2021,373.7,wb-what-a-waste-3-country
+GUM,Guam,2012,850,wb-what-a-waste-3-country
+GUY,Guyana,2021,308.4,wb-what-a-waste-3-country
+HKG,"Hong Kong SAR, China",2022,798.9,wb-what-a-waste-3-country
+HND,Honduras,2021,316.9,wb-what-a-waste-3-country
+HRV,Croatia,2022,471.5,wb-what-a-waste-3-country
+HTI,Haiti,2021,247.5,wb-what-a-waste-3-country
+HUN,Hungary,2022,403.8,wb-what-a-waste-3-country
+IDN,Indonesia,2023,198,wb-what-a-waste-3-country
+IMN,Isle of Man,2023,586.7,wb-what-a-waste-3-country
+IND,India,2021,143.5,wb-what-a-waste-3-country
+IRL,Ireland,2021,633.7,wb-what-a-waste-3-country
+IRN,"Iran, Islamic Rep.",2022,230,wb-what-a-waste-3-country
+IRQ,Iraq,2019,442.8,wb-what-a-waste-3-country
+ISL,Iceland,2022,603.2,wb-what-a-waste-3-country
+ISR,Israel,2022,686.6,wb-what-a-waste-3-country
+ITA,Italy,2022,486.8,wb-what-a-waste-3-country
+JAM,Jamaica,2021,433.4,wb-what-a-waste-3-country
+JOR,Jordan,2020,330.9,wb-what-a-waste-3-country
+JPN,Japan,2022,321.9,wb-what-a-waste-3-country
+KAZ,Kazakhstan,2023,205.1,wb-what-a-waste-3-country
+KEN,Kenya,2021,65.4,wb-what-a-waste-3-country
+KGZ,Kyrgyz Republic,2023,279,wb-what-a-waste-3-country
+KHM,Cambodia,2020,288.1,wb-what-a-waste-3-country
+KIR,Kiribati,2021,112,wb-what-a-waste-3-country
+KNA,St. Kitts and Nevis,2022,706.5,wb-what-a-waste-3-country
+KOR,"Korea, Rep.",2022,444.7,wb-what-a-waste-3-country
+KWT,Kuwait,2023,798.4,wb-what-a-waste-3-country
+LAO,Lao PDR,2015,52.1,wb-what-a-waste-3-country
+LBN,Lebanon,2021,358.1,wb-what-a-waste-3-country
+LBY,Libya,2014,502.1,wb-what-a-waste-3-country
+LCA,St. Lucia,2022,457.7,wb-what-a-waste-3-country
+LIE,Liechtenstein,2022,827.7,wb-what-a-waste-3-country
+LKA,Sri Lanka,2021,131.3,wb-what-a-waste-3-country
+LTU,Lithuania,2022,471.6,wb-what-a-waste-3-country
+LUX,Luxembourg,2022,721,wb-what-a-waste-3-country
+LVA,Latvia,2021,458.8,wb-what-a-waste-3-country
+MAC,"Macao SAR, China",2022,633.1,wb-what-a-waste-3-country
+MAF,St. Martin (French),2020,436,wb-what-a-waste-3-country
+MAR,Morocco,2021,202.1,wb-what-a-waste-3-country
+MCO,Monaco,2024,1186.3,wb-what-a-waste-3-country
+MDA,Moldova,2020,307.1,wb-what-a-waste-3-country
+MDG,Madagascar,2019,127.7,wb-what-a-waste-3-country
+MDV,Maldives,2019,427.2,wb-what-a-waste-3-country
+MEX,Mexico,2021,374.6,wb-what-a-waste-3-country
+MHL,Marshall Islands,2019,474.5,wb-what-a-waste-3-country
+MKD,North Macedonia,2023,478.4,wb-what-a-waste-3-country
+MLT,Malta,2022,581,wb-what-a-waste-3-country
+MMR,Myanmar,2019,142.5,wb-what-a-waste-3-country
+MNE,Montenegro,2022,558.2,wb-what-a-waste-3-country
+MNG,Mongolia,2019,503.8,wb-what-a-waste-3-country
+MNP,Northern Mariana Islands,2022,630.5,wb-what-a-waste-3-country
+MOZ,Mozambique,2023,126.7,wb-what-a-waste-3-country
+MRT,Mauritania,2016,112.8,wb-what-a-waste-3-country
+MUS,Mauritius,2022,371,wb-what-a-waste-3-country
+MWI,Malawi,2018,169.7,wb-what-a-waste-3-country
+MYS,Malaysia,2012,474.8,wb-what-a-waste-3-country
+NCL,New Caledonia,2023,390.6,wb-what-a-waste-3-country
+NER,Niger,2019,71.2,wb-what-a-waste-3-country
+NGA,Nigeria,2021,205.8,wb-what-a-waste-3-country
+NIC,Nicaragua,2021,229.8,wb-what-a-waste-3-country
+NLD,Netherlands,2022,470.5,wb-what-a-waste-3-country
+NOR,Norway,2022,772.2,wb-what-a-waste-3-country
+NPL,Nepal,2020,62.3,wb-what-a-waste-3-country
+NRU,Nauru,2020,49,wb-what-a-waste-3-country
+NZL,New Zealand,2022,704.5,wb-what-a-waste-3-country
+OMN,Oman,2022,730.7,wb-what-a-waste-3-country
+PAK,Pakistan,2022,200.6,wb-what-a-waste-3-country
+PAN,Panama,2021,456.3,wb-what-a-waste-3-country
+PER,Peru,2021,309.4,wb-what-a-waste-3-country
+PHL,Philippines,2020,149.2,wb-what-a-waste-3-country
+PLW,Palau,2017,732.9,wb-what-a-waste-3-country
+PNG,Papua New Guinea,2019,171.5,wb-what-a-waste-3-country
+POL,Poland,2022,355,wb-what-a-waste-3-country
+PRI,Puerto Rico,2007,802.7,wb-what-a-waste-3-country
+PRT,Portugal,2022,507,wb-what-a-waste-3-country
+PRY,Paraguay,2022,438,wb-what-a-waste-3-country
+PSE,West Bank and Gaza,2019,322.2,wb-what-a-waste-3-country
+PYF,French Polynesia,2020,299,wb-what-a-waste-3-country
+QAT,Qatar,2020,461.2,wb-what-a-waste-3-country
+ROU,Romania,2022,299.6,wb-what-a-waste-3-country
+RUS,Russian Federation,2022,315.3,wb-what-a-waste-3-country
+SAU,Saudi Arabia,2022,659.1,wb-what-a-waste-3-country
+SDN,Sudan,2018,182.5,wb-what-a-waste-3-country
+SEN,Senegal,2021,176.4,wb-what-a-waste-3-country
+SGP,Singapore,2023,321.2,wb-what-a-waste-3-country
+SLB,Solomon Islands,2017,313.9,wb-what-a-waste-3-country
+SLV,El Salvador,2021,246.8,wb-what-a-waste-3-country
+SMR,San Marino,2019,520.9,wb-what-a-waste-3-country
+SRB,Serbia,2021,417.4,wb-what-a-waste-3-country
+STP,São Tomé and Príncipe,2015,122.1,wb-what-a-waste-3-country
+SUR,Suriname,2022,225.7,wb-what-a-waste-3-country
+SVK,Slovak Republic,2022,478.4,wb-what-a-waste-3-country
+SVN,Slovenia,2022,503.8,wb-what-a-waste-3-country
+SWE,Sweden,2022,396,wb-what-a-waste-3-country
+SWZ,Eswatini,2017,206.7,wb-what-a-waste-3-country
+SXM,Sint Maarten (Dutch),2020,354.1,wb-what-a-waste-3-country
+SYC,Seychelles,2012,500.3,wb-what-a-waste-3-country
+SYR,Syrian Arab Republic,2018,186.3,wb-what-a-waste-3-country
+TGO,Togo,2023,37.8,wb-what-a-waste-3-country
+THA,Thailand,2023,375.8,wb-what-a-waste-3-country
+TJK,Tajikistan,2018,163.1,wb-what-a-waste-3-country
+TKM,Turkmenistan,2017,116.6,wb-what-a-waste-3-country
+TLS,Timor-Leste,2021,179.5,wb-what-a-waste-3-country
+TON,Tonga,2021,89.6,wb-what-a-waste-3-country
+TTO,Trinidad and Tobago,2021,525.7,wb-what-a-waste-3-country
+TUN,Tunisia,2020,235.6,wb-what-a-waste-3-country
+TUR,Türkiye,2022,348.3,wb-what-a-waste-3-country
+TUV,Tuvalu,2019,153.9,wb-what-a-waste-3-country
+TWN,"Taiwan, China",2023,495.5,wb-what-a-waste-3-country
+TZA,Tanzania,2021,239.1,wb-what-a-waste-3-country
+UGA,Uganda,2022,226.3,wb-what-a-waste-3-country
+UKR,Ukraine,2023,245.9,wb-what-a-waste-3-country
+URY,Uruguay,2021,367.8,wb-what-a-waste-3-country
+USA,United States,2018,795,wb-what-a-waste-3-country
+UZB,Uzbekistan,2022,197.1,wb-what-a-waste-3-country
+VCT,St. Vincent and the Grenadines,2022,311.4,wb-what-a-waste-3-country
+VEN,"Venezuela, RB",2020,288.6,wb-what-a-waste-3-country
+VGB,British Virgin Islands,2019,1524.3,wb-what-a-waste-3-country
+VIR,Virgin Islands (US),2011,1383.2,wb-what-a-waste-3-country
+VNM,Viet Nam,2015,206,wb-what-a-waste-3-country
+VUT,Vanuatu,2019,144.2,wb-what-a-waste-3-country
+WSM,Samoa,2020,93.8,wb-what-a-waste-3-country
+XKX,Kosovo,2022,290.1,wb-what-a-waste-3-country
+YEM,"Yemen, Rep.",2016,139.4,wb-what-a-waste-3-country
+ZAF,South Africa,2023,127.3,wb-what-a-waste-3-country
+ZMB,Zambia,2022,219,wb-what-a-waste-3-country
+ZWE,Zimbabwe,2020,162.4,wb-what-a-waste-3-country
