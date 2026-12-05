@@ -1,77 +1,72 @@
 {
   "id": "waste-collection/side-loader-arm",
-  "duration": 9.5,
+  "duration": 12.45,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip.webm",
-        "type": "video/webm; codecs=\"vp09.00.31.08\"",
-        "bytes": 353533
-      },
-      {
-        "file": "clip.mp4",
-        "type": "video/mp4; codecs=\"avc1.640028\"",
-        "bytes": 360398
+        "file": "clip-95254f85.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 316662
       }
     ]
   },
   "posters": {
-    "716": "poster-716.webp",
-    "1432": "poster-1432.webp"
+    "716": "poster-716-7e342b96.webp",
+    "1432": "poster-1432-5035210b.webp"
   },
   "stills": [
     {
       "n": 1,
-      "t": 1.5,
+      "t": 1.05,
       "files": {
-        "716": "still-1-716.webp",
-        "1432": "still-1-1432.webp"
+        "716": "still-1-716-dc57781d.webp",
+        "1432": "still-1-1432-f3a9b53a.webp"
       }
     },
     {
       "n": 2,
-      "t": 2.55,
+      "t": 3.6,
       "files": {
-        "716": "still-2-716.webp",
-        "1432": "still-2-1432.webp"
+        "716": "still-2-716-a141cab6.webp",
+        "1432": "still-2-1432-a3b25424.webp"
       }
     },
     {
       "n": 3,
-      "t": 6.4,
+      "t": 7.6,
       "files": {
-        "716": "still-3-716.webp",
-        "1432": "still-3-1432.webp"
+        "716": "still-3-716-d0b5f78f.webp",
+        "1432": "still-3-1432-938903ff.webp"
       }
     },
     {
       "n": 4,
-      "t": 9.4,
+      "t": 12.25,
       "files": {
-        "716": "still-4-716.webp",
-        "1432": "still-4-1432.webp"
+        "716": "still-4-716-eabb692f.webp",
+        "1432": "still-4-1432-5fb9f2d7.webp"
       }
     }
   ],
   "steps": [
     [
       0,
-      1.75
+      1.25
     ],
     [
-      1.75,
-      2.7
+      1.25,
+      3.8
     ],
     [
-      2.7,
-      8.1
+      3.8,
+      9.7
     ],
     [
-      8.1,
-      9.5
+      9.7,
+      12.45
     ]
   ],
   "stage": [
@@ -131,13 +126,13 @@
         {
           "key": "cab",
           "n": 1,
-          "label": "Operator in the cab",
+          "label": "Operator stays in the cab",
           "qualifier": "joystick and camera",
           "dx": 40,
-          "dy": -30,
+          "dy": 170,
           "at": [
-            150.71147625726962,
-            224.35606775382928
+            99.61721269630398,
+            228.33892070311677
           ]
         }
       ]
@@ -153,10 +148,10 @@
           "label": "Grab",
           "qualifier": "lifting points: schematic",
           "dx": 40,
-          "dy": -36,
+          "dy": 150,
           "at": [
-            190.24409484088264,
-            273.67286021568145
+            170.03448782833988,
+            270.3883296723907
           ]
         }
       ]
@@ -174,8 +169,8 @@
           "dx": 40,
           "dy": 40,
           "at": [
-            187.7172570316767,
-            191.21824198804816
+            176.64592308068464,
+            123.47020347005801
           ]
         },
         {
@@ -184,10 +179,10 @@
           "label": "Top hopper",
           "qualifier": "behind the cab",
           "dx": -30,
-          "dy": -20,
+          "dy": 170,
           "at": [
-            217.40401829012762,
-            281.7847650125361
+            132.81702302323225,
+            255.16975122987446
           ]
         }
       ]
@@ -202,11 +197,11 @@
           "n": 1,
           "label": "Set back on its spot",
           "qualifier": "same place",
-          "dx": 40,
-          "dy": -36,
+          "dx": -30,
+          "dy": 45,
           "at": [
-            169.49139689118354,
-            297.28771061353996
+            236.05900695310925,
+            393.47935488349094
           ]
         }
       ]
@@ -221,5 +216,101 @@
     "NYC-10",
     "NYC-15"
   ],
-  "hash": "fe6320d6a86189aa87d17af2e58acc0d27022458027555c49a3b45bbcc7c2f30"
+  "hash": "19dda45334766c9350069a1358fcef7c7c0ede58c37da0b5a80a8cbe500bb3eb",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 29.5,
+      "bytes": 316662,
+      "ssim": {
+        "mean": 0.99158,
+        "min": 0.9846
+      },
+      "other": {
+        "crf": 28.75,
+        "bytes": 358293,
+        "ssim": {
+          "mean": 0.99159,
+          "min": 0.98479
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 47,
+      "bytes": 254412,
+      "ssim": {
+        "mean": 0.9924,
+        "min": 0.98499
+      },
+      "saving": 0.1966,
+      "shipped": false
+    }
+  }
 }
