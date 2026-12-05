@@ -47,7 +47,7 @@ describe("the committed illustration renders", () => {
           assert.ok(existsSync(join(dir, file)), file)
         }
         assert.ok(statSync(join(dir, manifest.clip.mp4)).size <= SETTINGS.budgetBytes, "mp4 over budget")
-        assert.ok(statSync(join(dir, manifest.clip.webm)).size <= SETTINGS.budgetBytes * 1.1, "webm over budget")
+        assert.ok(statSync(join(dir, manifest.clip.webm)).size <= SETTINGS.budgetBytes, "webm over budget")
       })
 
       it("has four stills, each rendered natively at both sizes", () => {

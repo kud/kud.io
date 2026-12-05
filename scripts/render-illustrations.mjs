@@ -219,7 +219,14 @@ const renderFigure = async (dossier, id, jobs) => {
     if ((await stat(join(final, "clip.mp4"))).size <= SETTINGS.budgetBytes || crf >= SETTINGS.mp4Crf.max) break
     crf++
   }
-  encode(SETTINGS.webm, join(final, "clip.webm"))
+  // The WebM keeps to the same budget: its CRF (40 in SETTINGS) goes up a step at a time while it is over.
+  let webmCrf = Number(SETTINGS.webm[SETTINGS.webm.indexOf("-crf") + 1])
+  for (;;) {
+    const args = SETTINGS.webm.map((a, i) => (SETTINGS.webm[i - 1] === "-crf" ? String(webmCrf) : a))
+    encode(args, join(final, "clip.webm"))
+    if ((await stat(join(final, "clip.webm"))).size <= SETTINGS.budgetBytes || webmCrf >= 52) break
+    webmCrf += 2
+  }
   for (const width of SETTINGS.stills.widths)
     for (let n = 1; n <= scene.stills.length; n++)
       await sharp(join(stills, `still-${n}-${width}.png`)).webp({ quality: SETTINGS.stills.webpQuality }).toFile(join(final, `still-${n}-${width}.webp`))
@@ -229,7 +236,7 @@ const renderFigure = async (dossier, id, jobs) => {
   const size = async (f) => (await stat(join(final, f))).size
   console.log(JSON.stringify({
     figure: id, seconds: Math.round((Date.now() - t0) / 1000), framesSeconds: Math.round(framesSeconds), stillsSeconds: Math.round(stillsSeconds),
-    frames: count, crf, mp4: await size("clip.mp4"), webm: await size("clip.webm"),
+    frames: count, crf, webmCrf, mp4: await size("clip.mp4"), webm: await size("clip.webm"),
     stills716: await size("still-1-716.webp"), stills1432: await size("still-1-1432.webp"), hash: manifest.hash.slice(0, 12),
   }))
   await rm(work_, { recursive: true, force: true })
