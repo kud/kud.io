@@ -3,43 +3,57 @@
   "duration": 16,
   "fps": 30,
   "clip": {
-    "mp4": "clip.mp4",
-    "webm": "clip.webm",
     "width": 716,
-    "height": 956
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 484410
+      },
+      {
+        "file": "clip.mp4",
+        "type": "video/mp4; codecs=\"avc1.640028\"",
+        "bytes": 464988
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716.webp",
+    "1432": "poster-1432.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 1.9,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-1-716.webp",
+        "1432": "still-1-1432.webp"
+      }
     },
     {
       "n": 2,
       "t": 5.3,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-2-716.webp",
+        "1432": "still-2-1432.webp"
+      }
     },
     {
       "n": 3,
       "t": 9.5,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-3-716.webp",
+        "1432": "still-3-1432.webp"
+      }
     },
     {
       "n": 4,
       "t": 15.6,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-4-716.webp",
+        "1432": "still-4-1432.webp"
+      }
     }
   ],
   "steps": [
@@ -111,6 +125,7 @@
     {
       "n": 1,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "head",
@@ -141,6 +156,7 @@
     {
       "n": 2,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "floor",
@@ -153,12 +169,25 @@
             149.96215212212687,
             305.8656054983046
           ]
+        },
+        {
+          "key": "cab",
+          "n": 2,
+          "label": "Low-entry cab",
+          "qualifier": "first step about 0.5 m · schematic",
+          "dx": -30,
+          "dy": 150,
+          "at": [
+            134.34261267419046,
+            240.4697743417231
+          ]
         }
       ]
     },
     {
       "n": 3,
       "from": 8.2,
+      "until": null,
       "items": [
         {
           "key": "flaps",
@@ -189,6 +218,7 @@
     {
       "n": 4,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "floor",
@@ -205,7 +235,8 @@
       ]
     }
   ],
-  "backdrop": "#e9ebed",
+  "labels": [],
+  "backdrop": "#e2e3e6",
   "sources": [
     "AMS-03",
     "AMS-04",

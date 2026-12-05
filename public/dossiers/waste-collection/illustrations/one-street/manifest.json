@@ -3,43 +3,57 @@
   "duration": 12,
   "fps": 30,
   "clip": {
-    "mp4": "clip.mp4",
-    "webm": "clip.webm",
     "width": 716,
-    "height": 956
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 136210
+      },
+      {
+        "file": "clip.mp4",
+        "type": "video/mp4; codecs=\"avc1.640028\"",
+        "bytes": 113562
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716.webp",
+    "1432": "poster-1432.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 2.6,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-1-716.webp",
+        "1432": "still-1-1432.webp"
+      }
     },
     {
       "n": 2,
       "t": 5.4,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-2-716.webp",
+        "1432": "still-2-1432.webp"
+      }
     },
     {
       "n": 3,
       "t": 8.4,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-3-716.webp",
+        "1432": "still-3-1432.webp"
+      }
     },
     {
       "n": 4,
       "t": 11.6,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-4-716.webp",
+        "1432": "still-4-1432.webp"
+      }
     }
   ],
   "steps": [
@@ -115,14 +129,15 @@
     {
       "n": 1,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "london",
           "n": 1,
           "label": "London household",
           "qualifier": "the crew fetches the bins",
-          "dx": 40,
-          "dy": -36,
+          "dx": -30,
+          "dy": -70,
           "at": [
             12.322997046129625,
             215.94789518413617
@@ -145,6 +160,7 @@
     {
       "n": 2,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "paris",
@@ -175,6 +191,7 @@
     {
       "n": 3,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "side",
@@ -205,6 +222,7 @@
     {
       "n": 4,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "carriers",
@@ -233,7 +251,57 @@
       ]
     }
   ],
-  "backdrop": "#e9ebed",
+  "labels": [
+    {
+      "key": "p-london",
+      "text": "London",
+      "at": [
+        38.2,
+        47.5
+      ]
+    },
+    {
+      "key": "p-paris",
+      "text": "Paris",
+      "at": [
+        108.6,
+        47.5
+      ]
+    },
+    {
+      "key": "p-side",
+      "text": "Side loader",
+      "at": [
+        179,
+        47.5
+      ]
+    },
+    {
+      "key": "p-underground",
+      "text": "Underground",
+      "at": [
+        249.4,
+        47.5
+      ]
+    },
+    {
+      "key": "p-pipe",
+      "text": "Pipe",
+      "at": [
+        319.8,
+        47.5
+      ]
+    },
+    {
+      "key": "p-trade",
+      "text": "Trade waste",
+      "at": [
+        36.2,
+        344
+      ]
+    }
+  ],
+  "backdrop": "#e2e3e6",
   "sources": [
     "SAO-15",
     "NYC-13",

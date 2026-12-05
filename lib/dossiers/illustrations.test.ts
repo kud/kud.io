@@ -16,8 +16,16 @@ const manifest = (over: Partial<Manifest> = {}): Manifest => ({
   id: "waste-collection/test",
   duration: 8,
   fps: 30,
-  clip: { mp4: "clip.mp4", webm: "clip.webm", width: 716, height: 956 },
-  stills: [1, 2, 3, 4].map((n) => ({ n, t: n, src: [716, 1432] })),
+  clip: {
+    width: 716,
+    height: 956,
+    variants: [
+      { file: "clip.webm", type: 'video/webm; codecs="vp09.00.31.08"', bytes: 1 },
+      { file: "clip.mp4", type: 'video/mp4; codecs="avc1.64001f"', bytes: 1 },
+    ],
+  },
+  posters: { 716: "poster-716.webp", 1432: "poster-1432.webp" },
+  stills: [1, 2, 3, 4].map((n) => ({ n, t: n, files: { 716: `still-${n}-716.webp`, 1432: `still-${n}-1432.webp` } })),
   steps: [[0, 2], [2, 4], [4, 6], [6, 8]],
   stage: [358, 478],
   meta: {
@@ -28,8 +36,8 @@ const manifest = (over: Partial<Manifest> = {}): Manifest => ({
     sources: ["AMS-03", "AMS-04", "STD-33"],
   },
   captions: [1, 2, 3, 4].map((n) => ({ n, title: `Step ${n} <b>`, body: `Body ${n}.` })),
-  callouts: [1, 2, 3, 4].map((n) => ({ n, from: null, items: n === 4 ? [] : [callout({ n: 1, label: `Label ${n}`, qualifier: "schematic" })] })),
-  backdrop: "#e9ebed",
+  callouts: [1, 2, 3, 4].map((n) => ({ n, from: n === 3 ? 4.5 : null, until: n === 4 ? 7.5 : null, items: n === 4 ? [] : [callout({ n: 1, label: `Label ${n}`, qualifier: "schematic" })] })),
+  backdrop: "#e2e3e6",
   sources: ["AMS-03", "AMS-04", "STD-33"],
   hash: "0".repeat(64),
   ...over,
@@ -82,10 +90,20 @@ describe("the illustration markup", () => {
     assert.match(html, /<p class="ill-key">/)
   })
 
-  it("serves each still at two widths, natively, with the alt text the caption gives", () => {
+  it("serves each still at two widths, natively, and leaves its words to the caption beside it", () => {
     assert.match(html, /srcset="\/dossiers\/waste-collection\/illustrations\/test\/still-1-716\.webp 716w, \/dossiers\/waste-collection\/illustrations\/test\/still-1-1432\.webp 1432w"/)
-    assert.match(html, /alt="1\. Step 1 &lt;b&gt;: Body 1\."/)
-    assert.match(html, /width="716" height="956"/)
+    const images = html.match(/<img [^>]*>/g) ?? []
+    assert.equal(images.length, 5)
+    for (const img of images) {
+      assert.match(img, / alt="">$/)
+      assert.match(img, /width="716" height="956" loading="lazy" decoding="async"/)
+      assert.match(img, / sizes="[^"]+"/)
+    }
+    assert.match(html, /<div class="ill-cap" aria-hidden="true"><span class="ill-n">1<\/span><div><h3>Step 1 &lt;b&gt;<\/h3><p>Body 1\.<\/p>/)
+  })
+
+  it("puts the clip's first frame on the stage as a poster image, under where the clip will be", () => {
+    assert.match(html, /<div class="ill-stage"><img class="ill-poster" data-poster src="[^"]*\/poster-716\.webp" srcset="[^"]*\/poster-716\.webp 716w, [^"]*\/poster-1432\.webp 1432w"/)
   })
 
   it("puts the callouts in an SVG over each still, aria-hidden, never in the image", () => {
@@ -93,16 +111,32 @@ describe("the illustration markup", () => {
     assert.match(html, /<text class="lab"[^>]*>Label 1<\/text>/)
   })
 
-  it("gives the script what it needs and no more: the clip files, the poster, the steps", () => {
-    assert.match(html, /data-webm="\/dossiers\/waste-collection\/illustrations\/test\/clip\.webm"/)
-    assert.match(html, /data-mp4="[^"]*clip\.mp4"/)
-    assert.match(html, /data-poster="[^"]*still-1-716\.webp"/)
-    assert.match(html, /data-steps="\[\[0,2\],\[2,4\],\[4,6\],\[6,8\]\]"/)
-    assert.doesNotMatch(html, /<video|<script/)
+  it("gives the script what it needs and no more: the clip's sources in order, the steps, the label windows", () => {
+    const data = JSON.parse(/data-clip="([^"]*)"/.exec(html)![1].replaceAll("&quot;", '"').replaceAll("&amp;", "&"))
+    assert.deepEqual(data, {
+      d: 8,
+      steps: [[0, 2], [2, 4], [4, 6], [6, 8]],
+      stills: [1, 2, 3, 4],
+      from: [null, null, 4.5, null],
+      until: [null, null, null, 7.5],
+      clips: [
+        ["/dossiers/waste-collection/illustrations/test/clip.webm", 'video/webm; codecs="vp09.00.31.08"'],
+        ["/dossiers/waste-collection/illustrations/test/clip.mp4", 'video/mp4; codecs="avc1.64001f"'],
+      ],
+      size: [716, 956],
+    })
+    assert.doesNotMatch(html, /<video|<source|<script|autoplay|\bloop\b|poster=|rel="preload"/)
   })
 
-  it("keeps the player's buttons hidden until the script makes them real", () => {
-    assert.match(html, /<button type="button" data-act="pause" hidden>Pause<\/button><button type="button" data-act="replay" hidden>Replay<\/button>/)
+  it("offers Play and Replay, which the stylesheet shows only where scripts run", () => {
+    assert.match(html, /<button type="button" data-act="play">Play<\/button><button type="button" data-act="replay">Replay<\/button>/)
+  })
+
+  it("names the panels of a figure that has labels, on every still, in per cent of the stage", () => {
+    assert.doesNotMatch(html, /ill-labels/)
+    const out = illustrationHtml(built(manifest({ labels: [{ key: "a", text: "Side <loader>", at: [179, 47.8] }, { key: "b", text: "Gone", at: null }] })), 8)
+    assert.equal(out.match(/<div class="ill-labels" aria-hidden="true"><span style="left:50\.00%;top:10\.00%">Side &lt;loader&gt;<\/span><\/div>/g)?.length, 4)
+    assert.doesNotMatch(out, /Gone/)
   })
 
   it("says the timing and the source ids in the footer, and links the pages", () => {

@@ -3,43 +3,57 @@
   "duration": 9.5,
   "fps": 30,
   "clip": {
-    "mp4": "clip.mp4",
-    "webm": "clip.webm",
     "width": 716,
-    "height": 956
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 353533
+      },
+      {
+        "file": "clip.mp4",
+        "type": "video/mp4; codecs=\"avc1.640028\"",
+        "bytes": 360398
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716.webp",
+    "1432": "poster-1432.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 1.5,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-1-716.webp",
+        "1432": "still-1-1432.webp"
+      }
     },
     {
       "n": 2,
       "t": 2.55,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-2-716.webp",
+        "1432": "still-2-1432.webp"
+      }
     },
     {
       "n": 3,
       "t": 6.4,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-3-716.webp",
+        "1432": "still-3-1432.webp"
+      }
     },
     {
       "n": 4,
       "t": 9.4,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-4-716.webp",
+        "1432": "still-4-1432.webp"
+      }
     }
   ],
   "steps": [
@@ -112,6 +126,7 @@
     {
       "n": 1,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "cab",
@@ -130,6 +145,7 @@
     {
       "n": 2,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "grab",
@@ -148,6 +164,7 @@
     {
       "n": 3,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "container",
@@ -178,6 +195,7 @@
     {
       "n": 4,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "container",
@@ -194,7 +212,8 @@
       ]
     }
   ],
-  "backdrop": "#e9ebed",
+  "labels": [],
+  "backdrop": "#e2e3e6",
   "sources": [
     "SAO-15",
     "NYC-13",

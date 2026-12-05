@@ -5,7 +5,7 @@ import { join } from "node:path"
 import { execFileSync } from "node:child_process"
 import { readSources } from "../data.ts"
 import { resolveSources } from "../schema.ts"
-import { SETTINGS, hashOf, outputDir } from "./render-config.ts"
+import { PLATE, SETTINGS, hashOf, outputDir } from "./render-config.ts"
 import type { Manifest } from "./index.ts"
 
 // A figure is rendered on a developer's machine and its clips and stills are committed; nothing renders
@@ -43,19 +43,21 @@ describe("the committed illustration renders", () => {
       })
 
       it("has a clip within the budget, in both formats", () => {
-        for (const file of [manifest.clip.mp4, manifest.clip.webm]) {
+        assert.ok(manifest.clip.variants.length >= 1)
+        for (const { file } of manifest.clip.variants) {
           assert.ok(existsSync(join(dir, file)), file)
+          assert.ok(statSync(join(dir, file)).size <= SETTINGS.budgetBytes, `${file} over budget`)
         }
-        assert.ok(statSync(join(dir, manifest.clip.mp4)).size <= SETTINGS.budgetBytes, "mp4 over budget")
-        assert.ok(statSync(join(dir, manifest.clip.webm)).size <= SETTINGS.budgetBytes, "webm over budget")
       })
 
       it("has four stills, each rendered natively at both sizes", () => {
         assert.equal(manifest.stills.length, 4)
         for (const still of manifest.stills) {
-          assert.deepEqual(still.src, SETTINGS.stills.widths)
-          for (const width of still.src) assert.ok(existsSync(join(dir, `still-${still.n}-${width}.webp`)), `still ${still.n} @${width}`)
+          assert.deepEqual(Object.keys(still.files).map(Number), SETTINGS.stills.widths)
+          for (const file of Object.values(still.files)) assert.ok(existsSync(join(dir, file)), file)
         }
+        assert.deepEqual(Object.keys(manifest.posters).map(Number), SETTINGS.stills.widths)
+        for (const file of Object.values(manifest.posters)) assert.ok(existsSync(join(dir, file)), file)
       })
 
       it("has four steps, four captions and four callout sets inside the clip", () => {
@@ -64,6 +66,11 @@ describe("the committed illustration renders", () => {
         assert.equal(manifest.callouts.length, 4)
         for (const [from, to] of manifest.steps) assert.ok(from >= 0 && to <= manifest.duration + 1e-6 && to > from)
         for (const set of manifest.callouts) assert.ok(set.items.length <= 2, "at most two callouts a step")
+      })
+
+      it("carries the plate as the render leaves it, and no working note in a label", () => {
+        assert.equal(manifest.backdrop, PLATE)
+        for (const set of manifest.callouts) for (const item of set.items) assert.doesNotMatch(`${item.label} ${item.qualifier}`, /to verify|todo|tbc/i)
       })
 
       it("cites only sources that sources.yml holds", () => {

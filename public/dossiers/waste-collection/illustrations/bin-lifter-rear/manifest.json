@@ -3,43 +3,57 @@
   "duration": 9,
   "fps": 30,
   "clip": {
-    "mp4": "clip.mp4",
-    "webm": "clip.webm",
     "width": 716,
-    "height": 956
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 270940
+      },
+      {
+        "file": "clip.mp4",
+        "type": "video/mp4; codecs=\"avc1.640028\"",
+        "bytes": 260858
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716.webp",
+    "1432": "poster-1432.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 1.7,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-1-716.webp",
+        "1432": "still-1-1432.webp"
+      }
     },
     {
       "n": 2,
       "t": 2.6,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-2-716.webp",
+        "1432": "still-2-1432.webp"
+      }
     },
     {
       "n": 3,
       "t": 5.4,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-3-716.webp",
+        "1432": "still-3-1432.webp"
+      }
     },
     {
       "n": 4,
       "t": 8.8,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-4-716.webp",
+        "1432": "still-4-1432.webp"
+      }
     }
   ],
   "steps": [
@@ -111,6 +125,7 @@
     {
       "n": 1,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "bin",
@@ -129,6 +144,7 @@
     {
       "n": 2,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "comb",
@@ -159,12 +175,13 @@
     {
       "n": 3,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "lifter",
           "n": 1,
           "label": "Lifter",
-          "qualifier": "quiet lift: to verify",
+          "qualifier": "electric <57 or <61 dB(A) · manufacturer, conflicting",
           "dx": -30,
           "dy": -30,
           "at": [
@@ -177,6 +194,7 @@
     {
       "n": 4,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "bin",
@@ -193,7 +211,8 @@
       ]
     }
   ],
-  "backdrop": "#e9ebed",
+  "labels": [],
+  "backdrop": "#e2e3e6",
   "sources": [
     "LON-18",
     "STD-04",

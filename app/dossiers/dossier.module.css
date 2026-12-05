@@ -893,8 +893,8 @@
 
 /* A mechanism figure (spec §2). Without JavaScript, or with reduced motion, it is four stills, each with its
  * callouts and its caption, in a grid of one or two columns (four only where the figure is wide enough to hold
- * them; it never is in the text column). With motion, one stage plays the clip over the same stills. The plate
- * is one #e9ebed in both themes: Safari has no VP9 transparency, and a render per theme would double the cost
+ * them; it never is in the text column). With motion, one stage plays the clip. The plate is one #e2e3e6 (the
+ * studio backdrop as the render leaves it) in both themes: Safari has no VP9 transparency, and a render per theme would double the cost
  * for nothing. In the dark theme it reads as a lit inset, as a photograph does. The labels are SVG over the
  * render, in fixed dark ink on pale pills, so they read the same on the plate in either theme. */
 .body figure:global(.ill) {
@@ -958,7 +958,33 @@
   height: auto;
   aspect-ratio: 716 / 956;
   border-radius: 6px;
-  background: #e9ebed;
+  background: #e2e3e6;
+}
+
+/* Labels that stay on the picture for the whole figure (the six panels of the last one): HTML over the render,
+ * placed in per cent of the stage, in the callouts' ink and plate. */
+.body figure:global(.ill) :global(.ill-labels) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 358 / 478;
+  pointer-events: none;
+}
+
+.body figure:global(.ill) :global(.ill-labels) span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 4px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #161b1f;
+  background: rgba(250, 251, 252, 0.92);
 }
 
 .body figure:global(.ill) :global(.ill-callouts) {
@@ -1065,10 +1091,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.body figure:global(.ill) :global(.ill-ticks) {
-  display: none;
 }
 
 .body figure:global(.ill) :global(.ill-key) {
@@ -1179,7 +1201,7 @@
 }
 
 .body figure:global(.ill) :global(.ill-ctl) {
-  display: flex;
+  display: none;
   gap: 14px;
 }
 
@@ -1233,63 +1255,52 @@
   margin: 0 0 3px;
 }
 
-/* Live: one stage, the clip over the stills, one active step at a time, a caption of fixed height so the
- * figure never jumps. The script adds is-live; without it none of this applies. */
-.body figure:global(.ill):global(.is-live) :global(.ill-stills) {
-  display: block;
+/* The player: one stage with the clip's first frame as a poster, the clip over it once it plays, one step at a
+ * time under it, a caption of fixed height so the figure never jumps. Which face a figure shows is settled here,
+ * before first paint: the player where motion is welcome and scripts run, the grid of stills otherwise. The
+ * script tests the same query and only ever overrides it on the reader's own action (data-player: Play under
+ * reduced motion) or on a clip that cannot be played (data-static). The stills are display: none in the player,
+ * so a lazy image among them is never fetched. The same rules are written twice because one copy lives in the
+ * media query and the other does not. */
+.body figure:global(.ill) :global(.ill-stage) {
   position: relative;
-  aspect-ratio: 358 / 478;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #e9ebed;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-stills) > li {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  visibility: hidden;
-}
-
-.body figure:global(.ill):global(.is-live) :global(.ill-stills) > li:global(.is-active) {
-  visibility: visible;
-}
-
-.body figure:global(.ill):global(.is-live) :global(.ill-stills) img {
-  height: 100%;
-  border-radius: 0;
-}
-
-.body figure:global(.ill):global(.is-live):global(.has-video) :global(.ill-stills) img,
-.body figure:global(.ill):global(.is-live) :global(.ill-stills) > li:not(:global(.is-active)) img {
-  visibility: hidden;
-}
-
-.body figure:global(.ill) :global(.ill-stills) video {
+.body figure:global(.ill) :global(.ill-poster),
+.body figure:global(.ill) :global(.ill-stage) video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   margin: 0;
   max-width: none;
   max-height: none;
   border-radius: 0;
   background: transparent;
+  object-fit: cover;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-cap) {
+.body figure:global(.ill) :global(.ill-poster) {
   display: none;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-ticks) {
-  display: grid;
+/* The clip is on the stage from the first frame it shows, never before: the poster is what is seen until then. */
+.body figure:global(.ill) :global(.ill-stage) video {
+  visibility: hidden;
+}
+
+.body figure:global(.ill):global(.has-video) :global(.ill-stage) video {
+  visibility: visible;
+}
+
+.body figure:global(.ill) :global(.ill-ticks) {
+  display: none;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   margin: 16px 0 14px;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-ticks) i {
+.body figure:global(.ill) :global(.ill-ticks) i {
   position: relative;
   display: block;
   height: 2px;
@@ -1297,7 +1308,7 @@
   background: var(--line-2);
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-ticks) i::after {
+.body figure:global(.ill) :global(.ill-ticks) i::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1306,7 +1317,108 @@
   transform-origin: left;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-steps) {
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-ph) {
+  display: none;
+}
+
+.body figure:global(.ill):global(.has-video) :global(.ill-noise) :global(.ill-ph) {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .body figure:global(.ill):not([data-static]) :global(.ill-stage) {
+    aspect-ratio: 716 / 956;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e2e3e6;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-poster) {
+    display: block;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) > li {
+    position: absolute;
+    inset: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) img,
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) > li:not(:first-child) :global(.ill-labels),
+  .body figure:global(.ill):not([data-static]) :global(.ill-cap) {
+    display: none;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-callouts) {
+    opacity: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-ticks) {
+    display: grid;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-steps) {
+    position: static;
+    display: block;
+    width: auto;
+    height: 104px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-steps) > li {
+    display: none;
+    margin: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-steps) > li:global(.is-active) {
+    display: grid;
+  }
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stage) {
+  aspect-ratio: 716 / 956;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e2e3e6;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-poster) {
+  display: block;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stills) {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stills) > li {
+  position: absolute;
+  inset: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stills) img,
+.body figure:global(.ill)[data-player] :global(.ill-stills) > li:not(:first-child) :global(.ill-labels),
+.body figure:global(.ill)[data-player] :global(.ill-cap) {
+  display: none;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-callouts) {
+  opacity: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-ticks) {
+  display: grid;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-steps) {
   position: static;
   display: block;
   width: auto;
@@ -1316,19 +1428,29 @@
   white-space: normal;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-steps) > li {
+.body figure:global(.ill)[data-player] :global(.ill-steps) > li {
   display: none;
   margin: 0;
 }
 
-.body figure:global(.ill):global(.is-live) :global(.ill-steps) > li:global(.is-active) {
+.body figure:global(.ill)[data-player] :global(.ill-steps) > li:global(.is-active) {
   display: grid;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Play, Pause and Replay are the script's: shown where scripts run (the script marks the figure too, for a
+ * browser that does not know the query), gone again if the clip cannot be played. */
+@media (scripting: enabled) {
   .body figure:global(.ill) :global(.ill-ctl) {
-    display: none;
+    display: flex;
   }
+}
+
+.body figure:global(.ill)[data-js] :global(.ill-ctl) {
+  display: flex;
+}
+
+.body figure:global(.ill)[data-static] :global(.ill-ctl) {
+  display: none;
 }
 
 /* Rail ---------------------------------------------------------------------- */

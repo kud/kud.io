@@ -1,112 +1,170 @@
 "use client"
 
 import { useEffect } from "react"
+import { shouldAutoplay } from "@/lib/dossiers/illustrations/autoplay"
 
-// The one script of a dossier's illustrations. Each figure is four stills without it (and with reduced motion).
-// With motion this puts the clip on the stage once 60 % of the figure is in view, plays it once, pauses it
-// off-screen, drives Pause and Replay (WCAG 2.2.2), and follows the step, the callouts and the noise playhead from
-// the clip's own time. When the clip ends it stays on its last frame, which is still 4. The text, the stills
-// and the callouts are already in the page; nothing depends on this running.
+// The one script of a dossier's illustrations. The stylesheet has already chosen a figure's face with the query
+// below: the stage with the clip's first frame, or (reduced motion, no script) the grid of four stills. This
+// makes the <video> the first time it is wanted (60 % of the stage in view, or Play), so nothing is fetched for
+// a clip before that; plays it once; pauses it off screen and resumes it only if it was playing; drives Play,
+// Pause and Replay (WCAG 2.2.2); and follows the step, the callouts and the noise playhead from the clip's own
+// time, on animation frames only while it plays. At the end the clip rests on its last frame. If the browser
+// refuses to start it (Low Power Mode) the figure rests on its picture with Play; if the clip cannot be played
+// at all the figure falls back to the grid. Everything a reader needs is in the page without this.
+const MODE = "(prefers-reduced-motion: no-preference) and (scripting: enabled)"
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const smooth = (x: number) => {
   x = clamp(x)
   return x * x * (3 - 2 * x)
 }
 
+type Clip = {
+  d: number
+  steps: [number, number][]
+  stills: number[]
+  from: (number | null)[]
+  until: (number | null)[]
+  clips: [string, string][]
+  size: [number, number]
+}
+
 export const IllustrationScript = () => {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const motion = window.matchMedia(MODE).matches
+    const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    const auto = shouldAutoplay({ reducedMotion: !motion, saveData: net?.saveData, effectiveType: net?.effectiveType })
     const stops: (() => void)[] = []
     document.querySelectorAll<HTMLElement>("figure.ill").forEach((fig) => {
-      const steps: [number, number][] = JSON.parse(fig.dataset.steps ?? "[]")
-      const still: number[] = JSON.parse(fig.dataset.stillTimes ?? "[]")
-      const from: (number | null)[] = JSON.parse(fig.dataset.from ?? "[]")
-      const stage = fig.querySelector<HTMLElement>(".ill-stills")
-      const lis = [...fig.querySelectorAll<HTMLElement>(".ill-stills > li")]
+      const c: Clip = JSON.parse(fig.dataset.clip ?? "{}")
+      const stage = fig.querySelector<HTMLElement>(".ill-stage")
+      const overlays = [...fig.querySelectorAll<SVGElement>(".ill-callouts")]
       const texts = [...fig.querySelectorAll<HTMLElement>(".ill-steps > li")]
       const ticks = [...fig.querySelectorAll<HTMLElement>(".ill-ticks i")]
-      const playhead = fig.querySelector<SVGLineElement>(".ill-ph")
-      const [pause, replay] = [...fig.querySelectorAll<HTMLButtonElement>("button[data-act]")]
-      if (!stage || !steps.length) return
-      fig.classList.add("is-live")
-      playhead?.removeAttribute("hidden")
-      if (pause) pause.hidden = false
-      if (replay) replay.hidden = false
+      const playhead = fig.querySelector<SVGElement>(".ill-ph")
+      const [play, replay] = [...fig.querySelectorAll<HTMLButtonElement>("button[data-act]")]
+      if (!stage || !c.steps) return
       let video: HTMLVideoElement | undefined
       let frame = 0
-      let inView = false
-      let held = false // paused by the visitor
-      let ended = false
+      let wanted = false // playing, or would be if it were in view
+      const off = new AbortController()
+      fig.dataset.js = ""
 
       // The step, the progress and the labels at clip time t.
       const show = (t: number) => {
-        const k = steps.findIndex(([a, b]) => t >= a && t < b)
-        const step = k < 0 ? (t < steps[0][0] ? 0 : steps.length - 1) : k
-        const last = step === steps.length - 1
-        const [a, b] = steps[step]
-        const lo = Math.max(a, (still[step] ?? a) - 1.0, from[step] ?? 0)
-        const alpha = smooth((t - lo - 0.25) / 0.35) * (last ? 1 : smooth((Math.min(b, (still[step] ?? b) + 0.9) - t) / 0.25))
-        lis.forEach((li, i) => {
-          li.classList.toggle("is-active", i === step)
-          const svg = li.querySelector<SVGElement>(".ill-callouts")
-          if (svg) svg.style.opacity = i === step ? String(alpha) : "0"
-        })
-        texts.forEach((li, i) => li.classList.toggle("is-active", i === step))
-        ticks.forEach((el, i) => el.style.setProperty("--p", String(clamp((t - steps[i][0]) / (steps[i][1] - steps[i][0])))))
-        playhead?.setAttribute("transform", `translate(${(t / Number(fig.dataset.duration)) * 358} 0)`)
+        let k = c.steps.findIndex(([a, b]) => t >= a && t < b)
+        if (k < 0) k = t < c.steps[0][0] ? 0 : c.steps.length - 1
+        const b = c.steps[k][1]
+        const still = c.stills[k]
+        const lo = Math.max(c.steps[k][0], still - 1, c.from[k] ?? 0)
+        const hi = c.until[k] ?? (k === c.steps.length - 1 ? Infinity : Math.min(b, still + 0.9))
+        const alpha = smooth((t - lo - 0.25) / 0.35) * smooth((hi - t) / 0.25)
+        overlays.forEach((el, i) => (el.style.opacity = i === k ? String(alpha) : "0"))
+        texts.forEach((li, i) => li.classList.toggle("is-active", i === k))
+        ticks.forEach((el, i) => el.style.setProperty("--p", String(clamp((t - c.steps[i][0]) / (c.steps[i][1] - c.steps[i][0])))))
+        if (playhead) playhead.style.transform = `translateX(${(t / c.d) * 358}px)`
       }
-      const tick = () => {
+      const loop = () => {
         if (video) show(video.currentTime)
-        frame = requestAnimationFrame(tick)
+        frame = requestAnimationFrame(loop)
+      }
+      const rest = () => {
+        cancelAnimationFrame(frame)
+        if (video) show(video.currentTime)
+      }
+      const label = () => {
+        if (play) play.textContent = wanted ? "Pause" : "Play"
+      }
+      // The clip cannot be played here: back to the four stills, for good.
+      const fail = () => {
+        cancelAnimationFrame(frame)
+        io.disconnect()
+        video?.remove()
+        video = undefined
+        fig.classList.remove("has-video")
+        delete fig.dataset.player
+        delete fig.dataset.js
+        fig.dataset.static = ""
       }
       const start = () => {
         if (!video) {
-          video = document.createElement("video")
-          video.muted = true
-          video.playsInline = true
-          video.preload = "none"
-          video.setAttribute("aria-hidden", "true")
-          video.poster = fig.dataset.poster ?? ""
-          for (const [src, type] of [[fig.dataset.webm, 'video/webm; codecs="vp9"'], [fig.dataset.mp4, "video/mp4"]] as const) {
+          const v = (video = document.createElement("video"))
+          v.muted = v.defaultMuted = v.playsInline = v.disablePictureInPicture = v.disableRemotePlayback = true
+          v.preload = "none"
+          v.setAttribute("aria-hidden", "true")
+          ;[v.width, v.height] = c.size
+          for (const [src, type] of c.clips) {
             const source = document.createElement("source")
-            source.src = src ?? ""
+            source.src = src
             source.type = type
-            video.append(source)
+            v.append(source)
           }
-          video.addEventListener("ended", () => {
-            ended = true
+          v.lastChild?.addEventListener("error", fail)
+          v.addEventListener("playing", () => {
+            fig.classList.add("has-video")
             cancelAnimationFrame(frame)
-            show(Number(fig.dataset.duration))
+            loop()
           })
-          stage.prepend(video)
-          fig.classList.add("has-video")
+          v.addEventListener("pause", rest)
+          v.addEventListener("ended", () => {
+            wanted = false
+            label()
+            rest()
+          })
+          stage.querySelector(".ill-poster")?.after(v)
         }
-        ended = false
-        void video.play().then(() => (frame = requestAnimationFrame(tick)), () => undefined)
+        wanted = true
+        label()
+        video.play().catch((error: Error) => {
+          if (error.name === "NotAllowedError") {
+            wanted = false
+            label()
+          } else if (error.name !== "AbortError") fail()
+        })
       }
-      show(still[0] ?? 0)
       const io = new IntersectionObserver(
         ([entry]) => {
-          inView = entry.isIntersecting
-          if (inView && !video) start()
-          else if (video && inView && !held && !ended && video.paused) start()
-          else if (video && !inView) { video.pause(); cancelAnimationFrame(frame) }
+          if (!entry.isIntersecting) video?.pause()
+          else if (video ? wanted : auto) start()
         },
         { threshold: 0.6 },
       )
-      io.observe(fig)
-      pause?.addEventListener("click", () => {
-        if (!video) return start()
-        if (video.paused) { held = false; pause.textContent = "Pause"; if (ended) { video.currentTime = 0 } start() }
-        else { held = true; pause.textContent = "Play"; video.pause(); cancelAnimationFrame(frame) }
+      io.observe(stage)
+      // A visitor who asked for reduced motion sees the stills, and gets the clip by asking for it.
+      const ask = () => {
+        if (motion) return
+        fig.dataset.player = ""
+        stage.scrollIntoView({ block: "nearest" })
+      }
+      play?.addEventListener(
+        "click",
+        () => {
+          if (wanted) {
+            wanted = false
+            label()
+            return video?.pause()
+          }
+          ask()
+          if (video?.ended) video.currentTime = 0
+          start()
+        },
+        off,
+      )
+      replay?.addEventListener(
+        "click",
+        () => {
+          ask()
+          if (video) video.currentTime = 0
+          start()
+        },
+        off,
+      )
+      stops.push(() => {
+        off.abort()
+        io.disconnect()
+        cancelAnimationFrame(frame)
+        video?.remove()
+        fig.classList.remove("has-video")
       })
-      replay?.addEventListener("click", () => {
-        held = false
-        if (pause) pause.textContent = "Pause"
-        if (video) video.currentTime = 0
-        start()
-      })
-      stops.push(() => { io.disconnect(); cancelAnimationFrame(frame) })
     })
     return () => stops.forEach((stop) => stop())
   }, [])

@@ -93,10 +93,11 @@ export const components = {
       <table {...props} />
     </div>
   ),
-  // A figure's own stills are plain images: the zoom frame is for body pictures, and an illustration's
-  // stills sit in a grid of their own (data-still marks them in figure.ts).
+  // A figure's own stills and poster are plain images: the zoom frame is for body pictures, and an
+  // illustration's pictures sit on a stage of their own (data-still and data-poster mark them in figure.ts).
   img: ({ alt, ...props }) =>
-    (props as { "data-still"?: string })["data-still"] !== undefined ? (
+    (props as { "data-still"?: string })["data-still"] !== undefined ||
+    (props as { "data-poster"?: string })["data-poster"] !== undefined ? (
       // eslint-disable-next-line @next/next/no-img-element
       <img {...props} alt={alt} />
     ) : (

@@ -1,7 +1,8 @@
-// An illustration as markup (spec §2). The baseline needs no JavaScript and carries every fact: four stills,
-// each with its callouts and its caption, a key, the timing note and the source ids. A shared script of about a
-// kilobyte (app/dossiers/illustration-script.tsx) adds the clip on top, only when the visitor has not asked for
-// reduced motion; the stills are what remains without it. Labels are SVG over the render, never in its pixels.
+// An illustration as markup (spec §2). The page carries every fact without JavaScript: four stills, each with its
+// callouts and its caption, a key, the timing note and the source ids. The stylesheet picks one of two faces
+// before first paint: a grid of the four stills (no script, or reduced motion), or a stage holding the clip's
+// first frame as a poster, on which a shared script of about a kilobyte (app/dossiers/illustration-script.tsx)
+// plays the clip. Labels are SVG over the render, never in its pixels.
 import { escapeXml as e } from "../charts/dom.ts"
 import { calloutSvg, STAGE } from "./callouts.ts"
 import type { BuiltIllustration, NoisePhase } from "./index.ts"
@@ -78,7 +79,6 @@ export const noiseSvg = (segments: { phase: NoisePhase; from: number; to: number
   const labels = blocks
     .map((b) => b.lines.map((line, k) => `<text class="ill-nlab" x="${b.cx.toFixed(1)}" y="${53 + k * 12}" text-anchor="middle">${e(line)}</text>`).join(""))
     .join("")
-  const first = segments[0]?.from ?? 0
   return [
     `<svg class="ill-noise" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" data-duration="${duration}">`,
     `<title>Noise during the stop, diesel lorry</title><desc>${e(desc.join("; "))}</desc>`,
@@ -89,26 +89,37 @@ export const noiseSvg = (segments: { phase: NoisePhase; from: number; to: number
     `<rect class="ill-alt" x="0" y="72" width="${W}" height="12" fill="url(#ill-noise-hatch)"/>`,
     `<rect class="ill-altplate" x="0" y="72" width="${(("ELECTRIC OR ePTO · NOT MEASURED".length * CHAR) + 8).toFixed(0)}" height="12"/>`,
     `<text class="ill-nlab" x="4" y="81">ELECTRIC OR ePTO · NOT MEASURED</text>`,
-    `<line class="ill-ph" x1="0" y1="0" x2="0" y2="${P}" transform="translate(${x(first)} 0)" hidden/>`,
+    `<line class="ill-ph" x1="0" y1="0" x2="0" y2="${P}" />`,
     `</svg>`,
   ].join("")
 }
 
+// What the browser is told about an image on the stage. In the player the stage is the column, 560 px at most;
+// in the grid a still is the column on a phone and half of it from 480 px up.
+const STAGE_SIZES = "(min-width: 592px) 560px, calc(100vw - 32px)"
+const STILL_SIZES = "(min-width: 592px) 270px, (min-width: 512px) calc(50vw - 26px), calc(100vw - 32px)"
+
 // n is the figure's place in the page: counted from the fences when the page is built, never stored.
 export const illustrationHtml = ({ id, manifest, sources, base }: BuiltIllustration, n: number) => {
-  const { meta, captions, callouts, steps } = manifest
+  const { meta, captions, callouts, steps, clip } = manifest
   const slug = id.replace("/", "-")
-  const sizes = manifest.stills[0]?.src ?? [716, 1432]
-  const still = (n: number, w: number) => `${base}/still-${n}-${w}.webp`
+  const srcset = (files: Record<string, string>) => Object.entries(files).map(([w, file]) => `${base}/${file} ${w}w`).join(", ")
+  const small = (files: Record<string, string>) => `${base}/${Object.values(files)[0]}`
+  const size = `width="${clip.width}" height="${clip.height}" loading="lazy" decoding="async"`
+  // Labels that stay for the whole figure (the panels of the last one), in HTML over the picture.
+  const labels = manifest.labels?.length
+    ? `<div class="ill-labels" aria-hidden="true">${manifest.labels.map((l) => (l.at ? `<span style="left:${((l.at[0] / STAGE.width) * 100).toFixed(2)}%;top:${((l.at[1] / STAGE.height) * 100).toFixed(2)}%">${e(l.text)}</span>` : "")).join("")}</div>`
+    : ""
 
+  // The caption beside each still is its text equivalent, so the image itself says nothing more (alt="").
   const stills = manifest.stills
     .map((s, i) => {
       const c = captions[i]
       const overlay = callouts[i].items.map((item) => calloutSvg(item, { width: STAGE.width, height: STAGE.height })).join("")
-      return `<li data-step="${s.n}"><img data-still src="${still(s.n, sizes[0])}" srcset="${sizes.map((w) => `${still(s.n, w)} ${w}w`).join(", ")}" sizes="(min-width: 560px) 340px, 358px" width="${manifest.clip.width}" height="${manifest.clip.height}" loading="lazy" decoding="async" alt="${e(`${c.n}. ${c.title}: ${c.body}`)}"><svg class="ill-callouts" viewBox="0 0 ${STAGE.width} ${STAGE.height}" aria-hidden="true" focusable="false">${overlay}</svg><div class="ill-cap" aria-hidden="true"><span class="ill-n">${c.n}</span><div><h3>${e(c.title)}</h3><p>${e(c.body)}</p></div></div></li>`
+      return `<li data-step="${s.n}"><img data-still src="${small(s.files)}" srcset="${srcset(s.files)}" sizes="${STILL_SIZES}" ${size} alt="">${labels}<svg class="ill-callouts" viewBox="0 0 ${STAGE.width} ${STAGE.height}" aria-hidden="true" focusable="false">${overlay}</svg><div class="ill-cap" aria-hidden="true"><span class="ill-n">${c.n}</span><div><h3>${e(c.title)}</h3><p>${e(c.body)}</p></div></div></li>`
     })
     .join("")
-  const text = captions.map((c) => `<li data-step="${c.n}"><span class="ill-n">${c.n}</span><h3>${e(c.title)}</h3><p>${e(c.body)}</p></li>`).join("")
+  const text = captions.map((c, i) => `<li data-step="${c.n}"${i ? "" : ' class="is-active"'}><span class="ill-n">${c.n}</span><h3>${e(c.title)}</h3><p>${e(c.body)}</p></li>`).join("")
   const key = meta.key.map((k) => `<span><b data-mark="${k.mark}" aria-hidden="true"></b>${e(k.label)}</span>`).join("")
   const noise = meta.noise?.length
     ? `<div class="ill-noisebox">${noiseSvg(meta.noise, manifest.duration)}<p class="ill-nocap">${e(NOISE.caveat)}</p><p class="ill-nosrc">${e(NOISE.source)}</p></div>`
@@ -117,18 +128,27 @@ export const illustrationHtml = ({ id, manifest, sources, base }: BuiltIllustrat
   const links = sources.length
     ? `<details data-role="sources"><summary>${sources.length} published ${sources.length === 1 ? "source" : "sources"}</summary><ul>${sources.map((s) => `<li><a href="${e(s.url)}">${e(s.name)}</a> (${e(s.id)})</li>`).join("")}</ul></details>`
     : ""
+  // What the script needs, and no more: the clip's sources in order, the steps, when each still and each set of
+  // callouts falls. There is no <video> in the page until the script makes one, and nothing is fetched for it.
+  const data = {
+    d: manifest.duration,
+    steps,
+    stills: manifest.stills.map((s) => s.t),
+    from: callouts.map((c) => c.from),
+    until: callouts.map((c) => c.until ?? null),
+    clips: clip.variants.map((v) => [`${base}/${v.file}`, v.type]),
+    size: [clip.width, clip.height],
+  }
 
   return [
-    `<figure class="ill" data-ill="${e(id)}" id="fig-${e(slug)}" aria-labelledby="fig-${e(slug)}-eyebrow"`,
-    ` data-duration="${manifest.duration}" data-steps="${e(JSON.stringify(steps))}" data-still-times="${e(JSON.stringify(manifest.stills.map((s) => s.t)))}"`,
-    ` data-from="${e(JSON.stringify(callouts.map((c) => c.from)))}" data-mp4="${base}/${manifest.clip.mp4}" data-webm="${base}/${manifest.clip.webm}" data-poster="${still(1, sizes[0])}">`,
+    `<figure class="ill" data-ill="${e(id)}" id="fig-${e(slug)}" aria-labelledby="fig-${e(slug)}-eyebrow" data-clip="${e(JSON.stringify(data))}">`,
     `<header class="ill-eyebrow" id="fig-${e(slug)}-eyebrow"><span>Fig. ${n} · ${e(meta.title)}</span><span>${e(meta.place)}</span></header>`,
-    `<div class="ill-stage"><ol class="ill-stills">${stills}</ol></div>`,
+    `<div class="ill-stage"><img class="ill-poster" data-poster src="${small(manifest.posters)}" srcset="${srcset(manifest.posters)}" sizes="${STAGE_SIZES}" ${size} alt=""><ol class="ill-stills">${stills}</ol></div>`,
     noise,
     `<div class="ill-ticks" aria-hidden="true">${steps.map(() => "<i></i>").join("")}</div>`,
     `<ol class="ill-steps">${text}</ol>`,
     `<p class="ill-key">${key}</p>`,
-    `<footer><span class="ill-ctl"><button type="button" data-act="pause" hidden>Pause</button><button type="button" data-act="replay" hidden>Replay</button></span><span class="ill-src">${e(meta.timing)}${ids ? `<br>${e(ids)}` : ""}</span></footer>`,
+    `<footer><span class="ill-ctl"><button type="button" data-act="play">Play</button><button type="button" data-act="replay">Replay</button></span><span class="ill-src">${e(meta.timing)}${ids ? `<br>${e(ids)}` : ""}</span></footer>`,
     links,
     `</figure>`,
   ].join("")

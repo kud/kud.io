@@ -25,7 +25,13 @@ export const SETTINGS = {
   stage: { width: 358, height: 478 },
 }
 
+// The plate as it comes out of the render: the studio's backdrop after tone mapping measures (226, 227, 230)
+// in every still and clip. The stage behind the picture and the manifest carry this value, so nothing shows
+// at the edges while a clip loads.
+export const PLATE = "#e2e3e6"
+
 export const sceneFile = (dossier: string, id: string) => `illustrations/${dossier}/${id}/scene.ts`
+export const metaFile = (dossier: string, id: string) => `illustrations/${dossier}/${id}/meta.ts`
 export const outputDir = (dossier: string, id: string) => `public/dossiers/${dossier}/illustrations/${id}`
 
 // The repo files a scene is drawn with: the scene itself and, transitively, every .ts file it
@@ -65,5 +71,15 @@ export const hashOf = (root: string, dossier: string, id: string) => {
     hash.update("\0")
   }
   hash.update(`three@${THREE_VERSION}\0`).update(JSON.stringify(SETTINGS))
+  return hash.digest("hex")
+}
+
+// The same, over what makes the pixels only (the scene's files, three.js, sizes, passes and frame rate): the
+// key of the lossless frames kept in .cache, which an encoder setting must not throw away.
+export const pixelHashOf = (root: string, dossier: string, id: string) => {
+  const hash = createHash("sha256")
+  for (const file of filesOf(root, dossier, id)) hash.update(file).update("\0").update(readFileSync(join(root, file))).update("\0")
+  const { fps, clip, stills, stage } = SETTINGS
+  hash.update(`three@${THREE_VERSION}\0`).update(JSON.stringify({ fps, clip, stills: { widths: stills.widths, passes: stills.passes }, stage }))
   return hash.digest("hex")
 }

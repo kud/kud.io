@@ -16,8 +16,11 @@ export type Manifest = {
   id: string
   duration: number
   fps: number
-  clip: { mp4: string; webm: string; width: number; height: number }
-  stills: { n: number; t: number; src: number[] }[]
+  // The clip's variants in <source> order, each with the type string read from the file when it was encoded.
+  clip: { width: number; height: number; variants: { file: string; type: string; bytes: number }[] }
+  // The clip's first frame and the stills, by width in pixels.
+  posters: Record<string, string>
+  stills: { n: number; t: number; files: Record<string, string> }[]
   steps: [number, number][]
   stage: [number, number]
   meta: {
@@ -29,7 +32,9 @@ export type Manifest = {
     noise?: { phase: NoisePhase; from: number; to: number }[]
   }
   captions: { n: number; title: string; body: string }[]
-  callouts: { n: number; from: number | null; items: Callout[] }[]
+  callouts: { n: number; from: number | null; until?: number | null; items: Callout[] }[]
+  labels?: { key: string; text: string; at: [number, number] | null }[]
+  encode?: Record<string, unknown>
   backdrop: string
   sources: string[]
   hash: string

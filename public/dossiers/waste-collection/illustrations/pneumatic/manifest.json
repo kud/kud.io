@@ -3,43 +3,57 @@
   "duration": 12,
   "fps": 30,
   "clip": {
-    "mp4": "clip.mp4",
-    "webm": "clip.webm",
     "width": 716,
-    "height": 956
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 170117
+      },
+      {
+        "file": "clip.mp4",
+        "type": "video/mp4; codecs=\"avc1.640028\"",
+        "bytes": 239175
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716.webp",
+    "1432": "poster-1432.webp"
   },
   "stills": [
     {
       "n": 1,
       "t": 2,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-1-716.webp",
+        "1432": "still-1-1432.webp"
+      }
     },
     {
       "n": 2,
       "t": 3.2,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-2-716.webp",
+        "1432": "still-2-1432.webp"
+      }
     },
     {
       "n": 3,
       "t": 6.2,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-3-716.webp",
+        "1432": "still-3-1432.webp"
+      }
     },
     {
       "n": 4,
       "t": 10.8,
-      "src": [
-        716,
-        1432
-      ]
+      "files": {
+        "716": "still-4-716.webp",
+        "1432": "still-4-1432.webp"
+      }
     }
   ],
   "steps": [
@@ -111,6 +125,7 @@
     {
       "n": 1,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "inlet",
@@ -129,6 +144,7 @@
     {
       "n": 2,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "valve",
@@ -147,6 +163,7 @@
     {
       "n": 3,
       "from": null,
+      "until": null,
       "items": [
         {
           "key": "pipe",
@@ -177,6 +194,7 @@
     {
       "n": 4,
       "from": null,
+      "until": 10.4,
       "items": [
         {
           "key": "cyclone",
@@ -205,7 +223,8 @@
       ]
     }
   ],
-  "backdrop": "#e9ebed",
+  "labels": [],
+  "backdrop": "#e2e3e6",
   "sources": [
     "STO-06",
     "STO-18",
