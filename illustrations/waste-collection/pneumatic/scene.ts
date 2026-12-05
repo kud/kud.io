@@ -11,8 +11,8 @@ import { V, clamp, lerp, mj, seg, ramp, camAt, cameraOf } from "../../../lib/dos
 import { sack, shade, at, liveRam } from "../../../lib/dossiers/illustrations/vehicles.ts"
 import { body, hollow } from "../../../lib/dossiers/illustrations/bodies.ts"
 
-export const duration = 13
-export const stills = [1.27, 2.22, 4.65, 12.75]
+export const duration = 13.6
+export const stills = [1.27, 2.22, 4.65, 13.35]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const PX = 1.0                 // the inlet's x
@@ -22,17 +22,17 @@ const BORE = 0.26              // how deep the channel is cut into the face
 const TX = 33.0                // the riser into the cyclone
 const DOCK = 1.4               // the loading dock: the compactor and the container stand at the truck's bed height
 const CYC_X = TX + 0.9         // the cyclone's axis
-const CH0 = TX + 0.27, CH1 = 36.75 // the compactor's chamber; the container docks at its end
-const DOCK_END = 40.0
-const XT_ARR = 54, XT = 43.75  // the truck: where it comes from, and backed up to the dock
+const CH0 = TX + 0.27, CH1 = 36.0 // the compactor's chamber; the container docks at its end
+const DOCK_END = 39.25
+const XT_ARR = 54, XT = 43.0  // the truck: where it comes from, and backed up to the dock
 const VALVE_Y = -1.9
 const BAG_R = 0.117            // the bag's half width; its origin is its base
 const BAG_Z = -0.11            // on the pipe's axis, inside the channel
 const FLOOR_Y = PIPE_Y - PIPE_R // the pipe's floor, which the bag slides on
 const T = {
   fall: [0, 1.0], open: [1.52, 1.8], drop: [1.6, 1.95], shut: [2.8, 3.2], run: [2.47, 4.3], crawl: [4.2, 5.0], on: [4.9, 6.4],
-  rise: [6.4, 7.4], spin: [7.4, 8.6], sink: [8.6, 9.1], back_up: [6.0, 7.8],
-  push: [9.15, 10.25], back: [10.25, 11.25], cable: [9.9, 10.4], winch: [10.5, 12.5],
+  rise: [6.4, 7.4], spin: [7.4, 8.6], sink: [8.6, 9.05], back_up: [6.0, 7.8],
+  push: [9.1, 10.1], back: [10.1, 10.85], door: [10.4, 10.85], pan: [10.85, 11.8], cable: [11.0, 11.8], winch: [11.8, 13.1],
 }
 const D_CRAWL = 0.36
 const MID_X = 16.75            // where the bag is slowed to be looked at, half-way along the pipe
@@ -60,8 +60,6 @@ export function build(studio) {
   slab(C1, TX - 0.2, PIPE_Y + PIPE_R, 0, [M.void, M.void, M.pave, M.void])                        // over the pipe
   slab(TX + 0.2, X1, FLOOR_Y, 0, [C.earthCut, M.void, M.pave, M.earth])                           // right of the riser
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(240, 120), new THREE.ShadowMaterial({ opacity: 0.1 })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = Y0 - 0.002; shadow.receiveShadow = true; scene.add(shadow)
-  // in front of the terminal the ground comes forward of the cut, for the dock and the truck to stand on
-  scene.add(boxAt(CH0, X1, Y0, 0, 0, 1.7, [C.earthCut, C.earthCut, M.pave, M.earth, tiled(CH0, X1, Y0, 0), M.earth]))
 
   // ---- the inlet post, cut like the ground: a back, two cheeks, the hatch lid open above them
   const post = body(new THREE.Group(), "inlet", "prop"); scene.add(post)
@@ -90,11 +88,12 @@ export function build(studio) {
   scene.add(boxAt(30.9, 41.4, 0, 5.4, -3.4, -3.2, M.concrete))       // back wall
   scene.add(boxAt(30.4, 41.4, -0.12, 0.0, -3.4, -BORE, M.concrete))  // floor slab, behind the riser
   scene.add(boxAt(30.4, TX - 0.25, -0.12, 0.0, -BORE, 0, conc))      // and beside it, to the cut
+  scene.add(boxAt(TX + 0.25, 41.4, -0.12, 0.0, -BORE, 0, conc))
   // the riser above the floor: a duct cut on its axis, like the pipe
   const RISE_TOP = DOCK + 3.0
   pipe.add(boxAt(TX - 0.25, TX + 0.25, 0, RISE_TOP, -BORE - 0.04, -BORE, [M.steel, M.steel, M.steel, M.steel, M.void, M.steel]))
   pipe.add(boxAt(TX - 0.25, TX - 0.2, 0, RISE_TOP, -BORE, 0, M.steel)); pipe.add(boxAt(TX + 0.2, TX + 0.25, 0, RISE_TOP, -BORE, 0, M.steel))
-  scene.add(boxAt(CH0, DOCK_END, 0, DOCK, -1.4, 1.25, M.concrete))   // the dock
+  scene.add(boxAt(CH0, DOCK_END, 0, DOCK, -2.6, 0, [M.concrete, M.concrete, M.concrete, M.concrete, C.concreteCut, M.concrete])) // the dock, cut with the rest
   const cycMat = M.mid.clone(); cycMat.side = THREE.DoubleSide
   const cyc = new THREE.Mesh(new THREE.LatheGeometry([[0.12, 0.5], [0.12, 1.5], [0.95, 1.9], [0.95, 3.5], [1.0, 3.55]].map(([r, y]) => new THREE.Vector2(r, y)), 40, Math.PI / 2, Math.PI), cycMat)
   cyc.position.set(CYC_X, DOCK, 0); shade(cyc); scene.add(cyc)
@@ -102,26 +101,33 @@ export function build(studio) {
   body(hollow(cyc), "cyclone", "part")
   // the compactor, cut open at the front: a trough under the cyclone, its plunger and the ram that drives it
   const TROUGH = DOCK + 0.1
-  scene.add(boxAt(CH0, CH1, DOCK, TROUGH, -0.6, 0.6, M.steel))
-  scene.add(boxAt(CH0, CH1, TROUGH, DOCK + 0.75, -0.6, -0.5, M.steel))
-  scene.add(boxAt(CH0, CH0 + 0.06, TROUGH, DOCK + 0.75, -0.5, 0.6, M.steel))
-  const plunger = body(rbox(0.4, 0.5, 0.9, M.dark, 0.05), "plunger", "part"); scene.add(plunger)
+  scene.add(boxAt(CH0, CH1, DOCK, TROUGH, -0.6, 0, M.steel))
+  scene.add(boxAt(CH0, CH1, TROUGH, DOCK + 0.6, -0.6, -0.5, M.steel))
+  scene.add(boxAt(CH0, CH0 + 0.06, TROUGH, DOCK + 0.6, -0.5, 0, M.steel))
+  const PLUNGER_Z = -0.27
+  const plunger = body(rbox(0.4, 0.5, 0.45, M.dark, 0.05), "plunger", "part"); scene.add(plunger)
   const ramGroup = new THREE.Group(); scene.add(ramGroup)
   const ram = liveRam(ramGroup, 0.06)
-  // the container, cut open at the front like the rest: a floor, a back, two ends (the one at the compactor open
-  // below), a lid; and the load already packed into it
+  // the container, cut on the same plane as the rest: a floor, a back, two ends (the one at the compactor open
+  // below, with a door hinged over the opening), a lid; and the load already packed into it
   const cont = body(new THREE.Group(), "container", "container"); scene.add(cont)
   cont.add(boxAt(0, 3.2, 0, 0.1, -1, 1, M.mid)); cont.add(boxAt(0, 3.2, 0.1, 1.6, -1, -0.9, M.mid))
   cont.add(boxAt(3.1, 3.2, 0.1, 1.6, -0.9, 1, M.mid)); cont.add(boxAt(0, 0.1, 0.72, 1.6, -0.9, 1, M.mid))
   cont.add(at(rbox(3.24, 0.1, 2.04, M.light, 0.04), 1.6, 1.65, 0))
-  const load = body(rbox(2.5, 1.1, 1.5, M.accentLight, 0.12), "load", "bag"); load.position.set(1.8, 0.66, -0.1); cont.add(load)
-  const LOAD_X = 0.55 - BAG_R - 0.015 // where the bag ends, against the load, from the container's end
+  // The load is one block drawn twice in one place: part of the container until the door is shut on it, and from
+  // then the thing that moves, when the truck takes it.
+  const stock = rbox(2.5, 1.1, 1.8, M.accentLight, 0.12); stock.position.set(1.55, 0.66, 0.05); cont.add(stock)
+  const load = body(rbox(2.5, 1.1, 1.8, M.accentLight, 0.12), "load", "bag"); load.position.copy(stock.position); cont.add(load)
+  const door = body(new THREE.Group(), "door", "part"); door.position.set(0, 0.72, 0); cont.add(door)
+  door.add(boxAt(-0.06, 0, -0.62, 0, -0.9, 0.98, M.light))
+  const LOAD_X = 0.3 - BAG_R - 0.015 // where the bag ends, against the load, from the container's end
   const truck = body(new THREE.Group(), "truck", "vehicle"); scene.add(truck)
   cityChassis(truck, { CAB: { x0: -4.15, x1: -2.15 }, BODY: { x0: -1.9, x1: 3.2, y0: 1.1 }, subframe: false })
   truck.add(boxAt(-1.9, 3.4, 1.0, 1.25, -1.1, 1.1, M.steel))
   truck.add(boxAt(-1.9, 3.4, 1.25, 1.4, -0.95, -0.8, M.dark)); truck.add(boxAt(-1.9, 3.4, 1.25, 1.4, 0.8, 0.95, M.dark))
   truck.add(at(rbox(0.3, 0.9, 1.9, M.dark, 0.05), 0, 1.85, 0)) // the headboard the container is drawn up to
   const cable = cyl(0.02, 0.02, 1, M.dark, 8); truck.add(cable)   // the winch cable
+  const CONT_Z = -1.0, TRUCK_Z = -1.1 // the container's open side is on the cut; the truck stands just behind it
   truck.rotation.y = Math.PI
   const HEAD = 0.15 // the headboard's face, from the truck's origin towards the dock
 
@@ -132,8 +138,8 @@ export function build(studio) {
   const D_RUN = MID_X - PX, D_ON = TX - MID_X - D_CRAWL
   const runX = (t) => PX + D_RUN * seg(t, ...T.run) + D_CRAWL * ramp(t, ...T.crawl) + D_ON * seg(t, ...T.on)
   const REST_X = CYC_X // where it lands in the trough
-  const plungerAt = (t) => CH0 + 0.28 + (CH1 + 0.24 - 0.2 - (CH0 + 0.28)) * (seg(t, ...T.push) - seg(t, ...T.back))
-  const contAt = (t) => lerp(CH1, XT - HEAD - 3.2, seg(t, ...T.winch))
+  const plungerAt = (t) => CH0 + 0.28 + (CH1 + LOAD_X - BAG_R - 0.01 - 0.2 - (CH0 + 0.28)) * (seg(t, ...T.push) - seg(t, ...T.back))
+  const contAt = (t) => lerp(CH1, XT - HEAD - 3.2, pace(ramp(t, ...T.winch)))
   const bagAt = (t) => {
     if (t < T.drop[0]) return V(PX, fall(t, ...T.fall, 2.6, VALVE_Y + 0.025, 0.18), BAG_Z)
     if (t < T.run[0]) return V(PX, fall(t, ...T.drop, VALVE_Y + 0.025, FLOOR_Y, 0.1), BAG_Z)
@@ -141,17 +147,19 @@ export function build(studio) {
     if (t < T.spin[0]) return V(TX, lerp(FLOOR_Y, DOCK + 3.3 - BAG_R, seg(t, ...T.rise)), BAG_Z)
     if (t < T.sink[0]) { // once round the cyclone and down its cone, starting where the riser comes in
       const u = pace(ramp(t, ...T.spin)), a = Math.PI + u * Math.PI * 2, r = 0.9 * (1 - u * u * u)
-      return V(CYC_X + r * Math.cos(a), DOCK + 3.3 - 1.8 * u - BAG_R, r * Math.sin(a) + BAG_Z * (1 - u))
+      return V(CYC_X + r * Math.cos(a), DOCK + 3.3 - 1.8 * u - BAG_R, r * Math.sin(a) + BAG_Z)
     }
-    if (t < T.push[0]) return V(REST_X, fall(t, ...T.sink, DOCK + 1.5 - BAG_R, TROUGH, 0.14), 0)
+    if (t < T.push[0]) return V(REST_X, fall(t, ...T.sink, DOCK + 1.5 - BAG_R, TROUGH, 0.14), BAG_Z)
     // pushed along the trough by the plunger into the container, then away with it
     const pushed = Math.max(REST_X, plungerAt(t) + 0.2 + BAG_R + 0.01)
-    return V(Math.max(pushed, t < T.back[0] ? 0 : contAt(t) + LOAD_X), TROUGH, 0)
+    return V(Math.max(pushed, t < T.back[0] ? 0 : contAt(t) + LOAD_X), TROUGH, BAG_Z)
   }
-  // three held shots: the inlet; a length of pipe half-way, where the bag is slowed; the terminal
-  const inlet = camAt(V(1.25, -0.4, 0), 20, 10, 6), terminal = camAt(V(41.0, 2.2, 0), 66, 12, 10)
+  // four held shots, all square on to the cut: the inlet; a length of pipe half-way, where the bag is slowed; the
+  // cyclone and the compactor (reached by following the bag to the foot of the riser and up it); the whole
+  // terminal, with the truck
+  const inlet = camAt(V(1.25, -0.4, 0), 20, 10, 6), foot = camAt(V(34.4, -0.9, 0), 15.5, 10, 6), close = camAt(V(34.88, 3.0, 0), 15.5, 10, 6), wide = camAt(V(40.1, 2.4, 0), 62, 10, 6)
   const midAt = V(MID_X + 0.3, -1.6, 0), mid = { pos: midAt.clone().add(V(Math.sin(0.14) * 13.8, 1.2, Math.cos(0.14) * 13.8)), target: midAt, fov: 20 }
-  const camera = cameraOf([[0, inlet], [2.55, inlet], [4.35, mid], [5.0, mid], [6.5, terminal], [duration, terminal]])
+  const camera = cameraOf([[0, inlet], [2.55, inlet], [4.35, mid], [4.95, mid], [6.4, foot], [7.3, close], [T.pan[0], close], [T.pan[1], wide], [duration, wide]])
 
   function update(t) {
     bag.position.copy(bagAt(t))
@@ -159,16 +167,19 @@ export function build(studio) {
     valve.rotation.z = -1.35 * open
     // the plunger pushes the bag along the trough into the container, and draws back
     const px = plungerAt(t)
-    plunger.position.set(px, TROUGH + 0.255, 0)
-    ram(V(CH0 + 0.06, TROUGH + 0.25, 0), V(px - 0.2, TROUGH + 0.25, 0))
+    plunger.position.set(px, TROUGH + 0.255, PLUNGER_Z)
+    ram(V(CH0 + 0.06, TROUGH + 0.25, PLUNGER_Z), V(px - 0.2, TROUGH + 0.25, PLUNGER_Z))
     // the truck backs up to the dock and stops; its cable is run out to the container and winds it onto the bed
     const xt = lerp(XT_ARR, XT, seg(t, ...T.back_up))
-    truck.position.set(xt, 0, 0.1)
+    truck.position.set(xt, 0, TRUCK_Z)
     const cx = contAt(t)
-    cont.position.set(cx, DOCK, 0.1)
+    cont.position.set(cx, DOCK, CONT_Z)
+    // the door stands up against the end while the plunger works, and swings down shut before the truck pulls
+    door.rotation.z = -Math.PI * (1 - seg(t, ...T.door))
+    stock.visible = t < T.door[1]; load.visible = !stock.visible
     const reach = (xt - HEAD - (cx + 3.2)) * seg(t, ...T.cable)
     cable.visible = reach > 0.02
-    if (cable.visible) rodBetween(cable, V(HEAD, DOCK + 0.5, 0), V(HEAD + reach, DOCK + 0.5, 0))
+    if (cable.visible) rodBetween(cable, V(HEAD, DOCK + 0.5, TRUCK_Z - CONT_Z), V(HEAD + reach, DOCK + 0.5, TRUCK_Z - CONT_Z))
     const cam = camera(t)
     cam.anchors = {
       inlet: V(PX, 1.15, 0),
@@ -176,7 +187,7 @@ export function build(studio) {
       pipe: V(MID_X + 1.4, PIPE_Y + PIPE_R + 0.025, 0.004),
       band: V(MID_X - 0.6, -1.2, 0.004),
       cyclone: V(CYC_X + 0.67, DOCK + 3.0, -0.67),
-      truck: V(xt + 3.1, 2.1, 1.35),
+      truck: V(xt + 3.1, 2.1, TRUCK_Z + 1.25),
     }
     return cam
   }
@@ -188,11 +199,13 @@ export function build(studio) {
       { of: ["bag", "plunger"], from: T.push[0], to: T.back[1] },                // the plunger pushes it
       { of: ["bag", "container"], from: T.push[0], inside: true },               // packed into the container
       { of: ["bag", "load"], from: T.push[0] },                                  // against the load
+      { of: ["door", "container"] },                                             // hinged on it
       { of: ["load", "container"], inside: true },                               // the load is in the container
+      { of: ["load", "truck"], from: T.winch[0] },                               // and is carried with it
       { of: ["container", "truck"], from: T.winch[0] },                          // drawn onto the bed and carried
     ],
     cuts: [],
-    events: [],
+    events: [{ id: "load", at: T.door[1], seen: true }],                          // the same block, counted as the moving load once the door is shut on it
     free: [["bag", T.fall[0], T.fall[1]], ["bag", T.drop[0], T.drop[1]], ["bag", T.rise[0], T.sink[1]]], // falling; blown up the riser and round the cyclone
     subjects: [["bag"], ["bag"], ["bag"], ["load"]],
     people: [[], [], [], []],
