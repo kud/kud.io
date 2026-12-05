@@ -102,20 +102,19 @@ export function build(studio) {
   const pace = (u, e = 0.18) => (u < e ? u * u / (2 * e) : u > 1 - e ? 1 - e - (1 - u) * (1 - u) / (2 * e) : u - e / 2) / (1 - e)
   // the ground under a foot: the pavement, or the road once the foot is clear of the kerb stone
   const ground = (z) => 0.15 * smooth((z - 1.44) / 0.18)
-  const OFF = V(3.08, 0, 1.25) // where he has walked out of the frame, along the kerb after the lorry
+  const NEXT = 2.3 // how far the lorry moves on to its next stop
+  const OFF = V(THROW.x - NEXT, 0, THROW.z) // where he ends, behind the tail again at the next stop
   let carryWay = null, stepWay = null
   const ways = () => {
     carryWay = bezier(base, base.clone().lerp(THROW, 0.5), THROW)
-    stepWay = bezier(THROW, V(7.2, 0, OFF.z), OFF)
+    stepWay = bezier(THROW, THROW.clone().lerp(OFF, 0.5), OFF)
   }
   ways()
   const truckAt = (t) => {
     if (t < T.away) return lerp(-2, 0, seg(t, ...T.reverse))
-    const s = t - T.away, ease = 0.8, u = clamp(s / ease)
-    return -3.9 * (s < ease ? ease * (u * u * u - u * u * u * u / 2) : ease / 2 + (s - ease))
+    // it moves on to its next stop a little way up the street: its tail is still in the frame when it stands
+    return -NEXT * smooth((t - T.away) / 1.5)
   }
-  const GONE = T.away + 2.25 // the lorry is out of the frame
-  const LEFT = T.walk[1]     // and so is he
 
   // Puts the loader where he is at t, in his pose.
   const loaderAt = (t) => {
@@ -132,11 +131,10 @@ export function build(studio) {
       setPose(handling(t), stride, [ground(at.z + reachZ) - y, ground(at.z - reachZ) - y])
     } else if (t < T.walk[0]) { // the throw, and he stands clear of the tail while the plate works
       p.group.position.copy(THROW); orient(AIM); setPose(handling(t))
-    } else { // once the lorry has pulled away he walks on after it along the kerb, out of the frame
-      // he gets into his stride and keeps it: he is still walking when he is out of the frame
-      const s = t - T.walk[0], e = 0.3, u = Math.min(1, (s < e ? s * s / (2 * e) : s - e / 2) / (T.walk[1] - T.walk[0] - e / 2)), at = stepWay.at(u)
+    } else { // once the lorry has pulled away he walks after it and stops behind its tail
+      const u = pace(clamp((t - T.walk[0]) / (T.walk[1] - T.walk[0]))), at = stepWay.at(u)
       const facing = AIM.clone().lerp(stepWay.dir(u), seg(t, T.walk[0], T.walk[0] + 0.4)).normalize()
-      const stride = Math.sin(u * 20) * 0.4 * seg(t, T.walk[0], T.walk[0] + 0.3)
+      const stride = Math.sin(u * 14) * 0.4 * seg(t, T.walk[0], T.walk[0] + 0.3) * (1 - seg(t, T.walk[1] - 0.35, T.walk[1]))
       p.group.position.copy(at); orient(facing); setPose(POSE.stand, stride, [0, 0], 0.8 * stride)
     }
     p.group.updateMatrixWorld(true)
@@ -174,7 +172,6 @@ export function build(studio) {
   function update(t) {
     const tx = truckAt(t)
     truck.position.x = tx
-    truck.visible = t < GONE; p.group.visible = t < LEFT
 
     // the packer plate, in the section: down behind the load, a sweep into the body, back up to rest
     const down = seg(t, ...T.down), sweep = seg(t, ...T.sweep), back = seg(t, ...T.back)
@@ -212,8 +209,6 @@ export function build(studio) {
     cuts: [],
     events: [
       { id: "sack", at: PACKED },                                        // swept into the body, behind the plate
-      { id: "lorry", at: GONE }, { id: "plate", at: GONE },                // driven out of the frame
-      { id: "loader", at: LEFT },                                        // walked out of the frame
     ],
     free: [["sack", T.release, LANDED]],                                 // thrown
     subjects: [["sack"], ["sack"], ["plate"], []],
