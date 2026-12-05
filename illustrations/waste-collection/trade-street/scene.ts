@@ -8,10 +8,12 @@
 // waits while the lorry idles; the leaves slide open and he pulls the container out. Two bollards stand at the
 // kerb in front of that door and a shop's step stands out beside it, with stacked café tables just beyond: he
 // swings the container round between them, pushes it along the shop fronts and down the same ramp to the
-// lifter; then starts back with it. A cut, to a view across at the two doorways from behind the tail: he wheels
-// it up to its threshold, lets go and sets off along the pavement. A second cut, to the kerb side of the cab,
+// lifter; then starts back with it. A cut, to a view along the fronts at the two doorways: he wheels
+// it up to its threshold, lets go and sets off along the pavement, towards the lens (the view is from over the
+// lorry's kerb-side edge, the cab's end). A second cut, to the kerb side of the cab,
 // where the terrace ends: he walks up to the crew door, pulls it open, steps up behind it and in; the door
-// swings shut and he comes up into its window, seated, engine still running, and the lorry pulls away. The dawn
+// stands open as he comes up into the doorway, seated; he reaches out and pulls it shut, and the lorry, engine
+// still running, eases forward and stops. The dawn
 // is implied by closed
 // shutters and an empty street, never by the light. The stop's duration is not published: its band on the
 // carriageway is hatched, "observed, not published". The setting is "an inner-London street": never anyone's
@@ -39,16 +41,19 @@ const T = {
   // from here on the times are the story's own: the second cut leaves out SKIP2 seconds of his walk, and what
   // follows it plays that much sooner in the clip
   w3: [15.0, 20.0],             // the walk from that door along the pavement to the cab's kerb-side crew door
-  cut2: 488.5 / 30,             // the second cut, midway between two frames, a few paces into that walk
+  cut2: 500.5 / 30,             // the second cut, midway between two frames, a few paces into that walk
   pull: [19.85, 20.25],         // he pulls the door open: its leaf swings out between him and the camera
   in: [20.2, 21.1],             // up the two steps behind it and into the cab
-  shut: [21.05, 21.4],          // the leaf swings shut
-  sat: [21.45, 21.7],           // he leans up into its window, seated
-  leave: 22.27,                 // the lorry pulls away
+  sat: [21.2, 21.5],            // he comes up into the doorway, seated, seen through the open leaf's glass
+  reach: [21.5, 21.72],         // his arm goes out to the leaf
+  shut: [21.72, 22.17],         // and pulls it shut
+  tuck: [22.17, 22.4],          // the arm comes back in
+  leave: [22.5, 23.5],          // the lorry eases forward and stops again
 }
-const SKIP2 = 100 / 30           // the seconds the second cut leaves out: after it he is two strides from the door
-export const duration = 598 / 30
-export const stills = [92 / 30, 244 / 30, 308 / 30, 560 / 30]
+const SKIP2 = 91 / 30            // the seconds the second cut leaves out: after it he is two strides from the door
+const AHEAD = 0.8                // how far the lorry eases forward at the end
+export const duration = 632 / 30
+export const stills = [92 / 30, 244 / 30, 308 / 30, 623 / 30]
 export { steps, captions, callouts, meta } from "./meta.ts"
 
 const KZ = 1.5                 // the kerb line
@@ -201,6 +206,10 @@ export function build(studio) {
   { const head = shade(cyl(0.115, 0.115, 0.05, M.accent, 24)); head.rotation.x = HP; seated.add(at(head, -0.03, 2.36 - SEAT, 0)) }
   seated.add(at(rbox(0.24, 0.075, 0.05, M.accent, 0.02), -0.17, 2.03 - SEAT, 0))
   seated.add(at(rbox(0.035, 0.18, 0.05, M.white, 0.012), -0.29, 2.08 - SEAT, 0))
+  // his other arm, shoulder to hand: it lies within the torso until he reaches out for the leaf (the pictogram
+  // has no elbow, so a bent arm is drawn shorter)
+  const arm = shade(new THREE.Mesh(new THREE.BoxGeometry(1, 0.07, 0.03), M.accent)); seated.add(arm)
+  const SHOULDER = V(0.02, 2.1 - SEAT, 0), TUCK = V(-0.08, 2.1 - SEAT, 0), GRIP = [0.2, 2.24, -0.035] // the grip: along the leaf from its hinge, its height, just inside it
   // the hatched dwell band: where the lorry stands, for a time nobody has published
   scene.add(shade(boxAt(-4.7, 6.3, 0.003, 0.008, -2.1, KZ - 0.05, sch.schematic)))
 
@@ -227,7 +236,7 @@ export function build(studio) {
   const s1 = (t) => (t < T.b1[0] ? P1.len * glide(ramp(t, T.f1[0], T.f1[1]), 0.12) : P1.len * (1 - glide(ramp(t, T.b1[0], T.b1[1]), 0.12)))
   const s2 = (t) => (t < T.o2a[1] ? HALF * glide(ramp(t, T.o2a[0], T.o2a[1]), 0.25) : t < T.o2b[1] ? HALF + (P2.len - HALF) * glide(ramp(t, T.o2b[0], T.o2b[1]), 0.12) : P2.len * (1 - glide(ramp(late(t), T.b2[0], T.b2[1]), 0.12)))
   const HOME2 = T.b2[1] - T.skip // when the second container is back in its doorway
-  const GONE = T.in[1], APPEAR = T.shut[1] + 0.02 // when he is inside the cab, and when the seated figure takes over
+  const GONE = T.in[1], APPEAR = T.in[1] + 0.04 // when he is inside the cab, and when the seated figure takes over
   const cycle = (t, t0, cyc) => ({ a: TIP * (glide(ramp(t, t0 + LATCH, t0 + LATCH + UP), 0.18) - glide(ramp(t, t0 + cyc - UP, t0 + cyc), 0.18)), on: t >= t0 && t < t0 + cyc })
   const Mx = new THREE.Matrix4(), M2 = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(0, 0, 0, "YXZ")
   // a container on the ground at path distance s: each castor on the ground under it
@@ -248,10 +257,11 @@ export function build(studio) {
   }
 
   const WIDE = camAt(V(8.5, 1.0, 1.5), 25.5, 172, 30, 22)
-  // after the first cut: from behind the tail, looking across at the two doorways; after the second: from the
-  // open pavement ahead of the cab, on its kerb side
-  const DOORS = { pos: V(17.5, 6.5, -5), target: V(8.2, 1.2, 3.0), fov: 22 }
-  const KERB = { pos: V(-7.9, 2.8, 7.2), target: V(CAB.x0 + 1.5, 1.9, 1.3), fov: 22 }
+  // after the first cut: from over the lorry's kerb-side edge, looking along the fronts at the two doorways, so
+  // that his walk to the cab comes towards the lens; after the second: from the open pavement ahead of the cab,
+  // on its kerb side, where it still does
+  const DOORS = { pos: V(-1.0, 6.0, 0.8), target: V(8.3, 1.0, 3.3), fov: 22 }
+  const KERB = { pos: V(-7.9, 2.8, 7.2), target: V(CAB.x0 + 1.3, 1.9, 1.3), fov: 22 }
 
   // his grip on a handle: on while he wheels, off while the lifter has the container
   const EASE = 0.4
@@ -313,9 +323,15 @@ export function build(studio) {
   function update(clip) {
     const t = clip < T.cut2 ? clip : clip + SKIP2 // the story's time
     const after = t >= T.cut
-    truck.position.x = t < T.leave ? 0.75 * Math.pow(1 - clamp(t / T.stop), 2.5) : -1.4 * Math.pow(t - T.leave, 2)
+    truck.position.x = t < T.leave[0] ? 0.75 * Math.pow(1 - clamp(t / T.stop), 2.5) : -AHEAD * ss((t - T.leave[0]) / (T.leave[1] - T.leave[0]))
     leaf.rotation.y = -HP * (ss((t - T.pull[0]) / (T.pull[1] - T.pull[0])) - ss((t - T.shut[0]) / (T.shut[1] - T.shut[0])))
-    { const low = 1 - ss((t - T.sat[0]) / (T.sat[1] - T.sat[0])); seated.visible = t >= APPEAR; seated.position.y = SEAT - 0.52 * low; seated.rotation.z = 0.3 * low } // bent low behind the door's solid half, then up
+    { const low = 1 - ss((t - T.sat[0]) / (T.sat[1] - T.sat[0])); seated.visible = t >= APPEAR; seated.position.y = SEAT - 0.75 * low; seated.rotation.z = 0.3 * low } // bent low behind the open leaf's solid half, then up
+    { // his arm: out to the leaf, with it as it shuts, and back
+      const out = ss((t - T.reach[0]) / (T.reach[1] - T.reach[0])) * (1 - ss((t - T.tuck[0]) / (T.tuck[1] - T.tuck[0]))), th = leaf.rotation.y
+      const hand = V(leaf.position.x + GRIP[0] * Math.cos(th) + GRIP[2] * Math.sin(th), GRIP[1], leaf.position.z - GRIP[0] * Math.sin(th) + GRIP[2] * Math.cos(th)).sub(V(DX + 0.1, SEAT, 1.293)).lerp(TUCK, 1 - out)
+      const d = hand.clone().sub(SHOULDER), len = d.length()
+      arm.position.copy(SHOULDER).addScaledVector(d, 0.5); arm.quaternion.setFromUnitVectors(V(-1, 0, 0), d.divideScalar(len)); arm.scale.x = len
+    }
     const c1 = cycle(t, T.f1[1], CYC1), c2 = cycle(t, T.o2b[1], CYC2)
     lifter.setPose(H0, c1.on ? c1.a : c2.on ? c2.a : 0); truck.updateMatrixWorld(true)
     place(bins[0], P1, s1(t), c1); place(bins[1], P2, s2(t), c2)
@@ -371,7 +387,8 @@ export function build(studio) {
   // and off while the lifter has it; a container's lip is on the comb for one lifter cycle (and slides onto and
   // off it just before and after), and its mouth is in the hopper opening while it is tipped; he raps on the shut
   // door; at the cab his hand is on the leaf he pulls, his feet are on the lorry's steps, he goes in through the
-  // doorway out of sight, and the seated figure that takes over is inside the cab.
+  // doorway out of sight, and the seated figure that takes over is inside the cab, his hand on the leaf as he
+  // pulls it shut.
   const check = {
     contacts: [
       { of: ["lorry", "lifter"] }, // the lifter is mounted on the tailgate
@@ -385,9 +402,10 @@ export function build(studio) {
       { of: ["collector", "cab-door"], from: T.w3[1] - 0.5 - SKIP2, to: T.pull[0] + 0.6 - SKIP2 },
       { of: ["collector", "lorry"], from: T.in[0] + 0.15 * (T.in[1] - T.in[0]) - SKIP2 }, // a foot on its step, then through its doorway
       { of: ["collector-seated", "lorry"], inside: true }, // seated in the cab
+      { of: ["collector-seated", "cab-door"], from: T.reach[1] - SKIP2, to: T.tuck[0] - SKIP2 }, // his hand on the leaf as he pulls it shut
     ],
     cuts: [T.cut, T.cut2],
-    events: [{ id: "collector", at: GONE - SKIP2 }, { id: "collector-seated", at: APPEAR - SKIP2 }], // he goes in behind the cab wall; the seated figure comes in behind the shut door's solid half
+    events: [{ id: "collector", at: GONE - SKIP2 }, { id: "collector-seated", at: APPEAR - SKIP2 }], // he goes in behind the cab wall; the seated figure comes in bent low behind the open leaf's solid half
     free: [],
     subjects: [["collector", "bin-1"], ["collector"], ["collector", "bin-2"], ["collector-seated"]],
     people: [["collector"], ["collector"], ["collector"], []], // step 4 is about one man in two bodies: neither is there throughout it
