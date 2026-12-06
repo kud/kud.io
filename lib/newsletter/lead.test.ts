@@ -45,3 +45,38 @@ describe("lead-in paragraphs", () => {
     ])
   })
 })
+
+const paragraphChildren = (markdown: string, blockLeads: boolean) => {
+  const processor = unified().use(remarkParse).use(remarkRehype)
+    .use(rehypeLead, { blockLeads })
+  const tree = processor.runSync(processor.parse(markdown)) as Root
+  return (tree.children[0] as Element).children
+}
+
+describe("block lead separators", () => {
+  it("removes the French separator, including non-breaking spaces", () => {
+    for (const space of [" ", "\u00a0", "\u202f"]) {
+      const [, body] = paragraphChildren(
+        `**Pour aller plus loin**${space}: l’article est disponible : ici.`,
+        true,
+      )
+      assert.equal(body.type === "text" && body.value, "l’article est disponible : ici.")
+    }
+  })
+
+  it("removes the English separator before a link", () => {
+    const children = paragraphChildren("**Further reading**: [Read more](https://example.com)", true)
+    assert.equal(children.length, 2)
+    assert.equal((children[1] as Element).tagName, "a")
+  })
+
+  it("preserves an inline separator outside depth", () => {
+    const [, body] = paragraphChildren("**Further reading**: Read more.", false)
+    assert.equal(body.type === "text" && body.value, ": Read more.")
+  })
+
+  it("preserves body punctuation when there is no separator", () => {
+    const [, body] = paragraphChildren("**Le concept** Une idée : un exemple.", true)
+    assert.equal(body.type === "text" && body.value, " Une idée : un exemple.")
+  })
+})
