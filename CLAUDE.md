@@ -12,7 +12,7 @@ applies to everything authored in this repo that a visitor reads:
 
 - Page text, headings, and intros (`app/**`)
 - `metadata` titles/descriptions and OpenGraph copy
-- Category names and blurbs in `app/projects/page.tsx`
+- Category names and blurbs in `lib/categories.ts`
 - Component copy, `alt` text, `aria-label`s, and empty/error states
 
 **Exceptions — keep the original (American) spelling:**

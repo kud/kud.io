@@ -27,17 +27,17 @@ export const CATEGORY_META: Record<string, { name: string; blurb: string }> = {
       "Small web apps of my own, outside the beansontoast label — open them straight from here, or read the story behind each one.",
   },
   desktop: {
-    name: "Desktop Apps",
+    name: "Desktop apps",
     blurb:
       "Native desktop remotes and tools — the same cores as the CLIs, wrapped in a clickable app, no terminal required.",
   },
   cli: {
-    name: "CLIs & Tools",
+    name: "CLIs & tools",
     blurb:
       "Command-line tools I reach for daily, for files, git, cloud APIs, and the macOS desktop.",
   },
   mcp: {
-    name: "MCP Servers",
+    name: "MCP servers",
     blurb:
       "Model Context Protocol servers that connect Claude and other AI assistants to the tools you already use.",
   },
@@ -56,31 +56,31 @@ export const CATEGORY_META: Record<string, { name: string; blurb: string }> = {
       "Reusable packages that other projects build on — protocol implementations, API clients, and framework-agnostic cores, published to npm.",
   },
   ui: {
-    name: "UI & Design Systems",
+    name: "UI & design systems",
     blurb:
       "Design systems and component libraries for building polished, consistent terminal interfaces.",
   },
   vscode: {
-    name: "VS Code Extensions",
+    name: "VS Code extensions",
     blurb:
       "Extensions that bring code review and AI workflows directly into VS Code.",
   },
   theme: {
-    name: "VS Code Themes",
+    name: "VS Code themes",
     blurb: "Colour schemes for VS Code, tuned for long sessions in the dark.",
   },
   raycast: {
-    name: "Raycast Extensions",
+    name: "Raycast extensions",
     blurb:
       "Extensions for Raycast that bring file sharing, domains, fonts, and more into the launcher — published to the Raycast Store.",
   },
   webext: {
-    name: "Firefox Add-ons",
+    name: "Firefox add-ons",
     blurb:
       "Browser extensions I build for Firefox — small, focused add-ons that smooth over the rough edges of the sites I use every day, published on addons.mozilla.org.",
   },
   other: {
-    name: "Lists & Resources",
+    name: "Lists & resources",
     blurb:
       "Curated lists and references for people who love a beautiful terminal.",
   },
