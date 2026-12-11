@@ -58,6 +58,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      # With nothing to commit, the build is of this commit as checked out.
+      - name: Record the checked-out commit
+        run: |
+          echo "CHECKOUT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "BUILT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       # The sync script imports TypeScript from lib/ through Node's own type
       # stripping, which needs Node 22.18 or later; lts/* is newer.
       - name: Set up Node.js
@@ -107,22 +113,29 @@ jobs:
             exit 1
           fi
 
-      - name: Build website
-        if: steps.plan.outputs.changed == 'true'
-        run: |
-          set -o pipefail
-          npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"
-          if grep -q 'releases-unavailable:' "$RUNNER_TEMP/build.log"
-          then
-            echo "::warning title=Release data unavailable::GitHub served no release data to this check build. The content built, and the deploy reads releases again with its own token."
-          fi
+      # The production build, made once: it guards main against content that
+      # would break the site (nothing is committed if it fails) and is the very
+      # output the deploy step uploads, so the deploy never builds again.
+      # It also runs with nothing to commit when a Ready edition still needs a deploy.
+      - name: Pull Vercel production settings
+        if: steps.plan.outputs.changed == 'true' || steps.plan.outputs.publish != ''
+        run: npx --yes vercel@65.14.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
         env:
-          # The same token the deploy builds with: unauthenticated, /projects
-          # gets 60 GitHub requests an hour and needs a few hundred.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+
+      - name: Build website
+        if: steps.plan.outputs.changed == 'true' || steps.plan.outputs.publish != ''
+        run: npx --yes vercel@65.14.0 build --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          # /projects reads every release from the GitHub API at build time;
+          # unauthenticated, the runner gets 60 requests an hour. This build
+          # ships, so release data is no longer best effort here.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Nothing this build renders ships, so a GitHub outage downgrades the
-          # release column to a warning here instead of holding back content.
-          RELEASES_BEST_EFFORT: "1"
 
       - name: Commit and push
         if: steps.plan.outputs.changed == 'true'
@@ -139,17 +152,39 @@ jobs:
             [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 5))
           done
+          # The build covered the checkout plus this commit; if the rebase put
+          # other commits under it, what was built is not what main holds.
+          if [ "$(git rev-parse HEAD~1)" = "$CHECKOUT_SHA" ]; then
+            echo "BUILT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          else
+            echo "BUILT_SHA=" >> "$GITHUB_ENV"
+          fi
 
       # Also when nothing changed: a Ready edition already committed by a run
-      # whose deploy failed still needs one.
+      # whose deploy failed still needs one. Upload the build above, but only if main is still exactly the commit it
+      # was made from. If anything else landed (the push rebased onto it, or a
+      # commit arrived since), that build is stale: hand over to deploy.yml,
+      # which builds main as it is now. The sha in --meta lets deploy.yml's daily
+      # run see that production already serves main.
       - name: Deploy
         if: steps.plan.outputs.publish != ''
-        run: gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+        run: |
+          main_sha=$(git ls-remote origin "refs/heads/${GITHUB_REF_NAME}" | cut -f1)
+          if [ "$main_sha" = "$BUILT_SHA" ]; then
+            npx --yes vercel@65.14.0 deploy --prebuilt --prod --archive=tgz \
+              --meta "sha=$BUILT_SHA" --token="$VERCEL_TOKEN"
+          else
+            echo "main moved to $main_sha since the build of $BUILT_SHA; deploy.yml builds it instead."
+            gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
 
-      # Live means the production page answers 200 and names this edition. The
-      # deploy builds on a fresh runner, so allow it twenty minutes.
+      # Live means the production page answers 200 and names this edition.
+      # Twenty minutes covers the hand-over case, where deploy.yml builds afresh.
       - name: Wait for the editions to go live
         if: steps.plan.outputs.publish != ''
         run: |
