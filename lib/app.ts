@@ -27,7 +27,10 @@ export type FlowStep = { label: string; note?: string }
 // lists it (lib/listed-apps.ts).
 export type AppMeta = {
   name: string | null
-  listed: boolean
+  // true marks a live app whose source is not public (lib/listed-apps.ts);
+  // false keeps a GitHub-tagged app off the launcher until its record is
+  // filled in (scripts/check-apps.js); null (omitted) is a regular public app.
+  listed: boolean | null
   icon: string | null
   accent: string | null
   beansontoast: string | null
@@ -53,7 +56,7 @@ export type AppMeta = {
 
 const EMPTY: AppMeta = {
   name: null,
-  listed: false,
+  listed: null,
   icon: null,
   accent: null,
   beansontoast: null,
@@ -86,7 +89,7 @@ export const getApp = (slug: string): AppMeta => {
     const data = JSON.parse(raw) as Partial<AppMeta>
     return {
       name: data.name ?? null,
-      listed: data.listed ?? false,
+      listed: data.listed ?? null,
       icon: data.icon ?? null,
       accent: data.accent ?? null,
       beansontoast: data.beansontoast ?? null,
