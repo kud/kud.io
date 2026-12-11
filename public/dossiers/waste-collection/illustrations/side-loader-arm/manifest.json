@@ -1,26 +1,26 @@
 {
   "id": "waste-collection/side-loader-arm",
-  "duration": 12.45,
+  "duration": 13.3,
   "fps": 30,
   "clip": {
     "width": 716,
     "height": 956,
     "variants": [
       {
-        "file": "clip-95254f85.mp4",
+        "file": "clip-ab1f704c.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 316662
+        "bytes": 350991
       }
     ]
   },
   "posters": {
-    "716": "poster-716-7e342b96.webp",
-    "1432": "poster-1432-5035210b.webp"
+    "716": "poster-716-46b1f389.webp",
+    "1432": "poster-1432-1880c1ec.webp"
   },
   "stills": [
     {
       "n": 1,
-      "t": 1.05,
+      "t": 0.95,
       "files": {
         "716": "still-1-716-dc57781d.webp",
         "1432": "still-1-1432-f3a9b53a.webp"
@@ -28,45 +28,45 @@
     },
     {
       "n": 2,
-      "t": 3.6,
+      "t": 3.5,
       "files": {
-        "716": "still-2-716-a141cab6.webp",
-        "1432": "still-2-1432-a3b25424.webp"
+        "716": "still-2-716-475fe582.webp",
+        "1432": "still-2-1432-0c03454a.webp"
       }
     },
     {
       "n": 3,
-      "t": 7.6,
+      "t": 8.35,
       "files": {
-        "716": "still-3-716-d0b5f78f.webp",
-        "1432": "still-3-1432-938903ff.webp"
+        "716": "still-3-716-0fd15a5f.webp",
+        "1432": "still-3-1432-61a29b8f.webp"
       }
     },
     {
       "n": 4,
-      "t": 12.25,
+      "t": 13.1,
       "files": {
-        "716": "still-4-716-eabb692f.webp",
-        "1432": "still-4-1432-5fb9f2d7.webp"
+        "716": "still-4-716-a993a7ef.webp",
+        "1432": "still-4-1432-ac5b1125.webp"
       }
     }
   ],
   "steps": [
     [
       0,
-      1.25
+      1.15
     ],
     [
-      1.25,
-      3.8
+      1.15,
+      3.75
     ],
     [
-      3.8,
-      9.7
+      3.75,
+      9.35
     ],
     [
-      9.7,
-      12.45
+      9.35,
+      13.3
     ]
   ],
   "stage": [
@@ -99,12 +99,12 @@
     {
       "n": 1,
       "title": "Pull alongside",
-      "body": "The truck stops beside the container. The operator stays in the cab and works by joystick and camera."
+      "body": "The lorry stops beside the container. The operator stays in the cab and works by joystick and camera."
     },
     {
       "n": 2,
       "title": "Grip",
-      "body": "The grab closes on the two lifting pins. Where the pins sit is not published, so the grab is drawn as a schematic."
+      "body": "The fork closes on the two lifting pins. Where the pins sit is not published, so the fork is drawn as a schematic."
     },
     {
       "n": 3,
@@ -114,7 +114,7 @@
     {
       "n": 4,
       "title": "Set back",
-      "body": "The container goes back on the same spot and the grab lets go. Nobody has left the cab."
+      "body": "The container goes back on the same spot and the fork lets go. Nobody has left the cab."
     }
   ],
   "callouts": [
@@ -145,13 +145,13 @@
         {
           "key": "grab",
           "n": 1,
-          "label": "Grab",
+          "label": "Fork",
           "qualifier": "lifting points: schematic",
           "dx": 40,
-          "dy": 150,
+          "dy": -330,
           "at": [
-            170.03448782833988,
-            270.3883296723907
+            254.21017480062105,
+            374.55127112812283
           ]
         }
       ]
@@ -167,10 +167,10 @@
           "label": "Closed container",
           "qualifier": "São Paulo class",
           "dx": 40,
-          "dy": 40,
+          "dy": -105,
           "at": [
-            176.64592308068464,
-            123.47020347005801
+            182.26724022740484,
+            132.9891642024011
           ]
         },
         {
@@ -178,11 +178,11 @@
           "n": 2,
           "label": "Top hopper",
           "qualifier": "behind the cab",
-          "dx": -30,
-          "dy": 170,
+          "dx": 40,
+          "dy": 160,
           "at": [
-            132.81702302323225,
-            255.16975122987446
+            151.50510955304065,
+            274.8384182259313
           ]
         }
       ]
@@ -197,11 +197,11 @@
           "n": 1,
           "label": "Set back on its spot",
           "qualifier": "same place",
-          "dx": -30,
-          "dy": 45,
+          "dx": 40,
+          "dy": -360,
           "at": [
-            236.05900695310925,
-            393.47935488349094
+            293.5543580051879,
+            403.6361751941755
           ]
         }
       ]
@@ -216,7 +216,7 @@
     "NYC-10",
     "NYC-15"
   ],
-  "hash": "19dda45334766c9350069a1358fcef7c7c0ede58c37da0b5a80a8cbe500bb3eb",
+  "hash": "ee092ed8717f64dd5490be7b3f533446baea86987b2de519bc52d2c5f99e6b48",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -235,6 +235,8 @@
         "3.1",
         "-tune",
         "animation",
+        "-x264-params",
+        "zones=33,50,b=1.5",
         "-colorspace",
         "bt709",
         "-color_primaries",
@@ -254,18 +256,19 @@
         "+faststart"
       ],
       "tune": "animation",
-      "crf": 29.5,
-      "bytes": 316662,
+      "zones": "33,50,b=1.5",
+      "crf": 29,
+      "bytes": 350991,
       "ssim": {
-        "mean": 0.99158,
-        "min": 0.9846
+        "mean": 0.99254,
+        "min": 0.98465
       },
       "other": {
-        "crf": 28.75,
-        "bytes": 358293,
+        "crf": 25,
+        "bytes": 509074,
         "ssim": {
-          "mean": 0.99159,
-          "min": 0.98479
+          "mean": 0.99437,
+          "min": 0.98472
         }
       }
     },
@@ -303,13 +306,13 @@
         "-map_metadata",
         "-1"
       ],
-      "crf": 47,
-      "bytes": 254412,
+      "crf": 40,
+      "bytes": 364431,
       "ssim": {
-        "mean": 0.9924,
-        "min": 0.98499
+        "mean": 0.99474,
+        "min": 0.98507
       },
-      "saving": 0.1966,
+      "saving": -0.0383,
       "shipped": false
     }
   }
