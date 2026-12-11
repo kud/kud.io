@@ -54,18 +54,20 @@ export const Prose = async ({
   citationClassName,
   citations = false,
   inline = false,
+  blockLeads = false,
 }: {
   markdown: string
   className?: string
   citationClassName?: string
   citations?: boolean
   inline?: boolean
+  blockLeads?: boolean
 }) => {
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
-    .use(inline ? [] : [rehypeLead])
+    .use(inline ? [] : [[rehypeLead, { blockLeads }]])
     .use(rehypeReact, {
       Fragment,
       jsx,
