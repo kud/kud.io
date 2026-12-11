@@ -7,9 +7,9 @@
     "height": 956,
     "variants": [
       {
-        "file": "clip-958fe185.mp4",
+        "file": "clip-1a6f2ddf.mp4",
         "type": "video/mp4; codecs=\"avc1.64001f\"",
-        "bytes": 106133
+        "bytes": 108782
       }
     ]
   },
@@ -46,8 +46,8 @@
       "n": 4,
       "t": 9.9,
       "files": {
-        "716": "still-4-716-205edf87.webp",
-        "1432": "still-4-1432-4603e490.webp"
+        "716": "still-4-716-b4c423da.webp",
+        "1432": "still-4-1432-b6fe6b74.webp"
       }
     }
   ],
@@ -97,7 +97,7 @@
     {
       "n": 1,
       "title": "Out at the kerb",
-      "body": "The truck reverses to a tied sack left on the pavement."
+      "body": "The lorry reverses to a tied sack left on the pavement."
     },
     {
       "n": 2,
@@ -112,7 +112,7 @@
     {
       "n": 4,
       "title": "Nothing left behind",
-      "body": "The truck pulls away and the pavement is empty. In Taipei the bag is handed over at a fixed stop."
+      "body": "The lorry eases up to the next stop and the loader walks after it. Where the sack stood, the pavement is empty. In Taipei the bag is handed over at a fixed stop."
     }
   ],
   "callouts": [
@@ -199,7 +199,7 @@
     "TPE-08",
     "SAO-09"
   ],
-  "hash": "61df063a3aa38b6dfff3ed084ac7b1593e15ec0849a08054e5be2b5065a7d257",
+  "hash": "a298c3a9b721421f71dd41c02efa2629540daf49dfee2a2855c3e530e7143215",
   "encode": {
     "floor": {
       "mean": 0.99155,
@@ -238,17 +238,17 @@
       ],
       "tune": "animation",
       "crf": 33,
-      "bytes": 106133,
+      "bytes": 108782,
       "ssim": {
-        "mean": 0.99209,
+        "mean": 0.99171,
         "min": 0.98459
       },
       "other": {
         "crf": 32.75,
-        "bytes": 120285,
+        "bytes": 123259,
         "ssim": {
-          "mean": 0.99204,
-          "min": 0.98494
+          "mean": 0.99165,
+          "min": 0.98524
         }
       }
     },
@@ -287,12 +287,12 @@
         "-1"
       ],
       "crf": 50,
-      "bytes": 91304,
+      "bytes": 92285,
       "ssim": {
-        "mean": 0.99396,
+        "mean": 0.99361,
         "min": 0.98575
       },
-      "saving": 0.1397,
+      "saving": 0.1517,
       "shipped": false
     }
   }
