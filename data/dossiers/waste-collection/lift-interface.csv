@@ -1,0 +1,11 @@
+city,interface,status,covers,source_id,as_of
+Paris,not published,not published,"no Paris page names EN 840, comb or trunnion for the bins",PAR-04|PAR-05|PAR-03|PAR-07|PAR-18|PAR-09|PAR-02,2026-09-22|2025-04-18|2025-03-07|2020-06-26|2017-12|2024-07|2026-09-22
+London (Westminster),not published,not published,the guidance lists BS EN 840-1:2004 as a reference and says some makes may be incompatible with the trucks,LON-09|LON-12|LON-16|LON-13,2026-09-29|2023|undated (acc. 2026-12-04)|2023-03
+London (Ealing),not published,not published,the borough cites BS 5906:2005 and does not name the lifter,LON-21|LON-22|LON-24|LON-25|LON-26|LON-27|LON-30|LON-47,undated (acc. 2026-12-04)|undated (acc. 2026-12-04)|undated (acc. 2026-12-04)|undated (acc. 2026-12-04)|undated (acc. 2026-12-04)|undated (acc. 2026-12-04)|2020-12-11|undated (acc. 2026-12-04)
+Taipei,not published,not published,"the national purchase specification asks for a hydraulic bin lift rated 500 kg or more, without naming comb or trunnion",TPE-09|TPE-21|TPE-29|TPE-23|TPE-12,1998-05-07|2022-11-15 (FY2023 budget PDF)|2026-11-19|2024-04-25|2020-07-07
+Barcelona,vertical hook,named,"street containers lifted over the vehicle, with a minimum free height",BCN-13,2013-10
+Stockholm,"1-hook or 2-hook, with a fixed counter-hold",named,bottom-emptied containers; two hooks preferred for new installations,STO-01,2026-04-13
+Amsterdam,Kinshofer head,named,most underground containers; the 1-hook and Ecopers variants are being replaced,AMS-01,2018-05-17
+New York City,trunnion lifting pins (EN 12574),named,"the Empire Bin, the stationary on-street container",NYC-15,2024-03-08
+New York City,bar-lock lifter (ANSI Z245.60 Type B),named,the official kerbside bin,NYC-22,2023-10-11
+São Paulo,EN-DIN 840 parts 1 to 6 and ANSI Z245,specification,the 2007 specification for rear loaders that tip containers,SAO-09,2007-10-25

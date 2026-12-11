@@ -1,0 +1,319 @@
+{
+  "id": "waste-collection/bin-lifter-rear",
+  "duration": 12.45,
+  "fps": 30,
+  "clip": {
+    "width": 716,
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip-a0647c6e.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 263786
+      },
+      {
+        "file": "clip-865812ac.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 333240
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716-ae493aba.webp",
+    "1432": "poster-1432-0328dc58.webp"
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 0.25,
+      "files": {
+        "716": "still-1-716-98c14254.webp",
+        "1432": "still-1-1432-f43c7722.webp"
+      }
+    },
+    {
+      "n": 2,
+      "t": 3.1,
+      "files": {
+        "716": "still-2-716-4b349594.webp",
+        "1432": "still-2-1432-bcbca010.webp"
+      }
+    },
+    {
+      "n": 3,
+      "t": 7.1,
+      "files": {
+        "716": "still-3-716-c2d5cde0.webp",
+        "1432": "still-3-1432-b23b018f.webp"
+      }
+    },
+    {
+      "n": 4,
+      "t": 12.25,
+      "files": {
+        "716": "still-4-716-a93b7a1a.webp",
+        "1432": "still-4-1432-29f90454.webp"
+      }
+    }
+  ],
+  "steps": [
+    [
+      0,
+      2.3
+    ],
+    [
+      2.3,
+      3.35
+    ],
+    [
+      3.35,
+      8.95
+    ],
+    [
+      8.95,
+      12.45
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "The bin on the lifter",
+    "place": "Paris · London",
+    "key": [
+      {
+        "label": "Moving: the bin",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Cycle 6–7 s in reality, manufacturer figure",
+    "sources": [
+      "LON-18",
+      "STD-04",
+      "STD-05",
+      "PAR-03"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Pulled to the rear",
+      "body": "The loader wheels a two-wheel bin from the pavement to the lifter at the tailgate."
+    },
+    {
+      "n": 2,
+      "title": "Offered to the comb",
+      "body": "The lip of the bin locks on the comb. Two-wheel bins up to 400 litres take a comb (EN 840-1)."
+    },
+    {
+      "n": 3,
+      "title": "Lifted and tipped",
+      "body": "The lifter raises the bin and tips it over the hopper; the lid falls open by gravity. About 6 to 7 seconds in reality."
+    },
+    {
+      "n": 4,
+      "title": "Back to its spot",
+      "body": "The loader wheels the bin back to where it stood. In Paris it has to be taken in within 15 minutes of the round."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "bin",
+          "n": 1,
+          "label": "Two-wheel bin",
+          "qualifier": "up to 400 L",
+          "dx": 40,
+          "dy": -40,
+          "at": [
+            160.33473882396805,
+            257.77060988665465
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "comb",
+          "n": 1,
+          "label": "Comb",
+          "qualifier": "schematic",
+          "dx": -30,
+          "dy": -36,
+          "at": [
+            136.9487804750731,
+            244.99798971545354
+          ]
+        },
+        {
+          "key": "lip",
+          "n": 2,
+          "label": "Bin lip",
+          "qualifier": "locks on the comb",
+          "dx": 40,
+          "dy": 110,
+          "at": [
+            182.86686785812304,
+            246.92199301712233
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "lifter",
+          "n": 1,
+          "label": "Lifter",
+          "qualifier": "electric <57 or <61 dB(A) · manufacturer, conflicting",
+          "dx": -30,
+          "dy": 150,
+          "at": [
+            122.15341850496553,
+            210.8822279693029
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "bin",
+          "n": 1,
+          "label": "Bin back on its spot",
+          "qualifier": "Paris: in within 15 min",
+          "dx": 40,
+          "dy": -36,
+          "at": [
+            174.11343004691864,
+            254.98228685793893
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [],
+  "backdrop": "#e2e3e6",
+  "sources": [
+    "LON-18",
+    "STD-04",
+    "STD-05",
+    "PAR-03"
+  ],
+  "hash": "d9797f0eebf614c11cf9e5d3dc5f63681462aa61451d8128f55f3e7c521cbac5",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 27.75,
+      "bytes": 333240,
+      "ssim": {
+        "mean": 0.99428,
+        "min": 0.98481
+      },
+      "other": {
+        "crf": 27.5,
+        "bytes": 366201,
+        "ssim": {
+          "mean": 0.99405,
+          "min": 0.9849
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 44,
+      "bytes": 263786,
+      "ssim": {
+        "mean": 0.99452,
+        "min": 0.98545
+      },
+      "saving": 0.2084,
+      "shipped": true
+    }
+  }
+}

@@ -1,0 +1,1495 @@
+/* A dossier. The page is the blog post's own (its measure, its headings, its
+ * code cards, its tables), so this file holds only what a post does not have:
+ * the chart ramp, the figures, the footnotes, the rail and the draft notice.
+ * Colours are tokens on #blog-root, as in blog.module.css, and for the same
+ * reason are wrapped in :global().
+ *
+ * The map's ramp is one hue in five lightness steps, evenly spaced in CIE L*
+ * (light 56, 45, 34, 23, 12; dark 50, 61, 72, 83, 94, about 11 apart), so each
+ * step is as far from its neighbours as any other and a band reads by its
+ * lightness, not its colour (Erwann is partly colour-blind, and the map must
+ * also read in greyscale). Each step clears 3:1 against the page ground in its
+ * own theme, and the spacing is held to within a point of L*:
+ * lib/dossiers/ramp.test.ts reads these lines and fails the build if one slips.
+ * Light runs pale to dark, dark runs dim to bright, so "more" is always the
+ * stronger mark.
+ *
+ * --hatch is the line of every hatch (No data, a range, "not published", "in
+ * the table"). In the dark theme it is the brighter --fg-2: --fg-3 on the dark
+ * ground was too faint to read as a texture. */
+:global(#blog-root) {
+  --seq-1: #488acb;
+  --seq-2: #2a6dac;
+  --seq-3: #03528e;
+  --seq-4: #00386a;
+  --seq-5: #001f45;
+  --hatch: var(--fg-3);
+  --glyph: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(#blog-root:not([data-theme="light"])) {
+    --seq-1: #387bba;
+    --seq-2: #5597da;
+    --seq-3: #75b5f7;
+    --seq-4: #a0d4ff;
+    --seq-5: #ccf5ff;
+    --hatch: var(--fg-2);
+  }
+}
+
+:global(#blog-root[data-theme="dark"]) {
+  --seq-1: #387bba;
+  --seq-2: #5597da;
+  --seq-3: #75b5f7;
+  --seq-4: #a0d4ff;
+  --seq-5: #ccf5ff;
+  --hatch: var(--fg-2);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.asOf {
+  color: var(--fg-2);
+}
+
+/* A placeholder, not a piece: said plainly above the text, with a hatched edge
+ * (a texture, not a colour) that matches the map's "No data". */
+.draft {
+  margin: 0 0 40px;
+  padding: 14px 18px 14px 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 5px)
+      left / 8px 100% no-repeat,
+    var(--bg-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+/* Sources and method ------------------------------------------------------- */
+
+.body sup a[data-footnote-ref] {
+  display: inline-block;
+  padding: 0 2px;
+  font-family: var(--mono);
+  font-size: 0.68em;
+  text-decoration: none;
+  color: var(--fg-2);
+}
+
+.body section[data-footnotes] {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.body section[data-footnotes] h2 {
+  color: var(--fg);
+}
+
+.body section[data-footnotes] ol {
+  padding-left: 1.6em;
+}
+
+.body section[data-footnotes] li p {
+  margin: 0;
+}
+
+.body section[data-footnotes] li:target {
+  background: var(--bg-2);
+}
+
+.body a[data-footnote-backref] {
+  margin-left: 0.4em;
+  text-decoration: none;
+}
+
+/* Figures ------------------------------------------------------------------ */
+
+/* Above the rail: a wide figure passes over it rather than under it, because
+ * the rail is fixed and a 1120px map reaches the right gutter. */
+.body figure[data-chart] {
+  position: relative;
+  z-index: 2;
+  margin: 3rem 0;
+  padding: 0;
+  color: var(--fg-2);
+  background: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .body figure[data-chart][data-width="embed"] {
+    width: var(--embed);
+    margin-left: calc(50% - var(--lead) / 2 - var(--embed) / 2);
+  }
+
+  .body figure[data-chart][data-width="full"] {
+    --frame: min(1120px, 100vw - 36px);
+    width: var(--frame);
+    margin-left: calc(50% - var(--lead) / 2 - var(--frame) / 2);
+  }
+}
+
+/* A phone has no gutter to give: the map goes edge to edge. */
+@media (max-width: 580px) {
+  .body figure[data-chart][data-width="full"] {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 0 18px;
+    box-sizing: border-box;
+  }
+}
+
+.body figure[data-chart] [data-role="headline"] {
+  max-width: 34em;
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+.body figure[data-chart] [data-role="empty"] {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+/* The key: swatches carry the band, the label carries the number. */
+.body figure[data-chart] [data-role="key"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-role="key"] li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.body figure[data-chart] [data-swatch] {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--bg);
+}
+
+.body figure[data-chart] [data-bin="1"] {
+  background: var(--seq-1);
+}
+.body figure[data-chart] [data-bin="2"] {
+  background: var(--seq-2);
+}
+.body figure[data-chart] [data-bin="3"] {
+  background: var(--seq-3);
+}
+.body figure[data-chart] [data-bin="4"] {
+  background: var(--seq-4);
+}
+.body figure[data-chart] [data-bin="5"] {
+  background: var(--seq-5);
+}
+
+/* "No data" is a hatch, the same pattern the map fills with. */
+.body figure[data-chart] [data-swatch][data-hatch] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 2px,
+    var(--hatch) 2px 3px
+  );
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+/* A day with no collection: an empty cell, drawn as one in the key. */
+.body figure[data-chart] [data-swatch][data-empty] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+/* One glyph size everywhere: a day, two marks side by side, the key. */
+.body figure[data-chart] svg[data-glyph] {
+  display: block;
+  flex: none;
+  width: var(--glyph);
+  height: var(--glyph);
+  overflow: visible;
+}
+
+.body figure[data-chart] [data-role="plots"] {
+  display: grid;
+  gap: 18px 28px;
+}
+
+.body figure[data-chart] [data-plot] {
+  min-width: 0;
+}
+
+.body figure[data-chart] [data-role="panel"] {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] svg:not([data-glyph], [data-spark]) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* A chart with a phone view carries both: one is shown, the other is not there
+ * (display: none also keeps it out of the accessibility tree, so nothing is
+ * read twice). */
+.body figure[data-chart] [data-view="narrow"] {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .body figure[data-chart] [data-view="wide"] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-view="narrow"] {
+    display: block;
+  }
+}
+
+.body figure[data-chart] [data-role="note"] {
+  max-width: none;
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+/* The map and its ranked lists. Side by side once there is room for both (the
+ * map takes what the lists leave of the 1120px frame; the two lists stack
+ * beside it), and below the map on anything narrower: two columns while they
+ * fit, one on a phone. */
+@media (min-width: 1000px) {
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]:has([data-plot]:nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]:has([data-plot]:nth-child(2))
+    [data-plot]:first-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 999px) {
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]:has([data-plot]:nth-child(2)) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .body
+    figure[data-chart][data-width="full"]
+    [data-role="plots"]
+    [data-plot]:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A ranked list: name, bar, value. The name wraps rather than being cut; the bar
+ * is filled with its band, outlined, and measured on the one shared scale. */
+.body figure[data-chart] [data-ranking] ol,
+.body figure[data-chart] [data-bars] ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.body figure[data-chart] [data-ranking] li {
+  display: grid;
+  grid-template-columns: minmax(0, 9.4rem) minmax(0, 1fr) 3.1rem;
+  align-items: center;
+  gap: 0 8px;
+  margin: 0 0 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.body figure[data-chart] [data-ranking] [data-name] {
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.body figure[data-chart] [data-ranking] [data-micro] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-ranking] [data-track] {
+  display: block;
+  height: 13px;
+}
+
+.body figure[data-chart] [data-ranking] [data-bar] {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  box-sizing: border-box;
+  border: 1px solid var(--fg-2);
+  border-radius: 1px;
+}
+
+.body figure[data-chart] [data-ranking] [data-value] {
+  text-align: right;
+  color: var(--fg);
+}
+
+/* The frequency chart on a phone: the label above its bar, the bar the full
+ * width, a column of its own for the value ("2–3" whole). */
+.body figure[data-chart] [data-bars] [data-scale] {
+  position: relative;
+  height: 1.4em;
+  margin: 0 calc(3.2rem + 8px) 2px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span:nth-child(1) {
+  left: 0;
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span:nth-child(2) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.body figure[data-chart] [data-bars] [data-scale] span:nth-child(3) {
+  right: 0;
+}
+
+.body figure[data-chart] [data-bars] li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 3px 8px;
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.body figure[data-chart] [data-bars] [data-label],
+.body figure[data-chart] [data-bars] [data-unpublished] {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+
+.body figure[data-chart] [data-bars] [data-unpublished] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-bars] [data-track] {
+  position: relative;
+  display: block;
+  height: 16px;
+  background:
+    linear-gradient(var(--line-2), var(--line-2)) left / 1px 100% no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) center / 1px 100% no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) right / 1px 100% no-repeat;
+}
+
+.body figure[data-chart] [data-bars] [data-bar],
+.body figure[data-chart] [data-bars] [data-bar-range] {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--fg-2);
+}
+
+.body figure[data-chart] [data-bars] [data-bar] {
+  left: 0;
+  background: var(--seq-3);
+}
+
+.body figure[data-chart] [data-bars] [data-bar-range] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 2px,
+    var(--hatch) 2px 3px
+  );
+}
+
+.body figure[data-chart] [data-bars] [data-value] {
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+/* The weekly grid ------------------------------------------------------------ */
+
+/* Seven day columns between a stream label and an hours gutter of fixed width,
+ * so two windows ("06:00–07:00", "19:00–20:00") stack inside it and never run
+ * into the Sunday cell. Marks are glyphs at one size; a stream that is not a
+ * weekly pattern is a hatched bar across the days, never a row of blank cells. */
+.body figure[data-chart] [data-grid] {
+  --stream: 5.6rem;
+  --hours: 7.4rem;
+  --cell-h: 40px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.body figure[data-chart] [data-grid] [data-head],
+.body figure[data-chart] [data-grid] [data-row] {
+  display: grid;
+  grid-template-columns: var(--stream) repeat(7, minmax(0, 1fr)) var(--hours);
+  gap: 0 5px;
+  align-items: center;
+}
+
+.body figure[data-chart] [data-grid] [data-head] {
+  margin-bottom: 4px;
+  color: var(--fg-2);
+  text-align: center;
+}
+
+.body figure[data-chart] [data-grid] [data-hours-head] {
+  padding-left: 12px;
+  text-align: left;
+}
+
+.body figure[data-chart] [data-grid] [data-short] {
+  display: none;
+}
+
+.body figure[data-chart] [data-grid] [data-row] {
+  margin-bottom: 5px;
+}
+
+.body figure[data-chart] [data-grid] [data-stream] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-grid] [data-cell] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--cell-h);
+  box-sizing: border-box;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+}
+
+.body figure[data-chart] [data-grid] [data-hours] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-grid] [data-rule-bar] {
+  grid-column: 2 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cell-h);
+  box-sizing: border-box;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 5px,
+    var(--hatch) 5px 6px
+  );
+  color: var(--fg);
+}
+
+/* The words sit on a patch of the ground, so the hatch never runs through them. */
+.body figure[data-chart] [data-grid] [data-rule-bar] span {
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.body figure[data-chart] [data-grid] [data-slim] {
+  grid-column: 2 / 9;
+  grid-row: 2;
+  min-height: 20px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+@media (max-width: 599px) {
+  .body figure[data-chart] [data-grid] {
+    --stream: 3.9rem;
+    --cell-h: 30px;
+    font-size: 11px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-head],
+  .body figure[data-chart] [data-grid] [data-row] {
+    grid-template-columns: var(--stream) repeat(7, minmax(0, 1fr));
+    gap: 0 3px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-hours-head] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-grid] [data-long] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-grid] [data-short] {
+    display: inline;
+  }
+
+  .body figure[data-chart] [data-grid] [data-row] {
+    margin-bottom: 9px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-cell] {
+    gap: 2px;
+  }
+
+  /* The hours on a line of their own, below the row, under the days. */
+  .body figure[data-chart] [data-grid] [data-hours] {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    padding: 3px 0 0;
+    font-size: 10.5px;
+  }
+
+  .body figure[data-chart] [data-grid] [data-slim] {
+    grid-row: 3;
+  }
+}
+
+/* The fleet matrix ----------------------------------------------------------- */
+
+/* What each city publishes: cities down, four columns across, a value with its
+ * year or a hatched "not published" in every cell. On a phone each city is a
+ * card and each cell names its own column. */
+.body figure[data-chart] [data-matrix] {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.body figure[data-chart] [data-matrix] [data-mhead],
+.body figure[data-chart] [data-matrix] [data-mrow] {
+  display: grid;
+  grid-template-columns: 8.4rem repeat(4, minmax(0, 1fr));
+  gap: 0 8px;
+}
+
+.body figure[data-chart] [data-matrix] [data-mhead] {
+  padding-bottom: 6px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-mrow] {
+  align-items: stretch;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.body figure[data-chart] [data-matrix] [data-city] {
+  max-width: none;
+  margin: 0;
+  padding-top: 2px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.body figure[data-chart] [data-matrix] [data-mcell] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+.body figure[data-chart] [data-matrix] [data-v] {
+  color: var(--fg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.body figure[data-chart] [data-matrix] [data-y] {
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-scope] {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-matrix] [data-gap] {
+  align-self: start;
+  min-height: 30px;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 5px,
+    var(--hatch) 5px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-gap] [data-v] {
+  align-self: flex-start;
+  padding: 0 4px;
+  background: var(--bg);
+  border-radius: 2px;
+  font-weight: 400;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-series] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] svg[data-spark] {
+  display: block;
+  flex: none;
+  width: 84px;
+  height: 26px;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .body figure[data-chart] [data-matrix] [data-mhead] {
+    display: none;
+  }
+
+  .body figure[data-chart] [data-matrix] [data-mrow] {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .body figure[data-chart] [data-matrix] [data-city] {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  .body figure[data-chart] [data-matrix] [data-mcell]::before {
+    content: attr(data-col);
+    font-size: 11px;
+    color: var(--fg-3);
+  }
+
+  /* On the hatch the column name sits on a patch of the ground, as the words do. */
+  .body figure[data-chart] [data-matrix] [data-gap]::before {
+    align-self: flex-start;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--fg-2);
+  }
+}
+
+.body figure[data-chart] figcaption[data-role="source"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  max-width: none;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] figcaption[data-role="source"] a {
+  text-decoration-color: var(--line-2);
+}
+
+.body figure[data-chart] details[data-role="sources"] {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.body figure[data-chart] details[data-role="sources"] summary {
+  cursor: pointer;
+}
+
+.body figure[data-chart] details[data-role="sources"] ul {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 11.5px;
+}
+
+.body figure[data-chart] details[data-role="sources"] li {
+  margin: 0 0 3px;
+}
+
+.body figure[data-chart] details[data-role="table"] {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.body figure[data-chart] details[data-role="table"] summary {
+  display: inline-block;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] details[data-role="table"] summary span {
+  color: var(--fg-3);
+}
+
+/* A long table scrolls inside its box rather than pushing the page down. */
+.body figure[data-chart] details[data-role="table"] > div {
+  max-height: 360px;
+  margin-top: 8px;
+  overflow: auto;
+}
+
+.body figure[data-chart] [data-role="download"] {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+/* The text matrices (how the bin is left, which lift interface a place names):
+ * the fleet matrix's grammar for cells that hold a rule. A gap is a hatched
+ * patch carrying the words "not published"; a rule that does not exist says
+ * "not applicable" in plain muted text; nothing relies on colour. */
+@media (min-width: 768px) {
+  .body figure[data-chart] [data-matrix][data-cols="4"] [data-mhead],
+  .body figure[data-chart] [data-matrix][data-cols="4"] [data-mrow] {
+    grid-template-columns: 10.5rem repeat(4, minmax(0, 1fr));
+  }
+
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mhead],
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mrow] {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+}
+
+.body figure[data-chart] [data-matrix] [data-system] {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-matrix] [data-entry] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.body figure[data-chart] [data-matrix] [data-entry] + [data-entry] {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-quiet] {
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.body figure[data-chart] [data-matrix] [data-patch] {
+  align-self: flex-start;
+  padding: 4px 5px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-2) 0 5px,
+    var(--hatch) 5px 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-patch] > span {
+  display: block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--fg-2);
+}
+
+.body figure[data-chart] [data-matrix] [data-ids] {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--fg-3);
+}
+
+@media (max-width: 767px) {
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mrow] {
+    grid-template-columns: 1fr;
+  }
+
+  .body figure[data-chart] [data-matrix][data-cols="1"] [data-mcell]::before {
+    display: none;
+  }
+}
+
+/* Illustrations ------------------------------------------------------------ */
+
+/* A mechanism figure (spec §2). Without JavaScript, or with reduced motion, it is four stills, each with its
+ * callouts and its caption, in a grid of one or two columns (four only where the figure is wide enough to hold
+ * them; it never is in the text column). With motion, one stage plays the clip. The plate is one #e2e3e6 (the
+ * studio backdrop as the render leaves it) in both themes: Safari has no VP9 transparency, and a render per theme would double the cost
+ * for nothing. In the dark theme it reads as a lit inset, as a photograph does. The labels are SVG over the
+ * render, in fixed dark ink on pale pills, so they read the same on the plate in either theme. */
+.body figure:global(.ill) {
+  container-type: inline-size;
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 3rem 0;
+  padding: 0;
+  color: var(--fg-2);
+  background: var(--bg);
+}
+
+.body figure:global(.ill) :global(.ill-eyebrow) {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.body figure:global(.ill) :global(.ill-stills) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 480px) {
+  .body figure:global(.ill) :global(.ill-stills) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1000px) {
+  .body figure:global(.ill) :global(.ill-stills) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.body figure:global(.ill) :global(.ill-stills) > li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.body figure:global(.ill) :global(.ill-stills) img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  aspect-ratio: 716 / 956;
+  border-radius: 6px;
+  background: #e2e3e6;
+}
+
+/* Labels that stay on the picture for the whole figure (the six panels of the last one): HTML over the render,
+ * placed in per cent of the stage, in the callouts' ink and plate. */
+.body figure:global(.ill) :global(.ill-labels) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 358 / 478;
+  pointer-events: none;
+}
+
+.body figure:global(.ill) :global(.ill-labels) span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 4px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #161b1f;
+  background: rgba(250, 251, 252, 0.92);
+}
+
+.body figure:global(.ill) :global(.ill-callouts) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 358 / 478;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.body figure:global(.ill) :global(.ill-co) :global(.lead) {
+  fill: none;
+  stroke: #161b1f;
+  stroke-width: 1;
+}
+
+.body figure:global(.ill) :global(.ill-co) :global(.dot),
+.body figure:global(.ill) :global(.ill-co) :global(.disc) {
+  fill: #161b1f;
+}
+
+.body figure:global(.ill) :global(.ill-co) :global(.pill) {
+  fill: rgba(250, 251, 252, 0.92);
+  stroke: rgba(22, 27, 31, 0.08);
+}
+
+.body figure:global(.ill) :global(.ill-co) text {
+  font-family: var(--sans);
+  dominant-baseline: central;
+}
+
+.body figure:global(.ill) :global(.ill-co) :global(.num) {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #fff;
+  text-anchor: middle;
+}
+
+.body figure:global(.ill) :global(.ill-co) :global(.lab) {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  fill: #161b1f;
+}
+
+.body figure:global(.ill) :global(.ill-co) :global(.q) {
+  font-size: 10.5px;
+  fill: #4b555d;
+}
+
+/* The caption of a step: its number, its title, its text. */
+.body figure:global(.ill) :global(.ill-cap),
+.body figure:global(.ill) :global(.ill-steps) > li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 0;
+  margin: 12px 0 0;
+}
+
+.body figure:global(.ill) :global(.ill-n) {
+  grid-row: 1 / span 2;
+  font-family: var(--sans);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.body figure:global(.ill) h3 {
+  margin: 2px 0 6px;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.body figure:global(.ill) :global(.ill-cap) p,
+.body figure:global(.ill) :global(.ill-steps) p {
+  max-width: 32ch;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+
+.body figure:global(.ill) :global(.ill-cap) > div {
+  grid-column: 2;
+}
+
+/* The text equivalent: read by a screen, shown only by the live figure. */
+.body figure:global(.ill) :global(.ill-steps) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.body figure:global(.ill) :global(.ill-key) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  max-width: none;
+  margin: 12px 0 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg-2);
+}
+
+.body figure:global(.ill) :global(.ill-key) b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.body figure:global(.ill) :global(.ill-key) b[data-mark="accent"] {
+  background: #3f7fc2;
+}
+
+.body figure:global(.ill) :global(.ill-key) b[data-mark="accent-light"] {
+  background: #7fa9d8;
+}
+
+.body figure:global(.ill) :global(.ill-key) b[data-mark="schematic"] {
+  background: repeating-linear-gradient(135deg, #3f7fc2 0 2px, #a9c5e6 2px 5px);
+}
+
+/* The noise strip: an SVG of fixed height (72 px) so the figure never jumps. Measured phases are solid with a
+ * 1 px outline for the range; what is not measured is hatched and labelled, so colour carries nothing. */
+.body figure:global(.ill) :global(.ill-noisebox) {
+  margin: 14px 0 0;
+}
+
+.body figure:global(.ill) svg:global(.ill-noise) {
+  display: block;
+  width: 100%;
+  max-width: 358px;
+  height: auto;
+  overflow: visible;
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-bar) {
+  fill: var(--fg);
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-range) {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.body figure:global(.ill) :global(.ill-noise) pattern line {
+  stroke: var(--fg-2);
+  stroke-width: 1;
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-nlab),
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-nunit) {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  fill: var(--fg);
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-altplate) {
+  fill: rgba(250, 251, 252, 0.92);
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-altplate) + :global(.ill-nlab) {
+  fill: #161b1f;
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-ph) {
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.body figure:global(.ill) :global(.ill-nocap) {
+  max-width: 358px;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+.body figure:global(.ill) :global(.ill-nosrc) {
+  max-width: 358px;
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--fg-3);
+}
+
+.body figure:global(.ill) footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.body figure:global(.ill) :global(.ill-ctl) {
+  display: none;
+  gap: 14px;
+}
+
+.body figure:global(.ill) :global(.ill-ctl) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.body figure:global(.ill) :global(.ill-ctl) button[hidden] {
+  display: none;
+}
+
+.body figure:global(.ill) :global(.ill-src) {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--fg-3);
+  text-align: right;
+}
+
+.body figure:global(.ill) details[data-role="sources"] {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.body figure:global(.ill) details[data-role="sources"] summary {
+  cursor: pointer;
+}
+
+.body figure:global(.ill) details[data-role="sources"] ul {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 11.5px;
+}
+
+.body figure:global(.ill) details[data-role="sources"] li {
+  margin: 0 0 3px;
+}
+
+/* The player: one stage with the clip's first frame as a poster, the clip over it once it plays, one step at a
+ * time under it, a caption of fixed height so the figure never jumps. Which face a figure shows is settled here,
+ * before first paint: the player where motion is welcome and scripts run, the grid of stills otherwise. The
+ * script tests the same query and only ever overrides it on the reader's own action (data-player: Play under
+ * reduced motion) or on a clip that cannot be played (data-static). The stills are display: none in the player,
+ * so a lazy image among them is never fetched. The same rules are written twice because one copy lives in the
+ * media query and the other does not. */
+.body figure:global(.ill) :global(.ill-stage) {
+  position: relative;
+}
+
+.body figure:global(.ill) :global(.ill-poster),
+.body figure:global(.ill) :global(.ill-stage) video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background: transparent;
+  object-fit: cover;
+}
+
+.body figure:global(.ill) :global(.ill-poster) {
+  display: none;
+}
+
+/* The clip is on the stage from the first frame it shows, never before: the poster is what is seen until then. */
+.body figure:global(.ill) :global(.ill-stage) video {
+  visibility: hidden;
+}
+
+.body figure:global(.ill):global(.has-video) :global(.ill-stage) video {
+  visibility: visible;
+}
+
+.body figure:global(.ill) :global(.ill-ticks) {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 16px 0 14px;
+}
+
+.body figure:global(.ill) :global(.ill-ticks) i {
+  position: relative;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line-2);
+}
+
+.body figure:global(.ill) :global(.ill-ticks) i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.body figure:global(.ill) :global(.ill-noise) :global(.ill-ph) {
+  display: none;
+}
+
+.body figure:global(.ill):global(.has-video) :global(.ill-noise) :global(.ill-ph) {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .body figure:global(.ill):not([data-static]) :global(.ill-stage) {
+    aspect-ratio: 716 / 956;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e2e3e6;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-poster) {
+    display: block;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) > li {
+    position: absolute;
+    inset: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) img,
+  .body figure:global(.ill):not([data-static]) :global(.ill-stills) > li:not(:first-child) :global(.ill-labels),
+  .body figure:global(.ill):not([data-static]) :global(.ill-cap) {
+    display: none;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-callouts) {
+    opacity: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-ticks) {
+    display: grid;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-steps) {
+    position: static;
+    display: block;
+    width: auto;
+    height: 104px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-steps) > li {
+    display: none;
+    margin: 0;
+  }
+
+  .body figure:global(.ill):not([data-static]) :global(.ill-steps) > li:global(.is-active) {
+    display: grid;
+  }
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stage) {
+  aspect-ratio: 716 / 956;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e2e3e6;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-poster) {
+  display: block;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stills) {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stills) > li {
+  position: absolute;
+  inset: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-stills) img,
+.body figure:global(.ill)[data-player] :global(.ill-stills) > li:not(:first-child) :global(.ill-labels),
+.body figure:global(.ill)[data-player] :global(.ill-cap) {
+  display: none;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-callouts) {
+  opacity: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-ticks) {
+  display: grid;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-steps) {
+  position: static;
+  display: block;
+  width: auto;
+  height: 104px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-steps) > li {
+  display: none;
+  margin: 0;
+}
+
+.body figure:global(.ill)[data-player] :global(.ill-steps) > li:global(.is-active) {
+  display: grid;
+}
+
+/* Play, Pause and Replay are the script's: shown where scripts run (the script marks the figure too, for a
+ * browser that does not know the query), gone again if the clip cannot be played. */
+@media (scripting: enabled) {
+  .body figure:global(.ill) :global(.ill-ctl) {
+    display: flex;
+  }
+}
+
+.body figure:global(.ill)[data-js] :global(.ill-ctl) {
+  display: flex;
+}
+
+.body figure:global(.ill)[data-static] :global(.ill-ctl) {
+  display: none;
+}
+
+/* Rail ---------------------------------------------------------------------- */
+
+/* RailToc (components/rail-toc.tsx) reads the project pages' token names, so
+ * the blog's are lent to it here, on the wrapper, so nothing leaks. */
+.rail {
+  --muted: var(--fg-3);
+  --border: var(--line);
+  --text: var(--fg);
+  --primary: var(--c-gold);
+  display: none;
+}
+
+/* Fixed in the right gutter beside the 790px column, 32px clear, once the gutter
+ * can hold it; below 1280px it is not there, and the numbered headings are the
+ * map of the page. */
+@media (min-width: 1280px) {
+  .rail {
+    position: fixed;
+    top: 104px;
+    left: calc(50% + 395px + 32px);
+    z-index: 1;
+    display: block;
+    width: min(208px, calc(50vw - 395px - 56px));
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+  }
+}
+
+.railNumber {
+  display: inline-block;
+  width: 2.2em;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}

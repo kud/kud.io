@@ -1,0 +1,343 @@
+{
+  "id": "waste-collection/crane-underground",
+  "duration": 17.8,
+  "fps": 30,
+  "clip": {
+    "width": 716,
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip-4a1ecb85.webm",
+        "type": "video/webm; codecs=\"vp09.00.31.08\"",
+        "bytes": 270181
+      },
+      {
+        "file": "clip-cd218b8a.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 359544
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716-99305de2.webp",
+    "1432": "poster-1432-6eff46be.webp"
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.95,
+      "files": {
+        "716": "still-1-716-2ea9e785.webp",
+        "1432": "still-1-1432-fdf0fc52.webp"
+      }
+    },
+    {
+      "n": 2,
+      "t": 5.05,
+      "files": {
+        "716": "still-2-716-81415763.webp",
+        "1432": "still-2-1432-66b1db68.webp"
+      }
+    },
+    {
+      "n": 3,
+      "t": 10.35,
+      "files": {
+        "716": "still-3-716-4baac1b2.webp",
+        "1432": "still-3-1432-03318999.webp"
+      }
+    },
+    {
+      "n": 4,
+      "t": 15.3,
+      "files": {
+        "716": "still-4-716-f012a0df.webp",
+        "1432": "still-4-1432-164daea6.webp"
+      }
+    }
+  ],
+  "steps": [
+    [
+      0.3,
+      2.1
+    ],
+    [
+      2.1,
+      5.35
+    ],
+    [
+      5.35,
+      11.5
+    ],
+    [
+      11.5,
+      17.8
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "Underground container",
+    "place": "Amsterdam",
+    "key": [
+      {
+        "label": "Moving: the bin assembly",
+        "mark": "accent"
+      },
+      {
+        "label": "Schematic",
+        "mark": "schematic"
+      }
+    ],
+    "timing": "Compressed from ≈ 5 min, driver alone",
+    "sources": [
+      "AMS-03",
+      "AMS-04",
+      "AMS-06",
+      "STD-33"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Hook the head",
+      "body": "The crane lowers its chain onto the head of the throw-in column."
+    },
+    {
+      "n": 2,
+      "title": "Lift it out",
+      "body": "The bin rises out of the pit and the two halves of the safety floor spring shut behind it."
+    },
+    {
+      "n": 3,
+      "title": "Empty from below",
+      "body": "The bin hangs from the boom tip on a taut line. A separate release opens its bottom flaps over the hopper while the bin stays held."
+    },
+    {
+      "n": 4,
+      "title": "Back into the pit",
+      "body": "Lowering presses the safety floor open again. About 5 minutes in reality, driver alone."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "head",
+          "n": 1,
+          "label": "Kinshofer head",
+          "qualifier": "schematic",
+          "dx": 40,
+          "dy": -34,
+          "at": [
+            137.04733996399764,
+            282.58192600420307
+          ]
+        },
+        {
+          "key": "pit",
+          "n": 2,
+          "label": "Concrete pit",
+          "qualifier": "1670 × 1670 × 2750 mm",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            136.02005954155436,
+            374.22201221444226
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "floor",
+          "n": 1,
+          "label": "Safety floor",
+          "qualifier": "springs shut",
+          "dx": 60,
+          "dy": 30,
+          "at": [
+            153.1522355035358,
+            319.1649144412634
+          ]
+        },
+        {
+          "key": "cab",
+          "n": 2,
+          "label": "Low-entry cab",
+          "qualifier": "first step about 0.5 m · schematic",
+          "dx": -30,
+          "dy": 150,
+          "at": [
+            130.54874833121127,
+            268.8435447763507
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": 8.4,
+      "until": null,
+      "items": [
+        {
+          "key": "flaps",
+          "n": 1,
+          "label": "Bottom flaps",
+          "qualifier": "opened by a separate release",
+          "dx": 40,
+          "dy": -30,
+          "at": [
+            196.07871818407625,
+            299.5070376651751
+          ]
+        },
+        {
+          "key": "hopper",
+          "n": 2,
+          "label": "Hopper",
+          "qualifier": "front of the body",
+          "dx": -20,
+          "dy": 44,
+          "at": [
+            151.33153407549335,
+            315.0210756742459
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "floor",
+          "n": 1,
+          "label": "Safety floor",
+          "qualifier": "pressed open",
+          "dx": 60,
+          "dy": 30,
+          "at": [
+            146.98379679912043,
+            331.6009202424576
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [],
+  "backdrop": "#e2e3e6",
+  "sources": [
+    "AMS-03",
+    "AMS-04",
+    "AMS-06",
+    "STD-33"
+  ],
+  "hash": "0ce95f7895b90bdee69121dd380d1ea1c876540f2f556286a14d28f2da7414a1",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 30,
+      "bytes": 359544,
+      "ssim": {
+        "mean": 0.99175,
+        "min": 0.98596
+      },
+      "other": {
+        "crf": 30,
+        "bytes": 384225,
+        "ssim": {
+          "mean": 0.99163,
+          "min": 0.98616
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 49,
+      "bytes": 270181,
+      "ssim": {
+        "mean": 0.99274,
+        "min": 0.98509
+      },
+      "saving": 0.2485,
+      "shipped": true
+    }
+  }
+}

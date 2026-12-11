@@ -1,0 +1,308 @@
+{
+  "id": "waste-collection/small-vehicles-water",
+  "duration": 16.7,
+  "fps": 30,
+  "clip": {
+    "width": 716,
+    "height": 956,
+    "variants": [
+      {
+        "file": "clip-b8e57c19.mp4",
+        "type": "video/mp4; codecs=\"avc1.64001f\"",
+        "bytes": 102464
+      }
+    ]
+  },
+  "posters": {
+    "716": "poster-716-934d3684.webp",
+    "1432": "poster-1432-d3a8fe1b.webp"
+  },
+  "stills": [
+    {
+      "n": 1,
+      "t": 1.6,
+      "files": {
+        "716": "still-1-716-40310153.webp",
+        "1432": "still-1-1432-ed2d615e.webp"
+      }
+    },
+    {
+      "n": 2,
+      "t": 5.85,
+      "files": {
+        "716": "still-2-716-9a31f66c.webp",
+        "1432": "still-2-1432-2c2e5205.webp"
+      }
+    },
+    {
+      "n": 3,
+      "t": 11.1,
+      "files": {
+        "716": "still-3-716-ba3bb119.webp",
+        "1432": "still-3-1432-28889160.webp"
+      }
+    },
+    {
+      "n": 4,
+      "t": 14.6,
+      "files": {
+        "716": "still-4-716-6a2c69bf.webp",
+        "1432": "still-4-1432-7fcd0947.webp"
+      }
+    }
+  ],
+  "steps": [
+    [
+      0,
+      2.45
+    ],
+    [
+      2.45,
+      8.65
+    ],
+    [
+      8.65,
+      11.55
+    ],
+    [
+      11.55,
+      16.7
+    ]
+  ],
+  "stage": [
+    358,
+    478
+  ],
+  "meta": {
+    "title": "Small vehicles, and a boat",
+    "place": "Amsterdam · São Paulo",
+    "key": [
+      {
+        "label": "Moving: the bags, then the lutocar",
+        "mark": "accent"
+      }
+    ],
+    "timing": "Vehicles and timing are schematic, not measured",
+    "sources": [
+      "AMS-19",
+      "SAO-25",
+      "SAO-22"
+    ]
+  },
+  "captions": [
+    {
+      "n": 1,
+      "title": "Bags leave the bike",
+      "body": "In Amsterdam a courier carries the bags from a cargo bike along the quay. Nothing is put out on the street."
+    },
+    {
+      "n": 2,
+      "title": "Handed to the boat",
+      "body": "At the quay edge the courier hands each bag to the crew of the waste barge moored on the Singel."
+    },
+    {
+      "n": 3,
+      "title": "Pushed along the lane",
+      "body": "In São Paulo's narrow lanes a lutocar of 240 litres is pushed to an electric tricycle."
+    },
+    {
+      "n": 4,
+      "title": "Tipped into the tricycle",
+      "body": "The lutocar is tipped into the tricycle, which takes 280 kilograms. None of these vehicles has published dimensions."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "bike",
+          "n": 1,
+          "label": "Cargo bike",
+          "qualifier": "schematic",
+          "dx": 40,
+          "dy": 100,
+          "at": [
+            295.84713309976024,
+            323.505539464266
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "barge",
+          "n": 1,
+          "label": "Waste barge",
+          "qualifier": "schematic",
+          "dx": -30,
+          "dy": 40,
+          "at": [
+            52.94035459775397,
+            404.2831481353006
+          ]
+        },
+        {
+          "key": "handover",
+          "n": 2,
+          "label": "Hand-over",
+          "qualifier": "courier to the boat's crew",
+          "dx": -30,
+          "dy": 180,
+          "at": [
+            124.82783935620819,
+            196.83380645699776
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "lutocar",
+          "n": 1,
+          "label": "Lutocar",
+          "qualifier": "240 L · schematic",
+          "dx": -30,
+          "dy": 65,
+          "at": [
+            169.11989294074417,
+            270.85051046257547
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": null,
+      "until": null,
+      "items": [
+        {
+          "key": "tricycle",
+          "n": 1,
+          "label": "Electric tricycle",
+          "qualifier": "280 kg · schematic",
+          "dx": 40,
+          "dy": 85,
+          "at": [
+            97.93300683793976,
+            256.1108767235357
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [],
+  "backdrop": "#e2e3e6",
+  "sources": [
+    "AMS-19",
+    "SAO-25",
+    "SAO-22"
+  ],
+  "hash": "fd5e3c370505c2b3650931886348398b0b6336217fa46f21f4ed96d418595f73",
+  "encode": {
+    "floor": {
+      "mean": 0.99155,
+      "min": 0.98457
+    },
+    "filter": "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+    "h264": {
+      "args": [
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryslow",
+        "-profile:v",
+        "high",
+        "-level",
+        "3.1",
+        "-tune",
+        "animation",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1",
+        "-movflags",
+        "+faststart"
+      ],
+      "tune": "animation",
+      "crf": 34.75,
+      "bytes": 102464,
+      "ssim": {
+        "mean": 0.99159,
+        "min": 0.98725
+      },
+      "other": {
+        "crf": 34,
+        "bytes": 113381,
+        "ssim": {
+          "mean": 0.99155,
+          "min": 0.987
+        }
+      }
+    },
+    "vp9": {
+      "args": [
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "0",
+        "-auto-alt-ref",
+        "1",
+        "-lag-in-frames",
+        "25",
+        "-tile-columns",
+        "0",
+        "-row-mt",
+        "1",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-r",
+        "30",
+        "-g",
+        "300",
+        "-an",
+        "-map_metadata",
+        "-1"
+      ],
+      "crf": 58,
+      "bytes": 83287,
+      "ssim": {
+        "mean": 0.99219,
+        "min": 0.98821
+      },
+      "saving": 0.1872,
+      "shipped": false
+    }
+  }
+}

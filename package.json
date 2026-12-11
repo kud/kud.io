@@ -15,18 +15,22 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"lib/**/*.test.ts\" \"scripts/**/*.test.js\"",
+    "test": "node --test \"lib/**/*.test.ts\" \"scripts/**/*.test.js\" \"data/**/*.test.ts\"",
     "sync": "node scripts/sync-content.js && node scripts/sync-notion.js",
     "newsletter:fixtures": "node lib/newsletter/__fixtures__/generate.ts",
     "check": "node scripts/check-repos.js",
     "share-images": "node scripts/share-images.js",
-    "cover-images": "node scripts/cover-images.js"
+    "cover-images": "node scripts/cover-images.js",
+    "fetch:dataset": "node scripts/fetch-dataset.js",
+    "render:illustrations": "node scripts/render-illustrations.mjs",
+    "render:meta": "node scripts/render-illustrations.mjs --meta-only"
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "dependencies": {
     "@kud/inkblot": "0.1.0",
+    "@observablehq/plot": "0.6.19",
     "@react-pdf/renderer": "4.9.0",
     "@shikijs/rehype": "4.6.0",
     "change-case": "5.4.4",
@@ -34,8 +38,11 @@
     "fumadocs-core": "16.19.0",
     "fumadocs-mdx": "15.6.1",
     "fumadocs-ui": "16.19.0",
+    "hast-util-from-html": "2.1.0",
     "hast-util-to-jsx-runtime": "2.3.7",
+    "i18n-iso-countries": "7.14.0",
     "image-size": "2.1.0",
+    "linkedom": "0.18.15",
     "mermaid": "12.3.0",
     "next": "16.4.6",
     "next-mdx-remote": "6.0.0",
@@ -49,21 +56,28 @@
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
     "shiki": "4.6.0",
-    "unified": "11.0.5"
+    "topojson-client": "3.1.0",
+    "unified": "11.0.5",
+    "world-atlas": "2.0.2"
   },
   "devDependencies": {
     "@mdx-js/mdx": "3.1.1",
     "@notionhq/client": "5.31.1",
     "@tailwindcss/postcss": "4.3.5",
+    "@types/geojson": "7946.0.16",
     "@types/mdx": "2.0.14",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@types/topojson-client": "3.1.5",
+    "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "ora": "10.0.0",
+    "playwright-core": "1.63.0",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.5",
+    "three": "0.170.0",
     "typescript": "6.0.3",
     "yaml": "2.9.1"
   }
