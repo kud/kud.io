@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T18:37:00.000+00:00",
+  "publishedAt": "2026-12-12T09:58:10Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on remonte le Gange jusqu’au barrage de Farakka : le traité qui partage ses eaux entre l’Inde et le Bangladesh expire demain, sans successeur. Puis Gadi Eisenkot, nouveau Premier ministre d’Israël, une querelle vieille d’un siècle entre Ernst Mach et Max Planck sur la réalité, et une écologue qui demande pourquoi si peu de pays connaissent leurs écosystèmes. Côté technique, les systèmes d’immigration de six pays laissés grands ouverts, les chiffres d’OpenAI sur l’eau et l’électricité d’une requête, et Anthropic qui revoit deux de ses évaluations de risque. Et trois trouvailles : une archive pair-à-pair des modèles ouverts, le secret des carrés en physique et un court documentaire chez des nonnes de l’Himalaya.",
+    "en": "Tonight, we follow the Ganges to the Farakka Barrage: the treaty that shares its water between India and Bangladesh expires tomorrow, with nothing to replace it. Then Gadi Eisenkot, Israel’s new prime minister, a century-old quarrel between Ernst Mach and Max Planck about reality, and an ecologist asking why so few countries know their own ecosystems. On the technical side, immigration systems left wide open in six countries, OpenAI’s figures on the water and electricity behind a query, and Anthropic revising two of its risk assessments. And three finds: a peer-to-peer archive for open models, the secret of squares in physics and a short documentary among Himalayan nuns."
+  },
+  "readingMinutes": {
+    "fr": 12,
+    "en": 11
+  },
+  "wordCount": {
+    "fr": 2457,
+    "en": 2218
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on remonte le Gange jusqu’au barrage de Farakka : le traité qui partage ses eaux entre l’Inde et le Bangladesh expire demain, sans successeur. Puis Gadi Eisenkot, nouveau Premier ministre d’Israël, une querelle vieille d’un siècle entre Ernst Mach et Max Planck sur la réalité, et une écologue qui demande pourquoi si peu de pays connaissent leurs écosystèmes. Côté technique, les systèmes d’immigration de six pays laissés grands ouverts, les chiffres d’OpenAI sur l’eau et l’électricité d’une requête, et Anthropic qui revoit deux de ses évaluations de risque. Et trois trouvailles : une archive pair-à-pair des modèles ouverts, le secret des carrés en physique et un court documentaire chez des nonnes de l’Himalaya.",
+      "en": "Tonight, we follow the Ganges to the Farakka Barrage: the treaty that shares its water between India and Bangladesh expires tomorrow, with nothing to replace it. Then Gadi Eisenkot, Israel’s new prime minister, a century-old quarrel between Ernst Mach and Max Planck about reality, and an ecologist asking why so few countries know their own ecosystems. On the technical side, immigration systems left wide open in six countries, OpenAI’s figures on the water and electricity behind a query, and Anthropic revising two of its risk assessments. And three finds: a peer-to-peer archive for open models, the secret of squares in physics and a short documentary among Himalayan nuns."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et bon week-end.",
+      "en": "Have a good evening, and a good weekend."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "11"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "EAU",
+        "en": "WATER"
+      },
+      "title": {
+        "fr": "Le Gange, un traité qui expire sans successeur",
+        "en": "The Ganges treaty expires with no successor"
+      },
+      "summary": {
+        "fr": "Le traité sur le partage des eaux du Gange à Farakka, signé à New Delhi le 12 décembre 1996 par les Premiers ministres Sheikh Hasina, pour le Bangladesh, et H. D. Deve Gowda, pour l’Inde, a été conclu « pour une période de trente ans », renouvelable « sur la base d’un consentement mutuel ». Il arrive à échéance ce samedi 12 décembre. Selon Reuters, les efforts pour le renouveler n’ont guère avancé, et aucun calendrier de négociation n’a été annoncé. C’est pourtant de ce texte que dépend, chaque printemps, l’eau du sud-ouest du Bangladesh.",
+        "en": "The treaty on sharing the Ganges waters at Farakka, signed in New Delhi on 12 December 1996 by the prime ministers Sheikh Hasina, for Bangladesh, and H. D. Deve Gowda, for India, was concluded “for a period of thirty years”, renewable “on the basis of mutual consent”. It expires on Saturday 12 December. According to Reuters, efforts to renew it have made little progress, and no negotiating timetable has been announced. Yet every spring, south-western Bangladesh’s water depends on this text."
+      },
+      "sources": [
+        {
+          "url": "https://lpr.adb.org/sites/default/files/resource/1610/ganges-water-sharing-treaty-1996.pdf",
+          "label": {
+            "fr": "Traité de 1996 · texte (Banque asiatique de développement)",
+            "en": "1996 treaty · text (Asian Development Bank)"
+          }
+        },
+        {
+          "url": "https://kathmandupost.com/world/2026/12/08/india-bangladesh-face-fresh-diplomatic-challenge-as-water-treaty-set-to-expire",
+          "label": {
+            "fr": "Reuters, via The Kathmandu Post",
+            "en": "Reuters, via The Kathmandu Post"
+          }
+        },
+        {
+          "url": "https://scroll.in/article/1081231/ganga-water-treaty-can-india-bangladesh-renegotiate-equal-sharing-climate-resilient-deal",
+          "label": {
+            "fr": "Scroll · 360info",
+            "en": "Scroll · 360info"
+          }
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Farakka_Barrage",
+          "label": {
+            "fr": "Wikipédia · barrage de Farakka",
+            "en": "Wikipedia · Farakka Barrage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "ISRAËL",
+        "en": "ISRAEL"
+      },
+      "title": {
+        "fr": "Gadi Eisenkot remplace Benyamin Nétanyahou, à la tête d’un gouvernement minoritaire",
+        "en": "Gadi Eisenkot replaces Benjamin Netanyahu, at the head of a minority government"
+      },
+      "summary": {
+        "fr": "La Knesset, le Parlement israélien, a accordé jeudi 10 décembre sa confiance au gouvernement de Gadi Eisenkot par 58 voix contre 50, avec 11 abstentions et un absent, selon Al Jazeera. L’ancien chef d’état-major, qui dirige le parti Yashar, a prêté serment dans la foulée ; Benyamin Nétanyahou quitte le pouvoir après 19 années cumulées, un record dans l’histoire du pays. Le gouvernement est minoritaire : sa coalition compte 54 des 120 sièges depuis le ralliement, mercredi, du parti ultraorthodoxe Judaïsme unifié de la Torah, selon JNS, et il n’a pu être investi que parce qu’un vote de confiance exige seulement plus de voix pour que contre. Le parti arabe Ra’am a voté pour, sans accord de coalition, et les 11 députés de la Liste unifiée se sont abstenus, ce qui a « fait pencher la balance », selon l’un d’eux, Ahmad Tibi. Avigdor Lieberman prend la Défense, Yair Lapid les Affaires étrangères, et Yair Golan la Sécurité nationale, à la place d’Itamar Ben-Gvir, figure de l’extrême droite. Eisenkot promet une commission d’enquête sur le 7 octobre 2023 dès sa première semaine et dit ne voir aucune urgence à reprendre les frappes contre l’Iran, mais il juge la solution à deux États « une erreur ». Nétanyahou, poursuivi dans trois affaires de corruption, accuse ce gouvernement de dépendre de la minorité arabe et promet de revenir.",
+        "en": "The Knesset, Israel’s parliament, voted confidence in Gadi Eisenkot’s government on Thursday 10 December by 58 votes to 50, with 11 abstentions and one member absent, according to Al Jazeera. The former military chief of staff, who leads the Yashar party, was sworn in immediately; Benjamin Netanyahu leaves office after 19 years in power in total, a record in the country’s history. The government is a minority one: its coalition holds 54 of the 120 seats since the ultra-Orthodox United Torah Judaism party joined on Wednesday, according to JNS, and it could take office only because a confidence vote requires just more votes for than against. The Arab-led Ra’am party voted in favour, without a coalition agreement, and the Joint List’s 11 members abstained, which “tipped the balance”, according to one of them, Ahmad Tibi. Avigdor Lieberman takes defence, Yair Lapid foreign affairs, and Yair Golan national security, replacing the far-right figure Itamar Ben-Gvir. Eisenkot promises a commission of inquiry into 7 October 2023 within his first week and says he sees no immediate need to resume strikes on Iran, but he calls the two-state principle “a mistake”. Netanyahu, on trial in three corruption cases, accuses the government of depending on Israel’s Arab minority and vows to return."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.jns.org/news/israel-news/knesset-to-vote-on-eisenkot-minority-government",
+          "label": {
+            "fr": "JNS",
+            "en": "JNS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "PHILOSOPHIE",
+        "en": "PHILOSOPHY"
+      },
+      "title": {
+        "fr": "Mach contre Planck : la physique décrit-elle un monde sans nous ?",
+        "en": "Mach versus Planck: does physics describe a world without us?"
+      },
+      "summary": {
+        "fr": "Dans un essai publié le 11 décembre par Aeon, Katharine Mullen, physicienne spécialiste du calcul scientifique qui enseigne les statistiques à l’UCLA, rouvre une querelle de 1908. Pour Ernst Mach, la physique ne décrit que des observations : une chose n’est rien d’autre que l’ensemble de ce que nous en percevons, et les atomes sont des modèles commodes, pas des objets. Max Planck lui oppose à Leyde, en 1908, que la science doit viser une description valable pour tous les observateurs, indépendante d’eux, et lui reproche de n’avoir produit aucun résultat ; Mach réplique que les physiciens risquent de devenir une « Église ». Einstein, nourri de Mach, se range ensuite du côté de Planck. L’autrice estime que la mécanique quantique a donné raison à Mach : Heisenberg fonde en 1925 sa théorie sur les seules grandeurs « observables en principe », et les expériences sur l’intrication, de Clauser et Freedman en 1972 à Aspect et Zeilinger, récompensées par le Nobel 2022, réfutent les théories à « variables cachées locales » qui auraient sauvé l’image réaliste. C’est là que la thèse va plus loin que les preuves : ces expériences excluent les théories à la fois locales et réalistes, pas toute réalité indépendante de l’observateur ; une théorie réaliste mais non locale comme celle de de Broglie et Bohm y survit, rappelle l’Encyclopédie de philosophie de Stanford. L’essai discute peu ces objections, qu’il range dans le camp de Planck.",
+        "en": "In an essay published by Aeon on 11 December, Katharine Mullen, a computational physicist who teaches statistics at UCLA, reopens a quarrel from 1908. For Ernst Mach, physics describes only observations: a thing is nothing more than the sum of what we perceive of it, and atoms are convenient models, not objects. Max Planck countered in Leiden in 1908 that science should aim at a description valid for all observers, independent of them, and accused Mach of producing no results; Mach replied that physicists risked becoming a “church”. Einstein, raised on Mach, later sided with Planck. The author sees Mach vindicated by quantum mechanics: Heisenberg founded his theory in 1925 on quantities “observable in principle” alone, and the entanglement experiments, from Clauser and Freedman in 1972 to Aspect and Zeilinger, honoured by the 2022 Nobel prize, refute the “local hidden-variable” theories that would have rescued the realist picture. That is where the thesis outruns the evidence: those experiments rule out theories that are both local and realist, not every observer-independent reality; a realist but non-local theory such as de Broglie and Bohm’s survives them, as the Stanford Encyclopedia of Philosophy points out. The essay gives these objections little room, filing them in Planck’s camp."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+          "label": {
+            "fr": "Aeon · Katharine Mullen",
+            "en": "Aeon · Katharine Mullen"
+          }
+        },
+        {
+          "url": "https://plato.stanford.edu/entries/bell-theorem/",
+          "label": {
+            "fr": "Stanford Encyclopedia of Philosophy · Bell’s Theorem",
+            "en": "Stanford Encyclopedia of Philosophy · Bell’s Theorem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "ÉCOLOGIE",
+        "en": "ECOLOGY"
+      },
+      "title": {
+        "fr": "Des écosystèmes que presque personne n’a cartographiés",
+        "en": "Ecosystems almost nobody has mapped"
+      },
+      "summary": {
+        "fr": "Dans un essai publié le 10 décembre par Aeon, Nathalie Pettorelli, professeure de science de la biodiversité à l’Institut de zoologie de la Société zoologique de Londres, affirme que la plupart des pays ignorent quels écosystèmes ils abritent : ils ne les ont ni identifiés, ni cartographiés, ni évalués. Le cadre mondial de Kunming-Montréal pour la biodiversité, adopté en 2022, place pourtant les écosystèmes au cœur de deux de ses quatre objectifs, et l’UICN, l’Union internationale pour la conservation de la nature, a forgé les outils nécessaires : une typologie mondiale des écosystèmes et une Liste rouge qui évalue leur risque d’effondrement. Le déséquilibre est d’abord institutionnel : la commission de l’UICN consacrée aux espèces, créée en 1956, réunit plus de 11 000 experts bénévoles ; celle des écosystèmes, née en 1996, environ dix fois moins. L’autrice plaide pour traiter les écosystèmes comme des infrastructures critiques et cite le domaine réensauvagé de Knepp, en Angleterre : 55 oiseaux de 22 espèces recensés en 2007, 559 de 51 espèces en 2025. Sa thèse centrale ne s’appuie toutefois sur aucun décompte des pays concernés, et c’est une chercheuse du domaine qui plaide pour sa discipline.",
+        "en": "In an essay published by Aeon on 10 December, Nathalie Pettorelli, professor of biodiversity science at the Zoological Society of London’s Institute of Zoology, argues that most countries do not know which ecosystems they hold: they have not identified, mapped or assessed them. Yet the Kunming-Montreal Global Biodiversity Framework, adopted in 2022, puts ecosystems at the heart of two of its four goals, and the IUCN, the International Union for Conservation of Nature, has built the tools: a global ecosystem typology and a Red List that assesses their risk of collapse. The imbalance is institutional first: the IUCN commission devoted to species, founded in 1956, has more than 11,000 volunteer experts; the one for ecosystems, set up in 1996, roughly a tenth as many. She argues for treating ecosystems as critical infrastructure and cites the rewilded Knepp estate in England: 55 birds of 22 species counted in 2007, 559 of 51 species in 2025. Her central claim, however, rests on no count of the countries concerned, and it is a researcher in the field making the case for her discipline."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/why-do-so-few-nations-know-which-ecosystems-they-have",
+          "label": {
+            "fr": "Aeon · Nathalie Pettorelli",
+            "en": "Aeon · Nathalie Pettorelli"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "SÉCURITÉ",
+        "en": "SECURITY"
+      },
+      "title": {
+        "fr": "Les frontières de six pays, ouvertes par leurs propres logiciels",
+        "en": "Six countries’ borders, opened by their own software"
+      },
+      "summary": {
+        "fr": "Le chercheur en sécurité Eaton Zveare a présenté le 10 décembre, à la conférence Black Hat Europe, des failles dans les systèmes d’immigration et de visas de six pays : Nigeria, Éthiopie, Fidji, Sri Lanka, Zambie et Ghana. Rien de sophistiqué : des contrôles d’accès absents ou confiés au navigateur. Des API, les interfaces par lesquelles les logiciels échangent des données, répondaient sans authentification ; d’autres renvoyaient des mots de passe en clair ou les codes de double authentification eux-mêmes. Selon son compte rendu, il a pu consulter, et parfois approuver ou refuser, des demandes de passeport et de visa : 1,3 million de demandes de visa électronique en Éthiopie, plus de 1,5 million de demandes de visa au Ghana, environ cinq millions de fiches de passagers au Nigeria, des dossiers concernant des mineurs aux Fidji. Il affirme que toutes les failles sont désormais corrigées, mais au prix de longs délais : huit mois aux Fidji, tandis que les équipes nationales de réponse aux incidents informatiques (CERT) d’Éthiopie, du Sri Lanka, de Zambie et du Ghana n’ont jamais répondu, ce qui l’a obligé à contacter directement les prestataires. Selon SC Media, il attribue ces failles au manque de contrôle des sous-traitants et, dans certains cas, à un recours excessif à l’IA pour bâtir ces infrastructures.",
+        "en": "The security researcher Eaton Zveare presented flaws in the immigration and visa systems of six countries at the Black Hat Europe conference on 10 December: Nigeria, Ethiopia, Fiji, Sri Lanka, Zambia and Ghana. Nothing sophisticated: access controls that were missing or left to the browser. Some APIs, the interfaces through which software exchanges data, answered without authentication; others returned plaintext passwords or the two-factor codes themselves. According to his write-up, he could view, and sometimes approve or reject, passport and visa applications: 1.3 million e-visa applications in Ethiopia, more than 1.5 million visa applications in Ghana, about five million passenger records in Nigeria, files involving minors in Fiji. He says every flaw has now been fixed, but slowly: eight months in Fiji, while the national computer emergency response teams (CERTs) of Ethiopia, Sri Lanka, Zambia and Ghana never replied, which left him contacting the contractors directly. According to SC Media, he blames insufficient vetting of contractors and, in some cases, excessive reliance on AI to build these systems."
+      },
+      "sources": [
+        {
+          "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+          "label": {
+            "fr": "Eaton Works · God Mode at the Border",
+            "en": "Eaton Works · God Mode at the Border"
+          }
+        },
+        {
+          "url": "https://www.scworld.com/brief/security-researcher-uncovers-critical-vulnerabilities-in-international-border-control-systems",
+          "label": {
+            "fr": "SC Media",
+            "en": "SC Media"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Ce que consomme une requête, selon OpenAI",
+        "en": "What a query consumes, according to OpenAI"
+      },
+      "summary": {
+        "fr": "OpenAI a publié le 9 décembre une estimation des ressources nécessaires pour répondre aux requêtes adressées à ChatGPT et à Codex en juillet 2026. La requête médiane consommerait 0,33 wattheure, mais la moyenne atteint 2,9 Wh, près de neuf fois plus, car quelques tâches très lourdes tirent les chiffres vers le haut. Pour l’eau, l’entreprise distingue celle consommée dans les centres de données, 0,002 ml en médiane et 0,97 ml en moyenne, et celle qu’il a fallu pour produire l’électricité, 0,91 ml en médiane et 11 ml en moyenne, calculée sur les seuls sites américains. Selon OpenAI, la consommation moyenne d’électricité par requête a baissé de 27 % entre mars et juillet. Les limites figurent dans le document lui-même : il exclut l’entraînement des modèles, le trafic de l’API, la construction des bâtiments et la fabrication des puces, ne couvre qu’un peu plus d’un quart de la capacité d’inférence et un seul mois, et ne dit rien de l’effet sur l’eau ou le réseau électrique d’une région donnée, puisque l’entreprise loue l’essentiel de ses capacités. Ce sont les estimations de l’entreprise, sans vérification indépendante publiée à ce jour, et une moyenne par requête ne dit rien du total, qui dépend du volume.",
+        "en": "OpenAI published on 9 December an estimate of the resources needed to answer ChatGPT and Codex queries in July 2026. The median query would use 0.33 watt-hours, but the average reaches 2.9 Wh, nearly nine times as much, because a few very heavy tasks pull the figures up. For water, the company separates what its data centres consume, 0.002 ml at the median and 0.97 ml on average, from the water needed to generate the electricity, 0.91 ml at the median and 11 ml on average, calculated for its US sites only. According to OpenAI, average electricity per query fell by 27% between March and July. The limits are in the document itself: it leaves out model training, API traffic, building the data centres and making the chips, covers just over a quarter of inference capacity and a single month, and says nothing about the effect on any one region’s water or grid, since the company rents most of its capacity. These are the company’s own estimates, with no independent check published so far, and an average per query says nothing about the total, which depends on volume."
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "label": {
+            "fr": "OpenAI · How much water and electricity does AI use?",
+            "en": "OpenAI · How much water and electricity does AI use?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Anthropic revoit deux de ses évaluations de risque",
+        "en": "Anthropic revises two of its risk assessments"
+      },
+      "summary": {
+        "fr": "Anthropic a mis à jour le 10 décembre deux évaluations de son rapport sur les risques publié en août. Pour le risque catastrophique lié à un modèle mal aligné, qui poursuivrait des buts contraires à ceux de ses concepteurs, l’entreprise jugeait en août les indices compatibles avec un risque « très faible » et l’avait classé « faible » par précaution ; elle le juge désormais « faible » sur le fond. Elle précise que ce changement ne découle d’aucun incident, mais de la puissance de son meilleur modèle interne, nommé « Model 7 », bien supérieure à celle des modèles évalués en août, ce qui rend le jugement moins sûr. Le risque lié à l’automatisation de la recherche en IA, des modèles qui entraîneraient leurs successeurs, passe de « faible » à « incertain » : ils ne l’ont pas encore fait de bout en bout, mais ont parfois produit des améliorations assez bonnes pour passer directement en production. Raison principale invoquée : aucun développeur de modèles de pointe ne sait aujourd’hui empêcher les acteurs les plus puissants de voler les poids d’un modèle. L’entreprise dit repousser au moins à janvier le préentraînement de son prochain modèle de pointe et tester un délai de 14 jours avant d’utiliser un nouveau modèle pour sa propre recherche. Il s’agit d’une auto-évaluation, qu’Anthropic reconnaît fondée en partie sur un jugement subjectif.",
+        "en": "Anthropic updated two assessments from its August risk report on 10 December. For catastrophic risk from a misaligned model, one pursuing goals contrary to its makers’, the company thought in August that the evidence pointed to “very low” risk and rated it “low” as a precaution; it now rates it “low” on the merits. It says the change stems from no incident, but from the power of its best internal model, called “Model 7”, far greater than that of the models assessed in August, which makes the judgement less certain. Risk from automating AI research, models training their successors, moves from “low” to “uncertain”: they have not yet done so end to end, but have sometimes produced improvements good enough to go straight into production. The main reason given: no frontier developer can currently stop the best-resourced attackers from stealing a model’s weights. The company says it is delaying pretraining of its next frontier model until January at least, and testing a 14-day wait before using a new model for its own research. This is a self-assessment, which Anthropic acknowledges rests partly on subjective judgement."
+      },
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "label": {
+            "fr": "Anthropic · Risk Report updates",
+            "en": "Anthropic · Risk Report updates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une arche pour les modèles ouverts",
+        "en": "An ark for open models"
+      },
+      "summary": {
+        "fr": "OpenFace se présente comme « l’archive permanente de l’IA open source » : on lui soumet l’adresse d’un modèle ou d’un jeu de données public hébergé chez Hugging Face, et il le rend disponible par BitTorrent, par des miroirs HTTP et par des miroirs compatibles avec les outils de Hugging Face. Le site ne stocke que des manifestes et des métadonnées ; des nœuds bénévoles répliquent en priorité les archives les plus menacées, et chaque fichier est vérifié par empreinte SHA-256, avec des manifestes signés par des « témoins ». Utile le jour où un modèle disparaît de sa plateforme d’origine. Mais le site ne dit pas qui l’exploite, et sa disponibilité dépend de ceux qui acceptent de prêter leur disque.",
+        "en": "OpenFace calls itself “the permanent archive for open-source AI”: you give it the address of a public model or dataset on Hugging Face, and it makes it available over BitTorrent, through HTTP mirrors and through mirrors compatible with Hugging Face’s own tools. The site stores only manifests and metadata; volunteer nodes replicate the most endangered archives first, and every file is checked against a SHA-256 hash, with manifests signed by “witnesses”. Handy on the day a model vanishes from its original platform. But the site does not say who runs it, and its availability depends on people willing to lend their disks."
+      },
+      "sources": [
+        {
+          "url": "https://openface.co/",
+          "label": {
+            "fr": "OpenFace",
+            "en": "OpenFace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Pourquoi la physique aime les carrés",
+        "en": "Why physics loves squares"
+      },
+      "summary": {
+        "fr": "Énergie cinétique, énergie d’un ressort, théorème de Pythagore, intervalle d’espace-temps, loi normale : la physique est pleine de carrés. Dans un billet publié le 2 décembre sur son blog Galileo Unbound, le physicien David D. Nolte propose une réponse en quatre traits : la symétrie par renversement du temps, la nature bilinéaire des interactions, la structure métrique de l’espace, et le fait que les systèmes se stabilisent dans des minima, près desquels tout écart s’écrit avec un terme au carré. « Un carré est la façon la plus simple de fabriquer un nombre à partir de quelque chose qui bouge », résume-t-il. Une lecture exigeante mais claire, pour qui garde un souvenir, même vague, de ses cours de mécanique.",
+        "en": "Kinetic energy, the energy in a spring, Pythagoras’s theorem, the spacetime interval, the normal distribution: physics is full of squares. In a post published on 2 December on his blog Galileo Unbound, the physicist David D. Nolte offers a four-part answer: time-reversal symmetry, the bilinear nature of interactions, the metric structure of space, and the way systems settle into minima, near which any deviation is written with a squared term. “A quadratic is the simplest way to build a number from something that moves,” he sums up. Demanding but clear reading for anyone with even a hazy memory of mechanics lessons."
+      },
+      "sources": [
+        {
+          "url": "https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/",
+          "label": {
+            "fr": "Galileo Unbound · David D. Nolte",
+            "en": "Galileo Unbound · David D. Nolte"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le quotidien des ani",
+        "en": "A day among the ani"
+      },
+      "summary": {
+        "fr": "Dans Ani, un court documentaire de 12 minutes publié par Aeon, la réalisatrice américaine Olivia Gorham filme Thupten Choling, un monastère bouddhiste tibétain de l’Himalaya népalais où vivent des centaines de nonnes. Prières, rites pour les morts, cuisine et ménage s’y enchaînent sans rupture, dans un film d’observation qui mêle les bruits du quotidien aux grands paysages. La voix est celle de Nawong Diki, une jeune nonne entrée au monastère à contrecœur et qui dit y avoir trouvé la paix. Dans le bouddhisme tibétain, ani désigne les nonnes, et le mot signifie aussi « tante ».",
+        "en": "In Ani, a 12-minute documentary published by Aeon, the American filmmaker Olivia Gorham films Thupten Choling, a Tibetan Buddhist monastery in the Nepalese Himalayas that is home to hundreds of nuns. Prayer, rites for the dead, cooking and cleaning follow one another without a break, in an observational film that sets everyday sounds against vast landscapes. The voice is that of Nawong Diki, a young nun who joined reluctantly and says she found contentment there. In Tibetan Buddhism, ani means a nun, and the word also means “aunt”."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/videos/step-inside-a-himalayan-monastery-where-work-and-prayer-become-one",
+          "label": {
+            "fr": "Aeon · Ani",
+            "en": "Aeon · Ani"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "Le Gange, une saison sèche sans formule ?",
+        "en": "The Ganges: a dry season without a formula?"
+      },
+      "summary": {
+        "fr": "La période de partage prévue par le traité commence chaque année le 1er janvier. Sans nouvel accord d’ici là, ce serait la première saison sèche sans règle convenue depuis 1996.",
+        "en": "The treaty’s sharing period starts every year on 1 January. Without a new agreement by then, it would be the first dry season with no agreed rule since 1996."
+      },
+      "sources": [
+        {
+          "url": "https://lpr.adb.org/sites/default/files/resource/1610/ganges-water-sharing-treaty-1996.pdf",
+          "label": {
+            "fr": "Traité de 1996 · texte (Banque asiatique de développement)",
+            "en": "1996 treaty · text (Asian Development Bank)"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Google facturera à partir du 12 janvier 2027 l’écriture dans le cache de prompts de Gemini 4 à 1,25 fois le tarif de base des jetons d’entrée, la lecture gardant sa remise de 95 %, et ferme le 15 décembre Lyria RealTime, son modèle de musique en temps réel, sans remplaçant direct ([Google AI Studio · journal des modifications](https://aistudio.google.com/docs/changelog)).",
+        "en": "From 12 January 2027, Google will charge for writes to the Gemini 4 prompt cache at 1.25 times the base input-token rate, with reads keeping their 95% discount, and on 15 December it shuts down Lyria RealTime, its real-time music model, with no direct replacement ([Google AI Studio · changelog](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Duet, l’agent d’Anthropic qui prend en charge des tâches à partir de la messagerie et de l’agenda connectés, quitte la préversion et devient disponible avec les forfaits Pro, Max, Ultra et Team ([Claude · journal des modifications](https://claude.com/changelog)).",
+        "en": "Duet, Anthropic’s agent that handles tasks from a connected inbox and calendar, has left research preview and is available on the Pro, Max, Ultra and Team plans ([Claude · changelog](https://claude.com/changelog))."
+      },
+      "urls": [
+        "https://claude.com/changelog"
+      ]
+    }
+  ]
+}
