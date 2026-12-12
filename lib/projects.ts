@@ -2,6 +2,7 @@ import { getRaycastProjects } from "@/lib/raycast"
 import { enrichWebextProjects } from "@/lib/webext"
 import { applyMonorepos } from "@/lib/monorepo"
 import { getApp } from "@/lib/app"
+import { isAppCategory } from "@/lib/categories"
 import { getListedRecords } from "@/lib/listed-apps"
 import { fetchWithRetry } from "@/lib/fetch-retry"
 import { readAllSearchPages } from "@/lib/paginate-search"
@@ -159,6 +160,11 @@ const searchTaggedRepos = (): Promise<Repo[] | null> =>
     SEARCH_PER_PAGE,
   )
 
+// An app whose record says `"listed": false` stays off the list until it is
+// filled in; every other category passes.
+const isListedApp = (project: Project): boolean =>
+  !isAppCategory(project.category) || getApp(project.slug).listed
+
 export const getProjects = async (): Promise<Project[]> => {
   const repos = await searchTaggedRepos()
   // Raycast extensions come from content/raycast.json (no GitHub repo to tag), so
@@ -167,7 +173,9 @@ export const getProjects = async (): Promise<Project[]> => {
   if (!repos) return raycast
   // Firefox add-ons need a live AMO lookup (listing URL + user count) layered on
   // top of their GitHub metadata; every other category passes through untouched.
-  const items = await enrichWebextProjects(repos.map(toProject))
+  const items = await enrichWebextProjects(
+    repos.map(toProject).filter(isListedApp),
+  )
   // Expand monorepos into their per-surface cards + stamp shared ecosystems.
   // Runs last, so it can see both repo cards and synthesised Raycast cards.
   return applyMonorepos([...items, ...raycast])
