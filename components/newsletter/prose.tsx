@@ -69,7 +69,7 @@ export const Prose = async ({
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
-    .use(() => (tree) => {
+    .use(() => (tree: unknown) => {
       if (lang === "fr") typographFrenchTree(tree as TypographyNode)
     })
     .use(inline ? [] : [rehypeLead])
