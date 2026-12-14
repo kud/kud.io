@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T18:37:00.000+00:00",
+  "publishedAt": "2026-12-09T03:57:07Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on se penche sur une hypothèse qui divise les biologistes : et si certains comportements venaient d’un espace d’idées hors du monde physique ? Puis l’élection, en Saxe-Anhalt, du premier ministre-président AfD, huit nouveaux EPR2 et leurs sites, et le pari ferroviaire de la Bretagne. Côté technique, Anthropic ferme la porte à la cryptanalyse offensive et le télescope Roman livre ses premières images. Et trois trouvailles : une station de ski grande comme la Terre, un labyrinthe qui se reconstruit sans fin et un jeu sur la mémoire qui s’efface.",
+    "en": "Tonight, we look at a hypothesis that divides biologists: what if some behaviour came from a space of ideas outside the physical world? Then Saxony-Anhalt’s election of the first AfD minister-president, eight more EPR2 reactors and where they will go, and Brittany’s bet on rail. On the technical side, Anthropic shuts the door on offensive cryptanalysis and the Roman telescope sends its first images. And three finds: a ski resort the size of the Earth, a labyrinth that keeps rebuilding itself and a game about memory slipping away."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1943,
+    "en": 1849
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on se penche sur une hypothèse qui divise les biologistes : et si certains comportements venaient d’un espace d’idées hors du monde physique ? Puis l’élection, en Saxe-Anhalt, du premier ministre-président AfD, huit nouveaux EPR2 et leurs sites, et le pari ferroviaire de la Bretagne. Côté technique, Anthropic ferme la porte à la cryptanalyse offensive et le télescope Roman livre ses premières images. Et trois trouvailles : une station de ski grande comme la Terre, un labyrinthe qui se reconstruit sans fin et un jeu sur la mémoire qui s’efface.",
+      "en": "Tonight, we look at a hypothesis that divides biologists: what if some behaviour came from a space of ideas outside the physical world? Then Saxony-Anhalt’s election of the first AfD minister-president, eight more EPR2 reactors and where they will go, and Brittany’s bet on rail. On the technical side, Anthropic shuts the door on offensive cryptanalysis and the Roman telescope sends its first images. And three finds: a ski resort the size of the Earth, a labyrinth that keeps rebuilding itself and a game about memory slipping away."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "BIOLOGIE",
+        "en": "BIOLOGY"
+      },
+      "title": {
+        "fr": "Michael Levin et les formes venues d’ailleurs",
+        "en": "Michael Levin and forms from elsewhere"
+      },
+      "summary": {
+        "fr": "Dans un article de Philosophies paru le 9 septembre 2026, le biologiste Michael Levin, de l’université Tufts, défend une thèse qui lui vaut, de son propre aveu, plus de critiques que toutes ses autres positions : certains comportements des êtres vivants, et peut-être des machines, viendraient d’un « espace platonicien » non physique. Natalie Wolchover en a fait le 30 novembre, dans Quanta Magazine, un portrait qui expose l’idée, ses expériences d’appui et les objections qu’elle soulève. Le sujet mérite qu’on s’y arrête parce qu’il touche une vieille question, d’où viennent les buts d’un être, à partir d’expériences de laboratoire bien réelles.",
+        "en": "In a paper in Philosophies published on 9 September 2026, the Tufts University biologist Michael Levin defends a thesis that has, by his own account, drawn more pushback than any of his other positions: some behaviour in living things, and perhaps in machines, comes from a non-physical “Platonic space”. On 30 November Natalie Wolchover profiled him in Quanta Magazine, setting out the idea, the experiments behind it and the objections it raises. It is worth the time because it takes an old question, where a being’s goals come from, and ties it to very real laboratory work."
+      },
+      "sources": [
+        {
+          "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
+          "label": {
+            "fr": "Quanta Magazine",
+            "en": "Quanta Magazine"
+          }
+        },
+        {
+          "url": "https://www.mdpi.com/2409-9287/11/5/161",
+          "label": {
+            "fr": "Philosophies · Michael Levin, « Ingressing Minds »",
+            "en": "Philosophies · Michael Levin, “Ingressing Minds”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "ALLEMAGNE",
+        "en": "GERMANY"
+      },
+      "title": {
+        "fr": "L’AfD élue à la tête de la Saxe-Anhalt, avec cinq voix venues d’ailleurs",
+        "en": "The AfD takes Saxony-Anhalt, with five votes from elsewhere"
+      },
+      "summary": {
+        "fr": "Ulrich Siegmund, chef de file de l’AfD (Alternative pour l’Allemagne), a été élu ministre-président de la Saxe-Anhalt mardi 8 décembre, au deuxième tour, avec 44 voix sur 83, deux de plus que la majorité absolue. C’est la première fois qu’un membre de ce parti dirige un Land, le premier gouvernement d’extrême droite dans un État allemand depuis la Seconde Guerre mondiale, selon Al Jazeera. Au premier tour, il avait obtenu 41 voix, contre 26 à Tamara Zieschang, ministre de l’Intérieur CDU que les autres partis avaient fini par soutenir, et 10 à Eva von Angern (Die Linke), avec six abstentions, selon le Landtag. Au second tour, 25 voix pour Tamara Zieschang, 9 pour Eva von Angern et 5 abstentions, selon LTO et Al Jazeera. L’AfD ne détenant que 39 sièges, au moins cinq élus d’autres groupes ont voté pour lui ; le scrutin étant secret, on ignore lesquels. Le BSW, l’Alliance Sahra Wagenknecht, avait annoncé son abstention. Une alarme incendie a interrompu la séance juste avant la prestation de serment, que le président AfD du Landtag a tout de même reçue ; le gouvernement a été nommé et assermenté l’après-midi. Le chancelier Friedrich Merz a parlé d’un « tournant profond » pour le pays, et le président Frank-Walter Steinmeier a rappelé dans une lettre ouverte que la Constitution s’applique « dans chaque Land ». Selon Al Jazeera, Ulrich Siegmund promet d’expulser les déboutés de l’asile, de créer des « patrouilles citoyennes » et de réviser les manuels d’histoire.",
+        "en": "Ulrich Siegmund, the lead candidate of the AfD (Alternative for Germany), was elected minister-president of Saxony-Anhalt, head of the state government, on Tuesday 8 December, in the second ballot, with 44 votes out of 83, two more than an absolute majority. It is the first time a member of the party has led a German state, and the first far-right state government in Germany since the Second World War, according to Al Jazeera. In the first ballot he won 41 votes, against 26 for Tamara Zieschang, the CDU interior minister whom the other parties eventually backed, and 10 for Eva von Angern of Die Linke, with six abstentions, according to the Landtag. In the second, Zieschang had 25 votes, von Angern 9, with 5 abstentions, according to LTO and Al Jazeera. As the AfD holds only 39 seats, at least five members of other groups voted for him; the ballot was secret, so it is not known who. The BSW, the Sahra Wagenknecht Alliance, had announced it would abstain. A fire alarm interrupted the sitting just before the oath, which the AfD speaker of the Landtag administered regardless; the cabinet was appointed and sworn in that afternoon. Chancellor Friedrich Merz called it a “profound turning point” for the country, and President Frank-Walter Steinmeier wrote in an open letter that the constitution applies “in every German state”. According to Al Jazeera, Siegmund promises to deport rejected asylum seekers, set up “citizen patrols” and revise history textbooks."
+      },
+      "sources": [
+        {
+          "url": "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident",
+          "label": {
+            "fr": "Landtag de Saxe-Anhalt",
+            "en": "Landtag of Saxony-Anhalt"
+          }
+        },
+        {
+          "url": "https://www.lto.de/recht/nachrichten/n/ministerpraesident-wahl-landtag-sachsen-anhalt-siegmund-afd-wahlgang-live",
+          "label": {
+            "fr": "LTO",
+            "en": "LTO"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/8/far-right-afds-ulrich-siegmund-elected-premier-in-germanys-saxony-anhalt",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "NUCLÉAIRE",
+        "en": "NUCLEAR"
+      },
+      "title": {
+        "fr": "Huit EPR2 de plus : Chinon, Nogent, Creys-Mépieu et le Blayais",
+        "en": "Eight more EPR2s: Chinon, Nogent, Creys-Mépieu and Le Blayais"
+      },
+      "summary": {
+        "fr": "Le Conseil de politique nucléaire, réuni mardi 8 décembre autour d’Emmanuel Macron, a choisi les sites de la deuxième série de réacteurs EPR2 : quatre paires, à Chinon (Indre-et-Loire), Nogent-sur-Seine (Aube), Creys-Mépieu (Isère) et au Blayais (Gironde). Elles s’ajoutent aux six premiers EPR2 prévus à Penly, Gravelines et Bugey, dont EDF estime le coût de construction à 72,8 milliards d’euros de 2020, hors frais financiers. La décision finale d’investissement sur ces six-là est attendue du conseil d’administration d’EDF d’ici la fin de l’année ; l’accord de principe de la Commission européenne sur l’aide d’État doit être formalisé début 2027, selon l’Élysée. Pour les huit nouveaux, la décision ferme est renvoyée à 2030, et l’Élysée demande à EDF de viser des baisses de coûts de 20 à 30 % grâce à l’effet de série, sans chiffrer le coût total. EDF doit aussi étudier une troisième série à Belleville-sur-Loire, Golfech et Tricastin. Les premiers réacteurs de la série en cours doivent entrer en service entre 2038 et 2043, selon Toute l’Europe. Au-delà de l’annonce, deux inconnues restent entières : le financement de la deuxième série et son coût réel, que l’Élysée ne chiffre pas.",
+        "en": "France’s Nuclear Policy Council, meeting under Emmanuel Macron on Tuesday 8 December, chose the sites for the second series of EPR2 reactors: four pairs, at Chinon (Indre-et-Loire), Nogent-sur-Seine (Aube), Creys-Mépieu (Isère) and Le Blayais (Gironde). They come on top of the first six EPR2s planned at Penly, Gravelines and Bugey, whose construction cost EDF puts at €72.8bn in 2020 euros, excluding financing costs. EDF’s board is expected to take the final investment decision on those six by the end of the year; the European Commission’s agreement in principle on state aid is to be formalised in early 2027, according to the Élysée. For the eight new ones, the firm decision is pushed back to 2030, and the Élysée asks EDF to aim for cost cuts of 20 to 30% through series production, without putting a figure on the total cost. EDF is also to study a third series at Belleville-sur-Loire, Golfech and Tricastin. The first reactors of the current series are due to enter service between 2038 and 2043, according to Toute l’Europe. Beyond the announcement, two unknowns remain: how the second series will be financed, and what it will really cost, which the Élysée does not say."
+      },
+      "sources": [
+        {
+          "url": "https://www.elysee.fr/emmanuel-macron/2026/12/08/annonces-importantes-pour-lavenir",
+          "label": {
+            "fr": "Élysée",
+            "en": "Élysée"
+          }
+        },
+        {
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/emmanuel-macron-annonce-la-construction-de-huit-nouveaux-reacteurs-nucleaires-epr2-en-france/",
+          "label": {
+            "fr": "Toute l’Europe",
+            "en": "Toute l’Europe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "TRANSPORTS",
+        "en": "TRANSPORT"
+      },
+      "title": {
+        "fr": "En Bretagne, plus de trains, payés autrement",
+        "en": "In Brittany, more trains, paid for differently"
+      },
+      "summary": {
+        "fr": "La Bretagne a parié sur un « choc d’offre » ferroviaire : plus de trains d’abord, la fréquentation ensuite. Selon une analyse publiée le 16 novembre par Métropolitiques, signée Julien Gingembre, la fréquentation des TER bretons a augmenté de 60 % entre 2019 et 2024, un record national, pour atteindre 18 millions de voyageurs, et les recettes couvrent désormais 40 % des dépenses, contre 30 % auparavant. La suite, BreizhGo Express, ajoutera près de trente trains par jour entre Brest et Lamballe à partir de septembre 2027, avec l’objectif de doubler les circulations d’ici 2040. L’intérêt du modèle tient à son financement : les intercommunalités paient 30 % des nouvelles rames, remboursées jusqu’en 2058, et un versement mobilité régional et rural, une contribution des employeurs de plus de onze salariés, s’applique depuis le 1er janvier 2026 au taux de 0,15 % de la masse salariale, 0,08 % dans les territoires les moins desservis, malgré l’opposition du patronat. L’auteur rappelle les limites : une partie de la hausse tient au prix du carburant et au télétravail, ce versement dépend des majorités à venir, et l’offre de trains reste selon lui une condition nécessaire, mais insuffisante, de la décarbonation.",
+        "en": "Brittany has bet on a rail “supply shock”: more trains first, passengers second. According to an analysis by Julien Gingembre published on 16 November by Métropolitiques, ridership on Brittany’s regional TER trains rose by 60% between 2019 and 2024, a national record, to 18 million passengers, and fares now cover 40% of costs, up from 30%. The next stage, BreizhGo Express, will add nearly thirty trains a day between Brest and Lamballe from September 2027, with the aim of doubling services by 2040. What makes the model interesting is how it is paid for: local authority groupings fund 30% of the new trains, repaid until 2058, and a regional and rural mobility levy, a charge on employers with more than eleven staff, has applied since 1 January 2026 at 0.15% of the payroll, or 0.08% in the least well-served areas, despite opposition from employers’ organisations. The author is clear about the limits: part of the growth comes from fuel prices and remote working, the levy depends on future political majorities, and more trains are, in his view, a necessary but insufficient condition for decarbonisation."
+      },
+      "sources": [
+        {
+          "url": "https://metropolitiques.eu/Financer-le-choc-d-offre-ferroviaire-le-pari-breton.html",
+          "label": {
+            "fr": "Métropolitiques",
+            "en": "Métropolitiques"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Anthropic interdit à Claude de chercher à casser la cryptographie",
+        "en": "Anthropic bars Claude from trying to break cryptography"
+      },
+      "summary": {
+        "fr": "Depuis mardi 8 décembre, la politique d’utilisation d’Anthropic interdit de se servir de Claude pour mettre au point des méthodes nouvelles ou améliorées permettant de casser la cryptographie largement utilisée, ou de résoudre les problèmes mathématiques sur lesquels repose sa sécurité. Des classifieurs, des filtres automatiques, l’appliquent sur Claude Opus 5.5, Fable 5.2 et Mythos 5.2, pour tous les clients, y compris ceux de son programme de vérification cyber (Cyber Verification Program). Restent permis : ajouter du chiffrement à une application, trouver des bogues dans du code cryptographique, corriger des suites de chiffrement obsolètes. Anthropic estime que moins de 0,006 % des sessions sur Opus seront concernées, mais reconnaît que des travaux légitimes, en théorie des nombres ou en complexité, pourront être bloqués par erreur. Le contexte : le 5 décembre, Anthropic et OpenAI ont déclaré avoir trouvé, en testant des modèles non publiés, des faiblesses dans certaines cryptographies qui protègent Internet, sans incidence selon elles sur les standards post-quantiques du NIST, l’agence américaine des normes, et les avoir signalées au gouvernement américain. Ni la nature de ces faiblesses ni les méthodes n’ont été publiées : la question de qui peut faire de la cryptanalyse avec ces modèles se pose désormais.",
+        "en": "Since Tuesday 8 December, Anthropic’s usage policy has prohibited using Claude to develop new or improved methods for breaking widely used cryptography, or to solve the mathematical problems its security rests on. Classifiers, automated filters, enforce it on Claude Opus 5.5, Fable 5.2 and Mythos 5.2, for every customer, including those in its Cyber Verification Program. Still allowed: adding encryption to an app, finding bugs in cryptographic code, fixing outdated cipher suites. Anthropic expects fewer than 0.006% of Opus sessions to be affected, but admits that legitimate work in number theory or complexity may be blocked by mistake. The background: on 5 December Anthropic and OpenAI said that, while testing unreleased models, they had found weaknesses in some of the cryptography that protects the internet, which they say do not affect the post-quantum standards of NIST, the US standards agency, and had reported them to the US government. Neither the weaknesses nor the methods have been published, which leaves an open question about who may now do cryptanalysis with these models."
+      },
+      "sources": [
+        {
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "label": {
+            "fr": "Claude · journal des changements",
+            "en": "Claude · changelog"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "label": {
+            "fr": "Anthropic · déclaration commune sur la cryptographie",
+            "en": "Anthropic · joint statement on cryptography"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "ASTRONOMIE",
+        "en": "ASTRONOMY"
+      },
+      "title": {
+        "fr": "Les premières images du télescope Roman",
+        "en": "The Roman telescope’s first images"
+      },
+      "summary": {
+        "fr": "La NASA a dévoilé le 7 décembre, à la réunion de l’Union américaine de géophysique à San Francisco, les sept premières images du télescope spatial Nancy Grace Roman, lancé fin août et installé à 1,6 million de kilomètres de la Terre. On y voit notamment la nébuleuse de la Carène en une image d’un milliard de pixels, la nébuleuse d’Orion, la galaxie Fornax A, le Grand Nuage de Magellan et le cœur de la Voie lactée, une mosaïque de 28 champs qui compte 300 millions d’étoiles, selon l’Associated Press. Chaque image a été réunie en quelques heures, là où ses prédécesseurs auraient mis des années : c’est tout l’intérêt de Roman, conçu pour photographier de très grandes portions du ciel, que Hubble et Webb pourront ensuite observer en détail. Ces images sont une démonstration ; les relevés scientifiques, qui doivent éclairer l’énergie noire et recenser des exoplanètes, commencent en janvier. Le télescope, qui a coûté 4,3 milliards de dollars, a du carburant pour une vingtaine d’années.",
+        "en": "On 7 December, at the American Geophysical Union meeting in San Francisco, NASA unveiled the first seven images from the Nancy Grace Roman Space Telescope, launched at the end of August and stationed 1.6 million kilometres from Earth. They include the Carina Nebula in a billion-pixel image, the Orion Nebula, the galaxy Fornax A, the Large Magellanic Cloud and the heart of the Milky Way, a mosaic of 28 fields holding 300 million stars, according to the Associated Press. Each image was gathered in a few hours, where its predecessors would have taken years: that is the whole point of Roman, built to survey very large stretches of sky that Hubble and Webb can then study in detail. These images are a demonstration; the science surveys, meant to shed light on dark energy and count exoplanets, begin in January. The telescope, which cost $4.3bn, has fuel for about twenty years."
+      },
+      "sources": [
+        {
+          "url": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
+          "label": {
+            "fr": "NASA",
+            "en": "NASA"
+          }
+        },
+        {
+          "url": "https://phys.org/news/2026-12-pictures-nasa-roman-space-telescope.html",
+          "label": {
+            "fr": "Phys.org · Associated Press",
+            "en": "Phys.org · Associated Press"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le tour du monde à skis",
+        "en": "Skiing round the world"
+      },
+      "summary": {
+        "fr": "GeoPeaks est un jeu de ski gratuit qui tourne dans le navigateur, sur un globe en 3D : on choisit une piste ou on clique n’importe où sur le relief, puis on descend. Ses auteurs disent avoir reconstitué 278 domaines skiables réels à partir de données cartographiques ouvertes et de modèles de relief officiels. Il fonctionne sur ordinateur comme sur téléphone, avec manette, mode photo et liens partageables vers un endroit précis. Le site ne dit pas qui l’a fait ; c’est un jeu de pure balade, pas un simulateur.",
+        "en": "GeoPeaks is a free skiing game that runs in the browser on a 3D globe: pick a run or click anywhere on the terrain, then head downhill. Its makers say they rebuilt 278 real ski areas from open map data and official elevation models. It works on a computer or a phone, with gamepad support, a photo mode and shareable links to a precise spot. The site does not say who made it; it is a game for wandering, not a simulator."
+      },
+      "sources": [
+        {
+          "url": "https://play.geopeaks.com/",
+          "label": {
+            "fr": "GeoPeaks · jeu",
+            "en": "GeoPeaks · game"
+          }
+        },
+        {
+          "url": "https://geopeaks.com/",
+          "label": {
+            "fr": "GeoPeaks",
+            "en": "GeoPeaks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Un labyrinthe qui ne finit jamais",
+        "en": "A labyrinth that never ends"
+      },
+      "summary": {
+        "fr": "Pendant tout le mois de novembre, Adam Chernick a publié chaque jour une petite expérience 3D en temps réel à partir d’un seul mot, pour le défi Codevember. La treizième, « Labyrinth », est un labyrinthe sans fin qui ne cesse de se reconstruire pendant qu’on le parcourt. Elle repose sur WebGPU, l’interface graphique récente des navigateurs, et demande donc un navigateur et une carte graphique compatibles. Les vingt-neuf autres jours, de « Fold » à « Dissolve », valent aussi le détour.",
+        "en": "Throughout November, Adam Chernick published a small real-time 3D experiment every day, each from a single word, for the Codevember challenge. Day thirteen, “Labyrinth”, is an endless maze that keeps rebuilding itself as you move through it. It runs on WebGPU, the browser’s newer graphics interface, so it needs a compatible browser and graphics card. The other twenty-nine days, from “Fold” to “Dissolve”, are worth a look too."
+      },
+      "sources": [
+        {
+          "url": "https://adamwebsite.com/codevember/13-labyrinth",
+          "label": {
+            "fr": "Adam Chernick · 13 Labyrinth",
+            "en": "Adam Chernick · 13 Labyrinth"
+          }
+        },
+        {
+          "url": "https://adamwebsite.com/codevember/",
+          "label": {
+            "fr": "Adam Chernick · Codevember",
+            "en": "Adam Chernick · Codevember"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une maison qui se déplace sous vos pas",
+        "en": "A house that moves under your feet"
+      },
+      "summary": {
+        "fr": "Dans As Long As You’re Here, du studio Autoscopia, on incarne Annie, une femme atteinte de la maladie d’Alzheimer, au moment où ses enfants se disputent sur la façon de s’occuper d’elle. On suit une liste de tâches sur des post-it, mais les objets changent de place, des pièces apparaissent, et le souvenir d’un frère disparu se mêle au présent : le jeu fait ressentir la confusion plutôt que de la décrire. Sorti le 28 octobre 2025 sur Windows et macOS, il se joue en une soirée, avec des sous-titres en huit langues mais sans doublage. Un avertissement le précise : le sujet peut être éprouvant.",
+        "en": "In As Long As You’re Here, by the studio Autoscopia, you play Annie, a woman with Alzheimer’s disease, as her children argue over how to care for her. You follow a to-do list on sticky notes, but objects move, rooms appear, and the memory of a late brother seeps into the present: the game makes you feel the confusion rather than describing it. Released on 28 October 2025 for Windows and macOS, it is meant to be played in one sitting, with subtitles in eight languages but no voice acting. A warning says so plainly: the subject may be distressing."
+      },
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/3309750/As_Long_As_Youre_Here/",
+          "label": {
+            "fr": "Steam · As Long As You’re Here",
+            "en": "Steam · As Long As You’re Here"
+          }
+        },
+        {
+          "url": "https://indiegamesplus.com/as-long-as-youre-here-preview/",
+          "label": {
+            "fr": "Indie Games Plus",
+            "en": "Indie Games Plus"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Google ferme le 15 décembre Lyria RealTime, son seul modèle de génération musicale en temps réel, sans remplaçant direct : les applications qui utilisent l’API Live Music doivent retirer ces appels d’ici là ([Gemini API · journal des changements](https://aistudio.google.com/docs/changelog)).",
+        "en": "Google shuts down Lyria RealTime, its only real-time music generation model, on 15 December with no direct replacement: apps using the Live Music API need to remove those calls before then ([Gemini API · changelog](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Nano Banana 3, le modèle d’image de Google, est disponible en version stable, payante uniquement, avec fonds transparents, découpage en calques, export SVG et agrandissement jusqu’en 8K ([Gemini API · journal des changements](https://aistudio.google.com/docs/changelog)).",
+        "en": "Nano Banana 3, Google’s image model, is now generally available, paid tier only, with transparent backgrounds, layer splitting, SVG export and upscaling to 8K ([Gemini API · changelog](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    }
+  ]
+}

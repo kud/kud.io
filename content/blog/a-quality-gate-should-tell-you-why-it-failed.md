@@ -5,7 +5,7 @@ date: "2026-11-10"
 slug: "a-quality-gate-should-tell-you-why-it-failed"
 tags: ["engineering","tools"]
 cover: "/blog/a-quality-gate-should-tell-you-why-it-failed/72ba5991d2d8.png"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:48:00.000Z"
 ---
 
 A red quality gate tells you something is wrong. It doesn't necessarily tell you what to do about it.

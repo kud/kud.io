@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm"
 import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
 import { unified } from "unified"
+import { rehypeLead } from "@/lib/newsletter/lead"
 
 // An item's prose: paragraphs, lists, quotes, emphasis and links. No raw HTML
 // (remark-rehype drops it unless rehype-raw is added, and it must not be), no
@@ -64,6 +65,7 @@ export const Prose = async ({
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(inline ? [] : [rehypeLead])
     .use(rehypeReact, {
       Fragment,
       jsx,

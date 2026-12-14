@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { ghHeaders } from "@/lib/projects"
+import { FETCH_TIMEOUT_MS } from "@/lib/fetch-retry"
 
 // Where I've contributed beyond my own projects, shown at the end of /projects:
 //  - Raycast extensions where I'm a contributor (not the author) in the
@@ -65,7 +66,7 @@ const raycastContribution = async (
 ): Promise<RaycastContribution | null> => {
   const res = await fetch(
     `https://backend.raycast.com/api/v1/extensions/${entry.owner}/${entry.slug}`,
-    { next: { revalidate: false } },
+    { next: { revalidate: false }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
   )
   if (!res.ok) return null
   const meta = (await res.json()) as {
@@ -97,7 +98,7 @@ const mergedPrCount = async (user: string, repo: string): Promise<number> => {
   const query = `author:${user} type:pr is:merged repo:${repo}`
   const res = await fetch(
     `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&per_page=1`,
-    { headers: ghHeaders(), next: { revalidate: false } },
+    { headers: ghHeaders(), next: { revalidate: false }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
   )
   if (!res.ok) return 0
   const data = (await res.json()) as { total_count?: number }
@@ -113,6 +114,7 @@ const repoContribution = async (
     fetch(`https://api.github.com/repos/${entry.repo}`, {
       headers: ghHeaders(),
       next: { revalidate: false },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     }),
   ])
   const meta = metaRes.ok
