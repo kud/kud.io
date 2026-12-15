@@ -48,6 +48,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      - name: Record the checked-out commit
+        run: echo "CHECKOUT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -92,24 +95,29 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # Guards main against content that would break the deploy; the hourly
-      # runs that changed nothing have nothing to guard.
+      # The production build, made once: it guards main against content that
+      # would break the site (nothing is committed if it fails) and is the very
+      # output the deploy step uploads, so the deploy never builds again.
+      # The hourly runs that changed nothing build nothing.
+      - name: Pull Vercel production settings
+        if: steps.changes.outputs.changed == 'true'
+        run: npx --yes vercel@65.14.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+
       - name: Build website
         if: steps.changes.outputs.changed == 'true'
-        run: |
-          set -o pipefail
-          npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"
-          if grep -q 'releases-unavailable:' "$RUNNER_TEMP/build.log"
-          then
-            echo "::warning title=Release data unavailable::GitHub served no release data to this check build. The content built, and the deploy reads releases again with its own token."
-          fi
+        run: npx --yes vercel@65.14.0 build --prod --token="$VERCEL_TOKEN"
         env:
-          # The same token the deploy builds with: unauthenticated, /projects
-          # gets 60 GitHub requests an hour and needs a few hundred.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          # /projects reads every release from the GitHub API at build time;
+          # unauthenticated, the runner gets 60 requests an hour. This build
+          # ships, so release data is no longer best effort here.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Nothing this build renders ships, so a GitHub outage downgrades the
-          # release column to a warning here instead of holding back content.
-          RELEASES_BEST_EFFORT: "1"
 
       - name: Commit refreshed content
         id: commit
@@ -131,10 +139,36 @@ jobs:
             [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 5))
           done
-          # A GITHUB_TOKEN push triggers no workflow, so start the deploy here.
-          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+          # The build covered the checkout plus this commit; if the rebase put
+          # other commits under it, what was built is not what main holds.
+          if [ "$(git rev-parse HEAD~1)" = "$CHECKOUT_SHA" ]; then
+            echo "BUILT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          else
+            echo "BUILT_SHA=" >> "$GITHUB_ENV"
+          fi
+
+      # A GITHUB_TOKEN push triggers no workflow, so the deploy happens here.
+      # Upload the build above, but only if main is still exactly the commit it
+      # was made from. If anything else landed (the push rebased onto it, or a
+      # commit arrived since), that build is stale: hand over to deploy.yml,
+      # which builds main as it is now. The sha in --meta lets deploy.yml's daily
+      # run see that production already serves main.
+      - name: Deploy
+        if: steps.commit.outcome == 'success'
+        run: |
+          main_sha=$(git ls-remote origin "refs/heads/${GITHUB_REF_NAME}" | cut -f1)
+          if [ "$main_sha" = "$BUILT_SHA" ]; then
+            npx --yes vercel@65.14.0 deploy --prebuilt --prod --archive=tgz \
+              --meta "sha=$BUILT_SHA" --token="$VERCEL_TOKEN"
+          else
+            echo "main moved to $main_sha since the build of $BUILT_SHA; deploy.yml builds it instead."
+            gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
 
       # Comms is the sole writing-announcement channel. The normal
       # preparation step waits for the public article to become reachable.

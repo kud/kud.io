@@ -13,7 +13,8 @@ on:
   # Every page is prerendered, and each production deploy re-seeds ~5.8k
   # prerender entries, which Vercel counts against the free tier's ISR writes.
   # So scheduled rebuilds run once a day: release ages, contributions and the
-  # Bluesky feed refresh by rebuilding, a day stale at worst.
+  # Bluesky feed refresh by rebuilding, a day stale at worst. The daily run
+  # skips when production already serves main and is under 24 hours old.
   schedule:
     - cron: "41 5 * * *"
 
@@ -35,21 +36,51 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      # Only for the schedule: is production already this commit, deployed in
+      # the last 24 hours? Deploys made by this repo's workflows carry
+      # --meta sha=<commit>. Any doubt (API error, no sha, older deploy) builds.
+      - name: Skip if production is fresh
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: |
+          team=""
+          case "$VERCEL_ORG_ID" in team_*) team="&teamId=$VERCEL_ORG_ID" ;; esac
+          if ! latest=$(curl -fsS --max-time 20 -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID$team&target=production&state=READY&limit=1"); then
+            echo "Could not read the latest production deployment; building."
+            exit 0
+          fi
+          sha=$(jq -r '.deployments[0].meta.sha // empty' <<<"$latest")
+          created=$(jq -r '.deployments[0].created // 0' <<<"$latest")
+          age=$(( $(date +%s) - created / 1000 ))
+          if [ "$sha" = "$GITHUB_SHA" ] && [ "$age" -lt 86400 ]; then
+            echo "Production serves $GITHUB_SHA, deployed $((age / 3600)) h ago; skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Production serves ${sha:-an untagged deploy}, $((age / 3600)) h old; building $GITHUB_SHA."
+          fi
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
       - name: Set up Node.js
+        if: steps.fresh.outputs.skip != 'true'
         uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
 
       - name: Install dependencies
+        if: steps.fresh.outputs.skip != 'true'
         run: npm ci
 
       - name: Pull Vercel production settings
+        if: steps.fresh.outputs.skip != 'true'
         run: npx --yes vercel@65.14.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Build
+        if: steps.fresh.outputs.skip != 'true'
         run: npx --yes vercel@65.14.0 build --prod --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -59,7 +90,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy to production
-        run: npx --yes vercel@65.14.0 deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
+        if: steps.fresh.outputs.skip != 'true'
+        run: npx --yes vercel@65.14.0 deploy --prebuilt --prod --archive=tgz --meta "sha=$GITHUB_SHA" --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
