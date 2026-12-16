@@ -18,16 +18,54 @@ variable or the `privacy` config key.
 Higher privacy reduces stylistic richness — choose based on your repository's
 sensitivity.
 
+## 🔑 Secrets
+
+Before anything is sent, values that look like secrets are replaced with
+`[secret removed]`, whatever the privacy mode. This covers added, removed and
+unchanged lines, and the messages sent by `reword` and `refine`.
+
+| What                                                                                                                                                | Treated as |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Private key blocks                                                                                                                                  | a secret   |
+| Tokens with a known format: GitHub, GitLab, AWS key IDs, Slack, Anthropic, OpenAI, Stripe live, Google, npm, PyPI, SendGrid, Hugging Face           | a secret   |
+| A value assigned to a name ending in `password`, `token`, `secret`, `api_key` and the like, a password in a URL, a bearer token or a JSON Web Token | a guess    |
+
+When the commit would add a secret, it is refused: nothing is sent, nothing is
+committed, the staged files stay as they are and the run exits 1. The message gives the
+file and line, never the value. If it is meant to be there, a fixture for instance, run
+again with `--allow-secrets`; a warning then stands in for the refusal.
+
+A guess never stops a commit. It only gives a warning on stderr. **The value is then
+still in the commit.**
+
+The check is a short list of patterns, not a secret scanner. It cannot see:
+
+- a secret with no known format and no telling name next to it, an AWS secret key on
+  its own for instance
+- an unquoted value with spaces around the `=`, or one split over several lines
+- anything encoded, or inside a binary file
+- a secret in a file name
+
+Keep a dedicated scanner in a pre-commit hook if secrets are a real risk in your
+repository.
+
 ## 🛡️ Skip-file defaults
 
 Files that add noise rather than signal are excluded from the AI prompt by
 default, but are still committed normally:
 
 - Lock files — `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lockb`,
-  `Cargo.lock`, …
-- TypeScript declarations — `**/*.d.ts`
-- Build output — `dist/**`, `build/**`, `.next/**`
+  `composer.lock`, `Gemfile.lock`, `Cargo.lock`, `poetry.lock`
+- TypeScript declarations — `*.d.ts`
+- Build output — `dist`, `build`, `out`, `coverage`, `.next`, `.nuxt`, `.svelte-kit`
+- Tool caches — `.vite`, `.parcel-cache`, `.turbo`, `.cache`
 - Minified assets — `*.min.js`, `*.min.css`, `*.map`
+
+They match in any folder, the root included. The model still gets each file's name and
+its added and removed line counts.
+
+In a pattern, `*` stands for anything within a folder, `**` for any number of folders,
+and `?` for one character.
 
 Override via the `skipFilePatterns` config key; set it to `[]` to disable
 entirely.

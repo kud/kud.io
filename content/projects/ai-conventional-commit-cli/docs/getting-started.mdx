@@ -34,6 +34,10 @@ AICC_YES=true ai-conventional-commit
 
 When stdout is not a terminal the run is quiet: one line, `✓ <sha> <subject> · <N> files +<ins> −<del>`, on success, and full errors on stderr. Pass `--verbose` (or `AICC_QUIET=0`) to keep the full output.
 
+If the staged files change while the message is being written (another program or another
+terminal sharing the checkout, for instance), nothing is committed: the run names the files,
+leaves the index alone and exits 1.
+
 Pick and save your preferred model:
 
 ```bash
@@ -61,6 +65,7 @@ ai-conventional-commit models --interactive --save
 | `--style <standard\|gitmoji\|gitmoji-pure>` | Override the commit style for this run                                                         |
 | `--model <provider/name>`                   | Override the active model for this run                                                         |
 | `-y, --yes`                                 | Skip all confirmation prompts                                                                  |
+| `--allow-secrets`                           | Commit even if a private key or a token with a known format is staged (generate)               |
 | `--shorter`                                 | Ask the model to shorten the message (refine)                                                  |
 | `--longer`                                  | Ask the model to expand the message (refine)                                                   |
 | `--scope <scope>`                           | Force a specific scope (refine)                                                                |

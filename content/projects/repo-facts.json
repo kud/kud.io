@@ -18,7 +18,6 @@
           "cosmiconfig",
           "execa",
           "fast-glob",
-          "inquirer",
           "keyv",
           "lru-cache",
           "ora",
@@ -30,10 +29,10 @@
       }
     },
     "tag": {
-      "name": "v4.4.1",
-      "version": "4.4.1",
-      "sha": "b95919f0c7c19d25ab414f7e10b746ea73c51b91",
-      "date": "2026-11-18T16:57:08Z"
+      "name": "v4.5.0",
+      "version": "4.5.0",
+      "sha": "e94d434bd48a842364912dd4d55a4d777737d739",
+      "date": "2026-12-16T16:22:14Z"
     }
   },
   "am-i-admin-cli": {
@@ -779,7 +778,7 @@
         "name": "@kud/ink-ui",
         "private": false,
         "bin": null,
-        "node": ">=20",
+        "node": ">=22",
         "peers": [
           "ink",
           "react"
@@ -793,10 +792,10 @@
       }
     },
     "tag": {
-      "name": "v0.47.0",
-      "version": "0.47.0",
-      "sha": "76fbf0edb6e8829a83514d7a553fcf91ffd09f5f",
-      "date": "2026-11-24T14:49:28Z"
+      "name": "v0.48.0",
+      "version": "0.48.0",
+      "sha": "d56064de3c00c064344a2fd393f351e5d0b1f0e4",
+      "date": "2026-12-16T16:53:32Z"
     }
   },
   "inkblot": {
@@ -824,10 +823,10 @@
       }
     },
     "tag": {
-      "name": "v2.8.0",
-      "version": "2.8.0",
-      "sha": "54a078f5c888b1dbbf41d52ae9df1dab5bcf8b79",
-      "date": "2026-11-20T14:35:11Z"
+      "name": "v2.10.0",
+      "version": "2.10.0",
+      "sha": "3e4ef81e813d9a1c9ef190209b41ead8225a2fd2",
+      "date": "2026-12-16T15:49:44Z"
     }
   },
   "jenkins-cli": {
@@ -849,15 +848,16 @@
           "highlight.js",
           "ink",
           "react",
+          "string-width",
           "wrap-ansi"
         ]
       }
     },
     "tag": {
-      "name": "v2.6.2",
-      "version": "2.6.2",
-      "sha": "083345067b1dc5da9d56e9dc91bcbf07da4feed4",
-      "date": "2026-11-09T12:47:40Z"
+      "name": "v2.8.0",
+      "version": "2.8.0",
+      "sha": "6f9f6c10dbeb925d2c5f75f27c9dbd88a91993d8",
+      "date": "2026-12-16T16:07:46Z"
     }
   },
   "jenkins-ink": {
@@ -881,10 +881,10 @@
       }
     },
     "tag": {
-      "name": "v0.6.0",
-      "version": "0.6.0",
-      "sha": "48a69b5bfac954ef27925a687f58cbf508e008bb",
-      "date": "2026-11-09T11:34:19Z"
+      "name": "v0.8.0",
+      "version": "0.8.0",
+      "sha": "1c050379981f02bb6a72f1e7cbb15d9741e6876c",
+      "date": "2026-12-16T15:55:25Z"
     }
   },
   "jira": {
@@ -1138,10 +1138,10 @@
       }
     },
     "tag": {
-      "name": "v4.0.0",
-      "version": "4.0.0",
-      "sha": "27e56a3cf3179bea4bc4a7fc87afd0cf7d1d09d0",
-      "date": "2026-11-10T13:06:48Z"
+      "name": "v4.0.1",
+      "version": "4.0.1",
+      "sha": "a5c6cda9048c45242fe47fc55d60cd722700a22c",
+      "date": "2026-12-16T14:18:04Z"
     }
   },
   "mcp-lastfm": {
@@ -1675,10 +1675,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.7.0",
-      "version": "1.7.0",
-      "sha": "5d1ccd68b14a498e558805d213f77587d2eb766f",
-      "date": "2026-11-24T14:53:40Z"
+      "name": "v1.8.0",
+      "version": "1.8.0",
+      "sha": "6708340e7847863cafe344d2117f9d966616a5f5",
+      "date": "2026-12-16T16:18:59Z"
     }
   },
   "sim-crafter-cli": {

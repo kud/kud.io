@@ -20,7 +20,7 @@ const client = new JenkinsClient("https://jenkins.example.com", "alice", "api-to
 | Option       | Default | Notes                                                                 |
 | ------------ | ------- | --------------------------------------------------------------------- |
 | `timeout`    | `15000` | Milliseconds per request; non-positive or non-finite values fall back |
-| `retries`    | `0`     | Accepted from 0 to 9; anything else becomes 0                         |
+| `retries`    | `0`     | At most 9; a negative or invalid value becomes 0                      |
 | `retryDelay` | `500`   | Base delay in milliseconds, see [Errors and retries](/projects/jenkins/docs/errors-and-retries) |
 | `auth`       | none    | `{ bearer: string }` to use a bearer token                            |
 
@@ -59,7 +59,7 @@ await client.getBuild("acme/api-gateway/feature/login")
 | ------------------------------------ | ---------------------------------------------------------------------------- |
 | `getJob(job)`                        | Job metadata at depth 1, including recent `builds` references                |
 | `getBuild(job, buildNumber?)`        | One build; omit the number for the last build                                |
-| `listBuilds(job, limit = 10)`        | Recent builds, fetched concurrently; builds that fail to load are skipped    |
+| `listBuilds(job, limit = 10)`        | Recent builds, fetched concurrently; a build that fails to load is left out and passed to `onFailure`; if all fail, it throws |
 | `getBuildChanges(job, buildNumber?)` | `{ number, causes, culprits, commits }` for triage                           |
 | `getJobParameters(job)`              | `{ name, type, description, defaultValue, choices }[]`                       |
 | `getTestReport(job, buildNumber)`    | The raw JUnit test report JSON                                               |
@@ -81,7 +81,7 @@ for (const c of changes.commits) console.log(c.id, c.author, c.msg)
 
 `listJobs()` fetches the top level in one request. Folders appear as entries rather than being expanded.
 
-`searchJobs(query, limit = 50)` does a breadth-first crawl through folders, matching the query as a case-insensitive substring of each job's full name. A `limit` of `0` means unlimited, subject to a safety cap of 5000. If the root cannot be fetched, it throws `Cannot reach Jenkins at <url>` with a hint to check the URL and VPN, rather than returning an empty list that reads as no matches. Failures in individual folders are ignored.
+`searchJobs(query, limit = 50)` does a breadth-first crawl through folders, matching the query as a case-insensitive substring of each job's full name. A `limit` of `0` means unlimited, subject to a safety cap of 5000. If the root cannot be fetched, it throws `Cannot reach Jenkins at <url>` with a hint to check the URL and VPN, rather than returning an empty list that reads as no matches. A folder that cannot be read is left out; pass `{ onFailure(folder, error) }` to hear about it, here and in `searchJobsIncremental`.
 
 `searchJobsIncremental(query, opts)` walks the same tree with bounded concurrency and reports progress:
 
