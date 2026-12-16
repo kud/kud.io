@@ -5,7 +5,7 @@ description: How the client handles timeouts, retries and CSRF crumbs, and what 
 
 ## Timeouts
 
-Every request is aborted after `timeout` milliseconds (15 seconds by default). Set it per client in the constructor, or through `JENKINS_TIMEOUT` and [`resolveConfig`](/projects/jenkins/docs/configuration).
+A request is aborted when no response arrives within `timeout` milliseconds (15 seconds by default), or when the body stops arriving for that long. A large log or artefact that keeps downloading is never cut off. Set it per client in the constructor, or through `JENKINS_TIMEOUT` and [`resolveConfig`](/projects/jenkins/docs/configuration).
 
 ## Retries apply to reads only
 
