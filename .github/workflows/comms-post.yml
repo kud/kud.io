@@ -52,25 +52,35 @@ jobs:
         id: channel
         env:
           CHANNEL: ${{ inputs.channel }}
+          OPS_ALERTS: ${{ vars.COMMS_CHANNEL_OPS_ALERTS }}
+          OPS_WARNINGS: ${{ vars.COMMS_CHANNEL_OPS_WARNINGS }}
+          PUB_NEWSLETTER: ${{ vars.COMMS_CHANNEL_PUB_NEWSLETTER }}
+          PUB_WRITING: ${{ vars.COMMS_CHANNEL_PUB_WRITING }}
+          TALK_DECISIONS: ${{ vars.COMMS_CHANNEL_TALK_DECISIONS }}
         run: |
           case "$CHANNEL" in
-            ops-alerts)     id=ChJXTt3RDFYYZr9oTkUJu ;;
-            ops-warnings)   id=ChJXTuoq3aXYwTKBfpWzP ;;
-            pub-newsletter) id=ChJXTwsrDQncsNTd2p2Pk ;;
-            pub-writing)    id=ChJXTykiPdReqTDrD3k3e ;;
-            talk-decisions) id=ChxHsEY7iYDt6fVa8er55 ;;
+            ops-alerts)     id=$OPS_ALERTS ;;
+            ops-warnings)   id=$OPS_WARNINGS ;;
+            pub-newsletter) id=$PUB_NEWSLETTER ;;
+            pub-writing)    id=$PUB_WRITING ;;
+            talk-decisions) id=$TALK_DECISIONS ;;
             *) echo "::error::Unknown channel: $CHANNEL"; exit 2 ;;
           esac
+          if [ -z "$id" ]; then
+            echo "::error title=Comms channel missing::Set the repository variable for $CHANNEL first."
+            exit 2
+          fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
+      # The title and content are read from the dispatch event by the action,
+      # so they never pass through a `with:` value printed in the run log.
       - name: Post the thread
         id: open
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ${{ steps.channel.outputs.id }}
-          title: ${{ inputs.title }}
-          content: ${{ inputs.content }}
+          inputs-from-event: true
           notify: ${{ inputs.notify }}
 
       - name: Summary

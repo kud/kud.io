@@ -26,11 +26,19 @@ jobs:
     if: ${{ inputs.test_comms }}
     runs-on: ubuntu-latest
     steps:
+      # The action reads the text from files, never from a printed `with:` value.
+      - name: Write the test message
+        run: |
+          dir="$RUNNER_TEMP/comms"
+          mkdir -p "$dir"
+          printf '%s\n' '✍️ Writing notifications: test only' > "$dir/title.md"
+          printf '%s\n' 'Mochi can post to pub-writing. This is a test; no article was published.' > "$dir/content.md"
+
       - name: Send writing Comms test
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
-          channel-id: ChJXTykiPdReqTDrD3k3e
-          title: "✍️ Writing notifications: test only"
-          content: "Mochi can post to pub-writing. This is a test; no article was published."
+          channel-id: ${{ vars.COMMS_CHANNEL_PUB_WRITING }}
+          title-file: ${{ runner.temp }}/comms/title.md
+          content-file: ${{ runner.temp }}/comms/content.md
           notify: quiet
