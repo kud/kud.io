@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T18:37:00.000+00:00",
+  "publishedAt": "2026-12-17T00:39:29Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on regarde de près les futurs billets en euros, qui troquent l’architecture imaginaire contre des rivières, des oiseaux et de vrais bâtiments. Puis des casques bleus tués sur le Golan, Google qui laisse les écoles débrancher l’IA de son moteur de recherche, et une chercheuse qui rappelle que le plus dur, c’est de trouver le bon problème. Côté technique, Skydive, qui laisse ChatGPT piloter un Mac, et Gemini Titanium, le modèle de cybersécurité de Google. Et trois trouvailles : un simulateur de vol dans le navigateur, un héritier libre du navigateur Arc et Platon à la barre.",
+    "en": "Tonight, we take a close look at the euro’s next banknotes, which swap imaginary architecture for rivers, birds and real buildings. Then UN peacekeepers killed on the Golan, Google letting schools switch the AI out of its search engine, and a researcher’s reminder that the hard part is finding the right problem. On the technical side, Skydive, which lets ChatGPT drive a Mac, and Gemini Titanium, Google’s cybersecurity model. And three finds: a flight simulator in the browser, an open-source heir to the Arc browser, and Plato at the helm."
+  },
+  "readingMinutes": {
+    "fr": 11,
+    "en": 10
+  },
+  "wordCount": {
+    "fr": 2216,
+    "en": 2042
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on regarde de près les futurs billets en euros, qui troquent l’architecture imaginaire contre des rivières, des oiseaux et de vrais bâtiments. Puis des casques bleus tués sur le Golan, Google qui laisse les écoles débrancher l’IA de son moteur de recherche, et une chercheuse qui rappelle que le plus dur, c’est de trouver le bon problème. Côté technique, Skydive, qui laisse ChatGPT piloter un Mac, et Gemini Titanium, le modèle de cybersécurité de Google. Et trois trouvailles : un simulateur de vol dans le navigateur, un héritier libre du navigateur Arc et Platon à la barre.",
+      "en": "Tonight, we take a close look at the euro’s next banknotes, which swap imaginary architecture for rivers, birds and real buildings. Then UN peacekeepers killed on the Golan, Google letting schools switch the AI out of its search engine, and a researcher’s reminder that the hard part is finding the right problem. On the technical side, Skydive, which lets ChatGPT drive a Mac, and Gemini Titanium, Google’s cybersecurity model. And three finds: a flight simulator in the browser, an open-source heir to the Arc browser, and Plato at the helm."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "MONNAIE",
+        "en": "MONEY"
+      },
+      "title": {
+        "fr": "Les futurs billets en euros quittent l’architecture imaginaire pour des oiseaux et des bâtiments réels",
+        "en": "The euro’s next banknotes trade imaginary architecture for birds and real buildings"
+      },
+      "summary": {
+        "fr": "La Banque centrale européenne (BCE) a choisi le 14 décembre le dessin de la prochaine série de billets en euros : la proposition « H », sur le thème « Rivières et oiseaux : la résilience dans la diversité », signée par l’Atelier Goppel-Toperngpong, le studio allemand de l’illustratrice Gisela Goppel et du graphiste Florian Toperngpong. Les premières coupures devraient circuler au début des années 2030 ; les billets actuels garderont leur valeur et continueront de circuler. Le sujet mérite mieux qu’une curiosité graphique : un billet est l’un des rares objets que tous les habitants de la zone euro ont en main, et pour la première fois il montrera des choses qui existent.",
+        "en": "On 14 December the European Central Bank (ECB) chose the design for the next series of euro banknotes: proposal “H”, on the theme “Rivers and birds: resilience in diversity”, by Atelier Goppel-Toperngpong, the German studio of illustrator Gisela Goppel and graphic designer Florian Toperngpong. The first denominations should enter circulation in the early 2030s; today’s notes will keep their value and circulate alongside them. This is more than a graphic curiosity: a banknote is one of the few objects everyone in the euro area handles, and for the first time it will show things that actually exist."
+      },
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+          "label": {
+            "fr": "BCE · communiqué du 14 décembre 2026",
+            "en": "ECB · press release, 14 December 2026"
+          }
+        },
+        {
+          "url": "https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/html/index.en.html",
+          "label": {
+            "fr": "BCE · dessin retenu",
+            "en": "ECB · selected design"
+          }
+        },
+        {
+          "url": "https://www.ecb.europa.eu/euro/banknotes/current/design/html/index.en.html",
+          "label": {
+            "fr": "BCE · éléments de design des billets actuels",
+            "en": "ECB · design elements of current notes"
+          }
+        },
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr250131~611055a567.en.html",
+          "label": {
+            "fr": "BCE · choix des motifs, 31 janvier 2025",
+            "en": "ECB · motifs selected, 31 January 2025"
+          }
+        },
+        {
+          "url": "https://www.dezeen.com/2026/12/15/euro-banknote-redesign/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "SYRIE",
+        "en": "SYRIA"
+      },
+      "title": {
+        "fr": "Des casques bleus tués par un obus israélien sur le Golan",
+        "en": "UN peacekeepers killed by an Israeli shell on the Golan"
+      },
+      "summary": {
+        "fr": "Deux casques bleus népalais ont été tués et douze autres blessés mercredi 16 décembre quand un tir d’artillerie israélien a frappé leur position près du mont Hermon, dans le sud de la Syrie, a annoncé le secrétaire général de l’ONU, António Guterres. Le bilan reste flou : l’État israélien l’a porté à quatre morts, selon la BBC, et une source onusienne a dit à Al Jazeera qu’un troisième soldat avait succombé à ses blessures. Les victimes appartenaient à la Force des Nations unies chargée d’observer le dégagement (FNUOD), créée après l’accord de 1974 entre Israël et la Syrie pour surveiller la zone tampon du Golan ; elle comptait 952 militaires en juin. L’armée israélienne parle d’un obus qui a « par inadvertance » touché l’installation et annonce une enquête ; le Premier ministre, Gadi Eisenkot, a exprimé ses « profonds regrets ». Selon une source de l’ONU citée par Al Jazeera, la position touchée était « permanente » et « bien connue ». Le Népal dénonce une « grave violation » du droit international, la Syrie une « attaque flagrante ». Depuis la chute de Bachar Al-Assad en décembre 2024, l’armée israélienne occupe la zone tampon et d’autres positions dans le sud syrien, au nom de sa sécurité ; Damas réclame son retrait.",
+        "en": "Two Nepalese UN peacekeepers were killed and twelve others wounded on Wednesday 16 December when Israeli artillery fire struck their position near Mount Hermon in southern Syria, the UN secretary-general, António Guterres, said. The toll is unclear: Israel’s government put it at four dead, according to the BBC, and a UN source told Al Jazeera that a third soldier had died of his wounds. The victims served with the UN Disengagement Observer Force (UNDOF), set up after the 1974 agreement between Israel and Syria to monitor the buffer zone on the Golan; it had 952 military personnel in June. The Israeli military says a shell “inadvertently” struck the facility and has announced an investigation; the prime minister, Gadi Eisenkot, expressed “deep regret”. According to a UN source quoted by Al Jazeera, the position hit was “permanent” and its location “well known”. Nepal calls it a “grave violation” of international law, Syria a “blatant attack”. Since the fall of Bashar al-Assad in December 2024, Israeli forces have occupied the buffer zone and other positions in southern Syria, citing security; Damascus demands their withdrawal."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "ÉDUCATION",
+        "en": "EDUCATION"
+      },
+      "title": {
+        "fr": "Google laisse les écoles débrancher l’IA de son moteur de recherche",
+        "en": "Google lets schools switch the AI out of its search engine"
+      },
+      "summary": {
+        "fr": "Google a annoncé mercredi 16 décembre que les administrateurs des écoles primaires et secondaires pourront, « dans les prochains mois » et dans le monde entier, choisir une version de son moteur de recherche sans AI Overviews (les résumés générés en tête des résultats), sans AI Mode ni Lens, mais avec les onglets Web, Images, Vidéos, Actualités et Livres ; les parents pourront faire de même pour les comptes de leurs enfants. L’entreprise présente ce choix comme le fruit d’un accord avec la Federal Trade Commission (FTC), l’autorité américaine de protection des consommateurs. Selon un responsable de la FTC cité anonymement par Reuters et repris par The Verge, Google paiera 1 milliard de dollars pour solder des accusations de violation de la COPPA, la loi américaine qui protège les données des enfants de moins de 13 ans, et d’avoir déployé son IA auprès de mineurs sans le consentement des parents ; ce serait le plus gros règlement de ce type. Le mois dernier, Google avait annoncé couper l’accès à la recherche aux écoles qui désactivaient ses fonctions d’IA pour les élèves, ce qui avait poussé plusieurs grands districts scolaires à envisager d’autres solutions et des parents de huit États à lancer une action collective. Google dit toujours croire à l’IA « conçue pour les élèves » et maintient Gemini désactivé par défaut dans les écoles.",
+        "en": "Google said on Wednesday 16 December that administrators of primary and secondary schools will be able, “in the coming months” and worldwide, to choose a version of its search engine without AI Overviews (the generated summaries above the results), AI Mode or Lens, but with the Web, Images, Videos, News and Books tabs; parents will be able to do the same for their children’s accounts. The company presents this as following an agreement with the Federal Trade Commission (FTC), the US consumer protection regulator. According to an FTC official quoted anonymously by Reuters and cited by The Verge, Google will pay $1bn to settle claims that it breached COPPA, the US law protecting the data of children under 13, and rolled out its AI to minors without parental consent; that would be the largest such settlement to date. Last month Google had said it would cut off search for schools that switched off its AI features for pupils, which led several large school districts to consider alternatives and parents from eight states to file a class action. Google says it still believes in AI “designed for students” and keeps Gemini off by default in schools."
+      },
+      "sources": [
+        {
+          "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+          "label": {
+            "fr": "Google · blog",
+            "en": "Google · blog"
+          }
+        },
+        {
+          "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+          "label": {
+            "fr": "The Verge",
+            "en": "The Verge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Trouver le bon problème, ce que l’IA ne sait pas faire",
+        "en": "Finding the right problem, which AI cannot do"
+      },
+      "summary": {
+        "fr": "Dans un essai tiré de la conférence qu’elle a donnée au volet éducation de NeurIPS 2026, la grande conférence annuelle sur l’apprentissage automatique, la chercheuse et enseignante en IA Rachel Thomas soutient que l’IA actuelle va à rebours de cinquante ans de recherche sur la résolution de problèmes. Le plus difficile, écrit-elle, n’est pas de résoudre un problème mais de le trouver et de le formuler, alors que les modèles sont entraînés à prendre un problème bien défini et à lui donner une solution. Elle s’appuie sur une étude des années 1960 des psychologues Getzels et Csikszentmihalyi : des étudiants en art avaient une heure pour dessiner une composition choisie parmi 27 objets. Ceux qui passaient longtemps à essayer, défaire et recommencer leur arrangement ont produit des œuvres jugées plus originales par des critiques, et avaient cinq ans plus tard des carrières artistiques plus abouties ; ceux qui se lançaient aussitôt étaient les plus nombreux à avoir abandonné. Des travaux en biologie moléculaire et en design industriel décrivent la même chose : problème et solution évoluent ensemble. Reprenant une distinction du chercheur de Princeton Arvind Narayanan, elle oppose les agents de « délégation », utiles quand on sait ce qu’on veut, aux agents de « collaboration », qui aideraient à chercher, et reproche à l’industrie de ne miser que sur les premiers. C’est un argument, appuyé sur des études anciennes plutôt que sur des données nouvelles, et défendu par une partie intéressée : son équipe développe SolveIt, un outil pensé pour ce travail itératif.",
+        "en": "In an essay drawn from her keynote at the education track of NeurIPS 2026, the main annual machine-learning conference, the AI researcher and educator Rachel Thomas argues that today’s AI runs against fifty years of research on problem solving. The hardest part, she writes, is not solving a problem but finding and framing it, whereas models are trained to take a well-defined problem and return a solution. She leans on a 1960s study by the psychologists Getzels and Csikszentmihalyi: art students had an hour to draw a composition chosen from 27 objects. Those who spent a long time trying, undoing and restarting their arrangement produced work that critics rated more original, and five years later had more successful art careers; those who started at once were the most likely to have given up. Work in molecular biology and industrial design describes the same thing: problem and solution evolve together. Borrowing a distinction from the Princeton researcher Arvind Narayanan, she contrasts “delegation” agents, useful when you know what you want, with “collaboration” agents that would help you search, and faults the industry for betting almost only on the first. It is an argument, built on older studies rather than new data, and made by an interested party: her team builds SolveIt, a tool designed for this kind of iterative work."
+      },
+      "sources": [
+        {
+          "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+          "label": {
+            "fr": "fast.ai · Rachel Thomas",
+            "en": "fast.ai · Rachel Thomas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Skydive, ChatGPT aux commandes du Mac",
+        "en": "Skydive puts ChatGPT in the driving seat of your Mac"
+      },
+      "summary": {
+        "fr": "OpenAI a lancé le 14 décembre Skydive, un mode de l’application de bureau ChatGPT pour macOS qui voit l’écran et clique, tape et navigue dans les applications à la place de l’utilisateur, sur instruction écrite ou orale. Au lieu de la boucle habituelle des agents « d’usage de l’ordinateur » (prendre une capture d’écran, l’envoyer au modèle, agir, recommencer), Skydive envoie un flux vidéo continu du bureau et la voix sous forme de jetons audio ; il peut aussi annoter l’écran pour montrer où cliquer. Selon OpenAI, son temps de réaction est 17 fois plus court que celui de la fonction existante, et sur le banc d’essai OSWorld 2.1 il boucle une tâche en environ 2 minutes contre 11, pour une précision « similaire ». OpenAI dit ne conserver ni images ni vidéo de l’écran ni enregistrement du micro, mais peut garder une transcription, un résumé textuel de l’écran et le journal des actions si ses contrôles de sécurité signalent un problème. Le service est réservé aux abonnés Pro, hors Espace économique européen, Royaume-Uni et Suisse, et aux clients Business Premium partout. Il puise dans les quotas d’usage : environ 5 heures par semaine sur l’offre Pro à 100 dollars si tout y passe, selon OpenAI. Allison Johnson, qui l’a essayé pour The Verge, salue un assistant qui « se tait et fait le travail », mais rapporte que quelques heures sur un tableur ont consommé 75 % du quota hebdomadaire.",
+        "en": "On 14 December OpenAI launched Skydive, a mode of the ChatGPT desktop app for macOS that watches the screen and clicks, types and moves through apps for the user, on typed or spoken instructions. Instead of the usual loop of “computer use” agents (take a screenshot, send it to the model, act, repeat), Skydive streams continuous video of the desktop and sends the voice as audio tokens; it can also annotate the screen to show where to click. OpenAI says its response time is 17 times faster than the existing feature, and that on the OSWorld 2.1 benchmark it completes a task in about 2 minutes instead of 11, with “similar” accuracy. OpenAI says it keeps no images or video of the screen and no microphone recording, but may keep a transcript, a text summary of the screen and a log of actions if its safety checks flag a concern. It is limited to Pro subscribers outside the European Economic Area, the UK and Switzerland, and to Business Premium customers everywhere. It draws on usage limits: about 5 hours a week on the $100 Pro plan if spent entirely on Skydive, according to OpenAI. Allison Johnson, who tried it for The Verge, praises an assistant that “keeps quiet and gets things done”, but reports that a few hours of spreadsheet work used 75 per cent of the weekly allowance."
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/meet-skydive/",
+          "label": {
+            "fr": "OpenAI",
+            "en": "OpenAI"
+          }
+        },
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+          "label": {
+            "fr": "The Verge",
+            "en": "The Verge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "CYBERSÉCURITÉ",
+        "en": "CYBERSECURITY"
+      },
+      "title": {
+        "fr": "Gemini Titanium, un modèle offensif réservé aux défenseurs",
+        "en": "Gemini Titanium, an attacker’s model for defenders only"
+      },
+      "summary": {
+        "fr": "Google a présenté le 16 décembre Gemini Titanium, un modèle spécialisé dans la cyberdéfense : recherche et exploitation de vulnérabilités, tests d’intrusion, correctifs, rétro-ingénierie de logiciels malveillants, appui aux centres de surveillance et tests d’attaque contre d’autres IA. Sa diffusion est restreinte : seuls des opérateurs d’infrastructures critiques, des gouvernements alliés et des prestataires de sécurité agréés y ont accès, via un programme à contrôle renforcé, au tarif de 6 dollars par million de jetons en entrée et 30 dollars en sortie. Les performances annoncées viennent toutes de Google et de ses partenaires : l’équipe sécurité de Chrome dit y avoir trouvé 140 failles inconnues, et cinq chercheurs ou équipes auraient signalé plus de 100 « zero-days », des failles non corrigées, en 48 heures de test, sous divulgation responsable. Ces chiffres n’ont pas été vérifiés de façon indépendante. Le choix illustre un dilemme désormais commun aux grands laboratoires : un modèle capable de trouver et d’exploiter des failles sert autant l’attaque que la défense, d’où un accès filtré plutôt qu’une mise à disposition générale.",
+        "en": "On 16 December Google unveiled Gemini Titanium, a model specialised in cyber defence: finding and exploiting vulnerabilities, penetration testing, patching, reverse engineering malware, supporting security operations centres and attack-testing other AI systems. Access is restricted: only critical infrastructure operators, allied governments and approved security providers can use it, through a programme with stricter vetting, at $6 per million input tokens and $30 per million output tokens. All the reported results come from Google and its partners: Chrome’s security team says it found 140 previously unknown flaws with it, and five researchers or groups reportedly flagged more than 100 “zero-days”, unpatched flaws, in 48 hours of testing, under responsible disclosure. None of these figures has been independently verified. The approach reflects a dilemma now common to the large labs: a model that can find and exploit flaws serves attack as much as defence, hence gated access rather than general release."
+      },
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "label": {
+            "fr": "Google · blog",
+            "en": "Google · blog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Survoler la Terre dans un onglet",
+        "en": "Fly the planet in a browser tab"
+      },
+      "summary": {
+        "fr": "Tailfin est un simulateur de vol libre (licence MIT) qui tourne dans le navigateur grâce à WebGPU, l’interface qui donne aux pages web un accès direct à la carte graphique. Il assemble des données ouvertes, OpenStreetMap pour les cartes, des tuiles de relief et des images satellite, et propose 322 destinations, la météo et l’heure à régler, des nuages volumétriques, un atelier pour repeindre son avion et un mode photo. On peut exporter un vol et l’envoyer à quelqu’un qui le rejouera. Il faut Chrome sur ordinateur avec WebGPU activé, une connexion pendant le vol, et l’auteur prévient que relief, météo et instruments sont des approximations : pour le plaisir, pas pour naviguer.",
+        "en": "Tailfin is an open-source flight simulator (MIT licence) that runs in the browser thanks to WebGPU, the interface that gives web pages direct access to the graphics card. It stitches together open data, OpenStreetMap for maps, terrain tiles and satellite imagery, and offers 322 destinations, adjustable weather and time of day, volumetric clouds, a livery studio for repainting your aircraft and a photo mode. You can export a flight and send it to someone to replay. It needs desktop Chrome with WebGPU, a connection while flying, and the author warns that terrain, weather and instruments are approximations: for fun, not navigation."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/felixpy/tailfin",
+          "label": {
+            "fr": "Tailfin · GitHub",
+            "en": "Tailfin · GitHub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Arc a un héritier libre",
+        "en": "Arc gets an open-source heir"
+      },
+      "summary": {
+        "fr": "Cra est un navigateur gratuit et libre (licence MIT) pour macOS 14 et plus, écrit en Swift par Victor Kildahl, conçu au Danemark et bâti sur le moteur de Chrome, qui reprend les idées d’Arc, le navigateur de The Browser Company, avec laquelle il n’a aucun lien : des espaces séparés avec leurs onglets épinglés, une barre de commande, des onglets « du jour » archivés automatiquement, l’écran partagé jusqu’à quatre onglets et un bloqueur de pistage intégré. Il importe les données d’Arc et des principaux navigateurs, sans compte, et accepte les extensions Chrome. Les mesures de performance publiées sur son site sont celles de l’auteur, sur une seule machine.",
+        "en": "Cra is a free, open-source browser (MIT licence) for macOS 14 and later, written in Swift by Victor Kildahl, designed in Denmark and built on Chrome’s engine, which carries on the ideas of Arc, The Browser Company’s browser, with which it has no affiliation: separate spaces with their own pinned tabs, a command bar, “today” tabs that archive themselves, split view with up to four tabs and a built-in tracker blocker. It imports data from Arc and the main browsers, needs no account, and takes Chrome extensions. The performance figures on its site are the author’s own, measured on a single machine."
+      },
+      "sources": [
+        {
+          "url": "https://crabrowser.app/",
+          "label": {
+            "fr": "Cra",
+            "en": "Cra"
+          }
+        },
+        {
+          "url": "https://github.com/VictorKildahl/cra",
+          "label": {
+            "fr": "Cra · GitHub",
+            "en": "Cra · GitHub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Platon à la barre",
+        "en": "Plato at the helm"
+      },
+      "summary": {
+        "fr": "En six minutes animées, une vidéo de TED-Ed reprise par Aeon explique la métaphore du « navire de l’État » de la République : une cité, comme un bateau, devrait être menée par ceux qui savent naviguer, pas par ceux qui séduisent l’équipage. Platon y voyait la pente par laquelle la démocratie athénienne, réservée aux hommes adultes citoyens, glisserait du charisme vers la tyrannie. La vidéo prolonge avec les Lois, son dernier ouvrage, qui cherche un équilibre entre liberté et stabilité. Une bonne porte d’entrée, même si elle donne peu de place aux objections qu’on peut faire à ce gouvernement des savants.",
+        "en": "In six animated minutes, a TED-Ed video published by Aeon explains the “ship of state” metaphor from the Republic: a city, like a ship, should be steered by those who know how to navigate, not by whoever charms the crew. Plato saw in it the slope down which Athenian democracy, open only to adult male citizens, would slide from charisma to tyranny. The video goes on to the Laws, his last work, which looks for a balance between freedom and stability. A good way in, even if it gives little room to the objections one might raise against rule by the knowledgeable."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/videos/why-plato-believed-charisma-would-steer-democracy-into-tyranny",
+          "label": {
+            "fr": "Aeon · TED-Ed",
+            "en": "Aeon · TED-Ed"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Le conseil municipal de Toronto a voté par 22 voix contre 2 un moratoire d’un an sur les nouveaux centres de données géants, invoquant l’eau, le bruit et la demande électrique de ces installations ([DCNN](https://dcnnmagazine.com/news/toronto-approves-one-year-data-centre-moratorium/)).",
+        "en": "Toronto city council voted 22 to 2 for a one-year moratorium on new hyperscale data centres, citing their water use, noise and electricity demand ([DCNN](https://dcnnmagazine.com/news/toronto-approves-one-year-data-centre-moratorium/))."
+      },
+      "urls": [
+        "https://dcnnmagazine.com/news/toronto-approves-one-year-data-centre-moratorium/"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Depuis le 15 décembre, l’API Gemini redirige automatiquement les appels adressés à gemini-4-argon vers gemini-4-carbon, facturés au tarif de ce dernier ; les nouveaux projets ne peuvent plus appeler l’ancien modèle ([Google AI Studio · journal des modifications](https://aistudio.google.com/docs/changelog)).",
+        "en": "Since 15 December the Gemini API automatically routes calls to gemini-4-argon to gemini-4-carbon, billed at the latter’s rates; new projects can no longer call the old model ([Google AI Studio · changelog](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    }
+  ]
+}
