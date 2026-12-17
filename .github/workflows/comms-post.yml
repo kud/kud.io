@@ -1,43 +1,76 @@
 name: Comms post
+run-name: Comms ${{ inputs.mode }} ${{ inputs.id }}
 
-# Posts one thread to a Todoist Comms channel as Mochi, by hand or from an
-# assistant through workflow_dispatch. Automatic messages are signed by Mochi,
-# not by Erwann's own account, so they reach him unread.
+# Opens, replies to, closes or reopens a Todoist Comms thread as Mochi, by
+# hand or from an assistant through workflow_dispatch. Automatic messages are
+# signed by Mochi, not by Erwann's own account, so they reach him unread.
+#
+# This repository is public, and so is its run log, which prints every step's
+# env. The title and content are therefore read from the dispatch event by
+# the action (inputs-from-event), never passed through `with:`, and the run
+# name carries only the mode and the caller's id. The caller mints that id
+# (`node comms-thread/post.js --new-id` in kud/.github) so it knows the new
+# thread's id without reading this run, and finds the run by its name.
 
 on:
   workflow_dispatch:
     inputs:
-      channel:
-        description: Channel to post in
+      mode:
+        description: open a thread, or reply to, close or reopen one
         type: choice
         options:
+          - open
+          - reply
+          - close
+          - reopen
+        default: open
+      channel:
+        description: Channel to open the thread in (open only)
+        type: choice
+        options:
+          - none
           - ops-alerts
           - ops-warnings
           - pub-newsletter
           - pub-writing
           - talk-decisions
-        required: true
-      title:
-        description: Thread title
+          - talk-collab
+        default: none
+      thread-id:
+        description: Thread to reply to, close or reopen (every mode but open)
         type: string
-        required: true
+        default: ""
+      id:
+        description: Id for the new thread or comment, minted by the caller; empty mints one
+        type: string
+        default: ""
+      title:
+        description: Thread title (open only)
+        type: string
+        default: ""
       content:
-        description: Thread body (Markdown)
+        description: Thread body or comment (Markdown)
         type: string
         required: true
       notify:
-        description: Who is notified
+        description: Who is notified; default is the channel on open, nobody otherwise
         type: choice
         options:
+          - default
           - channel
           - quiet
-        default: channel
+        default: default
+      recipients:
+        description: Comma-separated Comms user ids to notify instead of notify
+        type: string
+        default: ""
 
 permissions: {}
 
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
       # Only whether the secret exists: `if:` cannot read secrets directly.
       HAS_TODOIST_MOCHI_BOT_TOKEN: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN != '' }}
@@ -51,30 +84,37 @@ jobs:
       - name: Resolve the channel
         id: channel
         env:
+          MODE: ${{ inputs.mode }}
           CHANNEL: ${{ inputs.channel }}
         run: |
-          case "$CHANNEL" in
-            ops-alerts)     id=ChJXTt3RDFYYZr9oTkUJu ;;
-            ops-warnings)   id=ChJXTuoq3aXYwTKBfpWzP ;;
-            pub-newsletter) id=ChJXTwsrDQncsNTd2p2Pk ;;
-            pub-writing)    id=ChJXTykiPdReqTDrD3k3e ;;
-            talk-decisions) id=ChxHsEY7iYDt6fVa8er55 ;;
-            *) echo "::error::Unknown channel: $CHANNEL"; exit 2 ;;
+          case "$MODE:$CHANNEL" in
+            open:ops-alerts)     id=ChJXTt3RDFYYZr9oTkUJu ;;
+            open:ops-warnings)   id=ChJXTuoq3aXYwTKBfpWzP ;;
+            open:pub-newsletter) id=ChJXTwsrDQncsNTd2p2Pk ;;
+            open:pub-writing)    id=ChJXTykiPdReqTDrD3k3e ;;
+            open:talk-decisions) id=ChxHsEY7iYDt6fVa8er55 ;;
+            open:talk-collab)    id=ChJKsCPDgvtBPnXfXnEjQ ;;
+            open:*) echo "::error::Opening a thread needs a channel, not: $CHANNEL"; exit 2 ;;
+            *)      id="" ;;
           esac
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
-      - name: Post the thread
-        id: open
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+      - name: Post
+        id: post
+        uses: kud/.github/comms-thread@e74833f000a4cc6951465082c548c529da9e262d
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          mode: ${{ inputs.mode }}
           channel-id: ${{ steps.channel.outputs.id }}
-          title: ${{ inputs.title }}
-          content: ${{ inputs.content }}
-          notify: ${{ inputs.notify }}
+          thread-id: ${{ inputs.thread-id }}
+          id: ${{ inputs.id }}
+          inputs-from-event: "true"
+          notify: ${{ inputs.notify != 'default' && inputs.notify || '' }}
+          recipients: ${{ inputs.recipients }}
 
       - name: Summary
         env:
-          URL: ${{ steps.open.outputs.url }}
+          MODE: ${{ inputs.mode }}
+          THREAD_ID: ${{ steps.post.outputs.thread-id }}
         run: |
-          echo "✅ Posted in Comms: ${URL:-no link returned}" >> "$GITHUB_STEP_SUMMARY"
+          echo "✅ Comms $MODE done, thread ${THREAD_ID:-unknown}" >> "$GITHUB_STEP_SUMMARY"
