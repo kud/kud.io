@@ -49,6 +49,27 @@ The check is a short list of patterns, not a secret scanner. It cannot see:
 Keep a dedicated scanner in a pre-commit hook if secrets are a real risk in your
 repository.
 
+## 🗝️ Environment files
+
+A commit that adds or changes a `.env` file is refused, whatever is in it. This covers
+`.env` and `.env.<anything>`, such as `.env.local`, in any folder. Nothing is sent to
+the model, nothing is committed and the staged files stay as they are. The message gives
+the file name and the command to unstage it, never what is inside.
+
+| What you stage                                                                                   | What happens                                        |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| A new or changed `.env` file                                                                     | Refused                                             |
+| Any file renamed to `.env`                                                                       | Refused                                             |
+| A deleted `.env` file                                                                            | Committed, the model is only given the name         |
+| A `.env` file renamed to something else                                                          | Committed, the model is only given the names        |
+| An example: a name ending in `.example`, `.sample`, `.template` or `.dist`, as in `.env.example` | Committed, and checked for secrets like other files |
+
+If the file is meant to be there, run again with `--allow-secrets`. It is then committed
+with a warning, and the model is still only given its name.
+
+The rule goes by the file name. It does not recognise a copy under another name, or other
+conventions such as `.envrc` or `prod.env`. Those are checked like any other file.
+
 ## 🛡️ Skip-file defaults
 
 Files that add noise rather than signal are excluded from the AI prompt by

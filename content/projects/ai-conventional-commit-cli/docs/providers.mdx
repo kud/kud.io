@@ -90,6 +90,16 @@ or `--model`. Nothing is chosen on your behalf.
 | `AICC_MAX_TOKENS`         | `512`      | Token limit for model responses                                                                                                                                                                                                                            |
 | `ANTHROPIC_API_KEY`       | —          | Required when using `anthropic/*` models                                                                                                                                                                                                                   |
 
+## 🔌 OpenCode versions
+
+OpenCode 1 and OpenCode 2 both work. This tool starts its own private OpenCode server
+for each run, under a password made up for that run: it is never shown or saved, and
+one you set yourself (`OPENCODE_PASSWORD`) is not used.
+
+With OpenCode 2 the model is only asked for text and gets no tools. That request is
+one OpenCode still marks as experimental, so a later version may change it; the tool
+then stops with a message saying so.
+
 ## 🔌 OpenCode MCP behaviour
 
 On startup, all MCP servers from your global OpenCode config are automatically

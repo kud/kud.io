@@ -1,6 +1,6 @@
 ---
 title: "ai-conventional-commit-cli"
-description: "🤖 AI Conventional Commits that learn your repo's style — generate, split and refine messages"
+description: "🤖 AI Conventional Commits that learn your repo's style — generate and refine messages"
 hasDocs: true
 ---
 
