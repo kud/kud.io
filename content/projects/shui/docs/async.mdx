@@ -64,13 +64,30 @@ shui timeline step "Publish" --terminal -- npm publish || { stopped; exit 1 }
 shui timeline end done "1.4.0 is published."
 ```
 
+Steps can carry an id, so the plan can say what is to be done and the finished line what was. A password asked on the rail looks like this:
+
+```zsh
+shui timeline start "Replace GITHUB_TOKEN" --steps="keepass:Open KeePass|paste:Paste it here|test:Test it"
+
+while :; do
+  shui timeline secret --id=keepass "KeePass password (hidden)" ||
+    { shui timeline end skipped "Nothing changed."; exit 1 }
+  unlock "$REPLY" && break
+  shui timeline note "That did not open it."
+done
+shui timeline step "Opened KeePass" --id=keepass -- true
+shui timeline plan "paste:Paste it here"   # the test is not needed after all
+```
+
 | Call      | What it does                                                                                                                              |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `start`   | Draws the title. `--steps` announces the steps, so that `end` can list the ones that never ran.                                           |
-| `step`    | Runs the command and returns its exit code. `--detail` shows the last line of its output beside the label. `--terminal` hands it the keyboard and the screen. |
+| `start`   | Draws the title. `--steps="id:Label\|…"` announces the steps: they show dimmed under the live line, and `end` lists the ones that never ran. |
+| `step`    | Runs the command and returns its exit code. `--detail` shows the last line of its output beside the label. `--terminal` hands it the keyboard and the screen. `--id` takes its entry off the plan, whatever the label says. |
+| `plan`    | Replaces the steps still to come, for a plan that changes mid-run. |
 | `note`    | Draws text beside the rail, one line or several.                                                                                          |
 | `raw`     | Prints the output of another program untouched, without the rail.                                                                         |
 | `confirm` | Exits 0 for yes, 1 for no, 2 when there is no terminal to ask. `--default=y` makes Enter a yes.                                           |
+| `secret`  | Asks for one hidden line on the rail and leaves it in `$REPLY`. Exits 0, 1 for closed input, 2 when there is no terminal, 130 for Ctrl-C. `--id` keeps that step out of the rows under it. |
 | `end`     | `done`, `stopped` or `skipped`, then the sentence that says what changed. Always call it: a command that exits without it leaves the rail hanging. |
 
 - **Output.** A step captures what its command prints, and shows all of it under the exit code if the command fails. With `--detail`, a failure of a single line is shown in place of the exit code. Either way the output is in `$SHUI_TIMELINE_OUTPUT` until the next step: `shui timeline raw "$SHUI_TIMELINE_OUTPUT"` prints it.

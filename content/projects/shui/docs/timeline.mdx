@@ -35,8 +35,11 @@ A state is always a glyph **and** a word, never colour alone.
 | `asking`     | `◆ your turn`  | `* your turn`  | a question waiting for an answer              |
 | `answered`   | `◇ answered`   | `o answered`   | a question, then its answer: `yes` or `no`    |
 | `unanswered` | `- no answer`  | `- no answer`  | a question nobody answered, then why          |
+| `pending`    | `○` + label    | `.` + label    | a step still to come, under the live line     |
 
 The glyph stands **on the rail**, in the rail's own column, and the line runs on between the glyphs. Nothing else interrupts it. Two spaces, then the word padded to 11 cells, so text always starts in the fifteenth column.
+
+A `pending` row has no word: it is not a state yet, only the road ahead. Its label starts in the fifteenth column like every other entry.
 
 Every glyph, spinner frames included, is one cell wide, or the rail would jog. Nerd Font icons are often drawn wider, so a timeline never uses them.
 
@@ -67,6 +70,25 @@ Only the current step is live, and only in a terminal. Its spinner turns on the 
 
 **A step that needs the terminal**, such as a signing passphrase, pauses the live line: nothing is drawn while it runs, the program has the keyboard and the screen to itself, and the finished line comes after it. This is asked for per step, because a timeline cannot guess it.
 
+### What is still to come
+
+The announced steps that have not started yet are drawn under the live line, dimmed, as `pending` rows: the plan, shrinking as the run goes. The live line is a running step, or a question still waiting.
+
+```console
+◆  your turn  KeePass password (hidden)
+│
+○             Paste it here
+○             Test it
+```
+
+- One empty rail line between the live line and the rows, none between the rows.
+- At most five rows. Past that, the fifth reads `and 3 more`.
+- Each row is cut to one line, like the live line.
+- Not drawn when output is piped, or in a window under 12 rows.
+- Cleared with the live line, so it never reaches the scrollback, and never drawn under a note or a finished entry. When the run stops, the same steps follow as `not run`.
+
+A step is announced as `id:Label`. The label is the plan (`Test it`), the finished line says what happened (`Tested the new token · it works`), and the id ties them together. An entry with no id, or whose part before the colon is not one word, is its own id. The plan can be replaced mid-run: what was pending is dropped, and the new labels are the ones listed as `not run`.
+
 ## 🙋 Asking
 
 - The question appears once everything above it is printed.
@@ -79,6 +101,14 @@ Only the current step is live, and only in a terminal. Its spinner turns on the 
 - With no terminal, nothing is asked and no question is drawn. A command that can go ahead without asking offers a flag, and says so in its ending.
 - After a no, the steps that are left follow as `not run`.
 
+### A hidden answer
+
+A secret, such as a password, is asked on the rail as `◆ your turn` and its label, with the steps still to come under it. It reads one line with echo off and the line discipline left canonical, the shape a terminal watches for before it turns on secure keyboard entry. Nothing typed is drawn, not even stars.
+
+- Once answered, the line is cleared: what the command draws next takes its place, the step the answer was for, or a note and the same question again.
+- Ctrl-C reads `- no answer` with `interrupted`, then follows the Ctrl-C rules. Closed input reads `- no answer` with `no input`. When it cannot be asked, `could not ask`.
+- With no terminal, nothing is asked and nothing is drawn.
+
 ## 🛑 Ctrl-C
 
 The current step is finished as `stopped`, with `interrupted` as its reason. The rest follow as `not run`, the ending follows, the cursor is restored, and the command exits 130. The caller hears about it first, so it can stop its own work and write the ending. Without a sentence from the caller it reads `Interrupted.` A second Ctrl-C quits at once.
@@ -89,4 +119,4 @@ The same words on the same lines, with no colour, spinner, cursor codes or wrapp
 
 ## 🚫 Not in the first version
 
-Nested or parallel steps, a list to pick from on the rail, and a heavier rail for risky moments.
+Nested or parallel steps, a list to pick from on the rail, a heavier rail for risky moments, and a still glyph for a running step when motion is off.
