@@ -148,3 +148,115 @@ shui table \
 │ python  │ 3.12.0   │  outdated│
 └─────────┴──────────┴──────────┘
 ```
+
+## 🧭 Usage
+
+A command's help, in one shape. The caller declares what the command is and
+`shui usage` lays it out: the name, the ways to run it, then Commands, Options,
+any sections of your own, Examples and a See line, always in that order.
+
+Two words name the ways to run a command, and they are the same in every help:
+`direct` for the form you can script, `interactive` for the bare form that opens
+a picker.
+
+```zsh
+shui usage --name=tmp --summary="temporary file manager" \
+  --direct="tmp <command> [options]" \
+  --interactive="tmp|opens a picker" \
+  --command="open|open tmp folder in Finder" \
+  --command="clean|move all contents to trash" \
+  --option="-y, --yes|do not ask" \
+  --option="--dry-run|list what would be trashed, touch nothing" \
+  --example="tmp clean --dry-run|list what would be trashed" \
+  --example="tmp prune --older 14" \
+  --see="ambre tools --help"
+```
+
+```console
+tmp · temporary file manager
+
+Usage
+  direct       tmp <command> [options]
+  interactive  tmp · opens a picker
+
+Commands
+  open        open tmp folder in Finder
+  clean       move all contents to trash
+
+Options
+  -y, --yes   do not ask
+  --dry-run   list what would be trashed, touch nothing
+  -h, --help  show this help
+
+Examples
+  tmp clean --dry-run · list what would be trashed
+  tmp prune --older 14
+
+See ambre tools --help
+```
+
+| Flag | Repeats | Value |
+| --- | --- | --- |
+| `--name=` | | the command; required |
+| `--summary=` | | what it is, in a few words |
+| `--direct=` | yes | a scriptable form, written as it reads |
+| `--interactive=` | yes | `form` or `form\|note` |
+| `--command=` | yes | `term\|description` |
+| `--option=` | yes | `term\|description` |
+| `--group=` | yes | title of a section of your own, such as `Environment` or `Exit codes` |
+| `--row=` | yes | `term\|description`, added to the last `--group` |
+| `--example=` | yes | `command` or `command\|note` |
+| `--see=` | | where to read more; `See ` is added in front |
+| `--no-help-row` | | leave out the `-h, --help` row |
+| `--width=` | | wrap at this many columns instead of the terminal's |
+
+Repeated flags keep the order you gave them, within their kind: the sections
+themselves never move, so `--example` may come before `--option` in the call.
+A section with nothing in it is left out. A command that declares no form at all
+gets `direct  <name>`.
+
+**The pipe.** The first `|` splits a term from its description, and every pipe
+after it is part of the description. Spaces around that first pipe are dropped,
+so declarations can be aligned in the source. When the term itself needs a
+pipe, write it `\|`, which matters most for examples:
+
+```zsh
+--example='cat notes.md \| pbcopy|copy the notes'
+```
+
+A `--direct` form takes no note, so its pipes are always its own:
+`--direct="fmt [--mode=a|b] <file>"` needs no escaping.
+
+**The help row.** `-h, --help  show this help` closes every Options section. It
+is left out when one of your own options names `--help`, or with
+`--no-help-row`.
+
+**Columns.** In Commands, Options and your own sections the description column
+starts two spaces after the widest term of that section, and never closer than
+after `-h, --help`, so sections of short terms line up with each other. A
+description too long for the terminal wraps under the description column:
+
+```console
+Options
+  --older <days>  only what has not been
+                  touched for that many days
+  -h, --help      show this help
+```
+
+The width is the terminal's, or 80 when there is none to ask. Examples are never
+wrapped: they are there to be copied.
+
+**Style.** The text is the design and style reinforces it, by weight before
+hue. What you type (a command, a flag, an example) is bold; what you replace
+(`<path>`, `[options]`) is muted italic; what you read is plain. The mode
+labels, the notes and the See line are muted. Hue marks two things only, the
+name in the primary colour and the headings in the accent, and both are bold
+too, so nothing depends on telling two colours apart. No icon, box or rule.
+Piped, under `NO_COLOR` or with any icon set, the output is the same characters
+with no escapes. The `·` becomes `-` when the locale is not
+UTF-8.
+
+Help goes to stdout, so `tmp --help | less` works; a caller printing it after a
+usage error redirects it: `shui usage … >&2`. A missing `--name`, an argument
+`shui usage` does not know, or a `--row` before any `--group` is an error on
+stderr with exit 1.

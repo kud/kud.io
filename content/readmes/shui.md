@@ -71,6 +71,26 @@ $ shui confirm "Deploy to production?"
 ? Deploy to production? [y/N]
 ```
 
+`shui usage` gives every command the same help, with the two ways to run it side by side:
+
+```console
+$ shui usage --name=tmp --summary="temporary file manager" \
+    --direct="tmp <command> [options]" --interactive="tmp|opens a picker" \
+    --command="clean|move all contents to trash" --option="-y, --yes|do not ask"
+tmp · temporary file manager
+
+Usage
+  direct       tmp <command> [options]
+  interactive  tmp · opens a picker
+
+Commands
+  clean       move all contents to trash
+
+Options
+  -y, --yes   do not ask
+  -h, --help  show this help
+```
+
 `multiselect` with `--columns`, `--details` and `--footer`: aligned columns, a pane that follows the cursor, and a total that follows the ticks.
 
 ![multiselect with columns, a detail pane and a footer](https://raw.githubusercontent.com/kud/shui/HEAD/assets/multiselect-columns.png)
