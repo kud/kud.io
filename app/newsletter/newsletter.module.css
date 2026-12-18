@@ -62,6 +62,48 @@
   border: 0;
 }
 
+/* Same quiet reading marker as Writing, without a scroll listener.
+ * Browsers without CSS scroll timelines retain their native scrollbar. */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 3px;
+  background: #c99700;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: newsletter-read linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes newsletter-read {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media print {
+  .progress {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(#blog-root:not([data-theme="light"])) .progress {
+    background: var(--c-gold);
+  }
+}
+
+:global(#blog-root[data-theme="dark"]) .progress {
+  background: var(--c-gold);
+}
+
 /* Masthead ---------------------------------------------------------------- */
 
 .masthead {
