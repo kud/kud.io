@@ -104,7 +104,7 @@ shui screen leave
 | `frame [--title=…] [--right=…] [--footer=…]`                | Change the text of the bars and redraw them                   |
 | `clear`                                                    | Empty the body and put the cursor on its first row            |
 | `tick`                                                     | Redraw the frame if the window was resized since the last draw |
-| `receipt <line>`                                           | Queue a line to print in the main screen after leaving        |
+| `receipt [--clear] <line>…`                                | Queue lines to print in the main screen after leaving; `--clear` replaces what was queued |
 | `leave`                                                    | Back to the main screen, then print the receipt               |
 | `active`                                                   | Exit 0 while the screen is up                                 |
 
@@ -113,6 +113,9 @@ shui screen leave
   screen and print the receipt, once. An `INT` or `TERM` trap you set before
   `enter` is put back and still runs; a timeline open inside the screen closes
   its rail first, then the screen leaves.
+- **A receipt that stays current.** `receipt --clear -- <line>…` replaces the
+  queue, so a long flow can rewrite its receipt after each step and a Ctrl-C at
+  any point leaves the latest one.
 - **Resize.** zsh holds `SIGWINCH` back while it waits in `read`, so the size
   is checked on every tick instead. shui's own prompts and the timeline's live
   line already do it; in a loop of your own, call `shui screen tick` between
