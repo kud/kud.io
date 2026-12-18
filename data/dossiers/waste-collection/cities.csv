@@ -1,0 +1,90 @@
+city,country_iso3,stream,system,days,time_window,frequency_per_week,source_id,as_of
+Paris 11e,FRA,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri;Sat;Sun,17:00-23:00,7,PAR-35,2024-06-06
+Paris 11e,FRA,recycling,kerbside_bin,Mon;Wed;Fri|Tue;Thu;Sat,17:00-23:00,3,PAR-35,2024-06-06
+Paris 11e,FRA,glass,kerbside_bin,Tue|Fri,07:30-12:30|14:00-20:00,1,PAR-35,2024-06-06
+Paris 11e,FRA,glass,drop_off,,24h/24 (Trilib' stations: 43 in the 11e),,PAR-35,2024-06-06
+Paris 11e,FRA,food,drop_off,,access 24h/24 7j/7,3,PAR-35|PAR-02,2025-12-31
+Paris 11e,FRA,bulky,door_to_door,,by online appointment (limit 3 m3),,PAR-02,2025-12-31
+Paris 3e,FRA,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri;Sat;Sun,17:00-23:00,7,PAR-32,2023-04-07
+Paris 3e,FRA,recycling,kerbside_bin,Tue;Fri,17:00-23:00,2,PAR-32,2023-04-07
+Paris 3e,FRA,glass,kerbside_bin,Tue,14:00-20:00,1,PAR-32,2023-04-07
+Paris (citywide),FRA,glass,underground,,,,PAR-02,2025-12-31
+Paris 17e (Clichy-Batignolles),FRA,residual,pneumatic,,,,PAR-38,2019-12-31
+London - Westminster,GBR,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri;Sat;Sun,19:00-20:00,7,LON-48,undated (acc. 2026-12-04)
+London - Westminster,GBR,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri;Sat;Sun,06:00-07:00,7,LON-48,undated (acc. 2026-12-04)
+London - Westminster,GBR,recycling,kerbside_bag,Mon,06:00-07:00,1,LON-48,undated (acc. 2026-12-04)
+London - Westminster,GBR,recycling,kerbside_bin,Fri,07:00-14:00,1,LON-48,undated (acc. 2026-12-04)
+London - Westminster,GBR,food,kerbside_bin,,,1,LON-49,undated (acc. 2026-12-04)
+London - Westminster,GBR,food,drop_off,Mon;Tue;Wed;Thu;Fri,08:00-16:30,,LON-49,undated (acc. 2026-12-04)
+London - Westminster,GBR,bulky,door_to_door,,booked; slot advised after booking,,LON-50,2026-08-21
+London - Tower Hamlets,GBR,residual,kerbside_bag,,out by 07:00 (day by postcode),1,LON-52,undated (acc. 2026-12-04)
+London - Tower Hamlets,GBR,recycling,kerbside_bag,,out by 07:00 (same day as residual),1,LON-52,undated (acc. 2026-12-04)
+London - Tower Hamlets,GBR,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri;Sat;Sun,2-hour set-out band; collected twice daily (time-banded streets only),14,LON-53|LON-54,2024-10-30
+London - Tower Hamlets,GBR,residual,door_to_door,Mon;Tue;Wed;Thu;Fri;Sat;Sun,,7,LON-52,undated (acc. 2026-12-04)
+London - Tower Hamlets,GBR,food,kerbside_bin,,caddy out by 07:00,1,LON-55,undated (acc. 2026-12-04)
+London - Tower Hamlets,GBR,food,kerbside_bin,,estate communal bins,1,LON-56,2026-10-21
+London - Tower Hamlets,GBR,bulky,door_to_door,,booked online (2 free/yr; up to 5 items),,LON-57,undated (acc. 2026-12-04)
+Taipei,TWN,residual,kerbside_bag,Mon;Tue;Thu;Fri;Sat,17:00-21:59 for 3479 of 4012 route-CSV stop rows (own tabulation; all arrivals 14:14-00:17),5,TPE-03|TPE-36,2026-11-26
+Taipei,TWN,recycling,kerbside_bag,Mon;Fri,same trucks and stops (flat items: paper/old clothes/clean bags/old books),2,TPE-34,2026-11-26
+Taipei,TWN,recycling,kerbside_bag,Tue;Thu;Sat,same trucks and stops (solid items: styrofoam/bottles-cans/paper cartons/small appliances),3,TPE-34,2026-11-26
+Taipei,TWN,recycling,kerbside_bag,Mon;Tue;Thu;Fri;Sat,same trucks and stops (others: lamps/batteries/oils),5,TPE-35,2025-06-10
+Taipei,TWN,food,kerbside_bin,Mon;Tue;Thu;Fri;Sat,same time and place as garbage trucks; poured into the truck bin,5,TPE-33,2026-01-06
+Taipei,TWN,residual,drop_off,,06:00-23:00 typical; varies by site (30 limited-time points; some also take recyclables and food),,TPE-37,2026-04-23
+Taipei,TWN,food,drop_off,Wed;Sun,18:00-21:00 (7 of 8 sites; Gongguan 06:00-17:00),2,TPE-38,2026-09-23
+Taipei,TWN,bulky,,,by appointment with the district cleaning squad,,TPE-35,2025-06-10
+Barcelona,ESP,residual,kerbside_bin,,20:00-22:00 (resident deposit window; grey bin),,BCN-32,2026-03-06
+Barcelona,ESP,recycling,kerbside_bin,,08:00-22:00 (deposit window; yellow plastics+metals and blue paper),,BCN-32,2026-03-06
+Barcelona,ESP,food,kerbside_bin,,20:00-22:00 (deposit window; brown bin),,BCN-32,2026-03-06
+Barcelona,ESP,glass,kerbside_bin,,08:00-22:00 (deposit window; green bin),,BCN-32,2026-03-06
+Barcelona,ESP,residual,pneumatic,,any hour per BCN-05 vs 20:00-22:00 per BCN-32 (sources conflict),,BCN-05|BCN-32,undated (acc. 2026-12-04)
+Barcelona,ESP,food,pneumatic,,any hour per BCN-05 vs 20:00-22:00 per BCN-32 (sources conflict),,BCN-05|BCN-32,undated (acc. 2026-12-04)
+Barcelona,ESP,residual,kerbside_bag,,20:00-22:00 manual bag collection; page says diaria,7,BCN-35,undated (acc. 2026-12-04)
+Barcelona,ESP,food,kerbside_bag,,20:00-22:00 manual bag collection; page says diaria,7,BCN-35,undated (acc. 2026-12-04)
+Barcelona,ESP,residual,door_to_door,Mon,20:00-22:00 (Sarria),1,BCN-33,undated (acc. 2026-12-04)
+Barcelona,ESP,food,door_to_door,Mon;Wed;Fri;Sun,20:00-22:00 (Sarria; bin out before 10:00 next morning),4,BCN-33,undated (acc. 2026-12-04)
+Barcelona,ESP,recycling,door_to_door,Wed;Sun,20:00-22:00 (Sarria; yellow bag),2,BCN-33,undated (acc. 2026-12-04)
+Barcelona,ESP,recycling,door_to_door,Fri,20:00-22:00 (Sarria; paper-cardboard),1,BCN-33,undated (acc. 2026-12-04)
+Barcelona,ESP,residual,door_to_door,Thu,20:00-22:00 (Sant Andreu de Palomar; both sectors),1,BCN-34,undated (acc. 2026-12-04)
+Barcelona,ESP,recycling,door_to_door,N:Wed;Sat|S:Tue;Fri,20:00-22:00 (Sant Andreu; yellow),2,BCN-34,2022-05 (calendar image)
+Barcelona,ESP,recycling,door_to_door,N:Mon|S:Sun,20:00-22:00 (Sant Andreu; blue paper),1,BCN-34,2022-05 (calendar image)
+Barcelona,ESP,recycling,drop_off,Mon;Tue;Wed;Thu;Fri;Sat,morning and afternoon (hours not stated; Ciutat Vella mobile recycling points),,BCN-36,2026-11-02
+Barcelona,ESP,recycling,underground,,not stated (Placa Vila de Madrid; Ciutat Vella),,BCN-36,2026-11-02
+Barcelona,ESP,bulky,door_to_door,,20:00-22:00 on one fixed weekday per street (free),1,BCN-38,undated (acc. 2026-12-04)
+Stockholm,SWE,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,0.5,STO-02,2024-02-19
+Stockholm,SWE,residual,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,1,STO-02,2024-02-19
+Stockholm,SWE,residual,kerbside_bag,Mon;Tue;Wed;Thu;Fri,,1,STO-02,2024-02-19
+Stockholm,SWE,residual,pneumatic,,,0.5,STO-02,2024-02-19
+Stockholm,SWE,food,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,0.5,STO-02,2024-02-19
+Stockholm,SWE,food,kerbside_bin,Mon;Tue;Wed;Thu;Fri,,1,STO-02,2024-02-19
+Stockholm,SWE,recycling,kerbside_bin,,,0.5,STO-26,undated (acc. 2026-12-04)
+Stockholm,SWE,glass,kerbside_bin,,,0.25,STO-26,undated (acc. 2026-12-04)
+Stockholm,SWE,recycling,drop_off,,,,STO-25,2025
+Stockholm,SWE,glass,drop_off,,,,STO-25,2025
+Stockholm,SWE,bulky,door_to_door,,,,STO-02,2024-02-19
+Stockholm,SWE,bulky,drop_off,,,,STO-25,2025
+Amsterdam,NLD,residual,kerbside_bag,Mon;Thu,06.00-07.30 (set-out window),2,AMS-25,2026-03-04
+Amsterdam,NLD,residual,kerbside_bag,Tue;Fri,06.00-07.30 (set-out window),2,AMS-25,2026-03-04
+Amsterdam,NLD,residual,kerbside_bag,Wed;Sat,06.00-07.30 (set-out window),2,AMS-25,2026-03-04
+Amsterdam,NLD,residual,underground,,24h use,,AMS-24,2024-01-02
+Amsterdam,NLD,glass,underground,,07.00-22.00 (use),,AMS-24,2024-01-02
+Amsterdam,NLD,recycling,kerbside_bag,Mon;Tue;Wed;Thu;Fri,16.00-18.00 (set-out of paper bundle),1,AMS-25,2026-03-04
+Amsterdam,NLD,recycling,underground,,24h use,,AMS-24,2024-01-02
+Amsterdam,NLD,bulky,door_to_door,,appointment; items out 21.00 evening before to 07.00,,AMS-10,2025-05-16
+Amsterdam,NLD,bulky,drop_off,,,,AMS-25,2026-03-04
+New York City,USA,residual,kerbside_bin,Mon;Thu|Tue;Fri|Wed;Sat|Mon;Wed;Fri|Tue;Thu;Sat (varies by section),set-out window after 18:00 until midnight (official NYC Bin mandatory for 1-9 unit buildings),2-3,NYC-20|NYC-51|NYC-52,2026-12-04
+New York City,USA,residual,kerbside_bag,same as above (10+ unit buildings only),set-out window after 20:00 until midnight,2-3,NYC-45|NYC-20|NYC-51,2026-12-04
+New York City,USA,residual,drop_off,,Empire Bin = stationary on-street container assigned to a building; key card; side-loader trucks (no enum fits),,NYC-05|NYC-07,2026-08-21
+New York City,USA,recycling,kerbside_bin,one of Mon|Tue|Wed|Thu|Fri|Sat by section,set-out window after 18:00 until midnight,1,NYC-46|NYC-51|NYC-52,2026-12-04
+New York City,USA,recycling,kerbside_bag,same as above (clear bags),set-out window after 20:00 until midnight,1,NYC-46,2026-12-04
+New York City,USA,glass,kerbside_bin,same day as recycling (metal/glass/plastic/cartons stream),as recycling,1,NYC-46|NYC-51,2026-12-04
+New York City,USA,food,kerbside_bin,recycling day (dataset leaves the organics day blank in 183 of 610 sections),55-gal maximum labelled bin,1,NYC-47|NYC-52,2026-12-04
+New York City,USA,food,drop_off,,Smart Composting Bins: 414 deployed in FY26; 24/7 per NYC-56,,NYC-49|NYC-56,2026-09-17
+New York City,USA,bulky,kerbside_bin,trash day (up to 6 items; recyclable metal and rigid plastic go out on recycling day),set out the night before,,NYC-48|NYC-52,2026-12-04
+Sao Paulo,BRA,residual,kerbside_bag,,diurno: out max 2h before truck; noturno: only after 18h,3-7 (2019 wording),SAO-03|SAO-34,2019-05-10
+Sao Paulo,BRA,residual,kerbside_bin,Mon;Wed;Fri|Tue;Thu;Sat (Vila Mariana pilot only),container any hour; collection by day and night shifts,3,SAO-06,2025-10-06
+Sao Paulo,BRA,recycling,door_to_door,,by address lookup (not published),,SAO-14,2026-11-17
+Sao Paulo,BRA,recycling,drop_off,,always accessible (PEV containers),,SAO-14,2026-11-17
+Sao Paulo,BRA,glass,drop_off,,glass drop-off equipment: 16 (Noroeste) + 20 (Sudeste),,SAO-14,2026-11-17
+Sao Paulo,BRA,recycling,informal,,,,SAO-38|SAO-39,2025-06-13
+Sao Paulo,BRA,bulky,drop_off,Mon;Tue;Wed;Thu;Fri;Sat,Ecopontos 06:00-22:00 (Sun and holidays 06:00-18:00),,SAO-36,undated (acc. 2026-12-04)
+Sao Paulo,BRA,bulky,door_to_door,Sat (subprefeitura programme),put out 1h before,,SAO-37,2016-08-08

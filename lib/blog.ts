@@ -32,13 +32,17 @@ export type Post = {
   tags: string[]
   cover?: string
   updated?: string
+  // Only ever "dossier" on a file that should not be here: sync-notion.js sends
+  // Kind = Dossier rows to content/dossiers, and getAllPosts drops any that
+  // reach this directory anyway, so a dossier never lists as a post.
+  kind?: string
   body: string
 }
 
 // scripts/sync-notion.js writes each frontmatter value with JSON.stringify, so
 // every value round-trips through JSON.parse — no parser library, and a
 // malformed line fails loudly here rather than silently yielding a wrong type.
-const parseFrontmatter = (raw: string) => {
+export const parseFrontmatter = (raw: string) => {
   const match = raw.match(/^---\n([\s\S]*?)\n---\n*/)
   if (!match) return { data: {} as Record<string, unknown>, body: raw }
 
@@ -70,6 +74,7 @@ const toPost = (slug: string, raw: string): Post => {
     tags: [...((data.tags as string[]) ?? [])].sort(),
     cover: data.cover as string | undefined,
     updated: data.updated as string | undefined,
+    kind: data.kind as string | undefined,
     body,
   }
 }
@@ -130,14 +135,17 @@ export const getAllPosts = async (): Promise<Post[]> => {
         ),
       ),
   )
-  return posts.sort((a, b) => b.date.localeCompare(a.date))
+  return posts
+    .filter((post) => post.kind !== "dossier")
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 export const getPost = async (slug: string): Promise<Post | null> => {
   const raw = await readFile(join(CONTENT_DIR, `${slug}.md`), "utf8").catch(
     () => null,
   )
-  return raw ? toPost(slug, raw) : null
+  const post = raw ? toPost(slug, raw) : null
+  return post?.kind === "dossier" ? null : post
 }
 
 // ---------------------------------------------------------------------------
@@ -203,7 +211,7 @@ const stripLeadingCharacter = (node: {
 // Notion emits a diff as a ```diff fence and nothing more, so the sign column
 // is the only structure available — there is no second language to highlight
 // the line's own syntax against.
-const diffTransformer = {
+export const diffTransformer = {
   name: "kud-blog-diff",
   pre(
     this: { options: { lang: string } },
@@ -237,7 +245,7 @@ const diffTransformer = {
 // <pre><code> path before Shiki sees the tree, keeping the original source on a data
 // attribute so the React layer can render it client-side and still offer a
 // readable source fallback when JavaScript or Mermaid itself fails.
-const rehypeBlogMermaid = () => (tree: HastNode) => {
+export const rehypeBlogMermaid = () => (tree: HastNode) => {
   const walk = (node: HastNode) => {
     for (const child of node.children ?? []) {
       if (child.type === "element" && child.tagName === "pre") {

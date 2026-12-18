@@ -4,6 +4,8 @@ import { getApp, appDisplayName, isProduct } from "@/lib/app"
 import { isAppCategory, typeFor } from "@/lib/categories"
 import { ART } from "@/lib/art"
 import { getAllPosts, coverImages, postPath, readingMinutes } from "@/lib/blog"
+import { dossierPath, getAllDossiers } from "@/lib/dossiers"
+import { dossierReadingMinutes } from "@/lib/dossiers/reading-time"
 import { getPackageFacts } from "@/lib/package-facts"
 import { projectHasDocs } from "@/lib/source"
 import { PINNED } from "@/lib/pinned"
@@ -98,10 +100,12 @@ const getLauncherEditions = async (): Promise<LauncherEdition[]> => {
 const NPM_CATEGORIES = new Set(["cli", "mcp", "lib", "ui", "claude"])
 
 export const getLauncherIndex = async (): Promise<LauncherIndex> => {
-  const [projects, icons, posts, editions] = await Promise.all([
+  const [projects, icons, posts, dossiers, editions] = await Promise.all([
     getProjects(),
     getIcons(),
     getAllPosts(),
+    // A draft placeholder stays out of the launcher, as out of the sitemap.
+    getAllDossiers().then((all) => all.filter((dossier) => !dossier.draft)),
     getLauncherEditions(),
   ])
 
@@ -190,15 +194,29 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
       (a, b) =>
         Number(b.pinned) - Number(a.pinned) || a.name.localeCompare(b.name),
     ),
-    posts: posts.map((post) => ({
-      title: post.title,
-      description: post.description,
-      date: post.date,
-      href: postPath(post),
-      thumb: coverImages(post.cover)?.thumb ?? null,
-      cover: coverImages(post.cover)?.hero ?? null,
-      minutes: readingMinutes(post.body),
-      tags: post.tags,
-    })),
+    // Dossiers ride in the posts list, tagged so the launcher can tell them
+    // apart, newest first among the posts.
+    posts: [
+      ...posts.map((post) => ({
+        title: post.title,
+        description: post.description,
+        date: post.date,
+        href: postPath(post),
+        thumb: coverImages(post.cover)?.thumb ?? null,
+        cover: coverImages(post.cover)?.hero ?? null,
+        minutes: readingMinutes(post.body),
+        tags: post.tags,
+      })),
+      ...dossiers.map((dossier) => ({
+        title: dossier.title,
+        description: dossier.description,
+        date: dossier.date,
+        href: dossierPath(dossier),
+        thumb: null,
+        cover: null,
+        minutes: dossierReadingMinutes(dossier.body),
+        tags: ["dossier"],
+      })),
+    ].sort((a, b) => b.date.localeCompare(a.date)),
   }
 }
