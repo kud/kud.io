@@ -41,6 +41,47 @@ shui spinner \
   "Installing…" -- npm install
 ```
 
+## 🪜 Timeline
+
+One rail from title to ending, for a command that runs top to bottom. What each
+line means, how text wraps and how a question is answered is the
+[timeline contract](/projects/shui/docs/timeline); this is how to call it.
+
+```zsh
+stopped() { shui timeline end stopped "Nothing was published." }
+
+shui timeline start "Release 1.4.0" --steps="Check|Build|Publish" --on-interrupt=stopped
+
+shui timeline step "Check" --detail -- run-tests || { stopped; exit 1 }
+shui timeline step "Build" -- npm run build      || { stopped; exit 1 }
+
+if ! shui timeline confirm "Publish 1.4.0?"; then
+  shui timeline end skipped "Nothing was published."
+  exit 0
+fi
+
+shui timeline step "Publish" --terminal -- npm publish || { stopped; exit 1 }
+shui timeline end done "1.4.0 is published."
+```
+
+| Call      | What it does                                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`   | Draws the title. `--steps` announces the steps, so that `end` can list the ones that never ran.                                           |
+| `step`    | Runs the command and returns its exit code. `--detail` shows the last line of its output beside the label. `--terminal` hands it the keyboard and the screen. |
+| `note`    | Draws text beside the rail, one line or several.                                                                                          |
+| `raw`     | Prints the output of another program untouched, without the rail.                                                                         |
+| `confirm` | Exits 0 for yes, 1 for no, 2 when there is no terminal to ask. `--default=y` makes Enter a yes.                                           |
+| `end`     | `done`, `stopped` or `skipped`, then the sentence that says what changed. Always call it: a command that exits without it leaves the rail hanging. |
+
+- **Output.** A step captures what its command prints, and shows all of it under the exit code if the command fails. With `--detail`, a failure of a single line is shown in place of the exit code. Either way the output is in `$SHUI_TIMELINE_OUTPUT` until the next step: `shui timeline raw "$SHUI_TIMELINE_OUTPUT"` prints it.
+- **Functions.** A step can run a function of yours, in a subshell: the variables it sets do not come back.
+- **One shell.** The timeline lives in the shell that called `start`. Call `step` and `end` there too, not inside `$(…)` or `( … )`.
+- **Ctrl-C.** The step and every process under it are stopped, the `--on-interrupt` function runs, then an `INT` trap you had set before `start`, and the script exits 130. At an interactive prompt the function stops and your shell stays.
+- **Quiet.** With `SHUI_QUIET=1` nothing is drawn, steps still run and keep their exit codes, and `confirm` exits 2.
+
+Pressing Enter while a step is running leaves a stray `running` line behind,
+because the terminal echoes the key.
+
 ## ⌛ Loader
 
 Indeterminate loading indicator — loops for a fixed duration then clears the

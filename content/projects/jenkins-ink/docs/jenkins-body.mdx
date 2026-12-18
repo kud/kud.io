@@ -83,8 +83,8 @@ A list filter narrows live as you type; `↵` keeps it and hands the letters bac
 | `↵` | Open the action menu for the selected build (not in the logs pane)        |
 | `x` | Stop the selected build, if it is running (asks `y` to confirm)           |
 | `T` | Trigger the selected job (asks `y` to confirm)                            |
-| `r` | Refresh jobs and builds                                                   |
-| `t` | Toggle auto-refresh every 10 seconds                                      |
+| `r` | Refresh jobs, builds and the log                                          |
+| `t` | Turn auto-refresh on or off by hand (see below)                           |
 | `f` | Toggle following the log                                                  |
 | `S` | Flip the log order between newest first (the default) and oldest first    |
 | `a` | Open the artefacts list                                                   |
@@ -97,6 +97,12 @@ A list filter narrows live as you type; `↵` keeps it and hands the letters bac
 | `?` | Help                                                                      |
 
 Any key other than `y` at a confirmation cancels it.
+
+### Auto-refresh
+
+While the selected build is running, the body refreshes by itself: the build list ten seconds after the last answer, and the log by following it, which only fetches new output. It stops when the build ends. Refreshing never moves the selection, and the log only keeps to the latest line while you are on it.
+
+`t` overrides this until the body unmounts: off stops it for running builds too, on keeps the build list refreshing whatever the selected build is doing. `f` still follows a running log when auto-refresh is off.
 
 ### Logs pane
 

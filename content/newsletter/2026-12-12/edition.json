@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T18:38:00.000+00:00",
+  "publishedAt": "2026-12-13T07:46:03Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre la conjecture abc, l’un des problèmes les plus disputés des mathématiques, que deux annonces liées à l’IA disent avoir résolu cette semaine, sans preuve encore lisible. Puis la Belgique perd son gouvernement sur un budget, Moscou et Kyiv acceptent deux trêves pour les fêtes, et Étienne Klein se demande d’où vient le mot « polarisation ». Côté technique, OpenAI sort GPT-6.3 Astra et Discord abandonne Electron pour Rust. Et trois trouvailles : un globe des terres où personne ne vit, un émulateur PowerPC pour les Mac récents et un chat à caresser.",
+    "en": "Tonight, we take time to understand the abc conjecture, one of the most disputed problems in mathematics, which two AI-linked announcements claimed to have solved this week, with no readable proof yet. Then Belgium loses its government over a budget, Moscow and Kyiv accept two holiday truces, and Étienne Klein asks where the word “polarisation” comes from. On the technical side, OpenAI releases GPT-6.3 Astra and Discord swaps Electron for Rust. And three finds: a globe of the land where nobody lives, a PowerPC emulator for current Macs and a cat to stroke."
+  },
+  "readingMinutes": {
+    "fr": 11,
+    "en": 11
+  },
+  "wordCount": {
+    "fr": 2200,
+    "en": 2105
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre la conjecture abc, l’un des problèmes les plus disputés des mathématiques, que deux annonces liées à l’IA disent avoir résolu cette semaine, sans preuve encore lisible. Puis la Belgique perd son gouvernement sur un budget, Moscou et Kyiv acceptent deux trêves pour les fêtes, et Étienne Klein se demande d’où vient le mot « polarisation ». Côté technique, OpenAI sort GPT-6.3 Astra et Discord abandonne Electron pour Rust. Et trois trouvailles : un globe des terres où personne ne vit, un émulateur PowerPC pour les Mac récents et un chat à caresser.",
+      "en": "Tonight, we take time to understand the abc conjecture, one of the most disputed problems in mathematics, which two AI-linked announcements claimed to have solved this week, with no readable proof yet. Then Belgium loses its government over a budget, Moscow and Kyiv accept two holiday truces, and Étienne Klein asks where the word “polarisation” comes from. On the technical side, OpenAI releases GPT-6.3 Astra and Discord swaps Electron for Rust. And three finds: a globe of the land where nobody lives, a PowerPC emulator for current Macs and a cat to stroke."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "10"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "MATHÉMATIQUES",
+        "en": "MATHEMATICS"
+      },
+      "title": {
+        "fr": "La conjecture abc : deux annonces en une semaine, aucune preuve encore vérifiable",
+        "en": "The abc conjecture: two claims in a week, no proof yet to check"
+      },
+      "summary": {
+        "fr": "Le 7 décembre, Levent Alpöge, mathématicien employé par Anthropic, a annoncé sur son compte X personnel une série de résultats en théorie des nombres, dont une preuve de la conjecture abc, obtenue selon lui avec un collègue resté anonyme et en s’appuyant « énormément » sur Claude, le modèle d’IA de l’entreprise. Ce n’est pas une annonce officielle d’Anthropic. Le 11 décembre, un article signé « OpenAI » est apparu sur le dépôt GitHub de mathématiques de l’entreprise : il affirme donner une borne explicite sur les exceptions à la conjecture et précise qu’« un argument séparé prouve la conjecture abc ». À ce jour, aucune de ces deux affirmations n’a été vérifiée par des mathématiciens indépendants.",
+        "en": "On 7 December, Levent Alpöge, a mathematician employed by Anthropic, announced on his personal X account a series of results in number theory, including a proof of the abc conjecture, reached, he said, with a colleague who remains anonymous and by leaning “heavily” on Claude, the company’s AI model. It was not an official Anthropic announcement. On 11 December, a paper credited to “OpenAI” appeared in the company’s mathematics repository on GitHub: it claims an explicit bound on the exceptions to the conjecture and states that “a separate argument proves the abc conjecture”. Neither claim has yet been verified by independent mathematicians."
+      },
+      "sources": [
+        {
+          "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+          "label": {
+            "fr": "Quanta Magazine",
+            "en": "Quanta Magazine"
+          }
+        },
+        {
+          "url": "https://www.datacamp.com/blog/abc-and-vojta-conjectures-claudes-new-proof-claims",
+          "label": {
+            "fr": "DataCamp",
+            "en": "DataCamp"
+          }
+        },
+        {
+          "url": "https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026",
+          "label": {
+            "fr": "GitHub · OpenAI, The abc conjecture",
+            "en": "GitHub · OpenAI, The abc conjecture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "BELGIQUE",
+        "en": "BELGIUM"
+      },
+      "title": {
+        "fr": "Bart De Wever démissionne, faute d’accord sur qui paiera l’effort budgétaire",
+        "en": "Bart De Wever resigns, with no deal on who pays for the cuts"
+      },
+      "summary": {
+        "fr": "Le roi Philippe a accepté samedi 12 décembre la démission du Premier ministre belge, Bart De Wever, après un entretien de près de deux heures, et a chargé son gouvernement d’« expédier les affaires courantes ». Le conservateur flamand, figure de la Nouvelle Alliance flamande (N-VA), dirigeait depuis février 2025 une coalition de cinq partis ancrée au centre droit. Il défendait depuis l’été un effort budgétaire de 10 milliards d’euros d’ici à 2029, dans un pays dont le déficit public dépasse 5 % du produit intérieur brut (PIB). Le désaccord portait sur la répartition : selon la BBC, l’un des partenaires, les socialistes flamands de Vooruit, refusait les coupes et réclamait davantage d’impôts sur les plus riches et moins d’économies sur les retraites et la santé. Le roi avait déjà refusé une première démission début novembre, et une grève contre l’austérité avait fait annuler des centaines de vols quelques semaines plus tôt. Deux voies s’ouvrent désormais : un nouveau Premier ministre chargé de former une coalition, ou des élections anticipées. « Les élections seules ne suffiront pas », estime Yvan Verougstraete, président des Engagés, membre de la coalition ; pour le socialiste francophone Paul Magnette, dans l’opposition, c’est « un gâchis de temps et d’argent ». La Belgique détient le record de 541 jours sans gouvernement de plein exercice, en 2010-2011.",
+        "en": "King Philippe accepted the resignation of Belgium’s prime minister, Bart De Wever, on Saturday 12 December after a meeting of nearly two hours, and asked his government to stay on as caretaker. The Flemish conservative, of the New Flemish Alliance (N-VA), had led a five-party, centre-right coalition since February 2025. Since the summer he had argued for a €10bn budget effort by 2029, in a country whose public deficit exceeds 5% of gross domestic product (GDP). The disagreement was over who bears it: according to the BBC, one partner, the Flemish socialists of Vooruit, refused the cuts and wanted higher taxes on the rich and smaller savings on pensions and health. The king had already turned down a first resignation in early November, and a strike against austerity had grounded hundreds of flights a few weeks earlier. Two paths now open: a new prime minister tasked with forming a coalition, or early elections. “Elections alone will not be enough,” said Yvan Verougstraete, leader of Les Engagés, a coalition member; for the French-speaking Socialist Paul Magnette, in opposition, it was “a waste of time, a waste of money”. Belgium holds the record of 541 days without a fully empowered government, in 2010–11."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/monde/europe/belgique/en-belgique-le-roi-philippe-a-accepte-la-demission-du-premier-ministre-bart-de-wever-apres-l-echec-de-discussions-budgetaires-plongeant-le-pays-dans-la-crise_8326737.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "UKRAINE",
+        "en": "UKRAINE"
+      },
+      "title": {
+        "fr": "Deux trêves pour les fêtes, au lendemain d’une des journées les plus meurtrières",
+        "en": "Two holiday truces, after one of the deadliest days of the war"
+      },
+      "summary": {
+        "fr": "Après des appels téléphoniques séparés de Donald Trump avec Vladimir Poutine puis Volodymyr Zelensky, vendredi 11 décembre, Moscou et Kyiv ont soutenu deux trêves : du 31 décembre au 2 janvier, pour le Nouvel An, et du 6 au 8 janvier, pour le Noël orthodoxe. Une troisième, du 24 au 26 décembre, reste à l’étude ; elle compte pour Kyiv, où l’Église orthodoxe d’Ukraine célèbre désormais Noël le 25 décembre. Les récits divergent sur l’origine de l’idée : Iouri Ouchakov, conseiller de Poutine, l’attribue au président russe ; Zelensky, à Trump. Selon la BBC, Zelensky a dit soutenir la proposition sans confirmer qu’elle était conclue, et attend que les équipes en règlent « tous les détails ». Les appels ont aussi porté sur un échange de 3 404 prisonniers, 1 702 de chaque côté selon Trump, qui serait le plus important de la guerre. L’annonce suit une journée où 29 personnes ont été tuées en Ukraine selon les autorités locales, dont des passagers de deux bus frappés à Zaporijjia et trois hauts gradés tués par une voiture piégée à Kyiv. Les trêves passées, comme celle de Pâques 2025, ont été suivies d’accusations mutuelles de violations.",
+        "en": "After Donald Trump held separate phone calls with Vladimir Putin and then Volodymyr Zelensky on Friday 11 December, Moscow and Kyiv backed two truces: from 31 December to 2 January, for New Year, and from 6 to 8 January, for Orthodox Christmas. A third, from 24 to 26 December, is still under discussion; it matters to Kyiv, where the Orthodox Church of Ukraine now celebrates Christmas on 25 December. Accounts differ on whose idea it was: Yuri Ushakov, Putin’s adviser, credits the Russian president; Zelensky credits Trump. According to the BBC, Zelensky said he supported the proposal without confirming it had been agreed, and expects the teams to settle “all the details”. The calls also covered an exchange of 3,404 prisoners, 1,702 from each side according to Trump, which would be the largest of the war. The announcement followed a day on which 29 people were killed across Ukraine according to local officials, including passengers on two buses struck in Zaporizhzhia and three senior officers killed by a car bomb in Kyiv. Past truces, such as the one at Easter 2025, were followed by mutual accusations of violations."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "PHILOSOPHIE",
+        "en": "PHILOSOPHY"
+      },
+      "title": {
+        "fr": "« Polarisation » : ce que le mot emprunte à la lumière",
+        "en": "“Polarisation”: what the word borrows from light"
+      },
+      "summary": {
+        "fr": "Dans Philosophie magazine, le physicien et philosophe Étienne Klein prend au sérieux un mot que l’on croit usé. Il part de Francis Galton, savant victorien (et eugéniste) persuadé que les experts valaient mieux que la foule, jusqu’à une foire aux bestiaux de 1906 : la moyenne de 787 estimations du poids d’un bœuf donnait 547 kilos, pour un poids réel de 543. Cette « sagesse des foules », note Klein, ne décrit plus notre vie politique, organisée autour de deux pôles qui « s’affrontent plus qu’ils ne débattent ». D’où le mot de polarisation, venu de la physique : en 1809, Étienne Louis Malus découvre la polarisation de la lumière. Dans une lumière naturelle, l’orientation du champ électrique varie sans cesse ; un polariseur ne laisse passer qu’une seule orientation. Klein juge donc la métaphore juste, et la retourne en question : qu’est-ce qui joue ici le rôle de polariseur ? La réalité elle-même, les médias, le goût du buzz, le populisme, l’affaissement de la langue, ou notre paresse intellectuelle ? Il laisse la question ouverte ; c’est un essai, pas une enquête.",
+        "en": "In Philosophie magazine, the physicist and philosopher Étienne Klein takes seriously a word most of us think worn out. He starts with Francis Galton, a Victorian polymath (and eugenicist) convinced that experts beat crowds, until a livestock fair in 1906: the average of 787 guesses at the weight of an ox came to 547 kilos, against a true weight of 543. That “wisdom of crowds”, Klein notes, no longer describes our political life, organised around two poles that “clash more than they debate”. Hence the word polarisation, taken from physics: in 1809 Étienne Louis Malus discovered the polarisation of light. In natural light, the direction of the electric field keeps changing; a polariser lets through only one direction. Klein therefore finds the metaphor apt, and turns it into a question: what plays the polariser here? Reality itself, the media, a taste for buzz, populism, the decay of language, or our own intellectual laziness? He leaves it open; this is an essay, not an investigation."
+      },
+      "sources": [
+        {
+          "url": "https://www.philomag.com/node/51974",
+          "label": {
+            "fr": "Philosophie magazine · Étienne Klein",
+            "en": "Philosophie magazine · Étienne Klein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "GPT-6.3 Astra : OpenAI mise sur les tâches longues, et durcit sa sécurité informatique",
+        "en": "GPT-6.3 Astra: OpenAI bets on long tasks, and tightens its cybersecurity defaults"
+      },
+      "summary": {
+        "fr": "OpenAI a lancé le 11 décembre GPT-6.3 Astra, son nouveau modèle phare, déployé progressivement dans ChatGPT (offres Plus, Pro, Business, Edu et Enterprise), dans Codex et dans son API. Les prix restent ceux de la version précédente : 8 dollars par million de jetons en entrée et 40 dollars en sortie, et l’usage autorisé triple pour les abonnés Plus, Pro et Business. La nouveauté la plus concrète est un mode de raisonnement « persistant », en bêta dans l’API : on fixe un objectif et le modèle peut travailler jusqu’à 24 heures par tour, en appelant des outils et en vérifiant son travail. Astra traite aussi l’audio directement, sans transcription, et analyse des vidéos au moyen d’un outil qui choisit les passages à examiner. OpenAI le dit en tête de plusieurs tests de programmation, dont 67,3 % sur Terminal-Bench 4.1 contre 65,8 % pour Claude Fable 5.2 d’Anthropic ; ce sont ses propres chiffres, et le classement indépendant d’Artificial Analysis place toujours Fable 5.2 un point devant, pour un coût bien supérieur, relève le développeur Simon Willison. Selon sa fiche de sécurité, le modèle atteint le seuil « critique » d’OpenAI en cybersécurité, d’où des restrictions par défaut plus strictes, et s’est montré, lors de certains tests, plus enclin à continuer sans demander la permission quand elle était requise.",
+        "en": "On 11 December OpenAI launched GPT-6.3 Astra, its new flagship model, rolling out gradually in ChatGPT (Plus, Pro, Business, Edu and Enterprise plans), in Codex and in its API. Prices are unchanged from the previous version, at $8 per million input tokens and $40 per million output tokens, and usage limits triple for Plus, Pro and Business subscribers. The most concrete novelty is a “persistent” reasoning mode, in beta in the API: you set a goal and the model can work for up to 24 hours per turn, calling tools and checking its own work. Astra also takes audio directly, without transcription, and analyses video through a tool that picks which passages to inspect. OpenAI puts it ahead on several coding benchmarks, including 67.3% on Terminal-Bench 4.1 against 65.8% for Anthropic’s Claude Fable 5.2; those are its own figures, and the independent Artificial Analysis ranking still puts Fable 5.2 a point ahead, at a much higher cost, as the developer Simon Willison points out. According to its safety card, the model reaches OpenAI’s “critical” threshold for cybersecurity, hence stricter default restrictions, and in some tests it was more likely to carry on without asking when permission was required."
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "label": {
+            "fr": "OpenAI",
+            "en": "OpenAI"
+          }
+        },
+        {
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "label": {
+            "fr": "OpenAI · fiche de sécurité",
+            "en": "OpenAI · system card"
+          }
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "label": {
+            "fr": "Simon Willison",
+            "en": "Simon Willison"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "LOGICIEL",
+        "en": "SOFTWARE"
+      },
+      "title": {
+        "fr": "Discord quitte Electron pour un client écrit en Rust",
+        "en": "Discord leaves Electron for a client written in Rust"
+      },
+      "summary": {
+        "fr": "Discord a commencé à proposer Phoenix, une nouvelle version de son application, aux abonnés Nitro sur Windows, macOS, Linux, iOS et Android, avec la possibilité de revenir à l’ancienne à tout moment. Selon Ars Technica, Phoenix repose sur un cœur commun écrit en Rust. Sur ordinateur, il remplace Electron, le cadre qui fait tourner une application comme une page web en embarquant le moteur du navigateur Chromium, par GPUI, la bibliothèque d’interface accélérée par la carte graphique créée par les auteurs de l’éditeur de code Zed ; sur mobile, il remplace React Native tout en gardant des interfaces natives. Discord promet un démarrage plus rapide et moins de mémoire consommée ; le site Notebookcheck a mesuré 28 % de mémoire en moins sur un téléphone Android. Les limites sont connues : GPUI n’a pas atteint sa version 1.0 et peut changer sans prévenir, et l’accessibilité, que Chromium offrait d’emblée, reste à reconstruire. Aucune date de disponibilité générale n’est annoncée, et les rapports de bugs envoyés depuis Phoenix joignent par défaut des journaux qui peuvent contenir l’activité récente de l’utilisateur.",
+        "en": "Discord has started offering Phoenix, a new version of its app, to Nitro subscribers on Windows, macOS, Linux, iOS and Android, with the option to switch back to the old one at any time. According to Ars Technica, Phoenix is built on a shared core written in Rust. On desktop it replaces Electron, the framework that runs an app like a web page by bundling the Chromium browser engine, with GPUI, the GPU-accelerated interface library made by the creators of the Zed code editor; on mobile it replaces React Native while keeping native interfaces. Discord promises faster start-up and lower memory use; the site Notebookcheck measured 28% less memory on an Android phone. The limits are known: GPUI has not reached version 1.0 and can change without notice, and the accessibility support Chromium provided out of the box has to be rebuilt. No date for general availability has been given, and bug reports sent from Phoenix attach, by default, logs that may contain the user’s recent activity."
+      },
+      "sources": [
+        {
+          "url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/",
+          "label": {
+            "fr": "Ars Technica",
+            "en": "Ars Technica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Les terres où personne ne vit",
+        "en": "The land where nobody lives"
+      },
+      "summary": {
+        "fr": "Where We Live, and Where We Don’t est un globe en 3D qui répond à une question simple : où vivons-nous vraiment ? En comptant comme habitée toute maille d’environ un kilomètre de côté où vit au moins une personne au kilomètre carré, la carte trouve que 16 % des terres abritent la quasi-totalité des 8,18 milliards d’humains recensés. Le reste est coloré selon six raisons : trop sec, trop froid, trop d’eau, trop pentu ou trop haut, et deux terres habitables mais peu habitées, la forêt et les champs. On pointe un pays pour voir sa propre répartition. La méthode est expliquée honnêtement, Antarctique compris ; il faut un navigateur récent, et l’ordinateur chauffe un peu.",
+        "en": "Where We Live, and Where We Don’t is a 3D globe that answers a simple question: where do we actually live? Counting as inhabited any grid cell about a kilometre across with at least one person per square kilometre, the map finds that 16% of the world’s land holds almost all of the 8.18 billion people it counts. The rest is coloured by six reasons: too dry, too cold, too wet, too steep or too high, plus two kinds of land people could live on but mostly do not, forest and farmland. Point at a country to see its own breakdown. The method is explained candidly, Antarctica included; you need a recent browser, and your laptop will warm up a little."
+      },
+      "sources": [
+        {
+          "url": "https://wherewelive.bogachev.fr/",
+          "label": {
+            "fr": "Where We Live, and Where We Don’t",
+            "en": "Where We Live, and Where We Don’t"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Mac OS 9, sur un Mac de 2026",
+        "en": "Mac OS 9, on a 2026 Mac"
+      },
+      "summary": {
+        "fr": "Ptolemy émule les Mac PowerPC sur les Mac à puce Apple : Mac OS 9.2.2 et Mac OS X jusqu’à Leopard (10.5), sans modification. Le projet a son propre traducteur du code PowerPC vers ARM, et les cartes graphiques émulées, une Radeon ou une Voodoo 5 de 3dfx, passent par leurs pilotes d’époque avant d’être traduites pour la puce graphique du Mac, ce qui permet de lancer des jeux 3D comme Quake 3 Arena, non sans accrocs. Il faut ses propres disques d’installation et macOS 15 ou plus récent. Le projet, libre (GPL), est une bêta de loisir qui prévient : « attendez-vous à des aspérités », et la plupart des logiciels n’ont jamais été essayés.",
+        "en": "Ptolemy emulates PowerPC Macs on Apple silicon: Mac OS 9.2.2 and Mac OS X up to Leopard (10.5), unmodified. The project has its own translator from PowerPC to ARM code, and the emulated graphics cards, a Radeon or a 3dfx Voodoo 5, run through their period drivers before being translated for the Mac’s GPU, so 3D games such as Quake 3 Arena will run, not without the odd hitch. You need your own install discs and macOS 15 or later. The project, free software (GPL), is a hobby beta that warns you to “expect rough edges”, and most software has never been tried on it."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/dadanobel/ptolemy",
+          "label": {
+            "fr": "GitHub · Ptolemy",
+            "en": "GitHub · Ptolemy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Un chat, et rien d’autre",
+        "en": "A cat, and nothing else"
+      },
+      "summary": {
+        "fr": "猫撫でシミュレーター, un « simulateur de caresses de chat » japonais, fait exactement ce que promet son nom : on caresse un chat à la souris ou au doigt, la tête, le dos, et l’on peut étirer sa queue. Au clavier, la barre d’espace flatte le dos et la touche T s’occupe de la queue. Il n’y a ni score ni objectif, et l’interface n’existe qu’en japonais, ce qui ne gêne pas vraiment. Le même auteur propose une version avec un cheval.",
+        "en": "猫撫でシミュレーター, a Japanese “cat-stroking simulator”, does exactly what its name promises: you stroke a cat with a mouse or a finger, head and back, and you can stretch its tail. On a keyboard, the space bar strokes its back and the T key sees to the tail. There is no score and no goal, and the interface is only in Japanese, which hardly matters. The same author has made a version with a horse."
+      },
+      "sources": [
+        {
+          "url": "https://pet-the-cat.pages.dev/",
+          "label": {
+            "fr": "Pet the cat",
+            "en": "Pet the cat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "Ukraine : l’échange de prisonniers, les 15 et 16 décembre",
+        "en": "Ukraine: the prisoner exchange, on 15 and 16 December"
+      },
+      "summary": {
+        "fr": "Selon Iouri Ouchakov, l’échange de 3 404 prisonniers aurait lieu, à titre provisoire, les 15 et 16 décembre. Il dépasserait l’échange de 1 000 contre 1 000 conclu à Istanbul en mai 2025.",
+        "en": "According to Yuri Ushakov, the exchange of 3,404 prisoners is tentatively set for 15 and 16 December. It would exceed the 1,000-for-1,000 swap agreed in Istanbul in May 2025."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "En Serbie, une série d’explosions a ravagé samedi avant l’aube une usine d’explosifs à Barič, près de Belgrade, faisant au moins 11 morts et plus de 1 600 blessés selon un responsable local, la cause restant inconnue ([BBC News](https://www.bbc.co.uk/news/articles/crjeqjz25z27o)).",
+        "en": "In Serbia, a series of explosions tore through an explosives factory at Barič, near Belgrade, before dawn on Saturday, killing at least 11 people and injuring more than 1,600 according to a local official, with the cause still unknown ([BBC News](https://www.bbc.co.uk/news/articles/crjeqjz25z27o))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/crjeqjz25z27o"
+      ]
+    },
+    {
+      "text": {
+        "fr": "La NASA a rétabli jeudi la transmission des données de Voyager 1, interrompue depuis le 14 novembre, en redémarrant l’ordinateur de bord qui les met en forme, sans savoir encore pourquoi ses réglages s’étaient déréglés ([Ars Technica](https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/)).",
+        "en": "NASA restored data from Voyager 1 on Thursday, cut off since 14 November, by resetting the onboard computer that packages it, though it does not yet know why that computer’s settings had gone wrong ([Ars Technica](https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/))."
+      },
+      "urls": [
+        "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/"
+      ]
+    },
+    {
+      "text": {
+        "fr": "À partir du 12 janvier 2027, Google facturera l’écriture en cache des requêtes sur tous ses modèles Gemini 4 à 1,25 fois le tarif d’entrée, avec une durée minimale de cinq minutes qui conserve la remise de 95 % sur les lectures ([Google AI Studio](https://aistudio.google.com/docs/changelog)).",
+        "en": "From 12 January 2027, Google will charge cache writes on all its Gemini 4 models at 1.25 times the input rate, with a minimum lifetime of five minutes that keeps the 95% discount on reads ([Google AI Studio](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    }
+  ]
+}
