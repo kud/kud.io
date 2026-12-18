@@ -24,6 +24,9 @@ export type FlowStep = { label: string; note?: string }
 //   `screenshots`, `launchUrl`, the CTA copy).
 export type AppMeta = {
   name: string | null
+  // false keeps an app off the launcher until its record is filled in
+  // (scripts/check-apps.js lists what a listed app needs).
+  listed: boolean
   icon: string | null
   accent: string | null
   beansontoast: string | null
@@ -49,6 +52,7 @@ export type AppMeta = {
 
 const EMPTY: AppMeta = {
   name: null,
+  listed: true,
   icon: null,
   accent: null,
   beansontoast: null,
@@ -81,6 +85,7 @@ export const getApp = (slug: string): AppMeta => {
     const data = JSON.parse(raw) as Partial<AppMeta>
     return {
       name: data.name ?? null,
+      listed: data.listed ?? true,
       icon: data.icon ?? null,
       accent: data.accent ?? null,
       beansontoast: data.beansontoast ?? null,
