@@ -7,13 +7,14 @@ name: Deploy to Vercel
 on:
   push:
     branches: [main]
-  # The hourly content refresh pushes with GITHUB_TOKEN, which never triggers
-  # `push`; it dispatches this workflow instead when it committed something.
+  # Dispatched by the newsletter, and by the content refresh only when it
+  # synced a new post: a GITHUB_TOKEN push never triggers `push`.
   workflow_dispatch:
   # Every page is prerendered, and each production deploy re-seeds ~5.8k
-  # prerender entries, which Vercel counts against the free tier's ISR writes.
-  # So scheduled rebuilds run once a day: release ages, contributions and the
-  # Bluesky feed refresh by rebuilding, a day stale at worst.
+  # prerender entries (ISR writes) and empties the CDN cache, which crawlers
+  # then refill at the cost of Fast Origin Transfer. So this is the one
+  # scheduled deploy a day: it ships the hourly refresh's docs and READMEs,
+  # release ages, contributions and the Bluesky feed, a day stale at worst.
   schedule:
     - cron: "41 5 * * *"
 

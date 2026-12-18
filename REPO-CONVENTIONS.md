@@ -26,8 +26,8 @@ documentation lives in `docs/`.
 | `kud-site-eco-*`   | Product family (e.g. `kud-site-eco-qobuz` unites the lib, the CLI and the MCP server). Orthogonal to the section — a repo keeps its own category and joins at most one family. A family needs **two or more** members to render a tile, and the `lib` member is its face, so tag the headless core too.              |
 
 No category topic → it falls into **CLIs & tools** by default. Once tagged, the
-repo appears on kud.io within the hour (and on each push, via the refresh
-workflow) — you never touch the website.
+repo is synced within the hour (and on each push, via the refresh workflow)
+and goes live with the next daily deploy — you never touch the website.
 
 > **Raycast extensions** are the one exception to the topic model: they live as
 > subdirectories of the `raycast/extensions` monorepo, so there's no kud-owned
