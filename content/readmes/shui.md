@@ -11,6 +11,7 @@ hasDocs: true
 - **Inline components** — `badge` and `pill` write to stdout without a newline, composing naturally inside `$(...)` expressions
 - **Interactive prompts** — `confirm`, `select`, `radio`, `multiselect`, and `input` with keyboard navigation and sensible defaults; `multiselect` can also draw aligned columns, a detail pane that follows the cursor and a live footer
 - **Progress & spinners** — `progress`, `spinner`, and `loader` with optional native iTerm2 dock-badge integration
+- **Timeline** — one rail from title to ending for a command that runs top to bottom: steps that keep their exit code, notes, a question, and a clean stop on Ctrl-C
 - **Zero dependencies** — a single `source shui.zsh` is all you need; no npm, no brew, no external tools
 - **NO_COLOR aware** — respects the [NO_COLOR](https://no-color.org/) convention and degrades gracefully to plain ASCII
 

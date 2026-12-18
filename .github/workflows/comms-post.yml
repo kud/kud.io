@@ -15,6 +15,7 @@ on:
           - ops-warnings
           - pub-newsletter
           - pub-writing
+          - talk-decisions
         required: true
       title:
         description: Thread title
@@ -57,6 +58,7 @@ jobs:
             ops-warnings)   id=ChJXTuoq3aXYwTKBfpWzP ;;
             pub-newsletter) id=ChJXTwsrDQncsNTd2p2Pk ;;
             pub-writing)    id=ChJXTykiPdReqTDrD3k3e ;;
+            talk-decisions) id=ChxHsEY7iYDt6fVa8er55 ;;
             *) echo "::error::Unknown channel: $CHANNEL"; exit 2 ;;
           esac
           echo "id=$id" >> "$GITHUB_OUTPUT"

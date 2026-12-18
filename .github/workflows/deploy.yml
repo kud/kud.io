@@ -44,8 +44,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Vercel's API sometimes answers "Could not retrieve Project Settings"
+      # for a moment; one such blip failed the newsletter deploy of 2026-12-11
+      # and left a live edition marked Failed. Three tries, then fail loudly.
       - name: Pull Vercel production settings
-        run: npx --yes vercel@65.14.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+        run: |
+          for attempt in 1 2 3; do
+            npx --yes vercel@65.14.0 pull --yes --environment=production --token="$VERCEL_TOKEN" && exit 0
+            [ "$attempt" = 3 ] && exit 1
+            echo "vercel pull failed (attempt $attempt), retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
