@@ -264,6 +264,7 @@ export const EditionView = ({
                       markdown={
                         edition.bodies[lang][item.id] || item.summary[lang]
                       }
+                      blockLeads={section.key === "depth"}
                       className={styles.prose}
                     />
                     {item.sources.length > 0 && (
