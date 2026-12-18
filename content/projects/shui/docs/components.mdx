@@ -76,6 +76,58 @@ command's exit code.
 shui screen "Building" -- npm run build
 ```
 
+## 🪟 Full screen
+
+`shui screen enter` switches to the terminal's alternate screen, the way fzf,
+lazygit or an Ink app does: a top bar, a footer bar pinned to the last row, and
+between them a body that scrolls on its own. Everything shui prints (messages,
+a timeline, `radio`, `multiselect`) lands in the body unchanged. On the way out
+the main screen comes back as it was, and the receipt lines you queued are
+printed there, where they stay.
+
+```zsh
+shui screen enter --title="secrets rotate" --right="1 pick · 2 rotate · 3 receipt" \
+  --footer="↑↓ move  space select  ⏎ rotate  esc quit"
+
+picked=$(shui multiselect "Rotate which secrets?" STRIPE_KEY SENTRY_TOKEN NPM_TOKEN)
+shui screen frame --right="2 rotate" --footer="esc quit"
+shui screen clear
+# … the rotation, printed into the body …
+
+shui screen receipt "✓ Rotated 3 · ${(j:, :)${(f)picked}}"
+shui screen leave
+```
+
+| Command                                                    | What it does                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------- |
+| `enter [--title=<text>] [--right=<text>] [--footer=<text>]` | Switch to the alternate screen and draw the frame             |
+| `frame [--title=…] [--right=…] [--footer=…]`                | Change the text of the bars and redraw them                   |
+| `clear`                                                    | Empty the body and put the cursor on its first row            |
+| `tick`                                                     | Redraw the frame if the window was resized since the last draw |
+| `receipt <line>`                                           | Queue a line to print in the main screen after leaving        |
+| `leave`                                                    | Back to the main screen, then print the receipt               |
+| `active`                                                   | Exit 0 while the screen is up                                 |
+
+- **One restore path.** `leave`, `exit`, the end of the script, Ctrl-C and
+  `TERM` all reset the scroll region, show the cursor, leave the alternate
+  screen and print the receipt, once. An `INT` or `TERM` trap you set before
+  `enter` is put back and still runs; a timeline open inside the screen closes
+  its rail first, then the screen leaves.
+- **Resize.** zsh holds `SIGWINCH` back while it waits in `read`, so the size
+  is checked on every tick instead. shui's own prompts and the timeline's live
+  line already do it; in a loop of your own, call `shui screen tick` between
+  `read -t` calls.
+- **The body's size.** While the screen is up, components see the body's
+  height as the terminal's, so a long list windows inside it.
+- **Bar text is plain.** Escape sequences are dropped from `--title`, `--right`
+  and `--footer`; the right side is cut first when the window is narrow. Under
+  six rows there are no bars and the whole window is body.
+- **Inline when it cannot be full screen.** Not a terminal, `TERM=dumb` or
+  `SHUI_NO_SCREEN=1`: every call does nothing, the output stays inline, and
+  `receipt` prints its line at once.
+- `receipt` queues only from the shell that entered the screen; from a
+  subshell it returns 1 and keeps nothing.
+
 ## ⏱️ Timer
 
 Lightweight per-step timing.
@@ -100,7 +152,15 @@ echo "Version: $(shui badge success v2.0)"
 echo "Build:   $(shui badge error FAIL)  $(shui badge success PASS)"
 ```
 
-Available types: `success` `error` `warning` `info` `primary` `muted`.
+Available types: `success` `error` `warning` `info` `primary` `muted` `prod`.
+
+`prod` is the one that must not be missed: bold, uppercase, black on orange
+(256-colour 208), padded one space each side. The text defaults to `PROD`.
+Without colour (`NO_COLOR`, the `plain` theme) it reads `[PROD]`.
+
+```zsh
+echo "$(shui badge prod) STRIPE_SECRET_KEY"
+```
 
 ## 💊 Pill
 
