@@ -1675,10 +1675,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.13.0",
-      "version": "1.13.0",
-      "sha": "0e048333de976d51c35dd9846948cbcaddc66c74",
-      "date": "2026-12-18T23:38:23Z"
+      "name": "v1.15.0",
+      "version": "1.15.0",
+      "sha": "dbf54cb24bca2cab63fe4ee298b3218e8f68c698",
+      "date": "2026-12-19T21:34:15Z"
     }
   },
   "sim-crafter-cli": {
