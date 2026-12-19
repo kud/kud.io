@@ -7,6 +7,16 @@ name: Deploy to Vercel
 on:
   push:
     branches: [main]
+    # A push that touches none of what the site builds from (workflows,
+    # repo docs, design sources) waits for the scheduled deploy instead of
+    # emptying the CDN cache for an identical site. Dispatch by hand to ship
+    # a workflow change at once.
+    paths-ignore:
+      - ".github/**"
+      - "*.md"
+      - "LICENSE"
+      - "design/**"
+      - "newsletter/**"
   # Dispatched by the newsletter, and by the content refresh only when it
   # synced a new post: a GITHUB_TOKEN push never triggers `push`.
   workflow_dispatch:
