@@ -14,7 +14,7 @@ title: CLI design system
 </Hero>
 
 <Stats>
-  <Stat value="8" label="Principles" />
+  <Stat value="9" label="Principles" />
   <Stat value="2" label="Kits" />
   <Stat value="21" label="Pill cases" />
   <Stat value="0" label="Runtime dependencies" />
@@ -25,7 +25,7 @@ title: CLI design system
   title="A spec, not a library"
   sub="The principles, the tokens and the expected output live here. Each kit implements them in its own language, with its own API. Nothing here is loaded at runtime, and no kit depends on it."
 >
-  <Install label="a case and its contract">
+  <Install label="a case and its contract" noCopy>
 
 ```text
 # …/pill/cases/error-no-color.md
@@ -46,7 +46,12 @@ colour:  none
   sub="shui draws it in Zsh, @kud/ink-ui in Ink. Different languages, different APIs, the same cells on screen. Both are checked against the same 21 cases."
 >
 
-![The seven pill variants drawn by shui and ink-ui, with Nerd Font caps, in ASCII and without colour](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/pill.png)
+<Shot
+  title="pill · shui and ink-ui"
+  wide
+  src="https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/pill.png"
+  alt="The seven pill variants drawn by shui and ink-ui, with Nerd Font caps, in ASCII and without colour"
+/>
 
   <Install label="two kits, one pill">
 
@@ -66,7 +71,7 @@ shui pill error FAILED
   title="The plain text is the design"
   sub="Write the | cat output first. Bold, dim and hue only reinforce it. So every case pins the plain text before the colour, and every state carries a glyph and a word before a hue."
 >
-  <Install label="the same pill, three ways">
+  <Install label="the same pill, three ways" noCopy>
 
 ```text
 Nerd Font  ⟨FAILED⟩  black on red
@@ -82,7 +87,7 @@ NO_COLOR   [FAILED]  no escape codes
   title="From foundations to whole screens"
   sub="Four layers, each built only from the one above. A pattern strings components into the screens of one task, in order, with no colour, glyph or layout of its own."
 >
-  <Install label="the four layers">
+  <Install label="the four layers" noCopy>
 
 ```text
 foundations
@@ -112,35 +117,55 @@ NO_COLOR, no TTY, 40 columns
 <Section
   eyebrow="Five patterns, in draft"
   title="The screens every tool ends up drawing"
-  sub="Rendered from the spec's own frames, so each is labelled spec render for now. The wider ones are shown at the 40-column floor every pattern has to meet. Each becomes a real-kit render once shui and ink-ui build its components."
+  sub="Rendered from the spec's own frames, so each is labelled spec render for now. The wider ones are shown at the 40-column floor every pattern has to meet."
 >
 
 **Guided flow**: confirm, run the steps, leave a receipt.
 
-![Guided flow at 40 columns, spec render: a confirm prompt answered yes, three steps ticked with their timings, then the receipt](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/guided-flow-03-done-40.png)
+<Shot
+  title="guided flow · 40 columns"
+  src="https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/guided-flow-03-done-40.png"
+  alt="Guided flow at 40 columns, spec render: a confirm prompt answered yes, three steps ticked with their timings, then the receipt"
+/>
 
 **Status report**: one look at what's healthy and what isn't.
 
-![Status report, spec render: a table of three secrets with their age, services and state, and a summary line naming the fix](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/status-report-01-report.png)
+<Shot
+  title="status report"
+  src="https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/status-report-01-report.png"
+  alt="Status report, spec render: a table of three secrets with their age, services and state, and a summary line naming the fix"
+/>
 
 **Error with recovery**: what failed, why, and the next command.
 
-![Error with recovery, spec render: a failure headline with its reason, the command to run next, and the raw cause in grey](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/error-with-recovery-01-failed.png)
+<Shot
+  title="error with recovery"
+  src="https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/error-with-recovery-01-failed.png"
+  alt="Error with recovery, spec render: a failure headline with its reason, the command to run next, and the raw cause in grey"
+/>
 
 **Picker**: choose from a list, with the keys on screen.
 
-![Picker at 40 columns, spec render: a full-screen list of three secrets with one ticked, a selection count, and the keys to move, tick, rotate or cancel](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/picker-01-choose-40.png)
+<Shot
+  title="picker · 40 columns"
+  src="https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/picker-01-choose-40.png"
+  alt="Picker at 40 columns, spec render: a full-screen list of three secrets with one ticked, a selection count, and the keys to move, tick, rotate or cancel"
+/>
 
 **Receipt**: one line on what changed and what's left.
 
-![Receipt at 40 columns, spec render: a warning receipt saying two of three services rotated, which one kept the old token, and the command to finish](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/receipt-03-partial-40.png)
+<Shot
+  title="receipt · 40 columns"
+  src="https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/receipt-03-partial-40.png"
+  alt="Receipt at 40 columns, spec render: a warning receipt saying two of three services rotated, which one kept the old token, and the command to finish"
+/>
 
 </Section>
 <Section eyebrow="What's in it" title="Everything a kit needs to agree on">
   <Features>
-    <Feature title="Eight principles">
-      From "the plain text is the design" to "performance is part of the
-      design", each with a do and a don't.
+    <Feature title="Nine principles">
+      From "the plain text is the design" to "accessible by default", each
+      with a do and a don't.
     </Feature>
     <Feature title="Tokens as values">
       Colour roles at every depth, ink, spacing, widths, casing, motion and
@@ -151,7 +176,7 @@ NO_COLOR, no TTY, 40 columns
       are drawn.
     </Feature>
     <Feature title="Component specs">
-      Purpose, anatomy, variants, degradation, do and don't. The pill first.
+      Purpose, anatomy, variants, degradation, do and don't. The pill, for now.
     </Feature>
     <Feature title="Cases, compared as cells">
       Plain text first, styled runs second. Two kits can emit different escape
@@ -164,7 +189,7 @@ NO_COLOR, no TTY, 40 columns
   </Features>
 </Section>
 
-<Section eyebrow="Implementing it" title="Copy the cases, make them pass">
+<Section eyebrow="Implementing it" title="Pin a tag, diff every case">
   <Install label="in your kit's repo">
 
 ```sh

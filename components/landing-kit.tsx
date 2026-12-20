@@ -1,9 +1,9 @@
-import type { ReactNode } from "react"
-import { InkLink as Link } from "@/components/ink-link"
-import { Terminal } from "./terminal"
-import styles from "./landing-kit.module.css"
+import type { ReactNode } from "react";
+import { InkLink as Link } from "@/components/ink-link";
+import { Terminal } from "./terminal";
+import styles from "./landing-kit.module.css";
 
-const isExternal = (href: string) => href.startsWith("http")
+const isExternal = (href: string) => href.startsWith("http");
 
 export const Hero = ({
   title,
@@ -11,10 +11,10 @@ export const Hero = ({
   badge,
   children,
 }: {
-  title: ReactNode
-  tagline?: ReactNode
-  badge?: ReactNode
-  children?: ReactNode
+  title: ReactNode;
+  tagline?: ReactNode;
+  badge?: ReactNode;
+  children?: ReactNode;
 }) => (
   <section className={styles.hero}>
     <div className={styles.heroGrid} />
@@ -33,16 +33,16 @@ export const Hero = ({
       {children ? <div className={styles.actions}>{children}</div> : null}
     </div>
   </section>
-)
+);
 
 export const Action = ({
   href,
   primary,
   children,
 }: {
-  href: string
-  primary?: boolean
-  children: ReactNode
+  href: string;
+  primary?: boolean;
+  children: ReactNode;
 }) => (
   <a
     href={href}
@@ -51,24 +51,24 @@ export const Action = ({
   >
     {children}
   </a>
-)
+);
 
 export const Stats = ({ children }: { children: ReactNode }) => (
   <div className={styles.stats}>{children}</div>
-)
+);
 
 export const Stat = ({
   value,
   label,
 }: {
-  value: ReactNode
-  label: ReactNode
+  value: ReactNode;
+  label: ReactNode;
 }) => (
   <div className={styles.stat}>
     <div className={styles.statValue}>{value}</div>
     <div className={styles.statLabel}>{label}</div>
   </div>
-)
+);
 
 export const Section = ({
   eyebrow,
@@ -76,10 +76,10 @@ export const Section = ({
   sub,
   children,
 }: {
-  eyebrow?: ReactNode
-  title?: ReactNode
-  sub?: ReactNode
-  children: ReactNode
+  eyebrow?: ReactNode;
+  title?: ReactNode;
+  sub?: ReactNode;
+  children: ReactNode;
 }) => (
   <section className={styles.section}>
     {eyebrow || title || sub ? (
@@ -91,7 +91,7 @@ export const Section = ({
     ) : null}
     {children}
   </section>
-)
+);
 
 // Code content comes in as a fenced code block (MDX children), not a prop, so
 // next-mdx-remote renders it reliably. Install centres a single terminal;
@@ -99,32 +99,70 @@ export const Section = ({
 export const Install = ({
   children,
   label = "terminal",
+  noCopy = false,
 }: {
-  children: ReactNode
-  label?: string
+  children: ReactNode;
+  label?: string;
+  noCopy?: boolean;
 }) => (
   <div className={styles.installWrap}>
-    <Terminal label={label}>{children}</Terminal>
+    <Terminal label={label} noCopy={noCopy}>
+      {children}
+    </Terminal>
   </div>
-)
+);
+
+// A terminal screenshot in the same window as Install: every shot sits at its
+// native 1× scale in one frame width. `wide` is for a shot wider than that
+// frame; on a narrow screen it keeps its native size and scrolls sideways
+// rather than shrinking its text below reading size. The window chrome is
+// decoration, so only the image speaks to assistive tech.
+export const Shot = ({
+  src,
+  alt,
+  title = "terminal",
+  wide = false,
+}: {
+  src: string;
+  alt: string;
+  title?: string;
+  wide?: boolean;
+}) => (
+  <div
+    className={wide ? `${styles.shotWrap} ${styles.shotWide}` : styles.shotWrap}
+  >
+    <div className={styles.terminal}>
+      <div className={styles.terminalBar} aria-hidden="true">
+        <span className={styles.tdot} />
+        <span className={styles.tdot} />
+        <span className={styles.tdot} />
+        <span className={styles.terminalLabel}>{title}</span>
+      </div>
+      <div className={styles.shotBody} tabIndex={wide ? 0 : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} className={styles.shotImg} loading="lazy" />
+      </div>
+    </div>
+  </div>
+);
 
 export const Features = ({ children }: { children: ReactNode }) => (
   <div className={styles.features}>{children}</div>
-)
+);
 
 export const Feature = ({
   title,
   children,
 }: {
-  title: ReactNode
-  children?: ReactNode
+  title: ReactNode;
+  children?: ReactNode;
 }) => (
   <div className={styles.feature}>
     <span className={styles.featureMark} />
     <h3>{title}</h3>
     {children ? <div className={styles.featureBody}>{children}</div> : null}
   </div>
-)
+);
 
 export const CTA = ({
   href,
@@ -132,10 +170,10 @@ export const CTA = ({
   sub,
   label = "Open documentation →",
 }: {
-  href: string
-  title?: ReactNode
-  sub?: ReactNode
-  label?: string
+  href: string;
+  title?: ReactNode;
+  sub?: ReactNode;
+  label?: string;
 }) => (
   <section className={styles.ctaSection}>
     <div>
@@ -150,7 +188,7 @@ export const CTA = ({
       </a>
     </div>
   </section>
-)
+);
 
 // The component vocabulary available inside a project's landing.mdx.
 export const landingComponents = {
@@ -160,8 +198,9 @@ export const landingComponents = {
   Stat,
   Section,
   Install,
+  Shot,
   Terminal,
   Features,
   Feature,
   CTA,
-}
+};

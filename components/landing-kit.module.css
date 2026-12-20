@@ -263,6 +263,13 @@
   line-height: 1.6;
 }
 
+@media (max-width: 640px) {
+  /* Three or four centred lines are hard to read on a phone: left-align. */
+  .sectionSub {
+    text-align: left;
+  }
+}
+
 /* Terminal ------------------------------------------------------------------*/
 .installWrap {
   max-width: 680px;
@@ -338,6 +345,63 @@
   color: #c7d2fe;
   white-space: pre;
   background: transparent;
+}
+
+/* Shot: a screenshot in the terminal window ----------------------------------*/
+/* The shots are painted on Catppuccin Mocha's base, so the window body takes
+   the same colour and the image edge disappears into it. */
+.shotWrap {
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.shotWrap:last-child {
+  margin-bottom: 0;
+}
+
+.shotBody {
+  padding: 20px 24px;
+  background: #1e1e2e;
+}
+
+.shotImg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Wider than the column: break out of it, keep the native size, and scroll
+   sideways when the screen is narrower than the shot. */
+.shotWide {
+  position: relative;
+  left: 50%;
+  width: min(1050px, calc(100vw - 32px));
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.shotWide .shotBody {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.shotWide .shotImg {
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* On a phone the frame lines up with the column; only the image scrolls. */
+@media (max-width: 640px) {
+  .shotWide {
+    left: auto;
+    width: auto;
+    transform: none;
+  }
+}
+
+.shotWide .shotBody:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 /* Features ------------------------------------------------------------------*/
