@@ -275,10 +275,10 @@
       }
     },
     "tag": {
-      "name": "v0.4.0",
-      "version": "0.4.0",
-      "sha": "b6f5f75c72af812bf75c9c9f484a629ada5c9a85",
-      "date": "2026-12-20T00:56:03Z"
+      "name": "v0.4.3",
+      "version": "0.4.3",
+      "sha": "fa9ba876389ee7cbcded2b9a5932ba03e13e04a3",
+      "date": "2026-12-20T07:50:33Z"
     }
   },
   "cli-shot": {
@@ -810,10 +810,10 @@
       }
     },
     "tag": {
-      "name": "v0.50.0",
-      "version": "0.50.0",
-      "sha": "c4e1a13f6ca8f2128d750df88ece79bda3ec6120",
-      "date": "2026-12-20T01:20:44Z"
+      "name": "v0.50.1",
+      "version": "0.50.1",
+      "sha": "76fafd79d9739ea43d835b1df91db97c0b65b865",
+      "date": "2026-12-20T07:52:08Z"
     }
   },
   "inkblot": {
@@ -1693,10 +1693,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.18.0",
-      "version": "1.18.0",
-      "sha": "f918da0daeea5db840b0f9bd54ed3a5fec5c0efc",
-      "date": "2026-12-20T01:12:00Z"
+      "name": "v1.18.1",
+      "version": "1.18.1",
+      "sha": "a16e106573b9bfdc5c3e32e8ec07423b6d1ecfa1",
+      "date": "2026-12-20T07:51:56Z"
     }
   },
   "sim-crafter-cli": {

@@ -2,7 +2,7 @@
 title: Parity
 ---
 
-Generated from `implementations.json` (spec 0.4.0) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.4.1) by `npm run parity`. Edit the JSON, never this file.
 
 Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](https://github.com/kud/cli-design-system/blob/HEAD/foundations/accessibility.md); `not audited` means nobody has checked yet.
 
@@ -12,7 +12,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | --- | --- | --- | --- | --- | --- |
 | status message | planned | `shui message <type>`, `shui success\|error\|warning\|info`, `shui muted` | `StatusMessage` | Same shape, different colours (shui hard-codes ANSI 32/31/33/36). | shui: 16-colour codes follow the user theme, so its hue is unknown; the glyph and word must carry the state. |
 | badge | planned | `shui badge` | `Badge` | Colour drift as for status message. | shui: as for status message. |
-| pill | v0.4.0 | `shui pill` | `Pill` | Both pass the v0.2.0 cases (fills by role, ink 0 or 231); v0.4.0 moves error, muted and group to black ink. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills. | Spec: every ink reaches 4.5:1 on its fill, no waiver. Both kits still draw white ink on error, muted and group until they sync to v0.4.0. |
+| pill | v0.4.1 | `shui pill` | `Pill` | shui 1.18.1 and ink-ui 0.50.1 pass the v0.4.1 cases: every fill by role, black ink on all seven at the fixed index 16. ink-ui adds soft, outline and tonal tones; shui adds aliases (primary, major, minor, patch, danger, done) and raw 0–255 fills. | Spec: every ink reaches 4.5:1 on its fill, no waiver, at fixed indices themes can't repaint. Both kits draw black ink as 16 and white as 231 at 256 colours. |
 | banner | planned | `shui banner` | `Banner` |  | not audited |
 | alert (boxed, with a body) | planned | missing | `Alert` | Belongs in the shared vocabulary. | not audited |
 | toast | kind-specific | missing | `Toast` (on `LayerHost`) | Full-screen only. | not audited |
