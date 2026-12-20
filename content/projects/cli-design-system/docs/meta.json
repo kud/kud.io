@@ -1,0 +1,11 @@
+{
+  "title": "CLI design system",
+  "pages": [
+    "index",
+    "principles",
+    "tokens",
+    "components",
+    "styled-runs",
+    "parity"
+  ]
+}

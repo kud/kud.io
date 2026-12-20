@@ -1,0 +1,76 @@
+---
+title: Components
+description: What is specified, starting with the pill, and what is waiting for its spec.
+---
+
+A component spec says what a reader sees: purpose, anatomy, variants, degradation, do and don't. It never says how a kit's API looks. Every specified component comes with conformance cases.
+
+The pill is specified today. The rest of the shared vocabulary (status message, badge, table, key-value fields and some forty more) is listed in the [parity matrix](/projects/cli-design-system/docs/parity) as `planned`, with each kit's counterpart already mapped.
+
+## Pill
+
+A short label drawn as one object: the word on a filled ground, between two rounded caps. Spec [`components/pill/spec.md`](https://github.com/kud/cli-design-system/blob/main/components/pill/spec.md), status `v0.2.0`.
+
+![The seven pill variants drawn by shui and ink-ui, with Nerd Font caps, in ASCII and without colour](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/pill.png)
+
+Both kits, drawn from the same cases, side by side. Nothing in this picture is hand-made: `npm run shots` renders it from the pinned releases.
+
+### When to use it
+
+When the word **is** the information and should read as one object rather than more prose: an event that just happened (`MERGED`, `FAILED`, `NEW`) or the class something belongs to (`EPIC`, `PROD`).
+
+A reference the reader is meant to follow, like a ticket key or a repo name, is not a pill. Leave it dim. Once everything is a pill, none of them is.
+
+### Anatomy
+
+```
+<cap-left><WORD><cap-right>
+```
+
+- The caps are painted in the fill as foreground.
+- The word is UPPERCASE, in the ink on the fill.
+- Width is `len(word) + 2` in every configuration, so a caller can price it before drawing.
+- No trailing newline: a pill composes inside a line.
+
+### Variants
+
+| Variant   | Fill      | 256 | Ink         | Example  |
+| --------- | --------- | --- | ----------- | -------- |
+| `success` | `success` | 79  | black       | `MERGED` |
+| `error`   | `error`   | 203 | white (231) | `FAILED` |
+| `warning` | `warning` | 214 | black       | `STALE`  |
+| `info`    | `info`    | 117 | black       | `NEW`    |
+| `accent`  | `accent`  | 208 | black       | `PROD`   |
+| `muted`   | `muted`   | 8   | white (231) | `DRAFT`  |
+| `group`   | `group`   | 176 | white (231) | `EPIC`   |
+
+### Degradation
+
+| Condition                      | Output                                 |
+| ------------------------------ | -------------------------------------- |
+| colour on, Nerd Font           | caps and a filled word                 |
+| `NO_COLOR`, or no colour depth | `[FAILED]`, no escape codes at all     |
+| ASCII glyphs                   | `[FAILED]`, painted in the fill colour |
+
+The plain text keeps the same width in all three, so a row laid out for one never shifts in another.
+
+### Cases
+
+Seven variants in three configurations: 21 cases. Each has its input as front-matter, the plain output, and for coloured cases the [styled runs](/projects/cli-design-system/docs/styled-runs):
+
+```
+error-ascii.80.txt          [FAILED]
+error-ascii.80.styled.txt   {fg=203}[FAILED]{/}
+success-nerd.80.styled.txt  {fg=79}…{/}{fg=0 bg=79}MERGED{/}{fg=79}…{/}
+error-nerd.80.styled.txt    {fg=203}…{/}{fg=231 bg=203}FAILED{/}{fg=203}…{/}
+```
+
+(`…` stands for the Nerd Font caps, which a browser can't draw.)
+
+### Do and don't
+
+- Do: one solid pill per row at most, for the row's news.
+- Do: let the word carry the meaning; it must still read under `NO_COLOR`.
+- Don't: two pills that differ only by colour. The spec's state collision check fails it.
+- Don't: solid pills on adjacent rows of a list. They merge into one slab. Keep the fill for the cursor row and use bold elsewhere.
+- Don't: a raw colour number as the variant. Variants are roles.

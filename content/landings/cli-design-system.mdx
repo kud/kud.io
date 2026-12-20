@@ -1,0 +1,186 @@
+---
+title: CLI design system
+---
+
+<Hero
+  badge="Spec v0.4.4 · MIT · No runtime"
+  title="CLI design system"
+  tagline="One way to draw a terminal interface. Any toolkit can implement it."
+>
+  <Action href="/projects/cli-design-system/docs" primary>
+    Read the spec →
+  </Action>
+  <Action href="https://github.com/kud/cli-design-system">GitHub ↗</Action>
+</Hero>
+
+<Stats>
+  <Stat value="8" label="Principles" />
+  <Stat value="2" label="Kits" />
+  <Stat value="21" label="Pill cases" />
+  <Stat value="0" label="Runtime dependencies" />
+</Stats>
+
+<Section
+  eyebrow="The idea"
+  title="A spec, not a library"
+  sub="The principles, the tokens and the expected output live here. Each kit implements them in its own language, with its own API. Nothing here is loaded at runtime, and no kit depends on it."
+>
+  <Install label="a case and its contract">
+
+```text
+# …/pill/cases/error-no-color.md
+variant: error
+text:    FAILED
+colour:  none
+
+# error-no-color.80.txt
+[FAILED]
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="Two interpretations"
+  title="shui and ink-ui, one pill"
+  sub="shui draws it in Zsh, @kud/ink-ui in Ink. Different languages, different APIs, the same cells on screen. Both are checked against the same 21 cases."
+>
+
+![The seven pill variants drawn by shui and ink-ui, with Nerd Font caps, in ASCII and without colour](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/pill.png)
+
+  <Install label="two kits, one pill">
+
+```text
+# shui, in Zsh
+shui pill error FAILED
+
+# @kud/ink-ui, in Ink
+<Pill variant="error">FAILED</Pill>
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="The first principle"
+  title="The plain text is the design"
+  sub="Write the | cat output first. Bold, dim and hue only reinforce it. So every case pins the plain text before the colour, and every state carries a glyph and a word before a hue."
+>
+  <Install label="the same pill, three ways">
+
+```text
+Nerd Font  ⟨FAILED⟩  black on red
+ASCII      [FAILED]  red text
+NO_COLOR   [FAILED]  no escape codes
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="Patterns"
+  title="From foundations to whole screens"
+  sub="Four layers, each built only from the one above. A pattern strings components into the screens of one task, in order, with no colour, glyph or layout of its own."
+>
+  <Install label="the four layers">
+
+```text
+foundations
+  colour and glyph roles, grid,
+  motion, budgets, principles
+    │
+    ▼
+components
+  one spec each, pinned by cases
+    │ composed into
+    ▼
+patterns
+  ordered frames, one job each
+    │ instantiated by
+    ▼
+screens
+  real tools, drawn by the kits;
+  never in the spec
+
+every layer: inline or full screen,
+NO_COLOR, no TTY, 40 columns
+```
+
+  </Install>
+</Section>
+
+<Section
+  eyebrow="Five patterns, in draft"
+  title="The screens every tool ends up drawing"
+  sub="Rendered from the spec's own frames, so each is labelled spec render for now. The wider ones are shown at the 40-column floor every pattern has to meet. Each becomes a real-kit render once shui and ink-ui build its components."
+>
+
+**Guided flow**: confirm, run the steps, leave a receipt.
+
+![Guided flow at 40 columns, spec render: a confirm prompt answered yes, three steps ticked with their timings, then the receipt](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/guided-flow-03-done-40.png)
+
+**Status report**: one look at what's healthy and what isn't.
+
+![Status report, spec render: a table of three secrets with their age, services and state, and a summary line naming the fix](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/status-report-01-report.png)
+
+**Error with recovery**: what failed, why, and the next command.
+
+![Error with recovery, spec render: a failure headline with its reason, the command to run next, and the raw cause in grey](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/error-with-recovery-01-failed.png)
+
+**Picker**: choose from a list, with the keys on screen.
+
+![Picker at 40 columns, spec render: a full-screen list of three secrets with one ticked, a selection count, and the keys to move, tick, rotate or cancel](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/picker-01-choose-40.png)
+
+**Receipt**: one line on what changed and what's left.
+
+![Receipt at 40 columns, spec render: a warning receipt saying two of three services rotated, which one kept the old token, and the command to finish](https://raw.githubusercontent.com/kud/cli-design-system/feat/showcase-page/docs/shots/patterns/receipt-03-partial-40.png)
+
+</Section>
+<Section eyebrow="What's in it" title="Everything a kit needs to agree on">
+  <Features>
+    <Feature title="Eight principles">
+      From "the plain text is the design" to "performance is part of the
+      design", each with a do and a don't.
+    </Feature>
+    <Feature title="Tokens as values">
+      Colour roles at every depth, ink, spacing, widths, casing, motion and
+      performance budgets, as plain JSON.
+    </Feature>
+    <Feature title="Glyph roles">
+      Which glyph each role draws, by name in @kud/glyphs, the one place glyphs
+      are drawn.
+    </Feature>
+    <Feature title="Component specs">
+      Purpose, anatomy, variants, degradation, do and don't. The pill first.
+    </Feature>
+    <Feature title="Cases, compared as cells">
+      Plain text first, styled runs second. Two kits can emit different escape
+      bytes and both pass.
+    </Feature>
+    <Feature title="A parity matrix">
+      Every component, its counterpart in each kit, and where they still
+      diverge.
+    </Feature>
+  </Features>
+</Section>
+
+<Section eyebrow="Implementing it" title="Copy the cases, make them pass">
+  <Install label="in your kit's repo">
+
+```sh
+# 1. copy tokens and cases at a tag
+# 2. pin that tag in one place
+# 3. render every case
+# 4. byte-diff with <case>.80.txt
+# 5. optional: diff styled runs
+```
+
+  </Install>
+</Section>
+
+<CTA
+  href="https://github.com/kud/cli-design-system#implementing-the-spec"
+  title="Writing a terminal UI kit?"
+  sub="Copy the cases, make them pass, and you're the third interpretation."
+  label="How to implement it →"
+/>

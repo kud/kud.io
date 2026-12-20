@@ -1,0 +1,75 @@
+---
+title: Tokens
+description: The values behind every colour, gap and width, as plain JSON a kit copies at a tag.
+---
+
+Tokens live in [`foundations/tokens.json`](https://github.com/kud/cli-design-system/blob/main/foundations/tokens.json) and glyph roles in [`foundations/glyph-roles.json`](https://github.com/kud/cli-design-system/blob/main/foundations/glyph-roles.json). Kits copy them; they never read them at runtime.
+
+## Colour roles
+
+Colours are named by what they mean, never by hue. Each role carries a value for every depth: truecolour, 256 colours, 16 colours, and none.
+
+| Role        | 256 | 16  | Hex       | Use                         |
+| ----------- | --- | --- | --------- | --------------------------- |
+| `accent`    | 208 | 3   | `#FF8C00` | the one thing to notice     |
+| `success`   | 79  | 2   | `#5FD7A7` | went well                   |
+| `warning`   | 214 | 3   | `#FFB400` | needs attention, not broken |
+| `error`     | 203 | 1   | `#FF5364` | failed                      |
+| `info`      | 117 | 6   | `#89DDFF` | neutral news                |
+| `group`     | 176 | 5   | `#C792EA` | a class or grouping         |
+| `link`      | 111 | 4   | `#82AAFF` | something to follow         |
+| `added`     | 78  | 2   | `#4ADE80` | diff, added                 |
+| `removed`   | 203 | 1   | `#FF6B6B` | diff, removed               |
+| `secondary` | 246 | 7   | `#999999` | context                     |
+| `muted`     | 8   | 8   | `#75767E` | furniture                   |
+| `dim`       | 241 | 8   | `#5C5E73` | you may skip this           |
+| `track`     | 236 | 8   | `#2B323D` | the empty part of a bar     |
+
+Two rules come with them:
+
+- **No hue names in the API.** `cyan` or `primary` can be an alias at most.
+- **Success and error stay apart in lightness**, by at least 15 points, so they still read as two states to someone who can't tell the hues apart. The spec's own checks enforce it.
+
+## Ink
+
+Text drawn on a fill uses one of two inks, chosen per variant by the spec so no kit has to measure contrast.
+
+| Ink     | 256 | 16  | Hex       |
+| ------- | --- | --- | --------- |
+| `black` | 0   | 0   | `#000000` |
+| `white` | 231 | 15  | `#FFFFFF` |
+
+White is index 231, not 15. Indices 0 to 15 are the terminal's palette, and themes repaint them: under Catppuccin Mocha, "bright white" 15 is a light grey. Index 231 sits in the fixed colour cube, so it stays white whatever the theme.
+
+## States
+
+Every state has a glyph, a word and a colour, in that order of importance.
+
+| State   | Glyph role               | Word    | Colour    |
+| ------- | ------------------------ | ------- | --------- |
+| success | `success` (check)        | done    | `success` |
+| error   | `error` (cross)          | failed  | `error`   |
+| warning | `warning`                | warning | `warning` |
+| info    | `info`                   | info    | `info`    |
+| pending | `pending` (empty circle) | pending | `muted`   |
+| running | spinner                  | running | `accent`  |
+
+## Layout
+
+| Token                                | Value                                                                         |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
+| indent, gutter                       | 2 columns                                                                     |
+| blank lines between blocks           | 1                                                                             |
+| trailing blank lines                 | 0                                                                             |
+| width floor, target, reading measure | 40, 80, 100 columns                                                           |
+| casing                               | status words lower, pills UPPER, headings sentence case, identifiers verbatim |
+
+## Motion and performance
+
+- **Motion** runs only with a TTY, no `NO_MOTION` or `REDUCE_MOTION`, and no screen reader. One live region at a time; the spinner turns every 80 ms.
+- **Shell**: first byte within 100 ms, no forks per table cell.
+- **Node**: first frame within 300 ms, a redraw within one frame, synchronised output on.
+
+## Glyph roles
+
+A role names a glyph by its name in [@kud/glyphs](https://github.com/kud/glyphs), which stays the one place glyphs are drawn. `success` is `check`, `pillCapLeft` is `pl-cap-left`, and so on. A few literals need no font: `─` for rules, `…` for truncation, `├─` `└─` `│` for trees.

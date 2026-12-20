@@ -1,0 +1,62 @@
+---
+title: Principles
+description: Eight rules every implementation follows, each with one thing to do and one thing not to.
+---
+
+The canonical text lives in [`principles.md`](https://github.com/kud/cli-design-system/blob/main/principles.md). This page is the same eight rules.
+
+## 1. The plain text is the design
+
+Write the `| cat` output first. Bold, dim and hue only reinforce it.
+
+- Do: `✓ replaced  API_TOKEN, CI_TOKEN` reads the same under `NO_COLOR=1`.
+- Don't: a status you can only tell from its colour, or a layout that falls apart without its escapes.
+
+## 2. The answer is the brightest thing, and there is one rail
+
+Default foreground goes to the answer, `secondary` to context, `muted` to furniture. Dim means "you may skip this".
+
+- Do: `16 fetches left` in default foreground, `· resets 14:20` muted after it.
+- Don't: a count in grey under two bright warnings about something already discounted.
+
+## 3. Shape first, then colour
+
+Every state gets a glyph and a word. Hue is the third signal, never the first. Some readers can't separate hues, and plenty of terminal themes squash two hues into one anyway.
+
+- Do: `○` empty, `◉` ticked, `▲ Exposed`, `✓ Done`.
+- Don't: telling green from red by hue alone, or fill against outline as the only cue.
+
+## 4. Motion is a state, not decoration
+
+The icon slot spins while something is in flight, and the result glyph lands in that same cell. One live region at a time. With `NO_MOTION`, no TTY or a screen reader, only the final frame prints.
+
+- Do: a spinner in the icon slot that turns into `✓` without moving a column.
+- Don't: typewriter effects, fade-ins, a static icon during a network call, or two spinners competing.
+
+## 5. Inline by default; the alternate screen only for something you stay in
+
+Navigating, selecting or watching means a full screen. Anything that prints and exits stays inline and has to survive scrollback. On leaving the alternate screen, always print a receipt inline, because the screen disappears with everything on it.
+
+- Do: a full-screen picker, then `○ Nothing rotated · 4 left · acme rotate to continue` left in scrollback.
+- Don't: a one-shot report drawn in the alternate screen, or cursor tricks when no TTY is attached.
+
+## 6. End on a receipt; fail with a reason
+
+One sentence on what changed, what's left and the next command. Errors go to stderr: what failed, why, `→ run: …`, with the raw cause kept at the end. Say it once, in place.
+
+- Do: `✗ Unsubscribe failed: API quota spent, retry in 20 min (HTTP 429 rate_limited)`.
+- Don't: `Done!`, or a friendly line that hides the one clue.
+
+## 7. Density comes from a fixed grid, not from cramming
+
+Two-space gutters, reserved cells, `…` truncation on one line, never a wrap. A cell that is the same on every row is chrome: move it up into the title.
+
+- Do: per-column `─` rules in muted, empty cells left blank.
+- Don't: the same `· acme.prod` repeated on six rows. It's constant, so it belongs once in the headline.
+
+## 8. Performance is part of the design
+
+A slow first frame is a design failure, not only an engineering one. Budgets live in the tokens under `performance`.
+
+- Do: synchronised output (`CSI ? 2026 h`) around every frame, redraw only the region that changed, measure width without forking.
+- Don't: a pipeline of subprocesses per table cell, or a spinner that drives a full repaint.

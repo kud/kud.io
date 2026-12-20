@@ -1,7 +1,7 @@
 ---
 title: "cli-design-system"
 description: "A CLI design system: principles, tokens and conformance cases that terminal UI kits implement"
-hasDocs: false
+hasDocs: true
 ---
 
 ## What it is
@@ -42,20 +42,20 @@ components/<name>/cases/      <case>.md (input), <case>.80.txt (plain), <case>.8
 patterns/<name>/pattern.md    a pattern: intent, components, frames, states, keyboard, degradation
 patterns/<name>/frames/       ordered whole-screen frames, <frame>.80.txt and <frame>.80.styled.txt
 implementations.json          each kit, the spec version it conforms to, its known gaps, the parity matrix
-docs/parity.md                the parity matrix, generated
-docs/styled-runs.md           the notation styled cases use
+docs/parity.mdx               the parity matrix, generated
+docs/styled-runs.mdx          the notation styled cases use
 CONTRIBUTING.md               the checklist for writing a command that follows the spec
 ```
 
 ## Spec first
 
-This repository is the base and the kits interpret it, never the other way round. Any new kit component, or new variant or behaviour of an existing one, starts here as a spec, its cases and an `implementations.json` entry, tagged; a kit implements it afterwards, against that tag. See [CONTRIBUTING.md](https://github.com/kud/cli-design-system/blob/HEAD/CONTRIBUTING.md).
+This repository is the base and the kits interpret it, never the other way round. Any new kit component, or new variant or behaviour of an existing one, starts here as a spec, its cases and an `implementations.json` entry, tagged; a kit implements it afterwards, against that tag. See [CONTRIBUTING.md](https://github.com/kud/cli-design-system/blob/feat/showcase-page/CONTRIBUTING.md).
 
 ## Implementing the spec
 
 1. Copy `foundations/tokens.json` and the cases of the components you implement, at a tag, into your own tests. A small sync script is enough; never fetch at test time.
 2. Record the tag you copied in one place.
-3. Render each case with the input from its front-matter and compare with `<case>.80.txt` byte for byte. If you also check styled cases, decode your output into [styled runs](https://github.com/kud/cli-design-system/blob/HEAD/docs/styled-runs.md) and compare strings.
+3. Render each case with the input from its front-matter and compare with `<case>.80.txt` byte for byte. If you also check styled cases, decode your output into [styled runs](https://github.com/kud/cli-design-system/blob/feat/showcase-page/docs/styled-runs.mdx) and compare strings.
 4. Your build going red then always means "this kit no longer matches the version it says it implements", never "the spec moved".
 
 ## Development
@@ -63,7 +63,7 @@ This repository is the base and the kits interpret it, never the other way round
 ```sh
 npm install
 npm test          # spec checks
-npm run parity    # regenerate docs/parity.md from implementations.json
+npm run parity    # regenerate docs/parity.mdx from implementations.json
 ```
 
 ## Licence

@@ -1,0 +1,36 @@
+---
+title: 👋 Introduction
+description: A CLI design system. One way to draw a terminal interface, which any toolkit can implement.
+---
+
+**CLI design system** is a specification, not a library. It holds the principles, the tokens, the component specs and the expected output that terminal UI kits implement, each in its own language and in its own way.
+
+Nothing here runs. No kit imports it, nothing is fetched at test time. A kit copies the cases at a tag and makes them pass.
+
+## 🧭 Why a spec
+
+Two kits drew the same pill differently. Same word, same brackets, different fills and inks. Neither was wrong; there was simply nothing to be right against.
+
+So the decisions moved out of the kits and into one place:
+
+- **Principles**: eight rules, each with a do and a don't.
+- **Tokens**: colour roles at every depth, ink, spacing, widths, casing, motion and performance budgets, as plain JSON.
+- **Glyph roles**: which glyph each role draws, by name.
+- **Components**: purpose, anatomy, variants, degradation, do and don't.
+- **Cases**: the expected plain text first, styled runs second, compared as cells rather than escape bytes.
+
+## 🔀 Two interpretations today
+
+| Kit                                          | Language        | Spec                  |
+| -------------------------------------------- | --------------- | --------------------- |
+| [shui](https://github.com/kud/shui)          | Zsh             | passes the pill cases |
+| [@kud/ink-ui](https://github.com/kud/ink-ui) | TypeScript, Ink | passes the pill cases |
+
+Each kit keeps its own API and its own extras. The spec only pins what a reader sees. Where they still disagree is written down in the [parity matrix](/projects/cli-design-system/docs/parity).
+
+## 📚 Read next
+
+- [Principles](/projects/cli-design-system/docs/principles): the rules everything else follows.
+- [Tokens](/projects/cli-design-system/docs/tokens): the values behind every colour, gap and width.
+- [Components](/projects/cli-design-system/docs/components): what is specified, starting with the pill.
+- [Styled runs](/projects/cli-design-system/docs/styled-runs): how a styled case is written and compared.
