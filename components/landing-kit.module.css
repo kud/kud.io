@@ -1,17 +1,14 @@
+/* The kit takes the page's theme tokens (--text, --muted, --surface, --primary,
+   --title-a…), so a landing follows the picker in both lights like every other
+   project page. Only the terminal stays dark, on the site's --code-* tokens. */
 .hero,
 .section,
 .ctaSection {
-  --bg: #08080f;
-  --surface: #0e0e1a;
-  --surface-2: #141428;
-  --border: #1e1e38;
-  --border-dim: #141428;
-  --primary: #c2703d;
-  --primary-light: #e0a87e;
-  --text: #e2e8f0;
-  --muted: #8892a4;
-  --prod: #34d399;
   --mono: var(--font-mono);
+  --term-bg: var(--code-bg, #21222c);
+  --term-bar: var(--code-bar, #2a2b38);
+  --term-rim: var(--code-rim, #2a2b38);
+  --term-muted: #8d95be;
 }
 
 /* Hero ----------------------------------------------------------------------*/
@@ -25,7 +22,7 @@
   background:
     radial-gradient(
       ellipse 80% 50% at 50% -10%,
-      rgba(194, 112, 61, 0.18) 0%,
+      color-mix(in srgb, var(--primary) 18%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
@@ -82,8 +79,8 @@
   align-items: center;
   gap: 8px;
   padding: 5px 14px 5px 10px;
-  border: 1px solid rgba(194, 112, 61, 0.3);
-  background: rgba(194, 112, 61, 0.1);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
   border-radius: 100px;
   font-size: 12px;
   font-weight: 600;
@@ -105,7 +102,12 @@
   letter-spacing: -0.04em;
   line-height: 1.04;
   margin: 0 0 20px;
-  background: linear-gradient(135deg, #f1f5f9 0%, #e0a87e 60%, #c2703d 100%);
+  background: linear-gradient(
+    135deg,
+    var(--title-a, var(--text)) 0%,
+    var(--primary-light) 60%,
+    var(--primary) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -175,6 +177,18 @@
   gap: 40px;
   flex-wrap: wrap;
   margin-top: 52px;
+}
+
+/* A phone fits two stats a row, so four read as a 2×2 block, never 3 + 1. */
+@media (max-width: 640px) {
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+    max-width: 360px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
 }
 
 .stat {
@@ -252,13 +266,11 @@
 }
 
 .terminal {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--term-bg);
+  border: 1px solid var(--term-rim);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(194, 112, 61, 0.08),
-    0 28px 60px -28px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.55);
 }
 
 .terminalBar {
@@ -266,29 +278,29 @@
   align-items: center;
   gap: 7px;
   padding: 12px 16px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
+  background: var(--term-bar);
+  border-bottom: 1px solid var(--term-rim);
 }
 
 .tdot {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #2a2a45;
+  background: rgb(255 255 255 / 0.12);
 }
 
 .terminalLabel {
   margin-left: 10px;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--term-muted);
   font-family: var(--mono);
 }
 
 .copy {
   margin-left: auto;
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--muted);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--term-muted);
   font-size: 12px;
   padding: 5px 12px;
   border-radius: 7px;
@@ -299,7 +311,7 @@
 }
 
 .copy:hover {
-  color: var(--text);
+  color: #eeffff;
   border-color: var(--primary);
 }
 
