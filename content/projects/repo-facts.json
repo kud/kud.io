@@ -263,6 +263,24 @@
       "date": "2026-10-05T18:33:17Z"
     }
   },
+  "cli-design-system": {
+    "packages": {
+      "": {
+        "name": "cli-design-system",
+        "private": true,
+        "bin": null,
+        "node": null,
+        "peers": [],
+        "dependencies": []
+      }
+    },
+    "tag": {
+      "name": "v0.4.0",
+      "version": "0.4.0",
+      "sha": "b6f5f75c72af812bf75c9c9f484a629ada5c9a85",
+      "date": "2026-12-20T00:56:03Z"
+    }
+  },
   "cli-shot": {
     "packages": {
       "": {
@@ -593,10 +611,10 @@
       }
     },
     "tag": {
-      "name": "v0.6.0",
-      "version": "0.6.0",
-      "sha": "c940e23f242f90296bd91800f61d8f8f43428d6b",
-      "date": "2026-11-22T11:59:17Z"
+      "name": "v0.7.0",
+      "version": "0.7.0",
+      "sha": "40c372e1051a58f8243d0c3b0ec71e75a9d1e413",
+      "date": "2026-12-20T01:12:41Z"
     }
   },
   "gpuswitch-cli": {
@@ -792,10 +810,10 @@
       }
     },
     "tag": {
-      "name": "v0.48.0",
-      "version": "0.48.0",
-      "sha": "d56064de3c00c064344a2fd393f351e5d0b1f0e4",
-      "date": "2026-12-16T16:53:32Z"
+      "name": "v0.50.0",
+      "version": "0.50.0",
+      "sha": "c4e1a13f6ca8f2128d750df88ece79bda3ec6120",
+      "date": "2026-12-20T01:20:44Z"
     }
   },
   "inkblot": {
@@ -1675,10 +1693,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.15.0",
-      "version": "1.15.0",
-      "sha": "dbf54cb24bca2cab63fe4ee298b3218e8f68c698",
-      "date": "2026-12-19T21:34:15Z"
+      "name": "v1.18.0",
+      "version": "1.18.0",
+      "sha": "f918da0daeea5db840b0f9bd54ed3a5fec5c0efc",
+      "date": "2026-12-20T01:12:00Z"
     }
   },
   "sim-crafter-cli": {
