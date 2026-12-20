@@ -9,6 +9,9 @@
   --term-bar: var(--code-bar, #2a2b38);
   --term-rim: var(--code-rim, #2a2b38);
   --term-muted: #8d95be;
+  /* Rims a person must see to find a button or a card: 3:1 against the page
+     in both lights (WCAG 2.2 1.4.11), mixed from --muted so they follow it. */
+  --rim: color-mix(in srgb, var(--muted) 62%, var(--bg));
 }
 
 /* Hero ----------------------------------------------------------------------*/
@@ -143,11 +146,12 @@
     transform 0.18s;
 }
 
-/* Every hero button is the same plate; the lead one is told apart only by a
-   rim half-way to the accent, never a filled slab (Erwann, 2026-11-10). */
+/* Every hero button is the same plate; the lead one is told apart by an accent
+   rim and its arrow, never a filled slab (Erwann, 2026-11-10). Both rims hold
+   3:1 against the page. */
 .primary {
   background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--border));
+  border: 1px solid var(--primary);
   color: var(--text);
 }
 
@@ -159,7 +163,7 @@
 
 .secondary {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rim);
   color: var(--text);
 }
 
@@ -347,7 +351,7 @@
   position: relative;
   padding: 26px 24px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rim);
   border-radius: 14px;
   transition:
     border-color 0.18s,
@@ -469,7 +473,7 @@
   align-items: center;
   padding: 14px 28px;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--border));
+  border: 1px solid var(--primary);
   background: var(--surface);
   color: var(--text);
   font-size: 15px;
