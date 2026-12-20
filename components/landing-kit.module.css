@@ -490,3 +490,29 @@
   border-color: var(--primary);
   background: var(--surface-2);
 }
+
+/* Markdown placed straight in a Section ------------------------------------*/
+/* A caption paragraph, then its image. The image closes the pair, so the gap
+   after it is wider than the gap before it, and the eye pairs each caption
+   with the picture below it, not the one above. */
+.section > p {
+  max-width: 680px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.section > p:has(> img) {
+  margin-bottom: 56px;
+}
+
+.section > p:last-child {
+  margin-bottom: 0;
+}
+
+.section > p > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
