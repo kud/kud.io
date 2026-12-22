@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T18:41:00.000+00:00",
+  "publishedAt": "2026-12-22T23:35:33Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on s’arrête sur la loi américaine qui durcit les exportations de puces d’IA et qui oblige, pour la première fois, les alliés à s’aligner, au risque d’une crise avec l’Europe et avec Pékin. Puis l’ONU, qui se donne une secrétaire générale par intérim faute d’accord, Gaza dans le froid, l’air des villes européennes, et un essai sur les modèles du cerveau entier. Côté idées et technique, une hypothèse fondatrice de l’informatique théorique qui s’effondre, les nouveaux modèles d’Anthropic et l’équipe scientifique de Mistral. Et trois trouvailles, d’une bibliothèque de références à des glaciers fabriqués à la main.",
+    "en": "Tonight, we look at the US law that tightens exports of AI chips and, for the first time, requires allies to fall into line, at the risk of a rift with Europe and with Beijing. Then the UN, which is turning to an interim secretary-general for want of agreement, Gaza in the cold, the air in Europe’s cities, and an essay on whole-brain models. On the ideas and technology side, a founding hypothesis of theoretical computer science that has collapsed, Anthropic’s new models and Mistral’s new science team. And three finds, from a reference library to glaciers made by hand."
+  },
+  "readingMinutes": {
+    "fr": 11,
+    "en": 10
+  },
+  "wordCount": {
+    "fr": 2224,
+    "en": 2051
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on s’arrête sur la loi américaine qui durcit les exportations de puces d’IA et qui oblige, pour la première fois, les alliés à s’aligner, au risque d’une crise avec l’Europe et avec Pékin. Puis l’ONU, qui se donne une secrétaire générale par intérim faute d’accord, Gaza dans le froid, l’air des villes européennes, et un essai sur les modèles du cerveau entier. Côté idées et technique, une hypothèse fondatrice de l’informatique théorique qui s’effondre, les nouveaux modèles d’Anthropic et l’équipe scientifique de Mistral. Et trois trouvailles, d’une bibliothèque de références à des glaciers fabriqués à la main.",
+      "en": "Tonight, we look at the US law that tightens exports of AI chips and, for the first time, requires allies to fall into line, at the risk of a rift with Europe and with Beijing. Then the UN, which is turning to an interim secretary-general for want of agreement, Gaza in the cold, the air in Europe’s cities, and an essay on whole-brain models. On the ideas and technology side, a founding hypothesis of theoretical computer science that has collapsed, Anthropic’s new models and Mistral’s new science team. And three finds, from a reference library to glaciers made by hand."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "PUCES",
+        "en": "CHIPS"
+      },
+      "title": {
+        "fr": "Washington veut que ses alliés appliquent ses propres règles d’exportation",
+        "en": "Washington wants its allies to enforce its export rules"
+      },
+      "summary": {
+        "fr": "Le Congrès américain a adopté un ensemble de contrôles à l’exportation sur les puces d’intelligence artificielle (IA) : le Sénat à l’unanimité dimanche 20 décembre, la Chambre des représentants lundi 21 décembre par 331 voix contre 0, une majorité suffisante pour surmonter un veto. Le texte, l’Export Controls Modernization Act, réunit trois lois. L’AI OVERWATCH Act impose une licence pour exporter des puces d’IA avancées vers la Chine et d’autres pays jugés préoccupants. Le Chip Security Act oblige les fabricants comme Nvidia à doter leurs puces d’un dispositif de localisation contre la contrebande. Le MATCH Act, le plus contesté, exige des alliés qu’ils alignent leurs propres restrictions sur les machines de fabrication de puces, faute de quoi ils perdraient l’accès aux puces américaines, selon Ars Technica. Donald Trump n’a pas dit s’il signerait.",
+        "en": "The US Congress has passed a package of export controls on artificial intelligence (AI) chips: the Senate unanimously on Sunday 20 December, the House of Representatives on Monday 21 December by 331 votes to 0, a veto-proof majority. The bill, the Export Controls Modernization Act, brings three laws together. The AI OVERWATCH Act requires a licence to export advanced AI chips to China and other countries of concern. The Chip Security Act requires makers such as Nvidia to fit their chips with location tracking to stop smuggling. The Match Act, the most contested, requires allies to align their own restrictions on chipmaking equipment or lose access to US-made chips, according to Ars Technica. Donald Trump has not said whether he will sign it."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/us-congress-approves-restrictions-on-ai-chip-exports/a-80273290",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        },
+        {
+          "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+          "label": {
+            "fr": "Ars Technica",
+            "en": "Ars Technica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "ONU",
+        "en": "UN"
+      },
+      "title": {
+        "fr": "Une secrétaire générale par intérim, faute d’accord entre les grandes puissances",
+        "en": "A caretaker secretary-general, because the great powers cannot agree"
+      },
+      "summary": {
+        "fr": "Le Conseil de sécurité des Nations unies a recommandé Catherine Pollard, 66 ans, pour diriger l’organisation à titre intérimaire du 1er janvier au 28 février, après le départ d’António Guterres le 31 décembre. Cette Guyanienne, qui gère depuis 2019 le budget et la conformité de l’ONU après 37 ans de carrière dans la maison, serait la première femme à la tête de l’organisation, et l’ONU n’avait plus eu de chef par intérim depuis la mort de Dag Hammarskjöld en 1961, rappelle la Deutsche Welle. L’Assemblée générale, qui réunit les 193 États membres, doit encore approuver ce choix. Le blocage tient au veto des cinq membres permanents : selon le Guardian, après onze tours, le Royaume-Uni s’oppose à l’Émiratie Lana Nusseibeh, en raison du soutien que les Émirats arabes unis apporteraient aux Forces de soutien rapide, une milice accusée de crimes de guerre au Soudan, ce que la candidate conteste, tandis que les États-Unis et la Russie s’opposent à la Costaricienne Rebeca Grynspan. Condition posée à Catherine Pollard : ne pas briguer le poste et ne faire aucune nomination majeure.",
+        "en": "The UN Security Council has recommended Catherine Pollard, 66, to lead the organisation on an interim basis from 1 January to 28 February, after António Guterres steps down on 31 December. Pollard, from Guyana, has run the UN’s budget and compliance since 2019 after 37 years inside the organisation; she would be the first woman to lead it, and the UN has not had an interim chief since Dag Hammarskjöld died in 1961, Deutsche Welle notes. The General Assembly, where all 193 member states sit, must still approve the choice. The deadlock comes from the five permanent members’ veto: according to the Guardian, after eleven rounds the UK opposes the Emirati candidate Lana Nusseibeh, over the United Arab Emirates’ reported support for the Rapid Support Forces, a militia accused of war crimes in Sudan, which she disputes, while the US and Russia oppose Costa Rica’s Rebeca Grynspan. A condition of Pollard’s appointment is that she will not seek the post permanently and will make no major appointments."
+      },
+      "sources": [
+        {
+          "url": "https://www.dw.com/en/un-security-council-taps-first-interim-secretary-general-in-65-years/a-80279936",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        },
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "GAZA",
+        "en": "GAZA"
+      },
+      "title": {
+        "fr": "Le froid tue, et l’aide n’entre toujours pas davantage",
+        "en": "The cold kills, and still no more aid gets in"
+      },
+      "summary": {
+        "fr": "Un nourrisson de 12 jours, Ali al-Bahtiti, est mort de froid lundi dans un hôpital de Gaza-ville, le cinquième enfant victime d’hypothermie cet hiver, selon le Guardian, qui cite l’agence Associated Press. Le nouveau gouvernement israélien avait semblé promettre un assouplissement, mais Ramiz Alakbarov, le principal responsable humanitaire de l’ONU pour la Palestine, affirme que la situation sur le terrain n’a, à ce stade, pas changé : il demande davantage de points de passage, des contrôles plus rapides et l’entrée de matériel pour réparer les réseaux d’eau. L’ONU cherche 4,6 milliards de dollars pour plus de 3 millions de personnes en Cisjordanie et à Gaza en 2027, le plan humanitaire le plus cher au monde. Environ 1,7 million de personnes vivent sous des tentes ou dans des bâtiments endommagés. Israël restreint de nombreux biens, des piquets de tente aux pièces de véhicules, au motif qu’ils pourraient servir à des fins militaires ; une bâche achetée sur place coûte jusqu’à quinze fois plus cher qu’une bâche venue de l’étranger, selon la représentante du service humanitaire de l’Union européenne.",
+        "en": "A 12-day-old boy, Ali al-Bahtiti, died of the cold on Monday in a Gaza City hospital, the fifth child to die of hypothermia this winter, the Guardian reports, citing the Associated Press. Israel’s new government had seemed to promise some relief, but Ramiz Alakbarov, the UN’s top humanitarian official for Palestine, says there is “nothing to report in terms of reality changing on the ground”: he is asking for more crossings, faster clearances and materials to repair water networks. The UN is seeking $4.6bn for more than 3 million people in the West Bank and Gaza in 2027, the most expensive humanitarian plan in the world. About 1.7 million people live in tents or damaged buildings. Israel restricts many goods, from tent poles to vehicle parts, on the grounds that they could be put to military use; a tarpaulin bought locally costs up to 15 times as much as one brought in from abroad, according to the head of the European Union’s humanitarian office for Palestine."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "AIR",
+        "en": "AIR"
+      },
+      "title": {
+        "fr": "Le dioxyde d’azote du trafic a diminué de moitié en dix ans en Europe de l’Ouest",
+        "en": "Traffic nitrogen dioxide has halved in a decade across western Europe"
+      },
+      "summary": {
+        "fr": "Le dioxyde d’azote (NO₂), un polluant émis surtout par les moteurs essence et diesel et associé à des maladies cardiovasculaires et respiratoires, a été divisé par deux dans les villes d’Europe de l’Ouest entre 2015 et 2025, selon une étude publiée mardi dans la revue Environmental Research Communications. James Weber, de l’université de Reading, a comparé les niveaux aux heures de pointe en semaine et le week-end sur 300 sites au Royaume-Uni, en France, en Belgique, aux Pays-Bas, en Allemagne, en Autriche et en Italie : une baisse moyenne de 5 % par an. Comme elle est comparable d’un pays à l’autre, l’auteur l’attribue d’abord au renouvellement du parc par des véhicules moins polluants plutôt qu’aux seules zones à faibles émissions, qui pourraient jouer un rôle à Londres, où la baisse atteint 7,5 % par an. Les niveaux restent toutefois au-dessus des recommandations de l’Organisation mondiale de la santé dans de nombreuses villes, et la baisse ralentit : poursuivre suppose de passer à l’électrique, dit l’auteur, au moment où le gouvernement britannique envisage d’assouplir ses objectifs de voitures zéro émission.",
+        "en": "Nitrogen dioxide (NO₂), a pollutant emitted mainly by petrol and diesel engines and linked to heart and lung disease, roughly halved in western European cities between 2015 and 2025, according to a study published on Tuesday in the journal Environmental Research Communications. James Weber, of the University of Reading, compared weekday rush-hour and weekend levels at 300 sites in the UK, France, Belgium, the Netherlands, Germany, Austria and Italy: an average fall of 5% a year. Because the decline is similar from country to country, he attributes it mainly to cleaner vehicles rather than to low-emission zones alone, which may play a part in London, where the fall reaches 7.5% a year. Levels nonetheless remain above World Health Organization guidelines in many cities, and the decline is slowing: going further means switching to electric vehicles, the author says, just as the UK government considers weakening its zero-emission car targets."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/environment/2026/dec/22/nitrogen-dioxide-pollution-vehicles-halved-across-western-europe",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Modéliser le cerveau entier, et la tentation de Faust",
+        "en": "Modelling the whole brain, and the Faustian temptation"
+      },
+      "summary": {
+        "fr": "Dans un essai publié par Aeon le 22 décembre, les neuroscientifiques Morten Kringelbach (Oxford et Aarhus) et Gustavo Deco (Barcelone) présentent la modélisation du cerveau entier : combiner l’activité mesurée d’un cerveau et son anatomie pour obtenir un modèle informatique causal, que l’on peut sonder et modifier pour comprendre, et un jour soigner, la dépression ou l’addiction. Ils refusent le terme de « jumeaux numériques » et préfèrent celui de « cousins éloignés » : ces modèles saisissent le « climat » général de l’activité cérébrale, pas la « météo » de l’expérience vécue. Leur thèse va plus loin : le cerveau calculerait de façon bien plus économe que nos ordinateurs, grâce à une dynamique « turbulente » entremêlée d’émotion et de hiérarchie. C’est une hypothèse des auteurs, appuyée en partie sur leurs propres travaux, dont une prépublication. Le plus stimulant est la mise en garde : Prométhée, Faust, Frankenstein. Croire qu’en reproduisant sur ordinateur les états d’éveil ou de dépression on dissiperait le mystère de l’esprit serait, écrivent-ils, une idée « philosophiquement dangereuse ».",
+        "en": "In an essay published by Aeon on 22 December, the neuroscientists Morten Kringelbach (Oxford and Aarhus) and Gustavo Deco (Barcelona) introduce whole-brain modelling: combining a brain’s measured activity with its anatomy to build a causal computer model that can be probed and altered to understand, and one day treat, depression or addiction. They reject the label “digital twins” in favour of “distant cousins”: the models capture the broad “climate” of brain activity, not the “weather” of lived experience. Their thesis goes further: the brain may compute far more economically than our computers, through “turbulent” dynamics entangled with emotion and hierarchy. That is the authors’ hypothesis, resting partly on their own work, including a preprint. The most stimulating part is the warning: Prometheus, Faust, Frankenstein. Imagining that reproducing waking or depressed states on a computer would dissolve the mystery of the mind is, they write, “philosophically dangerous”."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+          "label": {
+            "fr": "Aeon",
+            "en": "Aeon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "L’hypothèse du temps exponentiel, qui vient de tomber",
+        "en": "The exponential time hypothesis, which has just fallen"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. Le 26 octobre, OpenAI puis Anthropic ont présenté, chacun de son côté, des algorithmes produits par leurs modèles qui réfutent l’hypothèse du temps exponentiel (ETH), l’un des piliers de l’informatique théorique depuis la fin des années 1990. Quanta Magazine raconte, dans un long récit publié le 21 décembre, le désarroi des chercheurs : « tout un appareil construit sur l’ETH s’effondre », dit Russell Impagliazzo, l’un de ses auteurs.",
+        "en": "Why it's in the news. On 26 October OpenAI and then Anthropic separately presented algorithms produced by their models that refute the exponential time hypothesis (ETH), one of the pillars of theoretical computer science since the late 1990s. In a long account published on 21 December, Quanta Magazine describes researchers’ dismay: “a big apparatus built on ETH” collapses, says Russell Impagliazzo, one of its authors."
+      },
+      "sources": [
+        {
+          "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+          "label": {
+            "fr": "Quanta Magazine",
+            "en": "Quanta Magazine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Claude Opus 5.6 et Sonnet 5.6 : plus capables, et quelques pièges pour les développeurs",
+        "en": "Claude Opus 5.6 and Sonnet 5.6: more capable, with a few traps for developers"
+      },
+      "summary": {
+        "fr": "Anthropic a lancé le 21 décembre Claude Opus 5.6 et Claude Sonnet 5.6, au prix de leurs prédécesseurs : 4 et 20 dollars par million de jetons en entrée et en sortie pour Opus, 2 et 10 dollars pour Sonnet, qui devient le modèle par défaut de l’offre gratuite. L’entreprise met en avant des progrès en vision et en raisonnement spatial, pour le développement d’interfaces web ou la lecture de graphiques ; ce sont ses propres mesures. Pour qui programme avec l’API, l’interface qui permet aux logiciels d’appeler les modèles, les notes de version comptent davantage : Opus 5.6 exige une conservation des données de 30 jours, sauf pour les organisations éligibles à la conservation nulle ; les sorties structurées peuvent désormais s’arrêter avec une erreur schema_enforcement_failed plutôt que de garantir le schéma ; les résumés de raisonnement n’arrivent plus en continu ; et un code écrit pour la version 5.5 peut casser. Des garde-fous redirigent aussi certaines demandes en biologie, cybersécurité, cryptographie et préentraînement de grands modèles vers un modèle plus ancien, réglés pour l’instant de façon « conservatrice », reconnaît Anthropic.",
+        "en": "On 21 December Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 at their predecessors’ prices: $4 and $20 per million input and output tokens for Opus, $2 and $10 for Sonnet, which becomes the default model on the free plan. The company highlights gains in vision and spatial reasoning, for front-end web work or reading charts; those are its own measurements. For anyone building on the API, the interface through which software calls the models, the release notes matter more: Opus 5.6 requires 30-day data retention unless an organisation is eligible for zero data retention; structured outputs can now stop with a schema_enforcement_failed error rather than guaranteeing the schema; thinking summaries no longer stream; and code written for version 5.5 can break. Safeguards also redirect some requests in biology, cybersecurity, cryptography and the pretraining of large models to an earlier model, set “conservatively” for now, Anthropic acknowledges."
+      },
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "label": {
+            "fr": "Anthropic",
+            "en": "Anthropic"
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "label": {
+            "fr": "Claude Platform · notes de version",
+            "en": "Claude Platform · release notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Mistral Discovery, une équipe pour la science ouverte",
+        "en": "Mistral Discovery, a team for open science"
+      },
+      "summary": {
+        "fr": "Mistral AI a annoncé le 22 décembre Mistral Discovery, une équipe d’une douzaine de scientifiques, appelée à grandir, qui travaille « dans l’esprit des Bell Labs » sur la simulation du monde physique, de la matière quantique aux matériaux, avec des partenaires comme le Centre national de la recherche scientifique (CNRS), l’Inria, l’institut public de recherche en sciences du numérique, et le CERN, le laboratoire européen de physique des particules. Le texte est aussi un manifeste : les scientifiques n’ont plus la garantie d’accéder aux modèles que leur travail a aidé à construire, l’accès et « ce qu’on a le droit de demander » étant décidés par une poignée d’entreprises, qu’il ne nomme pas. Mistral promet de publier méthodes, jeux de données et traces de raisonnement. L’entreprise affirme que ses modèles ouverts Mistral 5 Flash et Nano, en préversion, dominent les modèles à poids ouverts sur des tests de physique et de mathématiques : des résultats annoncés par Mistral, non vérifiés de façon indépendante.",
+        "en": "On 22 December Mistral AI announced Mistral Discovery, a team of about a dozen scientists, due to grow, working “in the spirit of Bell Labs” on simulating the physical world, from quantum matter to materials, with partners such as France’s national research centre (CNRS), its public digital-science institute Inria and CERN, Europe’s particle physics laboratory. The text is also a manifesto: scientists no longer have any guarantee of access to the models their work helped build, with access, and “what one is permitted to ask”, decided by a handful of companies, which it does not name. Mistral promises to publish methods, datasets and reasoning traces. The company says its open models Mistral 5 Flash and Nano, in preview, lead open-weight models on physics and mathematics benchmarks: results announced by Mistral, not independently verified."
+      },
+      "sources": [
+        {
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "label": {
+            "fr": "Mistral AI",
+            "en": "Mistral AI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Zotero 11, ou la bibliothèque à onglets",
+        "en": "Zotero 11, a library with tabs"
+      },
+      "summary": {
+        "fr": "Le gestionnaire de références libre et gratuit Zotero passe en version 11. On peut désormais ouvrir plusieurs fenêtres et plusieurs onglets de bibliothèque, les épingler, les glisser d’une fenêtre à l’autre, et retrouver son espace de travail à la réouverture. La barre de recherche rapide accepte des conditions écrites en toutes lettres, sans passer par la recherche avancée, et les citations depuis le lecteur PDF reprennent automatiquement le numéro de page. L’équipe promet aussi moins de mémoire consommée ; de quoi réconcilier quelques doctorants avec leur bibliographie.",
+        "en": "Zotero, the free and open-source reference manager, reaches version 11. You can now open several windows and several library tabs, pin them, drag them between windows and find your workspace restored when you reopen the app. The quick search bar accepts conditions written out in words, without going through Advanced Search, and citations from the PDF reader pick up the page number automatically. The team also promises lower memory use; enough to reconcile a few doctoral students with their bibliographies."
+      },
+      "sources": [
+        {
+          "url": "https://www.zotero.org/blog/zotero-11/",
+          "label": {
+            "fr": "Zotero",
+            "en": "Zotero"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des glaciers faits main au Kirghizstan",
+        "en": "Handmade glaciers in Kyrgyzstan"
+      },
+      "summary": {
+        "fr": "Dans le sud-ouest du Kirghizstan, des villageois arrosent les pentes en hiver par des tuyaux verticaux : l’eau des sources, poussée par la seule gravité, gèle en cônes de glace qui fondent au printemps, quand les champs en ont besoin. Grist raconte ces « glaciers artificiels », inventés au Ladakh, en Inde, et soutenus par l’Organisation des Nations unies pour l’alimentation et l’agriculture (FAO) : une quarantaine existent dans le pays, et le gouvernement veut en construire dans chacun des 40 districts. Un agriculteur dit que le débit printanier est passé de 7 ou 8 à 17 litres par seconde. Limites honnêtes : certains fondent trop tôt, et leur efficacité dépend de l’altitude.",
+        "en": "In south-western Kyrgyzstan, villagers spray water over the slopes in winter through vertical pipes: spring water, pushed by gravity alone, freezes into cones of ice that melt in spring, when the fields need it. Grist tells the story of these “artificial glaciers”, pioneered in Ladakh in India and backed by the UN’s Food and Agriculture Organization (FAO): about 40 exist in the country, and the government wants them in each of its 40 districts. One farmer says spring flow has risen from 7 or 8 to 17 litres a second. Honest limits: some melt too early, and how well they work depends on altitude."
+      },
+      "sources": [
+        {
+          "url": "https://grist.org/solutions/kyrgyzstan-glaciers-melting-water-climate-asia/",
+          "label": {
+            "fr": "Grist",
+            "en": "Grist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "L’Amérique, carte de ses noms effacés",
+        "en": "America, mapped through its erased names"
+      },
+      "summary": {
+        "fr": "À partir de la base officielle des noms géographiques américains, le site Beautiful Public Data a cartographié environ 38 000 lieux et leurs 80 000 anciens noms : noms autochtones remplacés par ceux des colons, graphies fantaisistes des vieilles cartes, insultes racistes finalement retirées. On y suit aussi le va-et-vient du Denali, rebaptisé Mount McKinley par décret présidentiel en janvier 2025. Une carte qui se parcourt par État ou par mot-clé ; avertissement, certains anciens noms sont injurieux.",
+        "en": "Using the official US database of geographic names, Beautiful Public Data has mapped about 38,000 places and their 80,000 former names: Indigenous names replaced by settlers’ ones, the fanciful spellings of old maps, racist slurs eventually removed. You can also follow the back-and-forth over Denali, renamed Mount McKinley by executive order in January 2025. A map to browse by state or keyword; be warned that some former names are offensive."
+      },
+      "sources": [
+        {
+          "url": "https://www.beautifulpublicdata.com/places-renamed/",
+          "label": {
+            "fr": "Beautiful Public Data",
+            "en": "Beautiful Public Data"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Dans un billet de blog publié le 15 décembre puis retiré, des représentants de Google Cloud ont reconnu que « beaucoup moins de gens » cliquent vers les sources citées par les moteurs de réponse par IA ([The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites)).",
+        "en": "In a Google Cloud blog post published on 15 December and since removed, Google staff acknowledged that “far fewer people” click through to the sources cited by AI answer engines ([The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites))."
+      },
+      "urls": [
+        "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites"
+      ]
+    },
+    {
+      "text": {
+        "fr": "L’autorité américaine de la concurrence et de la protection des consommateurs (FTC) poursuit Roblox et son patron, David Baszucki, accusés d’avoir trompé les parents sur la sécurité des enfants avec des « promesses creuses » ([The Verge](https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit)).",
+        "en": "The US Federal Trade Commission (FTC), the consumer protection and competition regulator, is suing Roblox and its chief executive, David Baszucki, alleging that the safety protections it advertised to parents were “empty promises” ([The Verge](https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit))."
+      },
+      "urls": [
+        "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit"
+      ]
+    }
+  ]
+}
