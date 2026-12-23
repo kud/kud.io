@@ -48,7 +48,7 @@ import {
 } from "@/components/product-record"
 import styles from "./page.module.css"
 
-// The release pill says how old the latest version is, so the deploy workflow rebuilds the site every six hours; ISR used up the free tier's writes.
+// The release pill says how old the latest version is, so the deploy workflow rebuilds the site daily; ISR used up the free tier's writes.
 export const revalidate = false
 
 // Unknown slugs 404 without a write: crawlers probing made-up paths each cost one.
@@ -71,9 +71,10 @@ export const generateMetadata = async ({
   const share = projectShare(project)
   const title = `${share.name} — Erwann Mest`
   const description = share.summary ?? undefined
-  // The opengraph-image.tsx / twitter-image.tsx in this segment are attached by
-  // Next automatically; here we just override the canonical URL so the share card
-  // points at the project, not the site root inherited from the root metadata.
+  // The opengraph-image.tsx in this segment is attached by Next automatically,
+  // and Next fills twitter's image from it (no twitter-image.tsx: it doubled
+  // every card's prerender entry for the same PNG). Here we just override the
+  // canonical URL so the share card points at the project, not the site root.
   // openGraph replaces the root's whole, so siteName and locale are restated.
   return {
     title,
@@ -87,7 +88,8 @@ export const generateMetadata = async ({
       title,
       description,
     },
-    twitter: { title, description },
+    // Restated: this twitter object replaces the root's, card type included.
+    twitter: { card: "summary_large_image", title, description },
   }
 }
 

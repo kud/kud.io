@@ -5,7 +5,7 @@ date: "2026-09-29"
 slug: "claude-code-session-names"
 tags: ["engineering","tools"]
 cover: "/blog/claude-code-session-names/946acb346f61.jpg"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:45:00.000Z"
 ---
 
 I run several Claude Code sessions side by side, across a handful of projects, and they work together: one session can hand a task to another by name. That only works if names are predictable, so they are not left to chance. A small wrapper around `claude` names every session at launch after its folder (`claude -n project`).

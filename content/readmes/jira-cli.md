@@ -52,7 +52,3 @@ $ jira whoami --permissions --project ACME
 ```
 
 Run `jira` with no arguments in a terminal for the interactive board. Inside an issue, description, comments and attachments sit in one scrolling view. Two flags help when exploring it: `--screen detail:ACME-1234` opens an issue directly (`--screen list` prints the available screens), and `--mock` runs against built-in sample data with no Jira needed.
-
-Exit codes: `0` success, `1` Jira rejected the request or bad usage, `2` environment not set up, `3` `--json` result may be truncated, `4` not authenticated.
-
-Anything not covered has an escape hatch: `jira api /rest/api/3/myself`.

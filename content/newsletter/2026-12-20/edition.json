@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T18:39:00.000+00:00",
+  "publishedAt": "2026-12-20T21:57:47Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on se penche sur une question vertigineuse : que vaut une démonstration que presque personne ne peut lire, au moment où OpenAI revendique la conjecture de Birch et Swinnerton-Dyer et où la revue Science sacre l’IA en mathématiques percée de l’année ? Puis un projet d’attentat déjoué en France, Ebola qui progresse là où la guerre empêche de soigner, un camp de déplacés frappé au Darfour et un record de consommation de charbon. On discute aussi d’un essai qui conteste l’idée d’autisme et de TDAH « masqués », et de la nouvelle voix vidéo d’OpenAI. Et deux trouvailles : un départ pour Mars qu’un roman fixait, il y a trente ans, à demain, et la dette d’accessibilité du code écrit par IA.",
+    "en": "Tonight, we take on a dizzying question: what is a proof worth when almost nobody can read it, as OpenAI claims the Birch and Swinnerton-Dyer conjecture and the journal Science names AI in mathematics its breakthrough of the year? Then a foiled attack plot in France, Ebola spreading where war blocks treatment, a displacement camp struck in Darfur and record coal use. We also weigh an essay that challenges the idea of “masked” autism and ADHD, and OpenAI’s new video-capable voice. And two finds: a departure for Mars that a novel set, thirty years ago, for tomorrow, and the accessibility debt of AI-written code."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 2073,
+    "en": 1888
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on se penche sur une question vertigineuse : que vaut une démonstration que presque personne ne peut lire, au moment où OpenAI revendique la conjecture de Birch et Swinnerton-Dyer et où la revue Science sacre l’IA en mathématiques percée de l’année ? Puis un projet d’attentat déjoué en France, Ebola qui progresse là où la guerre empêche de soigner, un camp de déplacés frappé au Darfour et un record de consommation de charbon. On discute aussi d’un essai qui conteste l’idée d’autisme et de TDAH « masqués », et de la nouvelle voix vidéo d’OpenAI. Et deux trouvailles : un départ pour Mars qu’un roman fixait, il y a trente ans, à demain, et la dette d’accessibilité du code écrit par IA.",
+      "en": "Tonight, we take on a dizzying question: what is a proof worth when almost nobody can read it, as OpenAI claims the Birch and Swinnerton-Dyer conjecture and the journal Science names AI in mathematics its breakthrough of the year? Then a foiled attack plot in France, Ebola spreading where war blocks treatment, a displacement camp struck in Darfur and record coal use. We also weigh an essay that challenges the idea of “masked” autism and ADHD, and OpenAI’s new video-capable voice. And two finds: a departure for Mars that a novel set, thirty years ago, for tomorrow, and the accessibility debt of AI-written code."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bon dimanche soir, et à demain.",
+      "en": "Have a lovely Sunday evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "MATHÉMATIQUES",
+        "en": "MATHEMATICS"
+      },
+      "title": {
+        "fr": "Birch et Swinnerton-Dyer : quand les démonstrations vont plus vite que leurs lecteurs",
+        "en": "Birch and Swinnerton-Dyer: when proofs outrun their readers"
+      },
+      "summary": {
+        "fr": "Samedi 19 décembre, OpenAI a ajouté une entrée à son dépôt public de résultats mathématiques sur GitHub : quatre manuscrits qui démontreraient la conjecture du rang de Birch et Swinnerton-Dyer pour toutes les courbes elliptiques sur les nombres rationnels, ainsi que l’hypothèse de Riemann pour ces courbes et la finitude de certains groupes, dits de Tate-Shafarevitch. C’est l’un des sept problèmes du millénaire de l’institut Clay, chacun doté d’un million de dollars, qui le classe toujours « non résolu ». L’annonce a été faite sur X par le chercheur d’OpenAI Dan Roberts, selon The Decoder. Le texte n’est pas relu par des pairs, et personne d’extérieur n’a encore dit s’il tient.",
+        "en": "On Saturday 19 December OpenAI added an entry to its public repository of mathematical results on GitHub: four manuscripts said to prove the rank conjecture of Birch and Swinnerton-Dyer for every elliptic curve over the rational numbers, along with the Riemann hypothesis for these curves and the finiteness of certain groups known as Tate–Shafarevich groups. It is one of the Clay Mathematics Institute’s seven Millennium Prize problems, each worth a million dollars, and the institute still lists it as “unsolved”. The announcement came in a post on X by the OpenAI researcher Dan Roberts, according to The Decoder. The work has not been peer reviewed, and no outside expert has yet said whether it holds."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/openai/math/blob/main/history.md",
+          "label": {
+            "fr": "GitHub · openai/math",
+            "en": "GitHub · openai/math"
+          }
+        },
+        {
+          "url": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/",
+          "label": {
+            "fr": "The Decoder",
+            "en": "The Decoder"
+          }
+        },
+        {
+          "url": "https://www.eurekalert.org/news-releases/1155717",
+          "label": {
+            "fr": "EurekAlert! · AAAS",
+            "en": "EurekAlert! · AAAS"
+          }
+        },
+        {
+          "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+          "label": {
+            "fr": "Clay Mathematics Institute",
+            "en": "Clay Mathematics Institute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "FRANCE",
+        "en": "FRANCE"
+      },
+      "title": {
+        "fr": "Deux jeunes mis en examen pour un projet d’attentat visant des politiques et des médias",
+        "en": "Two young men charged over an attack plot against politicians and media"
+      },
+      "summary": {
+        "fr": "Deux jeunes de 17 et 18 ans ont été mis en examen pour « association de malfaiteurs terroriste criminelle », a révélé Le Monde dimanche 20 décembre, ce que le ministre de l’Intérieur, Laurent Nuñez, a confirmé. Interpellés le 18 novembre, ils contestent les faits, selon une source judiciaire citée par franceinfo. D’après Le Monde, cité par franceinfo, la Direction générale de la sécurité intérieure (DGSI) avait été alertée par un service étranger, le FBI selon TF1-LCI, au sujet d’un Français qui cherchait de l’aide pour fabriquer un détonateur à partir d’un téléphone ; les suspects auraient envisagé d’envoyer des enveloppes contenant de la ricine, un poison, au siège de La France insoumise (LFI), et une imprimante 3D et de la poudre de ricine auraient été saisies, selon une source proche de l’enquête. Laurent Nuñez parle de cibles « nombreuses » et « diverses » : des médias « plutôt proches de l’extrême droite », des élus de LFI et d’autres partis. Il rattache les suspects au « nihilisme violent », des jeunes isolés qui se radicalisent en ligne et empruntent des références contradictoires, de l’extrême droite et du nazisme à l’État islamique. Manuel Bompard, coordinateur de LFI, juge « stupéfiant » que le parti n’ait pas été prévenu ; le ministre répond que les sièges sont déjà protégés.",
+        "en": "Two young men aged 17 and 18 have been charged with “criminal terrorist conspiracy”, Le Monde revealed on Sunday 20 December, and the interior minister, Laurent Nuñez, confirmed it. Arrested on 18 November, they deny the charges, according to a judicial source cited by franceinfo. According to Le Monde, as cited by franceinfo, the General Directorate for Internal Security (DGSI), France’s domestic intelligence agency, was alerted by a foreign service, the FBI according to TF1-LCI, about a French national seeking help to build a phone-triggered detonator; the suspects allegedly considered sending ricin-filled envelopes to the headquarters of France Unbowed (La France insoumise, LFI), and a 3D printer and ricin powder were reportedly seized, according to a source close to the investigation. Laurent Nuñez spoke of “numerous” and “diverse” targets: media outlets “rather close to the far right”, and politicians from LFI and other parties. He links the suspects to “violent nihilism”, isolated young people radicalised online who borrow contradictory references, from the far right and Nazism to the Islamic State group. Manuel Bompard, LFI’s coordinator, called it “astonishing” that the party was not informed; the minister replied that party headquarters are already protected."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/faits-divers/terrorisme/ce-que-l-on-sait-du-projet-d-attentat-de-deux-jeunes-soupconnes-d-appartenir-a-la-mouvance-du-nihilisme-violent-et-qui-voulaient-s-en-prendre-a-des-politiques-et-des-medias_8337537.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        },
+        {
+          "url": "https://www.france24.com/en/france/20261220-french-interior-minister-nunez-says-foiled-terrorist-plot-targeted-political-figures-and-media-outlets",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "RD CONGO",
+        "en": "DR CONGO"
+      },
+      "title": {
+        "fr": "Ebola : là où la guerre empêche de soigner, l’épidémie continue",
+        "en": "Ebola: where war blocks treatment, the epidemic goes on"
+      },
+      "summary": {
+        "fr": "Le directeur général de l’Organisation mondiale de la santé (OMS), Tedros Adhanom Ghebreyesus, s’est rendu dimanche dans l’est de la République démocratique du Congo, notamment dans une localité récemment frappée par les rebelles des Forces démocratiques alliées (ADF), rapporte France 24. En six mois, l’épidémie déclarée en mai a fait plus de 13 500 cas et près de 6 800 morts. Début décembre, devant le Conseil de sécurité de l’ONU, Tedros avait demandé une trêve humanitaire de six mois et résumé le problème : dans les quatre provinces sans violence, la transmission a été stoppée ; dans les quatre où la violence continue, elle se poursuit. Dans l’Est, l’armée affronte notamment le groupe armé M23. « Nous savons arrêter Ebola. Mais nous ne pouvons pas l’arrêter là où la violence nous empêche d’aller », avait-il dit. L’OMS a vérifié 119 attaques contre des soignants et des structures de santé, rapportait alors Al Jazeera, qui décrit l’épidémie comme la plus rapide jamais enregistrée en RD Congo et la deuxième plus meurtrière de l’histoire.",
+        "en": "The director-general of the World Health Organization (WHO), Tedros Adhanom Ghebreyesus, visited eastern Democratic Republic of the Congo on Sunday, including a town recently attacked by Allied Democratic Forces (ADF) rebels, France 24 reports. In six months, the outbreak declared in May has caused more than 13,500 cases and nearly 6,800 deaths. Earlier this month, before the UN Security Council, Tedros called for a six-month humanitarian truce and summed up the problem: in the four provinces without violence, transmission has been stopped; in the four where violence continues, so does transmission. In the east, the army is fighting the M23 armed group, among others. “We know how to stop Ebola. But we cannot stop it in places we cannot reach due to violence,” he said. WHO has verified 119 attacks on health workers and facilities, Al Jazeera reported at the time, describing the outbreak as the fastest-growing on record in the DRC and the second-deadliest in history."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/fr/vid%C3%A9o/20261220-rd-congo-pr%C3%A8s-de-7-000-morts-d-ebola-le-patron-de-l-oms-sur-place",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "SOUDAN",
+        "en": "SUDAN"
+      },
+      "title": {
+        "fr": "Des drones frappent un camp de déplacés à Nyala, pendant un match de football",
+        "en": "Drones strike a displacement camp in Nyala, during a football match"
+      },
+      "summary": {
+        "fr": "Des frappes de drone sur un camp de déplacés près de Nyala, capitale du Darfour-Sud, ont « selon les informations disponibles tué des dizaines de personnes et en ont blessé des centaines », a déclaré l’ONU dimanche 20 décembre, se disant « profondément alarmée ». Les bilans divergent : le groupe de défense des droits Emergency Lawyers parle de 13 civils tués, dont quatre enfants, un témoin et une source médicale cités par l’AFP de neuf morts, dont trois enfants. Selon Emergency Lawyers, un drone de l’armée soudanaise a touché samedi soir un terrain de football du quartier de Dreij ; le responsable du camp, Issa Mohamed, dit que des enfants y jouaient. L’armée n’a pas réagi. Nyala est tenue par les Forces de soutien rapide (FSR), les paramilitaires que l’armée combat depuis 2023, et subit régulièrement des frappes attribuées à l’armée ; les deux camps utilisent de plus en plus de drones. Selon des estimations de l’ONU citées par France 24, ces attaques ont tué plus de 1 100 personnes au premier semestre ; la guerre aurait fait plus de 200 000 morts, selon des humanitaires, et environ 20 millions de personnes souffrent de faim aiguë.",
+        "en": "Drone strikes on a displacement camp near Nyala, capital of South Darfur, “reportedly killed dozens and injured hundreds more”, the UN said on Sunday 20 December, saying it was “deeply alarmed”. Tolls differ: the rights group Emergency Lawyers says 13 civilians were killed, four of them children; a witness and a medical source cited by AFP say nine died, three of them children. According to Emergency Lawyers, a Sudanese army drone hit a football pitch in the Dreij area on Saturday evening; the camp leader, Issa Mohamed, says children were playing there. The army has not commented. Nyala is held by the Rapid Support Forces (RSF), the paramilitaries the army has been fighting since 2023, and comes under repeated drone strikes blamed on the army; both sides increasingly use drones. According to UN estimates cited by France 24, such attacks killed more than 1,100 people in the first half of the year; aid workers estimate the war has killed more than 200,000 people, and about 20 million face severe hunger."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/africa/20261220-drone-strikes-kill-dozens-in-sudan-displacement-camp-un-says",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "ÉNERGIE",
+        "en": "ENERGY"
+      },
+      "title": {
+        "fr": "Le charbon bat un nouveau record, poussé par la crise d’Ormuz",
+        "en": "Coal sets another record, driven by the Hormuz crisis"
+      },
+      "summary": {
+        "fr": "La consommation mondiale de charbon atteindra en 2026 un record d’environ 8,9 milliards de tonnes, en hausse de 65 millions de tonnes, selon le rapport annuel de l’Agence internationale de l’énergie (AIE) publié cette semaine, lu par le média indien Down To Earth. Avant le conflit au Moyen-Orient, l’AIE prévoyait au contraire un léger recul. La hausse des prix du gaz naturel liquéfié (GNL), dont une partie transite par le détroit d’Ormuz, a poussé les pays importateurs, dont l’Allemagne, le Japon et la Corée du Sud, à brûler davantage de charbon pour produire leur électricité. L’Inde porte la plus forte hausse en volume, plus de 7 % ; la Chine reste stable pour la deuxième année ; les États-Unis reculent de 8 %, leur gaz domestique étant moins cher. La suite dépend d’une hypothèse : si les prix du GNL reviennent à leur niveau d’avant-crise début 2028, la demande retomberait à 8,64 milliards de tonnes en 2031, son plus bas niveau depuis 2023, la hausse indienne compensant en partie la baisse chinoise.",
+        "en": "Global coal consumption will reach a record of about 8.9 billion tonnes in 2026, up 65 million tonnes, according to the International Energy Agency’s (IEA) annual report published this week, as read by the Indian outlet Down To Earth. Before the Middle East conflict, the IEA had expected a slight decline. Higher prices for liquefied natural gas (LNG), part of which passes through the Strait of Hormuz, pushed importing countries, including Germany, Japan and South Korea, to burn more coal for power. India accounts for the largest rise by volume, more than 7%; China is flat for a second year; the United States falls 8% as its domestic gas is cheaper. What follows rests on an assumption: if LNG prices return to pre-crisis levels by early 2028, demand would fall to 8.64 billion tonnes in 2031, its lowest since 2023, with India’s rise partly offsetting China’s decline."
+      },
+      "sources": [
+        {
+          "url": "https://www.downtoearth.org.in/energy/west-asia-conflict-pushes-global-coal-demand-to-record-89-billion-tonnes-in-2026-iea",
+          "label": {
+            "fr": "Down To Earth",
+            "en": "Down To Earth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Autisme et TDAH « masqués » : quand tout devient symptôme",
+        "en": "“Masked” autism and ADHD: when everything becomes a symptom"
+      },
+      "summary": {
+        "fr": "Dans un essai publié jeudi par Psyche, Ben Lovett, professeur de psychologie et d’éducation au Teachers College de l’université Columbia et diagnosticien, s’en prend à une idée très présente sur les réseaux sociaux : des personnes qui semblent bien fonctionner cacheraient, au prix d’efforts épuisants, un autisme ou un trouble du déficit de l’attention avec ou sans hyperactivité (TDAH). Il accepte la notion pour des symptômes qu’on dissimule par peur de la stigmatisation, une phobie ou des troubles psychotiques. Mais il juge sa version populaire infalsifiable : être souvent en retard signale un TDAH, arriver en avance aussi ; ignorer ce que pensent les autres signale l’autisme, s’en soucier sans cesse aussi. Son argument central distingue les traits de personnalité, déclarés par la personne et donc sous-déclarables, des capacités, comme l’attention ou la mémoire, mesurées par des tests où l’on ne peut guère tricher. Pour un trouble de capacité, le diagnostic suppose une incapacité réelle. Il craint un surdiagnostic qui détourne des ressources limitées. C’est un argument conceptuel, sans données de prévalence, mais il reconnaît que l’effort et la fatigue de certains sont réels et méritent attention.",
+        "en": "In an essay published on Thursday by Psyche, Ben Lovett, a professor of psychology and education at Teachers College, Columbia University, and a diagnostician, takes on an idea that is everywhere on social media: that people who seem to function well are hiding autism or attention deficit hyperactivity disorder (ADHD) through exhausting effort. He accepts the notion for symptoms people conceal for fear of stigma, such as a phobia or psychotic symptoms. But he finds the popular version unfalsifiable: being often late signals ADHD, and so does arriving early; ignoring what others think signals autism, and so does constantly worrying about it. His central argument separates personality traits, which are self-reported and so can be under-reported, from abilities such as attention or memory, measured by tests that are hard to fake. For a disorder of ability, a diagnosis requires a real inability. He fears overdiagnosis that diverts limited resources. It is a conceptual argument, without prevalence data, but he grants that some people’s effort and fatigue are real and deserve attention."
+      },
+      "sources": [
+        {
+          "url": "https://psyche.co/ideas/the-popular-idea-of-masked-autism-and-adhd-doesnt-add-up",
+          "label": {
+            "fr": "Psyche · Ben Lovett",
+            "en": "Psyche · Ben Lovett"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "GPT-Live-1.2 écoute, parle et regarde en même temps",
+        "en": "GPT-Live-1.2 listens, speaks and watches at once"
+      },
+      "summary": {
+        "fr": "OpenAI a lancé le 18 décembre GPT-Live-1.2, son nouveau modèle vocal, qui ajoute la vidéo en « full duplex » : il traite en continu la parole et les images de la caméra ou de l’écran partagé, et décide lui-même quand intervenir, ou quand confier un raisonnement plus difficile à ses modèles les plus puissants. Exemples donnés par l’entreprise : guider une réparation pas à pas, traduire un texte filmé, corriger une posture de yoga en cours de séance. C’est le modèle vocal par défaut des offres payantes de ChatGPT, avec vidéo et partage d’écran sur iOS et Android ; les offres gratuite et Go reçoivent une version allégée, GPT-Live-1.2 Quip. Il est aussi disponible pour les développeurs dans l’API. OpenAI ne donne pas de tarifs et prévient lui-même que le modèle peut rater des mouvements rapides, mal lire un petit texte, ou affirmer qu’on a fait une étape qu’on a sautée, une limite qui compte pour un assistant de réparation.",
+        "en": "On 18 December OpenAI launched GPT-Live-1.2, its new voice model, which adds “full-duplex” video: it continuously processes speech and frames from the camera or a shared screen, and decides for itself when to speak, or when to hand harder reasoning to its most powerful models. The company’s examples: guiding a repair step by step, translating text on camera, correcting a yoga pose mid-session. It is the default voice model on ChatGPT’s paid plans, with video and screen sharing on iOS and Android; the free and Go plans get a lighter version, GPT-Live-1.2 Quip. It is also available to developers through the API. OpenAI gives no pricing and warns that the model may miss quick movements, misread small text, or claim you completed a step you skipped, a limit that matters for a repair assistant."
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "label": {
+            "fr": "OpenAI",
+            "en": "OpenAI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Départ pour Mars : demain",
+        "en": "Departure for Mars: tomorrow"
+      },
+      "summary": {
+        "fr": "Dans la trilogie martienne de Kim Stanley Robinson (Mars la rouge, Mars la verte, Mars la bleue), cent scientifiques quittent une Terre en crise pour Mars un 21 décembre 2026. Trente ans après, Grist l’a interrogé sur ce que l’époque réelle a fait de son futur. Il y défend l’idée que la science ne reste pure que la moitié d’un tome avant que « la politique désordonnée » ne reprenne la main, refuse le cliché de l’IA maléfique, qu’il décrit comme de la génération de texte probabiliste sans volonté propre, et rappelle qu’« il n’existe pas d’utopie de poche » : une crise planétaire appelle une gouvernance planétaire. Une bonne lecture pour la veille du grand départ, qui n’aura pas lieu.",
+        "en": "In Kim Stanley Robinson’s Mars trilogy (Red Mars, Green Mars, Blue Mars), a hundred scientists leave a troubled Earth for Mars on 21 December 2026. Thirty years on, Grist asked him what the real era has made of his future. He argues that science stays pure for only half a book before “messy politics” takes over, rejects the evil-AI trope, describing today’s AI as probabilistic text generation with no will of its own, and insists that “there’s no such thing as a pocket utopia”: a planetary crisis calls for planetary governance. A good read for the eve of a great departure that will not happen."
+      },
+      "sources": [
+        {
+          "url": "https://grist.org/culture/30-years-later-kim-stanley-robinson-reflects-on-his-mars-trilogy/",
+          "label": {
+            "fr": "Grist",
+            "en": "Grist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le code vite fait, l’accessibilité mal faite",
+        "en": "Code done fast, accessibility done badly"
+      },
+      "summary": {
+        "fr": "Dans Smashing Magazine, la conceptrice web Eleanor Hecks montre comment le « vibe coding », le code généré à la demande par une IA, accumule une dette d’accessibilité : les modèles reproduisent les mauvaises habitudes de leurs données d’entraînement, comme des div cliquables à la place de vrais boutons, des textes d’exemple en guise d’étiquettes de formulaire, des fenêtres qui piègent le focus du clavier ou des rôles ARIA mal employés. Elle rappelle que les outils automatiques ne détectent qu’une partie des problèmes, jusqu’à 40 % au mieux, et propose une méthode concrète : écrire les exigences d’accessibilité dans les consignes du projet, préférer le HTML natif, et tester au clavier et au lecteur d’écran. Utile pour quiconque relit du code d’agent.",
+        "en": "In Smashing Magazine, the web designer Eleanor Hecks shows how “vibe coding”, code generated on request by an AI, piles up accessibility debt: models reproduce the bad habits of their training data, such as clickable divs instead of real buttons, placeholder text standing in for form labels, dialogs that trap keyboard focus or misused ARIA roles. She notes that automated tools catch only part of the problems, up to 40% at best, and offers a concrete method: write accessibility requirements into the project’s instructions, prefer native HTML, and test with a keyboard and a screen reader. Useful for anyone reviewing an agent’s code."
+      },
+      "sources": [
+        {
+          "url": "https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/",
+          "label": {
+            "fr": "Smashing Magazine",
+            "en": "Smashing Magazine"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Le Chili a suspendu pour dix jours la mine de cuivre de Los Bronces, exploitée par Anglo American, après des déversements polluants qui ont contaminé une rivière près de Santiago, avec des poursuites réglementaires et une enquête pénale à la clé ([DW](https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091)).",
+        "en": "Chile has suspended Anglo American’s Los Bronces copper mine for ten days after pollution spills contaminated a river near Santiago, prompting regulatory charges and a criminal investigation ([DW](https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091))."
+      },
+      "urls": [
+        "https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091"
+      ]
+    }
+  ]
+}

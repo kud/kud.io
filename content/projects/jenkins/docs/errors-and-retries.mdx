@@ -5,7 +5,7 @@ description: How the client handles timeouts, retries and CSRF crumbs, and what 
 
 ## Timeouts
 
-Every request is aborted after `timeout` milliseconds (15 seconds by default). Set it per client in the constructor, or through `JENKINS_TIMEOUT` and [`resolveConfig`](/projects/jenkins/docs/configuration).
+A request is aborted when no response arrives within `timeout` milliseconds (15 seconds by default), or when the body stops arriving for that long. A large log or artefact that keeps downloading is never cut off. Set it per client in the constructor, or through `JENKINS_TIMEOUT` and [`resolveConfig`](/projects/jenkins/docs/configuration).
 
 ## Retries apply to reads only
 
@@ -15,7 +15,15 @@ When `retries` is above zero, a read is repeated on a network error, a timeout o
 const client = new JenkinsClient(url, user, token, { retries: 3, retryDelay: 1000 })
 ```
 
-Writes are never retried. A `createItem` that timed out may already have landed, and a second attempt would then fail on a job that now exists. This covers triggering, stopping, the queue, and everything in [Job lifecycle and admin](/projects/jenkins/docs/lifecycle-and-admin).
+Writes are never retried. A `createItem` that timed out may already have landed, and a second attempt would then fail on a job that now exists. This covers triggering, stopping, the queue, and everything in [Job lifecycle and admin](/projects/jenkins/docs/lifecycle-and-admin). When a write gets no answer, the error says that Jenkins may still have acted on it.
+
+## Redirects to a login page
+
+An expired session or a single sign-on proxy answers with a redirect to a login page, which would otherwise look like a healthy `200`. Reads that end there throw with `status` `401`. Writes do not follow redirects: one that stays on the Jenkins host, whatever the scheme or port, counts as success, because that is how Jenkins answers a stop. A redirect to a login page, or back to the same path, throws `Nothing was done: …`, and one to another host throws `Jenkins did not confirm: …`.
+
+## Web pages in place of an answer
+
+A proxy can also answer with its own page and a `200`, without a redirect. A read that should return JSON then throws `Not a Jenkins answer: …` with `status` `200`, as it does for broken JSON; the page itself is left out of the message. A write answered with a web page throws `Jenkins did not confirm: …`, because Jenkins confirms with a redirect, a `Location` or an empty body. Console logs are returned as they come.
 
 ## CSRF crumbs
 
@@ -25,7 +33,7 @@ If the crumb issuer is unavailable, writes are sent without one, which is correc
 
 ## What gets thrown
 
-Reads and most administrative writes throw an `HttpError` carrying `status`, a message of the form `HTTP 404 Not Found: <first 300 characters of the body>`, and the truncated `body`. Network failures and timeouts have `status` of `0`. The class itself is not exported, so check the shape rather than `instanceof`:
+Reads and writes throw an `HttpError` carrying `status`, a message of the form `HTTP 404 Not Found: <first 300 characters of the body>`, and the truncated `body`. Network failures and timeouts have `status` of `0`. `triggerBuild`, `triggerBuildWithParameters`, `stopBuild` and `cancelQueueItem` word theirs as `Trigger failed: 403 Forbidden` and similar. The class itself is not exported, so check the shape rather than `instanceof`:
 
 ```ts
 try {
@@ -41,7 +49,6 @@ try {
 Some methods throw a plain `Error` instead, with no `status`:
 
 - `getBuild`, `getBuildChanges`, `getConsoleText`, `streamConsole`: `No lastBuild found`.
-- `triggerBuild`, `triggerBuildWithParameters`, `stopBuild`, `cancelQueueItem`: `Trigger failed: 403 Forbidden` and similar.
 - `searchJobs`, `searchJobsIncremental`, `listJobs`: `Cannot reach Jenkins at <url>`, so an unreachable server is not mistaken for an empty result.
 - `replayBuild`: `Replay failed: …`.
 - `createJob`, `copyJob`: an empty name.

@@ -1,37 +1,29 @@
 ---
 title: ✂️ Splitting Commits
-description: Cluster a large staged diff into multiple atomic commits, each selectively staged and executed.
+description: The split command is switched off. How to get several focused commits from one set of changes instead.
 ---
 
-When a staged diff spans several unrelated changes, `split` clusters its hunks
-semantically and proposes a series of atomic commits. Each candidate is staged
-selectively and executed in turn.
+`split` is switched off. It prints why, changes nothing and exits 1.
 
-## ⚡ Basic usage
+## ❓ Why
 
-```bash
-ai-conventional-commit split
-# 1. refactor(parser): simplify token scanning
-# 2. feat(parser): support negated glob segments
-# 3. test(parser): add cases for brace + extglob combos
-```
+It did not keep to what was staged:
 
-## 🎯 Target a specific number of commits
+- it committed whole files, so changes you had deliberately left unstaged went in too
+- files the model did not mention were left out, and the run still reported success
+- files could end up in a commit whose message described something else
 
-Pass `n` to ask the splitter for that many commits:
+## ✅ What to do instead
+
+Stage one group of changes at a time and run the tool for each:
 
 ```bash
-ai-conventional-commit split 2
+git add src/parser
+ai-conventional-commit
+
+git add -p src/api.ts
+ai-conventional-commit
 ```
 
-## ⚙️ How it works
-
-The splitter reads the staged diff, groups related hunks into clusters, and
-generates one Conventional Commit candidate per cluster. On confirmation, each
-candidate has its hunks staged selectively before the commit is executed — so
-the history ends up as a clean series of focused, atomic commits rather than one
-large mixed change.
-
-Style, model, and privacy settings apply to `split` exactly as they do to a
-single `generate`. See [Styles & Gitmoji](/projects/ai-conventional-commit-cli/docs/styles)
-and [Privacy & Tiers](/projects/ai-conventional-commit-cli/docs/privacy).
+`git add -p` picks single changes inside a file. A plain run commits exactly what is
+staged, and nothing else.

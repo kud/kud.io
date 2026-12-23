@@ -33,6 +33,7 @@ A host adds verbs and screens through `InboxExtension`.
 | `key` | The keypress that opens it, matched after the inbox's own bindings. |
 | `scope` | `"item"` acts on the selected row and joins its action menu; `"global"` does not. |
 | `menuGroup` | `"act"`, `"open"`, or `"other"`. |
+| `appliesTo` | `(item, login) => boolean`: false keeps the verb out of that row's menu. Absent: every row. |
 | `hint` | Short footer label. |
 | `icon` | Nerd-font glyph, shown only in nerd icon mode. |
 | `body` | `(onExit, target) => ReactNode`, rendered inside the inbox frame. |

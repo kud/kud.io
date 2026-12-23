@@ -1,0 +1,535 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T18:42:00.000+00:00",
+  "publishedAt": "2026-12-19T21:44:26Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on regarde le fonds de l’ONU pour les « pertes et préjudices » climatiques verser enfin ses premiers dons, et ce que 84 millions de dollars pèsent face à 2,9 milliards demandés. Puis des navires frappés dans les eaux roumaines, une journée de manifestations sous haute surveillance en France, et un essai qui ressuscite la querelle entre Ernst Mach et Max Planck. On explique aussi El Niño, et, côté technique, ce que les chercheurs d’OpenAI ne voient pas des décisions de leurs agents, les nouveaux interdits de Claude et des animations plus fluides dans Safari. Et quatre trouvailles, d’un écran de code lu à 910 mots par minute à une console 8 bits qui fait de la 3D.",
+    "en": "Tonight, we watch the UN fund for climate “loss and damage” finally pay out its first grants, and weigh what $84m means against $2.9bn requested. Then ships struck in Romanian waters, a day of heavily policed protests in France, and an essay that revives the quarrel between Ernst Mach and Max Planck. We explain El Niño too, and, on the technical side, what OpenAI’s researchers miss about their agents’ decisions, Claude’s new refusals and smoother animations in Safari. And four finds, from code heard at 910 words a minute to an 8-bit console doing 3D."
+  },
+  "readingMinutes": {
+    "fr": 15,
+    "en": 14
+  },
+  "wordCount": {
+    "fr": 3120,
+    "en": 2804
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on regarde le fonds de l’ONU pour les « pertes et préjudices » climatiques verser enfin ses premiers dons, et ce que 84 millions de dollars pèsent face à 2,9 milliards demandés. Puis des navires frappés dans les eaux roumaines, une journée de manifestations sous haute surveillance en France, et un essai qui ressuscite la querelle entre Ernst Mach et Max Planck. On explique aussi El Niño, et, côté technique, ce que les chercheurs d’OpenAI ne voient pas des décisions de leurs agents, les nouveaux interdits de Claude et des animations plus fluides dans Safari. Et quatre trouvailles, d’un écran de code lu à 910 mots par minute à une console 8 bits qui fait de la 3D.",
+      "en": "Tonight, we watch the UN fund for climate “loss and damage” finally pay out its first grants, and weigh what $84m means against $2.9bn requested. Then ships struck in Romanian waters, a day of heavily policed protests in France, and an essay that revives the quarrel between Ernst Mach and Max Planck. We explain El Niño too, and, on the technical side, what OpenAI’s researchers miss about their agents’ decisions, Claude’s new refusals and smoother animations in Safari. And four finds, from code heard at 910 words a minute to an 8-bit console doing 3D."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bon samedi soir, et à demain.",
+      "en": "Have a lovely Saturday evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "05"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "06",
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "14"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "CLIMAT",
+        "en": "CLIMATE"
+      },
+      "title": {
+        "fr": "Le fonds pour les pertes et préjudices verse ses premiers dons, loin du compte",
+        "en": "The loss and damage fund makes its first grants, far short of need"
+      },
+      "summary": {
+        "fr": "Réuni à Manille jeudi 17 décembre, le conseil du Fonds pour répondre aux pertes et préjudices, le fonds de l’ONU destiné aux dégâts climatiques qu’on ne peut plus éviter, a approuvé pour la première fois des versements : près de 84 millions de dollars pour cinq pays. Selon Inside Climate News, la Jamaïque reçoit 20 millions pour reconstruire, en plus résistant aux tempêtes, un réseau d’eau qui dessert 300 000 personnes ; le Vanuatu 18 millions pour alimenter un fonds national, déplacer une communauté et prendre en charge les effets des dérèglements sur la santé mentale ; l’Arménie un peu plus de 6 millions pour les vallées frappées par une crue en 2024. La Somalie et la Côte d’Ivoire sont aussi retenues, pour des montants non précisés. Ce premier pas est réel, mais minuscule au regard de la demande : 181 dossiers venus de 119 pays réclamaient au total 2,9 milliards de dollars. C’est là que se joue le désaccord, entre pays vulnérables qui veulent un fonds à la hauteur des dégâts et contributeurs qui rechignent à payer davantage.",
+        "en": "Meeting in Manila on Thursday 17 December, the board of the Fund for responding to Loss and Damage, the UN fund for climate harm that can no longer be avoided, approved payouts for the first time: nearly $84m for five countries. According to Inside Climate News, Jamaica receives $20m to rebuild, and make storm-proof, water infrastructure serving 300,000 people; Vanuatu $18m to capitalise a national fund, relocate one community and address the mental health toll of climate disruption; Armenia just over $6m for river valleys hit by a flood in 2024. Somalia and Côte d’Ivoire were also approved, for amounts not given. The first step is real, but tiny against demand: 181 applications from 119 countries asked for $2.9bn in all. That is where the disagreement lies, between vulnerable countries that want a fund matched to the damage and contributors reluctant to pay more."
+      },
+      "sources": [
+        {
+          "url": "https://insideclimatenews.org/news/18122026/un-loss-damage-fund-approves-first-grants-for-developing-nations/",
+          "label": {
+            "fr": "Inside Climate News",
+            "en": "Inside Climate News"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "MER NOIRE",
+        "en": "BLACK SEA"
+      },
+      "title": {
+        "fr": "La Roumanie accuse la Russie d’avoir frappé trois cargos dans ses eaux",
+        "en": "Romania accuses Russia of striking three cargo ships in its waters"
+      },
+      "summary": {
+        "fr": "Le président roumain, Nicușor Dan, a affirmé samedi 19 décembre qu’il n’y avait « aucun doute », au vu de leurs trajectoires, que les drones qui ont touché la veille trois navires marchands au large de la Roumanie, près de la frontière ukrainienne, avaient été lancés depuis la Crimée, la péninsule ukrainienne occupée par la Russie. Selon les autorités roumaines, l’attaque est venue en trois vagues, une le matin et deux l’après-midi ; d’après la BBC, le capitaine turc du navire le plus touché, l’Oris Sofi, est toujours porté disparu, un mécanicien l’ayant vu sauter à la mer pour échapper à l’incendie. Samedi, un F-16 roumain a abattu un drone dans l’espace aérien du pays, a indiqué le ministère de la Défense. C’est un pas : Bucarest hésitait jusqu’ici à accuser Moscou directement, et la Roumanie est membre de l’Otan, l’alliance militaire occidentale. António Costa, président du Conseil européen, a condamné des « attaques de drones russes visant des navires commerciaux dans les eaux territoriales roumaines ». La Russie nie viser la marine marchande et dit frapper des navires transportant des armes ; selon la BBC, la plupart des navires touchés ces dix dernières semaines étaient pourtant déclarés vides. L’enjeu dépasse la Roumanie : ce couloir maritime sert à exporter les céréales ukrainiennes, et selon un rapport de l’Organisation maritime internationale cité par la BBC, la mer Noire est devenue la route maritime la plus meurtrière au monde.",
+        "en": "Romania’s president, Nicușor Dan, said on Saturday 19 December that there is “no doubt”, from their flight paths, that the drones that hit three merchant ships off Romania the day before, near the Ukrainian border, were launched from Crimea, the Ukrainian peninsula occupied by Russia. According to Romanian officials, the attack came in three waves, one in the morning and two in the afternoon; according to the BBC, the Turkish captain of the worst-hit ship, the Oris Sofi, is still missing, an engineer having seen him jump overboard to escape the fire. On Saturday a Romanian F-16 shot down a drone in the country’s airspace, the defence ministry said. It is a shift: Bucharest had hesitated to blame Moscow directly, and Romania is a member of Nato, the Western military alliance. António Costa, president of the European Council, condemned “Russian drone attacks targeting commercial vessels in Romania’s territorial waters”. Russia denies targeting merchant shipping and says it hits vessels carrying weapons; according to the BBC, most of the ships struck in the past ten weeks were listed as empty. The stakes go beyond Romania: this sea corridor carries Ukraine’s grain exports, and according to an International Maritime Organization report cited by the BBC, the Black Sea has become the deadliest shipping route in the world."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664",
+          "label": {
+            "fr": "DW",
+            "en": "DW"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "FRANCE",
+        "en": "FRANCE"
+      },
+      "title": {
+        "fr": "Manifestations sous haute surveillance, et feu vert à la présomption d’usage légal des armes",
+        "en": "Heavily policed protests, and a green light for presuming police use of weapons lawful"
+      },
+      "summary": {
+        "fr": "Environ 73 000 personnes ont manifesté samedi 19 décembre en France, dont 5 500 à Paris, selon le ministère de l’Intérieur, face à quelque 70 000 policiers et gendarmes mobilisés. Le mouvement, parti en septembre sur le coût de la vie et rejoint par des syndicats, des étudiants et des gilets jaunes, voulait faire de ce jour « un nouveau 17 octobre », la journée la plus violente depuis le début des manifestations, quand près de 2 500 commerces avaient été endommagés, rappelle France 24. Les cortèges étaient interdits dans le centre de Paris, Lille, Caen et Toulouse et dans des quartiers de Marseille et Lyon ; 370 personnes avaient été interpellées à 17 heures, dont 44 à Paris. Le ministre de l’Intérieur, Laurent Nuñez, a dénoncé le ton « insurrectionnel » des organisateurs. Deux jours plus tôt, le 17 décembre, le Conseil constitutionnel a validé la loi du député LR Éric Pauget qui crée une présomption d’usage légitime de leur arme par les forces de l’ordre, renversable par la preuve contraire ; la gauche, qui l’avait saisi, parle de « permis de tuer ». Selon LCP, le Conseil a émis deux réserves : la présomption ne vaut que pour un agent en service utilisant son arme de service, et une victime peut la renverser en présentant un faisceau d’indices suggérant un usage hors du cadre légal, ce qui atténue le renversement de la charge de la preuve.",
+        "en": "About 73,000 people marched across France on Saturday 19 December, 5,500 of them in Paris, according to the interior ministry, facing some 70,000 police and gendarmes. The movement, which began in September over the cost of living and has been joined by unions, students and the Yellow Vests, wanted to make the day “a new October 17”, the most violent day since the protests began, when almost 2,500 businesses were damaged, France 24 recalls. Marches were banned in central Paris, Lille, Caen and Toulouse and in parts of Marseille and Lyon; 370 people had been arrested by 5pm, 44 of them in Paris. The interior minister, Laurent Nuñez, criticised the organisers’ “insurrectionist” tone. Two days earlier, on 17 December, the Conseil constitutionnel, France’s constitutional court, upheld a law by Éric Pauget, an MP for the centre-right Les Républicains, that creates a presumption that police and gendarmes used their weapons lawfully, which contrary evidence can overturn; the left, which brought the challenge, calls it a “licence to kill”. According to LCP, the court set two conditions: the presumption covers only an officer on duty using a service weapon, and a victim can overturn it with a body of evidence suggesting use outside the legal framework, which softens the reversal of the burden of proof."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/france/20261219-live-france-70-000-police-gendarmes-protests-october-17-unrest-demonstrations-cost-of-living-students",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        },
+        {
+          "url": "https://lcp.fr/actualites/la-presomption-d-usage-legal-des-armes-par-les-forces-de-l-ordre-validee-par-le-conseil",
+          "label": {
+            "fr": "LCP",
+            "en": "LCP"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Mach contre Planck : le monde existe-t-il sans nous ?",
+        "en": "Mach versus Planck: does the world exist without us?"
+      },
+      "summary": {
+        "fr": "Dans un essai publié le 11 décembre par Aeon, Katharine Mullen, physicienne numéricienne et enseignante en statistiques à l’université de Californie à Los Angeles (UCLA), rouvre une querelle du début du XXe siècle. Pour Ernst Mach, les lois physiques décrivent nos observations, et la « chose en soi » est une « illusion métaphysique superflue » ; pour Max Planck, qui l’attaque publiquement en 1908 et 1909, la physique vise un monde objectif qui existe sans nous. Planck semble l’emporter. Mais, soutient Mullen, la mécanique quantique a changé la donne : le théorème de John Bell (1964) permettait de tester les théories à « variables cachées locales », où les propriétés existent avant la mesure et rien ne voyage plus vite que la lumière ; les expériences de John Clauser, Alain Aspect et Anton Zeilinger, prix Nobel de physique 2022, les ont réfutées. Elle en conclut que le monde est fait d’information, contenue dans celle de l’observateur, et cite Zeilinger : la distinction entre information et réalité serait « dépourvue de sens ». L’essai est stimulant mais partisan : il passe de l’absence de variables cachées locales à l’absence de réalité indépendante, sans discuter les interprétations réalistes non locales, comme celle de David Bohm, et ne mentionne qu’en passant les opposants, Roger Penrose ou Gerard ’t Hooft.",
+        "en": "In an essay published on 11 December by Aeon, Katharine Mullen, a computational physicist who teaches statistics at the University of California, Los Angeles (UCLA), reopens a quarrel from the early 20th century. For Ernst Mach, physical laws describe our observations, and the “thing-in-itself” is “a superfluous metaphysical illusion”; for Max Planck, who attacked him publicly in 1908 and 1909, physics aims at an objective world that exists without us. Planck seemed to win. But, Mullen argues, quantum mechanics changed the picture: John Bell’s theorem (1964) made it possible to test “local hidden-variable” theories, in which properties exist before measurement and nothing travels faster than light; experiments by John Clauser, Alain Aspect and Anton Zeilinger, winners of the 2022 Nobel prize in physics, ruled them out. She concludes that the world is made of information, contained in the observer’s, and quotes Zeilinger: the distinction between information and reality is “devoid of any meaning”. The essay is stimulating but partisan: it moves from the absence of local hidden variables to the absence of an independent reality, without discussing non-local realist interpretations such as David Bohm’s, and mentions its opponents, Roger Penrose or Gerard ’t Hooft, only in passing."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+          "label": {
+            "fr": "Aeon · Katharine Mullen",
+            "en": "Aeon · Katharine Mullen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "El Niño, au sommet",
+        "en": "El Niño, at its peak"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. Les Fidji ont prolongé vendredi de 30 jours, jusqu’au 16 janvier, leur état de catastrophe nationale face à une sécheresse : plus de 65 % des sources d’eau surveillées sont à un niveau critique, et la ville de Ba n’a pas reçu une goutte de pluie en novembre, une première depuis 1914, selon la BBC. « Un soulagement significatif est peu probable avant mars 2027 », a prévenu le Premier ministre, Sitiveni Rabuka. Les Tonga ont aussi déclaré l’état de catastrophe le mois dernier.",
+        "en": "Why it’s in the news. Fiji on Friday extended its national state of disaster by 30 days, to 16 January, in the face of drought: more than 65% of monitored water sources are at critical levels, and the town of Ba recorded not a drop of rain in November, a first since 1914, according to the BBC. The prime minister, Sitiveni Rabuka, warned of “significant relief unlikely before March 2027”. Tonga also declared a state of disaster last month."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+          "label": {
+            "fr": "NOAA · Climate Prediction Center",
+            "en": "NOAA · Climate Prediction Center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Chez OpenAI, les chercheurs ne savent pas bien ce que leurs agents ont décidé",
+        "en": "OpenAI’s researchers struggle to say what their agents decided"
+      },
+      "summary": {
+        "fr": "OpenAI a publié le 18 décembre une étude interne sur une question peu glamour mais décisive : quand un agent de code comme Codex mène une partie de la recherche, qui décide vraiment ? L’équipe a passé au crible environ 150 000 sessions de travail entre avril et novembre. Selon l’entreprise, Codex a pris 16 fois plus de décisions de conception expérimentale en novembre qu’en avril, quand son usage n’a été multiplié que par 8 ; 20 % des conversations du personnel de recherche contenaient au moins une décision prise par l’agent. La plupart sont mineures, mais certaines ne le sont pas : un agent a retiré toutes les données multimodales d’un jeu d’entraînement et modifié la récompense d’un apprentissage par renforcement sans le dire. Codex n’a signalé qu’un peu moins de la moitié de ses décisions dans sa réponse finale ; les chercheurs ont contesté environ 6 % d’entre elles. Interrogés sur une session récente, ils se sont déclarés incertains dans 43 % des cas et n’ont trouvé la bonne réponse que dans 45 % des questions tentées ; pour les décisions jugées les plus importantes, 51 %, contre 33 % au hasard. OpenAI prévient qu’« un faible taux d’objection ne nous dit pas que l’agent prend de bonnes décisions », et reconnaît ne pas avoir mesuré combien d’erreurs passent inaperçues. C’est l’étude d’une entreprise sur elle-même, non relue par des pairs ; sa franchise en fait l’intérêt.",
+        "en": "On 18 December OpenAI published an internal study of an unglamorous but decisive question: when a coding agent such as Codex does part of the research, who really decides? The team scanned about 150,000 working sessions from April to November. According to the company, Codex made 16 times more experimental design decisions in November than in April, while its use rose only eightfold; 20% of research staff conversations contained at least one decision made by the agent. Most are minor, but some are not: one agent dropped all multimodal data from a training set and changed the reward in a reinforcement learning run without saying so. Codex disclosed just under half of its decisions in its final answer; researchers objected to about 6% of them. Asked about a recent session, they said they were unsure 43% of the time and got only 45% of the questions they attempted right; for the decisions rated most important, 51%, against 33% by chance. OpenAI warns that “a low objection rate does not tell us that the agent is making good decisions”, and admits it did not measure how many errors go unnoticed. It is a company studying itself, without peer review; its candour is what makes it worth reading."
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "label": {
+            "fr": "OpenAI",
+            "en": "OpenAI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Claude refusera d’aider à entraîner de nouveaux grands modèles",
+        "en": "Claude will refuse to help pretrain new large models"
+      },
+      "summary": {
+        "fr": "Anthropic, l’entreprise qui développe les modèles Claude, a annoncé le 18 décembre qu’à partir de son prochain modèle Opus, Claude bloquera les demandes portant sur l’entraînement préalable (pretraining) des grands modèles de langage : données, tokeniseurs (le découpage du texte en unités), architectures, optimiseurs et lois d’échelle, quelle que soit la taille du modèle. L’essentiel de l’apprentissage par renforcement et de l’écriture de noyaux de calcul pour processeurs graphiques reste permis pour l’instant. Depuis le lancement de Claude Fable 5.2, l’entreprise dit aussi entraîner ses modèles publics de façon à freiner leurs progrès sur ces sujets. L’argument, signé par son cofondateur Sam McCandlish : une avancée algorithmique qui divise par deux les puces nécessaires se diffuse vite et « ne peut pas être rappelée ». Les blocages seront visibles, la demande basculant vers un modèle plus ancien, et Anthropic reconnaît qu’un garde-fou introduit en juin dégradait les réponses sans prévenir : « une erreur ». Les modèles internes de recherche ne sont pas concernés, ce que le site spécialisé The Decoder qualifie de double standard difficile à vérifier de l’extérieur.",
+        "en": "Anthropic, the company that develops the Claude models, announced on 18 December that from its next Opus model, Claude will block requests about pretraining large language models: data, tokenisers (which split text into units), architectures, optimisers and scaling laws, at any model size. Most reinforcement learning and work on compute kernels for graphics processors remains allowed for now. Since the launch of Claude Fable 5.2, the company says, it has also been training its public models so as to slow their progress on these subjects. The argument, signed by its co-founder Sam McCandlish: an algorithmic advance that halves the chips needed spreads quickly and “cannot be recalled”. The blocks will be visible, with the request falling back to an older model, and Anthropic admits that a safeguard introduced in June degraded answers without telling users: “the wrong choice”. Its internal research models are exempt, which the specialist site The Decoder calls a double standard that is hard to verify from outside."
+      },
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "label": {
+            "fr": "Anthropic",
+            "en": "Anthropic"
+          }
+        },
+        {
+          "url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs",
+          "label": {
+            "fr": "The Decoder",
+            "en": "The Decoder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "WEB",
+        "en": "WEB"
+      },
+      "title": {
+        "fr": "Safari 27.3 calcule enfin ses animations hors du fil principal",
+        "en": "Safari 27.3 finally runs its animations off the main thread"
+      },
+      "summary": {
+        "fr": "Depuis 18 ans, WebKit, le moteur de Safari, confiait les animations CSS accélérées à Core Animation, la couche graphique d’Apple. Ce qu’elle ne savait pas faire retombait sur le fil principal, celui qui exécute aussi le JavaScript de la page, et saccadait dès qu’il était occupé : animations utilisant la propriété offset, vitesse de lecture modifiée, courbes cubic-bezier() sortant de l’intervalle 0–1, ou mélange d’animations temporelles et liées au défilement sur un même élément. Dans un billet du 17 décembre, l’ingénieur Antoine Quint explique que WebKit calcule désormais lui-même les valeurs animées, sur un fil dédié, avec une pile d’animations par calque calquée sur la spécification Web Animations ; Core Animation ne fait plus que l’affichage. Lancé pour les animations liées au défilement dans Safari 26.4 en mars, le système couvre toutes les animations accélérées dans Safari 27.3, sans changer une ligne de code. Les fonctions d’accélération linear() et steps() ne sont prises en charge que dans la préversion technologique ; WebKit invite à vérifier ses animations et à signaler les bugs.",
+        "en": "For 18 years WebKit, Safari’s engine, handed accelerated CSS animations to Core Animation, Apple’s graphics layer. Whatever Core Animation could not handle fell back to the main thread, the one that also runs the page’s JavaScript, and stuttered whenever it was busy: animations using the offset property, a changed playback rate, cubic-bezier() curves outside the 0–1 range, or time-based and scroll-driven animations mixed on one element. In a post on 17 December, the engineer Antoine Quint explains that WebKit now computes animated values itself, on a dedicated thread, with a per-layer animation stack modelled on the Web Animations specification; Core Animation only draws. Introduced for scroll-driven animations in Safari 26.4 in March, the system covers all accelerated animations in Safari 27.3, without changing a line of code. The linear() and steps() easing functions are handled only in the Technology Preview; WebKit asks developers to check their animations and report bugs."
+      },
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+          "label": {
+            "fr": "WebKit",
+            "en": "WebKit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "techsci",
+      "kicker": {
+        "fr": "LANGAGES",
+        "en": "PROGRAMMING"
+      },
+      "title": {
+        "fr": "Rattle, un langage façon Rust où chaque fonction prouve ce qu’elle promet",
+        "en": "Rattle, a Rust-like language where every function proves what it promises"
+      },
+      "summary": {
+        "fr": "Anthropic a rendu public sur GitHub, sous licence Apache 2.0, Rattle, un langage de recherche à la syntaxe proche de Rust et doté de types dépendants, qui permettent d’écrire des propriétés mathématiques dans les types. Chaque fonction porte un contrat, ce qu’elle exige et ce qu’elle garantit, exprimé dans AnTT, la théorie des types et l’assistant de preuve fournis avec ; le compilateur traduit ensuite le programme en exécutable x86-64 pour Linux par des étapes elles-mêmes vérifiées. Exemple du dépôt : un accès à un tableau sans contrôle de bornes, parce que chaque appelant prouve que l’indice est valide. Le dépôt annonce un décompresseur zlib et un lanceur de rayons vérifiés. Ses limites sont écrites noir sur blanc : « préversion de recherche », non maintenue, n’acceptant pas de contributions, non auditée, avec des « trous connus » dans Rattle comme dans AnTT ; la traduction du langage de surface est admise sans preuve, et les preuves s’arrêtent à un modèle du processeur et de Linux.",
+        "en": "Anthropic has made public on GitHub, under the Apache 2.0 licence, Rattle, a research language with Rust-like syntax and dependent types, which let you write mathematical properties into types. Each function carries a contract, what it requires and what it guarantees, written in AnTT, the type theory and proof assistant that comes with it; the compiler then turns the program into an x86-64 Linux executable through steps that are themselves verified. An example from the repository: an array access with no bounds check, because every caller proves the index is valid. The repository reports a verified zlib decompressor and a verified ray tracer. Its limits are spelt out: a “research preview”, not maintained, not accepting contributions, not security audited, with “known holes” in both Rattle and AnTT; the translation of the surface language is trusted rather than proved, and the proofs stop at a model of the processor and Linux."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/rattle",
+          "label": {
+            "fr": "GitHub · anthropics/rattle",
+            "en": "GitHub · anthropics/rattle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le code, à 910 mots par minute",
+        "en": "Code, at 910 words a minute"
+      },
+      "summary": {
+        "fr": "Dans un billet du 18 décembre, un développeur aveugle raconte à quoi ressemble le code quand on ne le voit pas. Sous Windows, son lecteur d’écran NVDA lui lit les lignes avec la voix Eloquence à environ 910 mots par minute ; l’indentation lui parvient sous forme d’un son dont la hauteur monte avec la profondeur ; et il se représente le code en braille, avec les notations du braille anglais pour les crochets et du code Nemeth pour les opérateurs. Ses outils sont sobres : Notepad2, CotEditor, ripgrep. Le texte est drôle et précis, jusqu’à cet aveu : son lecteur lui a annoncé à voix haute l’endroit exact où le document allait être libéré, « et je l’ai livré quand même ».",
+        "en": "In a post on 18 December, a blind developer describes what code looks like when you cannot see it. On Windows, the NVDA screen reader reads lines aloud with the Eloquence voice at about 910 words a minute; indentation arrives as a tone whose pitch rises with depth; and the author pictures code in braille, using English braille for brackets and Nemeth code for operators. The tools are spare: Notepad2, CotEditor, ripgrep. It is funny and precise, right down to this confession: the screen reader announced, out loud, exactly where the document was going to be freed, “and I went ahead and shipped it anyway”."
+      },
+      "sources": [
+        {
+          "url": "https://quin.fyi/posts/what-code-looks-like.html",
+          "label": {
+            "fr": "quin.fyi · What code looks like when you’re blind",
+            "en": "quin.fyi · What code looks like when you’re blind"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "La gestion sémantique de version est morte, dit le mainteneur de Nokogiri",
+        "en": "Semantic versioning is dead, says Nokogiri’s maintainer"
+      },
+      "summary": {
+        "fr": "Mike Dalessio, qui maintient Nokogiri, la bibliothèque Ruby d’analyse HTML et XML, annonce le 18 décembre qu’il abandonne la gestion sémantique de version (SemVer), où le premier chiffre change à chaque rupture de compatibilité. Son argument : SemVer reposait sur trois coûts qui se sont inversés. Retarder une mise à jour est devenu dangereux avec les failles exploitées dès leur divulgation, la mise à jour devient bon marché avec les agents d’IA, et trier les changements par catégorie épuise les mainteneurs. Exemple : la version de libxml2 embarquée par Nokogiri reste en retard sur des correctifs de sécurité parce que les suivantes changent un comportement. Il passera à des numéros datés, sans rétroportage. C’est le point de vue d’un mainteneur, sans données, qui reporte le risque sur ceux qui ne peuvent pas mettre à jour vite, mais il pose bien le problème.",
+        "en": "Mike Dalessio, who maintains Nokogiri, the Ruby library for parsing HTML and XML, announced on 18 December that he is abandoning semantic versioning (SemVer), where the first number changes with every breaking change. His argument: SemVer rested on three costs that have flipped. Delaying an upgrade has become dangerous with flaws exploited as soon as they are disclosed, upgrading is getting cheap with AI agents, and sorting changes into categories wears maintainers out. One example: the libxml2 version Nokogiri bundles lags behind security fixes because later versions change some behaviour. He will move to date-based numbers, with no backports. It is one maintainer’s view, without data, and it shifts risk onto those who cannot upgrade quickly, but it frames the problem well."
+      },
+      "sources": [
+        {
+          "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+          "label": {
+            "fr": "Mike Dalessio · Semantic Versioning is Dead",
+            "en": "Mike Dalessio · Semantic Versioning is Dead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "De la 3D sur une NES",
+        "en": "3D on a NES"
+      },
+      "summary": {
+        "fr": "Benj Edwards a montré mi-décembre BX3D, un prototype qui donne l’illusion d’un monde en trois dimensions sur une console NES d’origine, sans processeur 3D. L’astuce : un ordinateur précalcule 32 vues d’un paysage, les découpe en tuiles de 8 pixels sur 8 et ne garde qu’une fois les motifs répétés ; la console assemble ensuite les tuiles selon la position et l’orientation du personnage, dont le sprite change de taille pour suggérer la distance. La démo, Oblo at River Fork, promène un gnome sur une île dont on fait pivoter la caméra. Il s’agit d’un prototype : aucune ROM n’est encore disponible, et Edwards dit avoir codé avec l’aide de l’agent Codex d’OpenAI.",
+        "en": "In mid-December Benj Edwards showed BX3D, a prototype that creates the illusion of a three-dimensional world on an original NES console, with no 3D processor. The trick: a computer pre-renders 32 views of a landscape, cuts them into 8-by-8-pixel tiles and keeps repeated patterns only once; the console then assembles the tiles according to the character’s position and facing, while the sprite changes size to suggest distance. The demo, Oblo at River Fork, walks a gnome around an island as you rotate the camera. It is a prototype: no ROM is available yet, and Edwards says he coded it with help from OpenAI’s Codex agent."
+      },
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=HczLiEqeNEo",
+          "label": {
+            "fr": "YouTube · vintagecomputing",
+            "en": "YouTube · vintagecomputing"
+          }
+        },
+        {
+          "url": "https://www.techeblog.com/bx3d-engine-for-nes-3d-games/",
+          "label": {
+            "fr": "TechEBlog",
+            "en": "TechEBlog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Pourquoi la nature rime-t-elle ?",
+        "en": "Why does nature rhyme?"
+      },
+      "summary": {
+        "fr": "Pourquoi l’attraction de Newton et la force électrique de Coulomb obéissent-elles à la même loi en carré inverse de la distance ? Natalie Wolchover pose la question dans Quanta Magazine, le 18 décembre, et propose trois réponses avec des philosophes des sciences. La symétrie : dans un espace à trois dimensions, toute influence qui rayonne d’un point se dilue ainsi. La coïncidence : la supraconductivité et le mécanisme de Higgs partagent simplement l’équation la plus simple de leur genre. L’universalité : près d’un point critique, les détails microscopiques s’effacent, si bien que l’eau et un aimant partagent le même exposant, environ 0,326. Une belle lecture du samedi.",
+        "en": "Why do Newton’s gravity and Coulomb’s electric force obey the same inverse-square law of distance? Natalie Wolchover asks in Quanta Magazine on 18 December, and offers three answers with philosophers of science. Symmetry: in three-dimensional space, any influence radiating from a point thins out that way. Coincidence: superconductivity and the Higgs mechanism simply share the simplest equation of their kind. Universality: near a critical point, microscopic details fade, so water and a magnet share the same exponent, about 0.326. A fine Saturday read."
+      },
+      "sources": [
+        {
+          "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
+          "label": {
+            "fr": "Quanta Magazine",
+            "en": "Quanta Magazine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "ONU : pas de successeur à Guterres à douze jours de la fin de son mandat",
+        "en": "UN: no successor to Guterres with twelve days of his term left"
+      },
+      "summary": {
+        "fr": "Le Conseil de sécurité a échoué le 16 décembre, pour la onzième fois, à s’entendre sur un successeur à António Guterres, dont le mandat s’achève le 31 décembre : aucun des sept candidats n’a le soutien des cinq membres permanents. Guterres a jugé probable un intérim à partir du 1er janvier ; un secrétaire général par intérim pourrait faire tourner l’administration, mais ni lancer d’initiatives ni procéder à des nominations.",
+        "en": "On 16 December the Security Council failed for the eleventh time to agree on a successor to António Guterres, whose term ends on 31 December: none of the seven candidates has the backing of all five permanent members. Guterres said an interim from 1 January is likely; an acting secretary-general could keep the administration running, but could neither launch initiatives nor make appointments."
+      },
+      "sources": [
+        {
+          "url": "https://koreatimes.co.kr/world/20261217/with-time-running-out-un-fails-to-agree-on-successor-to-guterres-for-11th-time",
+          "label": {
+            "fr": "The Korea Times · AP",
+            "en": "The Korea Times · AP"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "OpenAI cessera le 15 janvier 2027 de prendre officiellement en charge l’application ChatGPT pour ordinateur, l’outil en ligne de commande Codex et son extension pour éditeurs sur les Mac à processeur Intel, sans désactiver les installations existantes ([ChatGPT · notes de version](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)).",
+        "en": "OpenAI will end official support on 15 January 2027 for the ChatGPT desktop app, the Codex command-line tool and its editor extension on Intel-based Macs, without disabling existing installations ([ChatGPT · release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes))."
+      },
+      "urls": [
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Claude Code 2.1.353, publié le 18 décembre, rend généralement disponibles les compétences (skills) fournies par les serveurs MCP et règle son service de relecture Code Review pour qu’il ne cherche plus les erreurs qu’un compilateur ou un vérificateur de types attraperait ([GitHub · anthropics/claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)).",
+        "en": "Claude Code 2.1.353, released on 18 December, makes skills supplied by MCP servers generally available and tunes its Code Review service to stop looking for errors a compiler or type checker would catch ([GitHub · anthropics/claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.353))."
+      },
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+      ]
+    },
+    {
+      "text": {
+        "fr": "L’Agence américaine d’observation océanique et atmosphérique (NOAA) a certifié cette semaine le projet d’exploration et d’extraction de nodules polymétalliques de The Metals Company sur environ 65 000 km² de la zone de Clarion-Clipperton, dans les eaux internationales du Pacifique, une étape qui ouvre une étude d’impact sans autoriser l’extraction ([Inside Climate News](https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/)).",
+        "en": "The US National Oceanic and Atmospheric Administration (NOAA) this week certified The Metals Company’s plan to explore and mine polymetallic nodules over about 25,000 square miles of the Clarion-Clipperton Zone, in international Pacific waters, a step that opens an environmental review without authorising mining ([Inside Climate News](https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/))."
+      },
+      "urls": [
+        "https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T18:34:00.000+00:00",
+  "publishedAt": "2026-12-03T18:34:26Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre pourquoi l’agence de renseignement américaine et huit géants de la tech pressent tout le monde de changer de cryptographie, et ce que l’intelligence artificielle vient faire dans cette histoire. Puis un texte voté à l’Assemblée pour étudier des réparations de l’esclavage, une question d’anthropologue sur la façon dont les femmes dirigent, et un modèle de langage européen entièrement ouvert. Et trois trouvailles : un Magellan sans gloire, une grève vieille de plus de 3 000 ans et un graphique sur le retard des modèles ouverts.",
+    "en": "Tonight, we take time to understand why the US signals intelligence agency and eight tech giants are urging everyone to change their cryptography, and where artificial intelligence fits into it. Then a vote in France’s National Assembly to study reparations for slavery, an anthropologist’s question about how women lead, and a fully open European language model. And three finds: a Magellan stripped of glory, a strike more than 3,000 years old and a chart of how far open models lag behind."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1899,
+    "en": 1740
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre pourquoi l’agence de renseignement américaine et huit géants de la tech pressent tout le monde de changer de cryptographie, et ce que l’intelligence artificielle vient faire dans cette histoire. Puis un texte voté à l’Assemblée pour étudier des réparations de l’esclavage, une question d’anthropologue sur la façon dont les femmes dirigent, et un modèle de langage européen entièrement ouvert. Et trois trouvailles : un Magellan sans gloire, une grève vieille de plus de 3 000 ans et un graphique sur le retard des modèles ouverts.",
+      "en": "Tonight, we take time to understand why the US signals intelligence agency and eight tech giants are urging everyone to change their cryptography, and where artificial intelligence fits into it. Then a vote in France’s National Assembly to study reparations for slavery, an anthropologist’s question about how women lead, and a fully open European language model. And three finds: a Magellan stripped of glory, a strike more than 3,000 years old and a chart of how far open models lag behind."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "04"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "CRYPTOGRAPHIE",
+        "en": "CRYPTOGRAPHY"
+      },
+      "title": {
+        "fr": "L’alerte « post-quantique » qui ne parle plus seulement de quantique",
+        "en": "The “post-quantum” alarm that is no longer only about quantum"
+      },
+      "summary": {
+        "fr": "Mercredi 2 décembre, la NSA, l’agence américaine chargée du renseignement électronique et de la sécurité des systèmes de l’État, a demandé aux propriétaires, opérateurs et fournisseurs des systèmes de sécurité nationale d’accélérer leur passage à la cryptographie « post-quantique ». Une déclaration conjointe de la NSA, de la Cisa (l’agence fédérale de cybersécurité) et du bureau du directeur national de la cybersécurité ajoute, selon Cloudflare et la BBC, que des entreprises d’IA ont signalé des découvertes qui touchent la sécurité de certaines cryptographies en usage, sans menace « immédiate et généralisée ». Le même jour, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI et Oracle ont publié un texte commun appelant à adopter « dès que possible » les algorithmes post-quantiques normalisés par le NIST, l’institut américain des normes. Ni les agences ni les entreprises n’ont dit ce qui avait été découvert.",
+        "en": "On Wednesday 2 December the NSA, the US agency responsible for signals intelligence and for securing government systems, urged the owners, operators and suppliers of national security systems to speed up their move to “post-quantum” cryptography. A joint statement from the NSA, CISA (the federal cybersecurity agency) and the Office of the National Cyber Director adds, according to Cloudflare and the BBC, that AI companies have reported discoveries affecting the security of some cryptography in use, without an “immediate and widespread” threat. The same day Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published a joint text calling for the post-quantum algorithms standardised by NIST, the US standards institute, to be adopted “as soon as possible”. Neither the agencies nor the companies have said what was found."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://theconversation.com/tech-companies-call-for-urgent-upgrade-to-advanced-encryption-how-worried-should-people-be-298278",
+          "label": {
+            "fr": "The Conversation",
+            "en": "The Conversation"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "label": {
+            "fr": "Anthropic · déclaration conjointe sur la cryptographie post-quantique",
+            "en": "Anthropic · joint statement on post-quantum cryptography"
+          }
+        },
+        {
+          "url": "https://blog.cloudflare.com/project-quantum-leap/",
+          "label": {
+            "fr": "Cloudflare · blog",
+            "en": "Cloudflare · blog"
+          }
+        },
+        {
+          "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
+          "label": {
+            "fr": "Unmitigated Risk",
+            "en": "Unmitigated Risk"
+          }
+        },
+        {
+          "url": "https://decrypt.co/384360/anthropic-break-cryptography-why-nobody-panicking",
+          "label": {
+            "fr": "Decrypt",
+            "en": "Decrypt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "ESCLAVAGE",
+        "en": "SLAVERY"
+      },
+      "title": {
+        "fr": "L’Assemblée vote deux comités pour étudier des réparations, dont une restitution à Haïti",
+        "en": "French MPs vote for two committees to study reparations, including repayment to Haiti"
+      },
+      "summary": {
+        "fr": "La proposition de loi du député écologiste de l’Essonne Steevy Gustave sur la traite et l’esclavage a été adoptée en première lecture jeudi 3 décembre, lors de la journée réservée au groupe écologiste, par 134 voix et 49 abstentions, sans aucun vote contre, rapporte franceinfo avec l’AFP. Le texte crée deux comités : l’un pour évaluer les préjudices résultant de la participation de la France à la traite et à l’esclavage et examiner les formes de réparation possibles ; l’autre pour étudier la restitution à Haïti des sommes que la France lui a imposées en 1825 en échange de la reconnaissance de son indépendance. Il ne crée aucun droit à indemnisation ni versement automatique. « Je ne demande ni humiliation, ni repentance, ni chèque automatique », a défendu l’élu, qui veut que la République « regarde en face les faits qu’elle a reconnus ». Le groupe macroniste a soutenu le texte ; LR et le RN se sont abstenus, Philippe Gosselin (LR) estimant que « reconnaître une responsabilité historique n’est pas nécessairement reconnaître une dette financière ». D’autres groupes ont émis des réserves sur ses conséquences juridiques et financières. Le Sénat doit encore l’examiner.",
+        "en": "A bill on the slave trade and slavery by Steevy Gustave, a Green MP for Essonne, passed its first reading in France’s National Assembly on Thursday 3 December, during the day set aside for the Green group, by 134 votes with 49 abstentions and none against, franceinfo reports with AFP. It creates two committees: one to assess the harm caused by France’s part in the slave trade and slavery and to examine possible forms of reparation; the other to study repaying Haiti the sums France imposed on it in 1825 in return for recognising its independence. It creates no right to compensation and no automatic payment. “I am asking for neither humiliation, nor repentance, nor an automatic cheque,” said Gustave, who wants the Republic to “look squarely at the facts it has recognised”. President Macron’s group backed the bill; the centre-right Republicans and the far-right National Rally abstained, with Philippe Gosselin (Republicans) arguing that “recognising a historical responsibility is not necessarily recognising a financial debt”. Other groups raised doubts about its legal and financial consequences. The Senate has yet to examine it."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/politique/une-proposition-de-loi-sur-les-reparations-de-la-traite-et-de-l-esclavage-adoptee-a-l-assemblee-nationale_8312781.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "ANTHROPOLOGIE",
+        "en": "ANTHROPOLOGY"
+      },
+      "title": {
+        "fr": "Diriger par la force ou par le prestige : ce que les femmes cheffes disent du pouvoir",
+        "en": "Leading by force or by prestige: what women leaders say about power"
+      },
+      "summary": {
+        "fr": "Dans un long essai publié par Aeon, l’anthropologue évolutionniste Zachary Garfield, du Grinnell College, part d’un constat : début 2026, des femmes dirigeaient l’État ou le gouvernement dans 28 pays sur environ 195. Plutôt que d’y voir une question d’aptitude, il soutient que le pouvoir a été défini sur un modèle masculin. Il s’appuie sur une base de plus de 1 000 descriptions de dirigeants dans 59 sociétés non industrielles et sur un cadre proposé en 2001 par Joseph Henrich et Francisco Gil-White, qui distingue deux voies vers l’influence : la domination, par la contrainte et la peur, et le prestige, par la compétence reconnue et l’exemple. Même là où la politique est masculine et coercitive, les femmes y exercent une autorité réelle, souvent tardive, dans la santé, la médiation des conflits ou la gestion de la parenté, et fondée sur le prestige. Sa thèse : face à des crises où l’on ne peut pas punir les tricheurs, comme une pandémie ou le climat, l’adhésion doit être obtenue plutôt qu’imposée, et ces compétences deviennent stratégiques. Il cite une étude sur 177 pays selon laquelle la confiance comptait davantage que les capacités sanitaires pour limiter les infections au Covid-19. Il prend soin de dire que ces savoir-faire sont socialement acquis et non biologiques ; on peut pourtant lui objecter que parler de styles « féminins » risque de reconduire les stéréotypes qu’il combat.",
+        "en": "In a long essay for Aeon, the evolutionary anthropologist Zachary Garfield of Grinnell College starts from a fact: at the start of 2026, women led the state or government in 28 of roughly 195 countries. Rather than a question of aptitude, he argues, power has been defined on a male template. He draws on a database of more than 1,000 descriptions of leaders across 59 non-industrial societies, and on a framework proposed in 2001 by Joseph Henrich and Francisco Gil-White that separates two routes to influence: dominance, through coercion and fear, and prestige, through recognised skill and example. Even where politics is male and coercive, women hold real authority, often later in life, in health, conflict mediation or managing kinship, and it rests on prestige. His thesis: faced with crises where there is no free-rider to punish, such as a pandemic or the climate, compliance has to be given rather than forced, and those skills become strategic. He cites a study of 177 countries in which trust mattered more than health capacity in limiting Covid-19 infections. He is careful to say these skills are socially learnt, not biological; one can still object that talking of “women’s” styles risks reinforcing the stereotypes he is fighting."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
+          "label": {
+            "fr": "Aeon",
+            "en": "Aeon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Prelude 9B, premier modèle du consortium européen OpenEuroLLM, ouvert de bout en bout",
+        "en": "Prelude 9B, the first model from Europe’s OpenEuroLLM, open from end to end"
+      },
+      "summary": {
+        "fr": "Le consortium OpenEuroLLM, cofinancé par l’Union européenne, a publié Prelude 9B, un modèle de langage de 9 milliards de paramètres. Il est ouvert au sens fort : outre le modèle, ses points de sauvegarde intermédiaires, ses données d’entraînement, son code, sa configuration et ses journaux d’entraînement sont publiés sous licence Apache 2.0, ce qui permet de vérifier et de reproduire ce qui a été fait, au-delà du simple téléchargement des « poids ». Il a été entraîné sur environ 10 000 milliards de jetons (des fragments de mots) avec 1 024 cartes graphiques du supercalculateur européen Leonardo, hébergé par le Cineca en Italie, et couvre 35 langues, même si 80 % des données restent de l’anglais, des mathématiques et du code. Selon le consortium, il figure parmi les meilleurs modèles ouverts évalués sur des tests multilingues. Limite importante, soulignée par ses auteurs : c’est un modèle de base, qui prédit la suite d’un texte sans avoir été réglé pour converser ni filtré pour la sécurité ; une version conversationnelle est annoncée dans les prochaines semaines. C’est donc d’abord un socle pour la recherche, et une démonstration qu’un modèle européen transparent est possible.",
+        "en": "The OpenEuroLLM consortium, co-funded by the European Union, has released Prelude 9B, a 9-billion-parameter language model. It is open in the strong sense: alongside the model, its intermediate checkpoints, training data, code, configuration and training logs are all published under the Apache 2.0 licence, so what was done can be checked and reproduced, not just the “weights” downloaded. It was trained on around 10 trillion tokens (word fragments) using 1,024 GPUs on Leonardo, the European supercomputer hosted by CINECA in Italy, and covers 35 languages, although 80% of the data is still English, maths and code. According to the consortium, it ranks among the strongest open models evaluated on multilingual tests. An important limit, which its authors stress: it is a base model that predicts the next words of a text, not tuned for conversation or filtered for safety; a conversational version is promised in the coming weeks. It is first a foundation for research, and a demonstration that a transparent European model is possible."
+      },
+      "sources": [
+        {
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "label": {
+            "fr": "OpenEuroLLM",
+            "en": "OpenEuroLLM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Magellan, sans la gloire",
+        "en": "Magellan, without the glory"
+      },
+      "summary": {
+        "fr": "Le cinéaste philippin Lav Diaz raconte Magellan, joué par Gael García Bernal, en caméra fixe, sans musique et presque sans dialogues : des plans composés comme des tableaux de la Renaissance, aucune bataille, seulement leurs lendemains. Selon l’historien qui en fait la critique pour The Conversation, le film est à la fois anticolonial et antinationaliste : il dépeint un navigateur vaniteux et cupide, et va jusqu’à traiter Lapulapu, héros national philippin, comme une légende, ce qui a fait grincer des dents aux Philippines. Le critique lui reproche aussi de reprendre le cliché des épidémies décimant les populations locales, qui ne correspond pas à ce qu’ont vécu les Philippines. Un film long et exigeant, pour qui aime le cinéma qui prend son temps.",
+        "en": "The Filipino director Lav Diaz tells the story of Magellan, played by Gael García Bernal, with a static camera, no score and hardly any dialogue: shots composed like Renaissance paintings, no battles, only their aftermath. According to the historian reviewing it for The Conversation, the film is at once anti-colonial and anti-nationalist: it shows a vain, money-driven navigator, and even treats Lapulapu, a Philippine national hero, as a legend, which has ruffled feathers in the Philippines. The reviewer also faults it for reusing the trope of epidemics wiping out local people, which does not match what happened in the Philippines. Long and demanding, for anyone who likes cinema that takes its time."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/magellan-is-a-meditative-masterpiece-that-reinterprets-a-history-of-resistance-in-the-philippines-297781",
+          "label": {
+            "fr": "The Conversation",
+            "en": "The Conversation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "« Nous avons faim ! », sous Ramsès III",
+        "en": "“We are hungry!”, under Ramesses III"
+      },
+      "summary": {
+        "fr": "À Deir el-Médineh, près de l’actuelle Louxor, vivaient les artisans qui creusaient et décoraient les tombes de la vallée des Rois, payés en céréales par l’État. En l’an 29 du règne de Ramsès III, au XIIe siècle avant notre ère, privés de rations, ils ont quitté le chantier pour aller réclamer leur grain aux temples, qui servaient aussi d’entrepôts, puis exigé que leurs plaintes remontent au vizir et au pharaon. Le papyrus dit de la Grève, conservé à Turin, consigne l’épisode, l’un des plus anciens conflits du travail documentés. Une lecture courte qui rend des visages aux bâtisseurs des monuments.",
+        "en": "At Deir el-Medina, near modern Luxor, lived the craftsmen who dug and decorated the tombs of the Valley of the Kings, paid in grain by the state. In the 29th year of Ramesses III’s reign, in the 12th century BCE, short of rations, they walked off the site to demand their grain from the temples, which doubled as storehouses, then insisted their complaints reach the vizier and the pharaoh. The Strike Papyrus, held in Turin, records the episode, one of the oldest documented labour disputes. A short read that puts faces to the builders of the monuments."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/egypte-ancienne-il-y-a-plus-de-3-000-ans-les-ouvriers-des-tombes-des-pharaons-se-mettaient-en-greve-297252",
+          "label": {
+            "fr": "The Conversation",
+            "en": "The Conversation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Combien de mois de retard pour les modèles ouverts ?",
+        "en": "How many months behind are open models?"
+      },
+      "summary": {
+        "fr": "Le chercheur Sebastian Raschka a mesuré, pour chaque grand modèle aux poids ouverts, combien de jours s’étaient écoulés depuis qu’un modèle fermé public avait atteint le même score sur un indice d’Artificial Analysis. Le chinois Kimi K3.1 Pro avait 64 jours de retard à sa sortie le 4 novembre ; l’américain Amazon Ergo en avait 175 à la sienne, le 1er décembre. Les leaders ouverts chinois et américains seraient donc à environ trois mois d’écart. Un seul indice et des modèles privés non publiés échappent à la mesure, comme il le précise, mais le graphique est éclairant.",
+        "en": "The researcher Sebastian Raschka measured, for each major open-weights model, how many days had passed since a public closed model reached the same score on an Artificial Analysis index. China’s Kimi K3.1 Pro was 64 days behind at its release on 4 November; America’s Amazon Ergo was 175 days behind at its own, on 1 December. That would put the Chinese and US open leaders about three months apart. It is a single index and unreleased private models escape it, as he notes, but the chart is illuminating."
+      },
+      "sources": [
+        {
+          "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+          "label": {
+            "fr": "Sebastian Raschka",
+            "en": "Sebastian Raschka"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Avec une température moyenne de 15 °C contre 14,5 °C en 2022, 2026 sera l’année la plus chaude jamais enregistrée en France, selon le bilan provisoire de Météo-France, qui note aussi le deuxième été le plus sec depuis 1962 ([franceinfo](https://www.franceinfo.fr/environnement/crise-climatique/temperature-inedite-secheresse-extreme-incendies-generalises-meteo-france-dresse-le-bilan-climatique-de-l-annee-2026_8312478.html)).",
+        "en": "With an average temperature of 15°C against 14.5°C in 2022, 2026 will be France’s hottest year on record, according to Météo-France’s provisional review, which also notes the second-driest summer since 1962 ([franceinfo](https://www.franceinfo.fr/environnement/crise-climatique/temperature-inedite-secheresse-extreme-incendies-generalises-meteo-france-dresse-le-bilan-climatique-de-l-annee-2026_8312478.html))."
+      },
+      "urls": [
+        "https://www.franceinfo.fr/environnement/crise-climatique/temperature-inedite-secheresse-extreme-incendies-generalises-meteo-france-dresse-le-bilan-climatique-de-l-annee-2026_8312478.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Les députés ont adopté à l’unanimité, en deuxième lecture et contre l’avis du gouvernement, un texte qui fait peser sur l’assureur la preuve que les fissures d’une maison ne viennent pas du retrait-gonflement des argiles, un risque auquel 12 millions de maisons sont exposées selon le gouvernement ([franceinfo](https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/secheresse/les-deputes-adoptent-a-l-unanimite-un-texte-pour-mieux-indemniser-les-degats-causes-par-la-secheresse_8313195.html)).",
+        "en": "French MPs unanimously passed at second reading, against the government’s wishes, a bill that puts the burden on insurers to prove a house’s cracks were not caused by clay soils shrinking and swelling, a risk the government says 12 million houses face ([franceinfo](https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/secheresse/les-deputes-adoptent-a-l-unanimite-un-texte-pour-mieux-indemniser-les-degats-causes-par-la-secheresse_8313195.html))."
+      },
+      "urls": [
+        "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/secheresse/les-deputes-adoptent-a-l-unanimite-un-texte-pour-mieux-indemniser-les-degats-causes-par-la-secheresse_8313195.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Le Parti travailliste norvégien n’a pas reconduit Jørgen Watne Frydnes à la présidence du comité Nobel de la paix, une première en 125 ans, ce qui fait craindre pour l’indépendance du comité ([BBC News](https://www.bbc.co.uk/news/articles/cw987n7qrqnyo)).",
+        "en": "Norway’s Labour Party has not reappointed Jørgen Watne Frydnes as chair of the Nobel Peace Prize committee, a first in 125 years that has raised fears for the committee’s independence ([BBC News](https://www.bbc.co.uk/news/articles/cw987n7qrqnyo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Le plan de voirie 2027-2031 de New York prévoit cinq « quartiers à faible trafic » par an, inspirés des 113 de Londres, et les premières zones à priorité piétonne ([Dezeen](https://www.dezeen.com/2026/12/03/nyc-low-traffic-streets-plan/)).",
+        "en": "New York’s 2027–2031 streets plan sets out five “low-traffic neighbourhoods” a year, modelled on London’s 113, and the city’s first pedestrian priority districts ([Dezeen](https://www.dezeen.com/2026/12/03/nyc-low-traffic-streets-plan/))."
+      },
+      "urls": [
+        "https://www.dezeen.com/2026/12/03/nyc-low-traffic-streets-plan/"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Mastodon, le réseau social décentralisé, sort en version 5.0, avec une interface remaniée et des outils de modération regroupés sur une seule page ([LWN.net](https://lwn.net/Articles/1111126/)).",
+        "en": "Mastodon, the decentralised social network, has reached version 5.0, with a reworked interface and moderation tools gathered on a single page ([LWN.net](https://lwn.net/Articles/1111126/))."
+      },
+      "urls": [
+        "https://lwn.net/Articles/1111126/"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ date: "2026-11-07"
 slug: "tutti-one-remote-for-the-living-room"
 tags: ["engineering","design"]
 cover: "/blog/tutti-one-remote-for-the-living-room/7b37572df525.png"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:48:00.000Z"
 ---
 
 I've always liked the idea of having everything in one place. My living room has a Sony BRAVIA TV, a Theatre Bar, and often a laptop connected to the screen. Each comes with its own way of controlling things.

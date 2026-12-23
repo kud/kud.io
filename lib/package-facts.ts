@@ -1,4 +1,5 @@
 import { ghHeaders } from "@/lib/projects"
+import { FETCH_TIMEOUT_MS } from "@/lib/fetch-retry"
 import { getPackageFact } from "@/lib/repo-facts"
 
 const OWNER = "kud"
@@ -57,6 +58,7 @@ export const getPackageFacts = async (
       {
         headers: { ...ghHeaders(), Accept: "application/vnd.github.raw+json" },
         next: { revalidate: false },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       },
     )
     if (!res.ok) return null
