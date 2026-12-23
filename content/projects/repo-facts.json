@@ -275,10 +275,10 @@
       }
     },
     "tag": {
-      "name": "v0.4.3",
-      "version": "0.4.3",
-      "sha": "fa9ba876389ee7cbcded2b9a5932ba03e13e04a3",
-      "date": "2026-12-20T07:50:33Z"
+      "name": "v0.5.2",
+      "version": "0.5.2",
+      "sha": "5ed1453cea7d83db37ac953d5c63b62a7bc658ba",
+      "date": "2026-12-23T17:10:44Z"
     }
   },
   "cli-shot": {
@@ -1693,10 +1693,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.18.1",
-      "version": "1.18.1",
-      "sha": "a16e106573b9bfdc5c3e32e8ec07423b6d1ecfa1",
-      "date": "2026-12-20T07:51:56Z"
+      "name": "v1.19.0",
+      "version": "1.19.0",
+      "sha": "1a672f17c17cae84a055646a7af86c1fd2ef2b41",
+      "date": "2026-12-23T17:21:24Z"
     }
   },
   "sim-crafter-cli": {
