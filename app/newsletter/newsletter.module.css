@@ -485,6 +485,11 @@
     box-shadow 200ms ease;
 }
 
+/* A depth callout has its own ground, which would otherwise hide the wash. */
+.editionText .section[id="section-depth"] .prose p[data-speaking] {
+  background: color-mix(in srgb, var(--c-fn) 12%, var(--bg-2));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .editionText [data-speaking] {
     transition: none;

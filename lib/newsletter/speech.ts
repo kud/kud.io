@@ -51,6 +51,12 @@ export const cleanSpokenText = (text: string) =>
     .replace(/\s+/g, " ")
     .trim()
 
+// A callout's label has its own line on the page, which a voice cannot see, and
+// the page drops the colon that joined it to its text (rehypeLead). This is what
+// to say between the two so they are not run together.
+export const labelBreak = (label: string) =>
+  /[.!?…:]\s*$/.test(label) ? " " : ". "
+
 // Some engines stop part-way through a long utterance (Chrome's online voices
 // fall silent after about fifteen seconds), so a block is spoken in pieces of
 // whole sentences, each short enough to finish. A sentence longer than the

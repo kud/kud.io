@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import {
   chunkText,
   cleanSpokenText,
+  labelBreak,
   pickVoice,
   speakableKicker,
   spokenHeading,
@@ -13,6 +14,15 @@ describe("speech", () => {
     assert.equal(speakableKicker("ARMES AUTONOMES", "fr"), "Armes autonomes")
     assert.equal(speakableKicker("IA & SÉCURITÉ", "fr"), "IA et sécurité")
     assert.equal(speakableKicker("AI & SECURITY", "en"), "AI and security")
+  })
+
+  it("breaks between a callout's label and its text, once", () => {
+    assert.equal(
+      `Pour aller plus loin${labelBreak("Pour aller plus loin")}la page`,
+      "Pour aller plus loin. la page",
+    )
+    assert.equal(labelBreak("Le concept."), " ")
+    assert.equal(labelBreak("Le saviez-vous ?"), " ")
   })
 
   it("reads a story heading as number, kicker, title", () => {

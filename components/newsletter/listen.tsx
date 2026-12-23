@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { Headphones, Pause, Play, Square } from "lucide-react"
 import type { Lang } from "@/lib/newsletter/language"
-import { chunkText, cleanSpokenText, pickVoice } from "@/lib/newsletter/speech"
+import {
+  chunkText,
+  cleanSpokenText,
+  labelBreak,
+  pickVoice,
+} from "@/lib/newsletter/speech"
 
 // Listen: the edition read aloud by the browser's own voice (the Web Speech
 // API's speechSynthesis). Nothing leaves the device and nothing is paid for;
@@ -29,6 +34,9 @@ const LABELS = {
   },
 } as const
 
+// Depth callouts, the one place a lead-in's label is set on its own line.
+const CALLOUT = '#section-depth [data-lead="runin"]'
+
 const BLOCKS = "h1, h2, h3, h4, p, li, blockquote, dt, dd"
 const SKIP = '[data-listen="skip"]'
 const UNSPOKEN =
@@ -51,6 +59,8 @@ const collect = (root: HTMLElement): Chunk[] => {
     if (!raw) {
       const clone = element.cloneNode(true) as HTMLElement
       clone.querySelectorAll(UNSPOKEN).forEach((node) => node.remove())
+      const label = element.matches(CALLOUT) ? clone.firstElementChild : null
+      if (label) label.after(labelBreak(label.textContent ?? ""))
       raw = clone.textContent ?? ""
     }
     const text = cleanSpokenText(raw)
