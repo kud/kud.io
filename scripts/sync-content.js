@@ -3,8 +3,9 @@
 // becomes the multi-page docs site (/projects/<slug>/docs); the README is
 // rendered as the project's landing page (/projects/<slug>) — a nicer version of
 // the README, with the repo as the single source of truth. When a repo ships no
-// docs/index, its README also serves as the fallback docs page. Runs as part of
-// `npm run build` and never fails the build.
+// docs/index, its README also serves as the fallback docs page. Runs by hand
+// (`npm run sync`) and from the refresh-project-content workflow, never during
+// `npm run build`, and never fails on one repo's error.
 import {
   mkdir,
   readdir,
@@ -496,6 +497,21 @@ const readJson = async (path) => {
   }
 }
 
+// Slugs whose content/projects/<slug>/app.json sets `listed: true`: live apps
+// with no public repo, authored here, which the prune must never remove.
+const readListedSlugs = async () => {
+  const entries = await readdir(CONTENT_DIR, { withFileTypes: true }).catch(
+    () => [],
+  )
+  const slugs = []
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+    const app = await readJson(join(CONTENT_DIR, entry.name, "app.json"))
+    if (app.listed === true) slugs.push(entry.name)
+  }
+  return slugs
+}
+
 // One Raycast extension: pull its store metadata, render the monorepo README at
 // the published commit as the landing, and return a compact record for
 // content/raycast.json (read at render time by lib/raycast.ts). Returns null if
@@ -704,10 +720,10 @@ const main = async () => {
 
   // Drop content for slugs no longer live (e.g. a repo renamed away). Guarded on a non-empty
   // search so a transient GitHub outage (repos: []) can't prune every project at once.
-  // A listed app (content/apps.json) has no tagged repo, so no run produces its
-  // slug; its content/projects/<slug>/app.json is authored here and must stay.
-  const listed = await readJson("content/apps.json")
-  const listedSlugs = Array.isArray(listed) ? listed.map((app) => app.slug) : []
+  // A listed app (`listed: true` in its app.json) has no tagged repo, so no run
+  // produces its slug; its content/projects/<slug>/app.json is authored here and
+  // must stay.
+  const listedSlugs = await readListedSlugs()
   const pruned =
     !only && repos.length > 0
       ? await pruneOrphans({

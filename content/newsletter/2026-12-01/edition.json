@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T18:39:00.000+00:00",
+  "publishedAt": "2026-12-01T18:39:27Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de lire l’accord de coalition que La France insoumise et Les Écologistes viennent de conclure pour 2027, et ce qu’il dit de la gauche française. Puis Israël, où Gadi Eisenkot s’approche d’un gouvernement sans Benyamin Nétanyahou, une étude qui chiffre le rôle du réchauffement dans le super El Niño en cours, un essai sur ce que l’IA fait à la programmation et une ville espagnole qui a chassé les voitures il y a vingt-sept ans. Côté technologie, Google remplace en silence d’anciens modèles Gemini, un banc d’essai montre comment le code des agents se dégrade, et un vérificateur de types Python passe en 1.0. Et deux trouvailles : un atlas des risques mortels et un court métrage fait de traits sur du papier.",
+    "en": "Tonight, we read through the coalition agreement that La France insoumise and Les Écologistes have just struck for 2027, and what it says about the French left. Then Israel, where Gadi Eisenkot is closing in on a government without Benjamin Netanyahu, a study that puts a number on global warming’s part in the current super El Niño, an essay on what AI is doing to programming, and a Spanish city that turned cars out twenty-seven years ago. On the technology side, Google quietly swaps out older Gemini models, a benchmark shows how coding agents’ code decays, and a Python type checker reaches 1.0. And two finds: an atlas of mortal risks and a short film made of lines on paper."
+  },
+  "readingMinutes": {
+    "fr": 11,
+    "en": 10
+  },
+  "wordCount": {
+    "fr": 2144,
+    "en": 2092
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de lire l’accord de coalition que La France insoumise et Les Écologistes viennent de conclure pour 2027, et ce qu’il dit de la gauche française. Puis Israël, où Gadi Eisenkot s’approche d’un gouvernement sans Benyamin Nétanyahou, une étude qui chiffre le rôle du réchauffement dans le super El Niño en cours, un essai sur ce que l’IA fait à la programmation et une ville espagnole qui a chassé les voitures il y a vingt-sept ans. Côté technologie, Google remplace en silence d’anciens modèles Gemini, un banc d’essai montre comment le code des agents se dégrade, et un vérificateur de types Python passe en 1.0. Et deux trouvailles : un atlas des risques mortels et un court métrage fait de traits sur du papier.",
+      "en": "Tonight, we read through the coalition agreement that La France insoumise and Les Écologistes have just struck for 2027, and what it says about the French left. Then Israel, where Gadi Eisenkot is closing in on a government without Benjamin Netanyahu, a study that puts a number on global warming’s part in the current super El Niño, an essay on what AI is doing to programming, and a Spanish city that turned cars out twenty-seven years ago. On the technology side, Google quietly swaps out older Gemini models, a benchmark shows how coding agents’ code decays, and a Python type checker reaches 1.0. And two finds: an atlas of mortal risks and a short film made of lines on paper."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "09",
+        "10"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "GAUCHE",
+        "en": "FRENCH LEFT"
+      },
+      "title": {
+        "fr": "Insoumis et écologistes signent une coalition derrière Jean-Luc Mélenchon",
+        "en": "France Insoumise and the Greens form a coalition behind Jean-Luc Mélenchon"
+      },
+      "summary": {
+        "fr": "Lundi 30 novembre, au journal de 20 heures de France 2, Marine Tondelier, secrétaire nationale des Écologistes, a annoncé un accord avec La France insoumise (LFI) : « Nous sommes tombés d’accord sur une coalition gouvernementale, programmatique, législative. » Si les adhérents écologistes l’approuvent, lors d’un vote prévu du 10 au 13 décembre, elle retirera sa candidature à la présidentielle et fera campagne pour que Jean-Luc Mélenchon « soit au deuxième tour (…) et gagne ». Le premier tour est fixé au 18 avril 2027, le second au 2 mai.",
+        "en": "On Monday 30 November, on France 2’s eight o’clock news, Marine Tondelier, national secretary of Les Écologistes, France’s Green party, announced an agreement with La France insoumise (LFI), the radical-left movement: “We have agreed on a coalition for government, for a programme and for the legislative elections.” If Green members approve it in a vote scheduled for 10 to 13 December, she will withdraw her own presidential bid and campaign for Jean-Luc Mélenchon “to reach the second round (…) and win”. The first round is set for 18 April 2027, the run-off for 2 May."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/elections/un-plan-de-bataille-pour-la-campagne-des-mesures-sociales-et-environnementales-que-contient-l-accord-entre-la-france-insoumise-et-les-ecologistes_8308185.html",
+          "label": {
+            "fr": "franceinfo · le contenu de l’accord",
+            "en": "franceinfo · what the agreement contains"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/elections/marine-tondelier-annonce-que-les-ecologistes-ont-conclu-un-accord-avec-lfi-et-souhaite-faire-campagne-pour-que-jean-luc-melenchon-gagne-l-election-presidentielle_8307546.html",
+          "label": {
+            "fr": "franceinfo · l’annonce",
+            "en": "franceinfo · the announcement"
+          }
+        },
+        {
+          "url": "https://www.france24.com/fr/france/20261130-presidentielle-fran%C3%A7aise-2027-ecologistes-annoncent-avoir-conclu-projet-accord-avec-france-insoumise-lfi",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        },
+        {
+          "url": "https://lcp.fr/actualites/les-adherents-du-ps-ont-decide-d-enterrer-la-primaire-marine-tondelier-acte-la-rupture",
+          "label": {
+            "fr": "LCP",
+            "en": "LCP"
+          }
+        },
+        {
+          "url": "https://fr.euronews.com/2026/10/12/primaire-sociale-democrate-large-victoire-de-raphael-glucksmann-des-le-premier-tour",
+          "label": {
+            "fr": "Euronews",
+            "en": "Euronews"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "ISRAËL",
+        "en": "ISRAEL"
+      },
+      "title": {
+        "fr": "Gadi Eisenkot à un pas d’un gouvernement minoritaire sans Nétanyahou",
+        "en": "Gadi Eisenkot within reach of a minority government without Netanyahu"
+      },
+      "summary": {
+        "fr": "Gadi Eisenkot, chef du parti Yashar et chargé par le président Isaac Herzog de former un gouvernement, a annoncé mardi 1er décembre un accord avec B’Yachad, le parti de Naftali Bennett et Yair Lapid, selon la Jewish Telegraphic Agency (JTA) et Al Jazeera. Il avait déjà signé avec Yisrael Beytenu (7 sièges) et les Démocrates (8 sièges). Aux législatives du 27 octobre, le bloc de Benyamin Nétanyahou a obtenu 53 sièges sur 120, celui d’Eisenkot 48, et les partis arabes un record de 19, selon Al Jazeera. Il faut 61 voix pour gouverner : l’option étudiée est un gouvernement minoritaire, investi avec le soutien extérieur de la Liste unifiée (11 sièges) et peut-être de Ra’am, ce qui, note la JTA, ne garantirait pas chaque vote ultérieur. Le parti ultraorthodoxe Judaïsme unifié de la Torah (UTJ) bute sur la conscription des hommes haredim. Eisenkot affirme que les discussions avec le Likoud ont échoué faute d’accord sur une commission d’enquête d’État sur le 7 octobre 2023. Benyamin Nétanyahou a appelé ses partisans à manifester mardi soir devant la Knesset. L’échéance est le 6 décembre, prolongeable de quatorze jours.",
+        "en": "Gadi Eisenkot, leader of the Yashar party, who has been asked by President Isaac Herzog to form a government, announced on Tuesday 1 December a deal with B’Yachad, the party of Naftali Bennett and Yair Lapid, according to the Jewish Telegraphic Agency (JTA) and Al Jazeera. He had already signed with Yisrael Beytenu (7 seats) and the Democrats (8 seats). In the 27 October election, Benjamin Netanyahu’s bloc won 53 of the Knesset’s 120 seats, Eisenkot’s 48, and Arab-led parties a record 19, according to Al Jazeera. Governing takes 61 votes, so the option on the table is a minority government, sworn in with outside support from the Joint List (11 seats) and possibly Ra’am, which, the JTA notes, would not guarantee every later vote. The ultra-Orthodox United Torah Judaism party (UTJ) is stuck on military conscription for Haredi men. Eisenkot says talks with Likud collapsed over a state commission of inquiry into 7 October 2023, among other demands. Benjamin Netanyahu called on supporters to protest outside the Knesset on Tuesday night. The deadline is 6 December, extendable by fourteen days."
+      },
+      "sources": [
+        {
+          "url": "https://www.jta.org/2026/12/01/israel/eisenkot-and-bennett-reach-coalition-agreement-paving-way-for-minority-government",
+          "label": {
+            "fr": "JTA",
+            "en": "JTA"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/1/israels-eisenkot-reaches-coalition-deal-with-naftali-bennett-yair-lapid",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "CLIMAT",
+        "en": "CLIMATE"
+      },
+      "title": {
+        "fr": "Le réchauffement aurait rendu le super El Niño 6,5 fois plus probable",
+        "en": "Warming has made the super El Niño 6.5 times more likely, a study finds"
+      },
+      "summary": {
+        "fr": "El Niño est le réchauffement périodique des eaux du Pacifique tropical, qui bouleverse températures et pluies sur une bonne partie du globe. Celui de 2026-2027 devrait culminer à 3,23 °C sur l’indice relatif RONI, qui corrige la mesure du réchauffement général de l’océan, contre un peu moins de 2,5 °C en 2015-2016, selon une étude d’Aditya Sengupta (université de Melbourne) publiée dans Environmental Research Letters et présentée par Carbon Brief. En comparant des simulations aux conditions préindustrielles et actuelles dans 18 modèles climatiques, les auteurs estiment que le réchauffement d’origine humaine rend un tel épisode 6,5 fois plus probable, avec une fourchette de 3,2 à 17,8 selon les modèles, et plus intense de 0,61 °C. Deux limites sont importantes : le pic est une prévision, pas une observation, et l’auteur parle d’un exercice « purement statistique » qui n’explique pas le mécanisme. Nicholas Leach (Oxford) juge la méthode robuste mais les conclusions énoncées avec trop d’assurance, car les modèles tendent vers El Niño quand les observations penchent vers La Niña ; Wenju Cai (CSIRO, l’agence scientifique australienne) la trouve « solide et simple ».",
+        "en": "El Niño is the periodic warming of the tropical Pacific that upsets temperatures and rainfall across much of the globe. The 2026-27 event is forecast to peak at 3.23°C on the relative index RONI, which corrects for the general warming of the ocean, against just under 2.5°C in 2015-16, according to a study led by Aditya Sengupta (University of Melbourne) in Environmental Research Letters, reported by Carbon Brief. Comparing pre-industrial and present-day simulations in 18 climate models, the authors estimate that human-caused warming makes such an event 6.5 times more likely, with a range of 3.2 to 17.8 across the models, and 0.61°C stronger. Two limits matter: the peak is a forecast, not an observation, and the lead author calls the work a “purely statistical” exercise that does not explain the mechanism. Nicholas Leach (Oxford) finds the method robust but the conclusions too confidently stated, since models trend towards El Niño while observations lean towards La Niña; Wenju Cai of CSIRO, Australia’s national science agency, calls it “sound and simple”."
+      },
+      "sources": [
+        {
+          "url": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "PHILOSOPHIE",
+        "en": "PHILOSOPHY"
+      },
+      "title": {
+        "fr": "Qu’était-ce que coder ?",
+        "en": "What was coding?"
+      },
+      "summary": {
+        "fr": "Dans un essai publié par Aeon ce 1er décembre, Samuel Arbesman, chercheur associé à la Long Now Foundation et auteur de The Magic of Code, défend une thèse à contre-courant de l’inquiétude ambiante : programmer n’a jamais été une technique fixe, mais l’art de réduire l’écart entre une intention humaine et le comportement d’une machine. On recâblait l’ENIAC pour chaque calcul ; on perçait des cartes ; John von Neumann aurait demandé en 1954 pourquoi vouloir autre chose que le langage machine ; des programmeurs ont jugé que JavaScript n’était « pas du vrai code ». L’IA serait la dernière de ces abstractions. L’essai ne s’arrête pas à l’optimisme. Reprenant Les Orchard, il distingue ceux qui aiment le geste de ceux qui veulent que « ça marche » : avant l’IA, ils faisaient le même travail, et la différence était invisible. Il cite Ethan Mollick, professeur à Wharton : « Je ne pilote plus, je passe commande. » Et il nomme le vrai risque : renoncer à décider ce que le logiciel doit être. La question reste ouverte : si l’on ne fait plus soi-même, que reste-t-il du savoir-faire ?",
+        "en": "In an essay for Aeon published on 1 December, Samuel Arbesman, a research fellow at the Long Now Foundation and author of The Magic of Code, argues against the prevailing anxiety: programming was never a fixed technique, but the craft of closing the gap between a human intention and a machine’s behaviour. ENIAC was rewired for each calculation; programs were punched into cards; John von Neumann reportedly asked in 1954 why anyone would want more than machine language; some programmers dismissed JavaScript as “not real coding”. AI would be the latest of these abstractions. The essay does not stop at optimism. Following Les Orchard, it separates those who love the craft from those who want to “make it go”: before AI they did the same work every day, so the difference was invisible. It quotes Ethan Mollick, a Wharton professor: “I no longer steer; I commission.” And it names the real risk: giving up the decision about what software should be. The question stays open: if we no longer make things ourselves, what is left of the skill?"
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
+          "label": {
+            "fr": "Aeon · What was coding?",
+            "en": "Aeon · What was coding?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "VILLES",
+        "en": "CITIES"
+      },
+      "title": {
+        "fr": "Pontevedra, la ville qui a chassé les voitures dès 1999",
+        "en": "Pontevedra, the city that turned cars out in 1999"
+      },
+      "summary": {
+        "fr": "En 1999, Miguel Anxo Fernández Lores, médecin tout juste élu maire de Pontevedra, en Galice, a rendu aux piétons 300 000 m² du centre en un mois. Suivent la limitation à 30 km/h dans toute la ville, environ 300 ralentisseurs et passages surélevés, des ronds-points à la place des feux, et en 2011 un plan de mobilité qui crée quelque 3 500 places de stationnement relais gratuites et 4 500 places souterraines. Selon les chiffres municipaux rapportés par Reasons to be Cheerful, les trajets en voiture dans le centre ont baissé de 97 % ; le magazine ajoute, sans toujours citer sa source, environ 70 % de CO₂ en moins, aucun mort sur la route depuis 2011 contre 30 entre 1996 et 2006, et 80 % des enfants de 6 à 12 ans qui vont seuls à l’école. Le centre n’est pas totalement interdit aux voitures : riverains avec garage, personnes handicapées, secours et livraisons à heures fixes y circulent. La chercheuse Mirian Calvo pointe des transports en commun insuffisants pour les personnes âgées et une concertation trop mince, et Mark Nieuwenhuijsen (ISGlobal) rappelle qu’une grande ville étalée serait bien plus difficile à transformer.",
+        "en": "In 1999, Miguel Anxo Fernández Lores, a doctor newly elected mayor of Pontevedra in Galicia, handed 300,000 m² of the centre over to pedestrians within a month. Then came a 30 km/h limit across the city, about 300 speed bumps and raised crossings, roundabouts in place of traffic lights and, in 2011, a mobility plan that created some 3,500 free park-and-ride spaces and 4,500 underground ones. According to municipal figures reported by Reasons to be Cheerful, car trips in the centre fell by 97%; the magazine adds, not always citing its source, a cut of about 70% in CO₂, no road deaths since 2011 against 30 between 1996 and 2006, and 80% of children aged 6 to 12 walking to school alone. The centre is not entirely car-free: residents with garages, disabled drivers, emergency services and deliveries at set hours still get in. The researcher Mirian Calvo points to public transport that fails older residents and to thin consultation, and Mark Nieuwenhuijsen (ISGlobal) notes that a large, sprawling city would be far harder to transform."
+      },
+      "sources": [
+        {
+          "url": "https://reasonstobecheerful.world/pontevedra-car-free-city/",
+          "label": {
+            "fr": "Reasons to be Cheerful",
+            "en": "Reasons to be Cheerful"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Google remplace sans bruit d’anciens modèles Gemini",
+        "en": "Google quietly swaps out older Gemini models"
+      },
+      "summary": {
+        "fr": "Depuis le 1er décembre, l’API Gemini de Google redirige automatiquement les requêtes adressées à gemini-2.5-pro vers gemini-3.8-flash, et celles adressées à gemini-2.5-flash vers gemini-3.5-flash-lite, facturées aux tarifs des nouveaux modèles, selon la page des dépréciations de Google AI Studio. Concrètement, un programme qui appelait un modèle « Pro » reçoit désormais les réponses d’un modèle de la gamme « Flash », sans message d’erreur. La page précise que les dates indiquées sont les « plus précoces possibles », et gemini-2.5-flash-lite reste disponible. Le même journal des modifications annonce la fin des tarifs de lancement pour Gemini 4 Carbon et Argon, désormais facturés 4 dollars par million de jetons en entrée et 20 dollars en sortie. Pour un développeur, la leçon est classique : épingler une version de modèle n’est pas une garantie, et une redirection silencieuse peut changer la qualité des résultats sans que les tests le signalent.",
+        "en": "Since 1 December, Google’s Gemini API automatically routes requests addressed to gemini-2.5-pro to gemini-3.8-flash, and those addressed to gemini-2.5-flash to gemini-3.5-flash-lite, billed at the newer models’ rates, according to Google AI Studio’s deprecations page. In practice, a program that called a “Pro” model now gets answers from a model in the “Flash” range, with no error message. The page says the dates it lists are the “earliest possible” ones, and gemini-2.5-flash-lite remains available. The same changelog ends launch pricing for Gemini 4 Carbon and Argon, now billed at $4 per million input tokens and $20 per million output tokens. For developers the lesson is a familiar one: pinning a model version is no guarantee, and a silent redirect can change the quality of results without any test noticing."
+      },
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/deprecations",
+          "label": {
+            "fr": "Google AI Studio · dépréciations",
+            "en": "Google AI Studio · deprecations"
+          }
+        },
+        {
+          "url": "https://aistudio.google.com/docs/changelog",
+          "label": {
+            "fr": "Google AI Studio · journal des modifications",
+            "en": "Google AI Studio · changelog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Quand un agent doit reprendre son propre code, il se dégrade",
+        "en": "When an agent has to build on its own code, the code decays"
+      },
+      "summary": {
+        "fr": "Les bancs d’essai habituels demandent à un agent de programmation de corriger un bogue une fois. SlopCodeBench, conçu par une équipe de dix chercheurs dont Gabriel Orlanski et Aws Albarghouthi, lui demande d’étendre son propre code au fil de spécifications qui changent. Dans la version de mai de l’article, sur 36 problèmes et 196 étapes, aucun des 15 agents testés ne résout un problème de bout en bout, et le meilleur passe 14,8 % des étapes. Surtout, la qualité se dégrade : l’« érosion structurelle », la complexité qui se concentre en quelques endroits, augmente dans 77 % des trajectoires, et la verbosité dans 75,5 %. Comparé à 473 dépôts Python open source, le code des agents est 2,3 fois plus verbeux et deux fois plus érodé. Demander explicitement du code propre réduit ces défauts au départ, jusqu’à un tiers, mais pas leur vitesse de dégradation. C’est un résultat de recherche publié au printemps, pas une nouveauté du jour, mais il éclaire le débat de l’essai d’Arbesman.",
+        "en": "Most benchmarks ask a coding agent to fix a bug once. SlopCodeBench, built by a team of ten researchers including Gabriel Orlanski and Aws Albarghouthi, asks it instead to extend its own code as the specification keeps changing. In the May version of the paper, across 36 problems and 196 checkpoints, none of the 15 agents tested solves a problem end to end, and the best passes 14.8% of checkpoints. More striking is the decay: “structural erosion”, complexity piling up in a few places, rises in 77% of runs, and verbosity in 75.5%. Against 473 open-source Python repositories, agent code is 2.3 times more verbose and twice as eroded. Explicitly asking for clean code reduces those faults at the start, by up to a third, but not how fast they grow. This is research published in the spring, not today’s news, but it sharpens the debate in Arbesman’s essay."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2603.24755",
+          "label": {
+            "fr": "arXiv · SlopCodeBench",
+            "en": "arXiv · SlopCodeBench"
+          }
+        },
+        {
+          "url": "https://www.scbench.ai/design-philosophy",
+          "label": {
+            "fr": "SCBench · Design Philosophy",
+            "en": "SCBench · Design Philosophy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "PYTHON",
+        "en": "PYTHON"
+      },
+      "title": {
+        "fr": "ty, le vérificateur de types d’Astral, passe en 1.0",
+        "en": "Astral’s type checker ty reaches 1.0"
+      },
+      "summary": {
+        "fr": "Astral, l’entreprise derrière les outils Python uv et Ruff, publie ty 1.0, un vérificateur de types et serveur de langage écrit en Rust, concurrent de mypy, Pyright et Pyrefly. Un vérificateur de types relit le code sans l’exécuter pour repérer, par exemple, une fonction appelée avec le mauvais type d’argument. Dans l’annonce, Charlie Marsh écrit que l’outil est prêt pour la production et gère d’emblée Pydantic, Django, pytest et attrs. Pour l’adopter sur un projet existant, ty check --add-ignore ajoute des commentaires de suppression en une passe, et --update-baseline enregistre les erreurs existantes pour que l’intégration continue ne signale que les nouvelles. Les gains annoncés, dont une accélération médiane de 24 fois chez OpenAI, sont des mesures d’Astral et de son client. Sur la suite de conformité du typage Python, ty compte encore 14 faux positifs et 13 faux négatifs, contre 190 et 109 pour mypy, et la prise en charge des scripts reste en aperçu.",
+        "en": "Astral, the company behind the Python tools uv and Ruff, has released ty 1.0, a type checker and language server written in Rust that competes with mypy, Pyright and Pyrefly. A type checker reads code without running it to catch, say, a function called with the wrong type of argument. In the announcement, Charlie Marsh writes that it is ready for production use and supports Pydantic, Django, pytest and attrs out of the box. To adopt it on an existing project, ty check --add-ignore adds suppression comments in one pass, and --update-baseline records existing errors so continuous integration flags only new ones. The claimed gains, including a median 24-fold speed-up at OpenAI, are Astral’s and its customer’s own measurements. On Python’s typing conformance suite, ty still records 14 false positives and 13 false negatives, against 190 and 109 for mypy, and script support remains in preview."
+      },
+      "sources": [
+        {
+          "url": "https://astral.sh/blog/ty-1.0",
+          "label": {
+            "fr": "Astral · ty 1.0",
+            "en": "Astral · ty 1.0"
+          }
+        },
+        {
+          "url": "https://github.com/astral-sh/ty",
+          "label": {
+            "fr": "GitHub · astral-sh/ty",
+            "en": "GitHub · astral-sh/ty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Combien de chances de mourir, en un coup d’œil",
+        "en": "Your odds of dying, at a glance"
+      },
+      "summary": {
+        "fr": "Hugo Montenegro a rassemblé 163 risques exprimés en micromorts, une chance sur un million de mourir. Chaque ligne montre une estimation centrale et une fourchette à 90 %, sur une échelle logarithmique, avec ses sources : conduire 1 000 km en Grande-Bretagne vaut environ 1 micromort, donner un rein 311 sur les 90 jours suivant l’opération, et une simple journée d’un Américain de 30 ans 3,48. Les données sont libres (CC BY 4.0), en CSV, JSON et SQLite. L’auteur prévient honnêtement : seuls les risques immédiats sont comptés, et les chiffres décrivent ceux qui ont pratiqué l’activité, pas forcément vous.",
+        "en": "Hugo Montenegro has gathered 163 risks expressed in micromorts, a one-in-a-million chance of dying. Each row shows a central estimate and a 90% range on a logarithmic scale, with its sources: driving 1,000 km in Britain comes to about 1 micromort, donating a kidney to 311 over the 90 days after the operation, and simply being a 30-year-old American for a day to 3.48. The data is free (CC BY 4.0), as CSV, JSON and SQLite. The author is candid about the limits: only immediate risks are counted, and the figures describe the people who did the activity, not necessarily you."
+      },
+      "sources": [
+        {
+          "url": "https://hugo0.com/micromorts",
+          "label": {
+            "fr": "Hugo Montenegro · Micromorts",
+            "en": "Hugo Montenegro · Micromorts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une vie en quelques feuilles",
+        "en": "A life in a few sheets of paper"
+      },
+      "summary": {
+        "fr": "Paper Trail, court métrage de Don Hertzfeldt, raconte toute une existence sans un mot, à travers les traces laissées sur du papier : gribouillis d’enfant, lettres d’amour d’adolescent, puis formulaires de bureau. Quatorze minutes, visibles gratuitement sur Psyche, pour une méditation sur le temps et la manière dont on le dépense.",
+        "en": "Paper Trail, a short film by Don Hertzfeldt, tells a whole life without a word, through the marks it leaves on paper: a toddler’s scribbles, teenage love letters, then office forms. Fourteen minutes, free to watch on Psyche, for a meditation on time and how we spend it."
+      },
+      "sources": [
+        {
+          "url": "https://psyche.co/videos/the-story-of-a-life-emerges-from-lines-on-paper-in-this-acclaimed-short",
+          "label": {
+            "fr": "Psyche · Paper Trail",
+            "en": "Psyche · Paper Trail"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Selon le ministère de l’Intérieur, 48 000 personnes ont manifesté mardi 1er décembre en France pour les salaires, dont 6 000 à Paris, contre 82 500 le 21 novembre et 146 000 le 17 novembre ([franceinfo](https://www.franceinfo.fr/economie/greve/direct-greve-du-1er-decembre-des-mobilisations-prevues-dans-plus-de-150-villes-de-france-a-l-appel-notamment-de-la-cgt-et-de-la-cfdt_8308092.html)).",
+        "en": "According to France’s interior ministry, 48,000 people marched for higher wages across France on Tuesday 1 December, 6,000 of them in Paris, down from 82,500 on 21 November and 146,000 on 17 November ([franceinfo](https://www.franceinfo.fr/economie/greve/direct-greve-du-1er-decembre-des-mobilisations-prevues-dans-plus-de-150-villes-de-france-a-l-appel-notamment-de-la-cgt-et-de-la-cfdt_8308092.html))."
+      },
+      "urls": [
+        "https://www.franceinfo.fr/economie/greve/direct-greve-du-1er-decembre-des-mobilisations-prevues-dans-plus-de-150-villes-de-france-a-l-appel-notamment-de-la-cgt-et-de-la-cfdt_8308092.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "En appel, la justice suisse a porté de 20 ans à la perpétuité la peine d’Ousman Sonko, ancien ministre gambien de l’Intérieur, pour crimes contre l’humanité ; selon l’ONG TRIAL International, citée par l’AFP, c’est le plus haut responsable jamais condamné en Europe au titre de la compétence universelle ([Al Jazeera](https://www.aljazeera.com/news/2026/12/1/swiss-court-increases-jail-term-for-former-gambian-interior-minister)).",
+        "en": "A Swiss appeals court raised the sentence of Ousman Sonko, The Gambia’s former interior minister, from 20 years to life for crimes against humanity; according to the NGO TRIAL International, quoted by AFP, he is the highest-ranking official ever convicted in Europe under universal jurisdiction ([Al Jazeera](https://www.aljazeera.com/news/2026/12/1/swiss-court-increases-jail-term-for-former-gambian-interior-minister))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/1/swiss-court-increases-jail-term-for-former-gambian-interior-minister"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Anthropic a retiré de son API le modèle Claude Sonnet 4.5, dont les appels renvoient désormais une erreur, et supprimé le mode rapide de Claude Opus 4.8 ([Claude Platform · notes de version](https://platform.claude.com/docs/en/release-notes/overview)).",
+        "en": "Anthropic has retired Claude Sonnet 4.5 from its API, so calls to it now return an error, and removed fast mode from Claude Opus 4.8 ([Claude Platform · release notes](https://platform.claude.com/docs/en/release-notes/overview))."
+      },
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Sam Altman et Greg Brockman proposent que les laboratoires d’IA s’engagent à n’avancer au-delà de chaque seuil de capacité qu’avec des garde-fous démontrés, sans demande législative explicite ([OpenAI](https://openai.com/index/people-must-remain-in-control-of-the-future/)).",
+        "en": "Sam Altman and Greg Brockman propose that AI labs commit to moving past each capability threshold only with safeguards shown to be adequate, without an explicit call for legislation ([OpenAI](https://openai.com/index/people-must-remain-in-control-of-the-future/))."
+      },
+      "urls": [
+        "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+      ]
+    }
+  ]
+}
