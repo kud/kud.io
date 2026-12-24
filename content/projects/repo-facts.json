@@ -1693,10 +1693,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.19.0",
-      "version": "1.19.0",
-      "sha": "1a672f17c17cae84a055646a7af86c1fd2ef2b41",
-      "date": "2026-12-23T17:21:24Z"
+      "name": "v1.19.1",
+      "version": "1.19.1",
+      "sha": "b452621764758fbf36e4b3f38f09dfe392fcdbb5",
+      "date": "2026-12-24T12:57:09Z"
     }
   },
   "sim-crafter-cli": {
