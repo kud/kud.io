@@ -81,6 +81,24 @@ export const markDecision = (current: NotionStatus | null, target: MarkTarget) =
   return { apply: true, reason: "" }
 }
 
+const richText = (content: string) => ({ rich_text: content ? [{ text: { content } }] : [] })
+
+// The Notion properties a mark writes. `Run` is deliberately absent: it names
+// the run that wrote the edition, and is the only link back to its report.
+export const markProperties = (
+  mark: { target: "published"; at: Date } | { target: "failed"; error: string },
+) =>
+  mark.target === "published"
+    ? {
+        Status: { select: { name: "Published" } },
+        "Published at": { date: { start: mark.at.toISOString() } },
+        Error: richText(""),
+      }
+    : {
+        Status: { select: { name: "Failed" } },
+        Error: richText(mark.error),
+      }
+
 // --- Email ------------------------------------------------------------------
 
 export const notifyDecision = (input: {

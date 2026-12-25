@@ -31,6 +31,7 @@ import {
   invalidDates,
   issueSummary,
   markDecision,
+  markProperties,
   notifyDecision,
   reportEntry,
   strayPaths,
@@ -249,8 +250,6 @@ const sync = async () => {
     process.exit(1)
 }
 
-const nowIso = () => new Date().toISOString()
-
 const failureMessage = () => {
   if (args.fromReport) {
     const entry = readJson(args.fromReport)?.[args.date]
@@ -269,19 +268,11 @@ const mark = async () => {
     if (!page) process.exit(1)
     return
   }
-  const text = (content) => ({ rich_text: content ? [{ text: { content } }] : [] })
-  const properties =
+  const properties = markProperties(
     args.mark === "published"
-      ? {
-          Status: { select: { name: "Published" } },
-          "Published at": { date: { start: nowIso() } },
-          Error: text(""),
-        }
-      : {
-          Status: { select: { name: "Failed" } },
-          Error: text(redact(failureMessage(), 300)),
-        }
-  if (process.env.GITHUB_RUN_ID) properties.Run = text(String(process.env.GITHUB_RUN_ID))
+      ? { target: "published", at: new Date() }
+      : { target: "failed", error: redact(failureMessage(), 300) },
+  )
   await pace()
   await client.pages.update({ page_id: page.id, properties })
   console.log(`newsletter ${args.date}: marked ${args.mark}`)
