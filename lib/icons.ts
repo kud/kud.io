@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises"
 import { join } from "node:path"
+import { fetchImage } from "./remote-image.ts"
 
 // slug → icon URL. Synced icons are raw URLs of each repo's assets/icon.{svg,png}
 // (content/projects/icons.json). A project with no repo to carry one (a
@@ -105,29 +106,21 @@ export const svgHasTile = (svg: string): boolean => {
   )
 }
 
-const tileCache = new Map<string, Promise<boolean>>()
-
-const readIcon = async (src: string): Promise<string> => {
+const readIcon = async (src: string): Promise<string | null> => {
   if (src.startsWith("/")) {
-    return readFile(join(process.cwd(), "public", src), "utf8")
+    return readFile(join(process.cwd(), "public", src), "utf8").catch(() => null)
   }
-  const res = await fetch(src, { signal: AbortSignal.timeout(8000) })
-  if (!res.ok) throw new Error(`${res.status} ${src}`)
-  return res.text()
+  return (await fetchImage(src))?.bytes.toString("utf8") ?? null
 }
 
 const RASTER = /\.(?:png|jpe?g|webp|avif)(?:$|[?#])/i
 
-export const isTiledIcon = (
+export const isTiledIcon = async (
   src: string | null | undefined,
 ): Promise<boolean> => {
-  if (!src) return Promise.resolve(false)
-  if (RASTER.test(src)) return Promise.resolve(true)
-  if (!/\.svg(?:$|[?#])/i.test(src)) return Promise.resolve(false)
-  let pending = tileCache.get(src)
-  if (!pending) {
-    pending = readIcon(src).then(svgHasTile, () => false)
-    tileCache.set(src, pending)
-  }
-  return pending
+  if (!src) return false
+  if (RASTER.test(src)) return true
+  if (!/\.svg(?:$|[?#])/i.test(src)) return false
+  const svg = await readIcon(src)
+  return svg !== null && svgHasTile(svg)
 }
