@@ -6,6 +6,7 @@ import {
   invalidDates,
   issueSummary,
   markDecision,
+  markProperties,
   notifyDecision,
   porcelainPaths,
   reportEntry,
@@ -55,6 +56,19 @@ describe("status changes", () => {
     assert.equal(markDecision("Ready", "failed").apply, true)
     assert.equal(markDecision("Published", "published").apply, true)
     assert.equal(markDecision(null, "published").apply, false)
+  })
+  it("records publication without touching the editor's Run", () => {
+    assert.deepEqual(markProperties({ target: "published", at: new Date("2026-11-14T20:00:00Z") }), {
+      Status: { select: { name: "Published" } },
+      "Published at": { date: { start: "2026-11-14T20:00:00.000Z" } },
+      Error: { rich_text: [] },
+    })
+  })
+  it("records a failure without touching the editor's Run", () => {
+    assert.deepEqual(markProperties({ target: "failed", error: "went wrong" }), {
+      Status: { select: { name: "Failed" } },
+      Error: { rich_text: [{ text: { content: "went wrong" } }] },
+    })
   })
 })
 
