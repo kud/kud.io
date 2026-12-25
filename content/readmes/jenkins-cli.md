@@ -19,7 +19,7 @@ hasDocs: true
 npm install -g @kud/jenkins-cli
 ```
 
-Binary: `jenkins` · Requires Node.js >= 22
+Binary: `jenkins` · Requires Node.js >= 22.12
 
 ## Usage
 

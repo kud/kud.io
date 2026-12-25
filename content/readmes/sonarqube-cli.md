@@ -21,7 +21,7 @@ SonarQube from the terminal: why the quality gate is red, metrics, issues, hotsp
 npm install -g @kud/sonarqube-cli
 ```
 
-Two binaries, same program: `sonarqube` and `sonarqube-dash` (kept for existing scripts). Node 22 or later.
+Two binaries, same program: `sonarqube` and `sonarqube-dash` (kept for existing scripts). Node 22.12 or later.
 
 ## Usage
 

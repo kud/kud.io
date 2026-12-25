@@ -7,7 +7,7 @@
         "bin": {
           "ai-conventional-commit": "dist/index.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22.22.2",
         "peers": [],
         "dependencies": [
           "@anthropic-ai/sdk",
@@ -404,7 +404,7 @@
         "bin": {
           "duux": "dist/index.js"
         },
-        "node": ">=22.0.0",
+        "node": ">=22.22.2",
         "peers": [],
         "dependencies": [
           "@kud/cli-update",
@@ -744,7 +744,7 @@
         "bin": {
           "incidents": "dist/bin/incidents.js"
         },
-        "node": ">=22",
+        "node": ">=22.12",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -855,7 +855,7 @@
         "bin": {
           "jenkins": "dist/bin/jenkins-cli.js"
         },
-        "node": ">=22",
+        "node": ">=22.12",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -884,7 +884,7 @@
         "name": "@kud/jenkins-ink",
         "private": false,
         "bin": null,
-        "node": ">=20",
+        "node": ">=22",
         "peers": [
           "@kud/jenkins",
           "ink",
@@ -1355,7 +1355,7 @@
           "models-dev": "./index.js",
           "mdl": "./index.js"
         },
-        "node": ">=18",
+        "node": ">=22.22.2",
         "peers": [],
         "dependencies": [
           "blessed",
@@ -1762,7 +1762,7 @@
         "bin": {
           "soap": "dist/index.js"
         },
-        "node": null,
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
         "peers": [],
         "dependencies": [
           "chalk",
@@ -1807,7 +1807,7 @@
           "sonarqube": "dist/bin/sonarqube.js",
           "sonarqube-dash": "dist/bin/sonarqube.js"
         },
-        "node": ">=22",
+        "node": ">=22.12",
         "peers": [],
         "dependencies": [
           "@kud/sonarqube",
@@ -1830,10 +1830,10 @@
       "": null
     },
     "tag": {
-      "name": "v0.3.3",
-      "version": "0.3.3",
-      "sha": "3bd88fcdd64ec752226526bd6fe4154447f54bd0",
-      "date": "2026-12-18T23:11:08Z"
+      "name": "v0.3.4",
+      "version": "0.3.4",
+      "sha": "0470e8f5b86246ffde998877ed826ddd93c61c20",
+      "date": "2026-12-24T23:02:21Z"
     }
   },
   "webext": {
