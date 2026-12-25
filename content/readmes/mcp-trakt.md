@@ -4,6 +4,23 @@ description: "🎬 Track TV & movies from Claude via Trakt — search, sync, rat
 hasDocs: true
 ---
 
+> [!WARNING]
+> **This project is no longer maintained.** Trakt keeps tightening access to its API, so I've stopped using it, and this server with it.
+> Sign-in may stop working from 1 February 2027, when [Trakt moves its login](https://github.com/trakt/trakt-api/discussions/1031). You're welcome to fork it.
+
+<div align="center">
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+![npm](https://img.shields.io/badge/npm-@kud%2Fmcp--trakt-CB3837?style=flat-square&logo=npm&logoColor=white)
+![MIT](https://img.shields.io/badge/licence-MIT-22C55E?style=flat-square)
+
+**MCP server for Trakt — TV show and movie tracking with full sync support.**
+
+<a href="https://kud.io/projects/mcp-trakt">Website</a> · <a href="https://kud.io/projects/mcp-trakt/docs">Documentation</a>
+
+</div>
+
 ## Features
 
 - **53 tools** — complete coverage of the Trakt API: search, metadata, sync, ratings, watchlists, and check-ins.
