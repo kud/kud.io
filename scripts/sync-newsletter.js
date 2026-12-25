@@ -4,7 +4,7 @@
 // the publication workflow (.github/workflows/newsletter.yml). The format the
 // page body must follow is newsletter/FORMAT.md; lib/newsletter/ enforces it.
 //
-//   node scripts/sync-newsletter.js                     sync every Ready edition
+//   node scripts/sync-newsletter.js                     sync every Ready edition, and a recent one whose run failed
 //   node scripts/sync-newsletter.js --date=2026-11-14   one date (Ready, Failed or Published)
 //     --dry-run          parse and report, write nothing
 //     --report=<file>    JSON per date: { state, previousStatus, issues }
@@ -33,6 +33,7 @@ import {
   markDecision,
   markProperties,
   notifyDecision,
+  pendingFilter,
   reportEntry,
   strayPaths,
 } from "../lib/newsletter/publish.ts"
@@ -141,7 +142,7 @@ const props = (page) => {
 const queryEditions = async (client, dataSourceId, date) => {
   const filter = date
     ? { property: "Date", date: { equals: date } }
-    : { property: "Status", select: { equals: "Ready" } }
+    : pendingFilter(new Date())
   return collectAll((cursor) =>
     client.dataSources.query({ data_source_id: dataSourceId, filter, start_cursor: cursor }),
   )

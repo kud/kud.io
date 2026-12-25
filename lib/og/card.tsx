@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import type { ReactNode } from "react"
+import { fetchImage } from "@/lib/og/fetch-image"
 
 // One share-card family for the whole site (1200×630). Every card has the same
 // bones: a kicker naming what the link is, the name, one line of what it does,
@@ -96,11 +97,7 @@ export const loadImage = async (
   try {
     const ext = src.split("?")[0].split(".").pop()?.toLowerCase() ?? ""
     const bytes = /^https?:\/\//.test(src)
-      ? Buffer.from(
-          await (
-            await fetch(src, { signal: AbortSignal.timeout(8000) })
-          ).arrayBuffer(),
-        )
+      ? await fetchImage(src)
       : await readFile(join(process.cwd(), "public", src))
     if (MIME[ext] && !width)
       return `data:${MIME[ext]};base64,${bytes.toString("base64")}`
