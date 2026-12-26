@@ -1,0 +1,19 @@
+# Findings of the shared leak check that are public by choice.
+#
+#   rule | path | text on the flagged line | reason
+#
+# The Comms channel ids stay in the workflows (#62): a channel id opens
+# nothing without the bot token, which is a secret. Thread ids and any
+# message text are not covered here and still fail the check.
+
+comms-id | .github/workflows/comms-post.yml | ops-alerts) | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/comms-post.yml | ops-warnings) | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/comms-post.yml | pub-newsletter) | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/comms-post.yml | pub-writing) | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/comms-post.yml | talk-decisions) | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/comms-smoke.yml | channel-id: Ch | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/newsletter.yml | channel-id: Ch | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/notify-comms.yml | ALERTS_CHANNEL: Ch | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/notify-comms.yml | WARNINGS_CHANNEL: Ch | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/refresh-project-content.yml | channel-id: Ch | channel id kept in the workflow, useless without the bot token
+comms-id | .github/workflows/refresh-writing.yml | channel-id: Ch | channel id kept in the workflow, useless without the bot token
