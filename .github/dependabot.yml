@@ -7,3 +7,21 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # eslint-config-next 16.5 bundles eslint-plugin-react 7.37,
+      # eslint-plugin-import 2.32 and eslint-plugin-jsx-a11y 6.10, whose peer
+      # ranges stop at ESLint 9: npm marks the tree invalid with ESLint 10.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint 8, which eslint-config-next 16.5 depends on, accepts
+      # TypeScript below 6.1 and stops lint with "typescript-eslint does not
+      # support TS 7.0".
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
