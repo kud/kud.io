@@ -38,11 +38,12 @@ const renderMermaid = (id: string, source: string, root: HTMLElement) => {
       noteBorderColor: token(style, "--line-2", "#c3cad0"),
       fontFamily: style.fontFamily,
       fontSize: "14px",
+      nodePaddingX: 16,
     },
     flowchart: {
       useMaxWidth: true,
       htmlLabels: false,
-      curve: "linear" as const,
+      curve: "rounded" as const,
     },
   }
 

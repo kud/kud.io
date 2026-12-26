@@ -756,8 +756,9 @@
  * on a gold ground. No blur anywhere, so the shadow fits inside the element's
  * filter region (bounding box plus 10%) without clipping. In dark the ground
  * goes back to the page's own and the shadow takes the gold, since an ink
- * shadow on a dark ground disappears. Mermaid's own rules are #id-scoped,
- * hence !important. */
+ * shadow on a dark ground disappears. Mermaid paints through presentation
+ * attributes fed by its own variables; !important keeps these rules ahead of
+ * any style it sets inline. */
 .diagram {
   --sticker-ground: color-mix(in srgb, var(--c-gold) 42%, var(--bg));
   --sticker-card: #ffffff;
@@ -786,7 +787,7 @@
   background: var(--sticker-ground);
 }
 
-.diagram :global(.node rect.label-container),
+.diagram :global(.node rect),
 .diagram :global(.node polygon),
 .diagram :global(.node path) {
   fill: var(--sticker-card) !important;
@@ -795,25 +796,29 @@
   filter: drop-shadow(4px 4px 0 var(--sticker-shadow)) !important;
 }
 
-.diagram :global(.node rect.label-container) {
+.diagram :global(.node rect) {
   rx: 4px;
 }
 
-.diagram :global(.nodeLabel) {
+.diagram :global(.node text) {
   color: var(--sticker-ink) !important;
   fill: var(--sticker-ink) !important;
   font-weight: 600;
 }
 
-.diagram :global(.flowchart-link) {
+.diagram :global(.flowchart-link path:not(.marker)) {
   stroke: var(--sticker-ink) !important;
   stroke-width: 2px !important;
 }
 
-.diagram :global(.marker),
-.diagram :global(.arrowMarkerPath) {
+.diagram :global(.marker) {
   fill: var(--sticker-ink) !important;
-  stroke: var(--sticker-ink) !important;
+}
+
+/* An edge label stays a plain patch of the diagram's ground, not a framed tag. */
+.diagram :global(.edgeLabel rect) {
+  rx: 0;
+  stroke: none !important;
 }
 
 .diagramZoom,
