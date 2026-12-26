@@ -67,6 +67,32 @@ export const issueSummary = (issues: Issue[], max = 4) => {
 export const choosePublishedAt = (existing: string | null | undefined, now: Date) =>
   existing ?? now.toISOString().replace(/\.\d{3}Z$/, "Z")
 
+// --- What an undated run picks up -------------------------------------------
+
+// How newsletter.yml words a failure of the run itself (build, push, deploy),
+// as opposed to an invalid edition, whose Error lists what to fix.
+export const RUN_FAILURE_PREFIX = "Publication failed in run"
+
+// Every Ready edition, plus a recent one whose last run failed for reasons
+// outside the edition, so that the evening's fallback schedules retry it.
+// Yesterday counts because GitHub starts some of them after midnight; anything
+// older waits for a dated run, so an old edition never goes out by surprise.
+export const pendingFilter = (now: Date) => {
+  const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  return {
+    or: [
+      { property: "Status", select: { equals: "Ready" } },
+      {
+        and: [
+          { property: "Status", select: { equals: "Failed" } },
+          { property: "Error", rich_text: { starts_with: RUN_FAILURE_PREFIX } },
+          { property: "Date", date: { on_or_after: yesterday } },
+        ],
+      },
+    ],
+  }
+}
+
 // --- Status changes ---------------------------------------------------------
 
 export type MarkTarget = "published" | "failed"
@@ -80,6 +106,24 @@ export const markDecision = (current: NotionStatus | null, target: MarkTarget) =
     return { apply: false, reason: "already Published; failure not recorded on the status" }
   return { apply: true, reason: "" }
 }
+
+const richText = (content: string) => ({ rich_text: content ? [{ text: { content } }] : [] })
+
+// The Notion properties a mark writes. `Run` is deliberately absent: it names
+// the run that wrote the edition, and is the only link back to its report.
+export const markProperties = (
+  mark: { target: "published"; at: Date } | { target: "failed"; error: string },
+) =>
+  mark.target === "published"
+    ? {
+        Status: { select: { name: "Published" } },
+        "Published at": { date: { start: mark.at.toISOString() } },
+        Error: richText(""),
+      }
+    : {
+        Status: { select: { name: "Failed" } },
+        Error: richText(mark.error),
+      }
 
 // --- Email ------------------------------------------------------------------
 

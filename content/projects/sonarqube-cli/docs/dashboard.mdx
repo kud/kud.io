@@ -25,4 +25,6 @@ sonarqube issues -i --new-code --severities CRITICAL,MAJOR
 
 ## Filters
 
-The dashboard takes the same issue filters as `sonarqube issues`: `--severities`, `--types`, `--statuses`, `--new-code`, `-l, --limit`. See [Commands](/projects/sonarqube-cli/docs/commands). The project and branch come from the usual [configuration](/projects/sonarqube-cli/docs/configuration), and `b` changes the branch without restarting.
+The dashboard takes the same issue filters as `sonarqube issues`: `--severities`, `--types`, `--statuses`, `--new-code`, `--pull-request`, `-l, --limit`. See [Commands](/projects/sonarqube-cli/docs/commands). The project and branch come from the usual [configuration](/projects/sonarqube-cli/docs/configuration), and `b` changes the branch without restarting, leaving a pull request if you started on one.
+
+The code snippet is read from the main branch, so on another branch or a pull request its lines can differ from the ones analysed.

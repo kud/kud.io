@@ -1,0 +1,74 @@
+---
+title: 🧭 Browse
+description: Explore and edit your domains, DNS records, and redirects in an interactive terminal UI.
+---
+
+Run `gandi` with no arguments to open the interactive browser:
+
+```sh
+gandi
+```
+
+It needs an interactive terminal and a token. Without a token, it prints the
+[setup guidance](/projects/gandi-cli/docs/authentication) and exits with code 1.
+
+## 🌍 Domains
+
+The first screen lists your domains with the days left before each one expires and
+whether it renews automatically.
+
+| Key        | Action                                        |
+| ---------- | --------------------------------------------- |
+| `↑` `↓`    | Move through the list                         |
+| `↵` or `→` | Open the domain                               |
+| `a`        | Show actions, including the auto-renew toggle |
+| `r`        | Reload                                        |
+| `q`        | Quit                                          |
+
+## 🗂️ Inside a domain
+
+A domain has three tabs:
+
+- **DNS** — its LiveDNS records, with type, TTL, and values.
+- **Redirects** — its web redirects, with type and target.
+- **Info** — its status, auto-renew state, expiry date, and nameservers.
+
+| Key                 | Action                                            |
+| ------------------- | ------------------------------------------------- |
+| `tab` / `shift+tab` | Next / previous tab                               |
+| `↑` `↓`             | Move through the list                             |
+| `↵`                 | Show the actions for the selection                |
+| `e`                 | Edit the record's values or the redirect's target |
+| `d`                 | Delete the record or redirect                     |
+| `r`                 | Reload the DNS or Redirects tab                   |
+| `←` or `esc`        | Back to the domains                               |
+| `q`                 | Quit                                              |
+
+## ✏️ Make changes
+
+Press `↵` to see what you can do with the selection:
+
+| Tab       | Actions                                  |
+| --------- | ---------------------------------------- |
+| DNS       | Edit values, edit TTL, delete record     |
+| Redirects | Edit target, cycle type, delete redirect |
+| Info      | Turn auto-renew on or off                |
+
+When editing, `↵` saves and `esc` cancels. Deleting and changing auto-renew ask
+you to confirm with `y` or `n`. Everything else applies straight away, including
+**Cycle type**, which moves a redirect from `http301` to `http302` to `cloak` and
+back.
+
+- **Values are separated by commas.** A value that contains a comma itself, as
+  some `TXT` records do, would be split in two. Change those with
+  [`gandi dns set`](/projects/gandi-cli/docs/dns) instead.
+- **Deleting a DNS record removes all its values**, not just one.
+- **Deleting a redirect** leaves the DNS record that points at Gandi's forwarder.
+
+The browser cannot add records or redirects, or renew a domain. Use the
+[DNS](/projects/gandi-cli/docs/dns),
+[redirect](/projects/gandi-cli/docs/redirect), and
+[domain](/projects/gandi-cli/docs/domains) commands for those.
+
+**Requires:** `domain:view` to list your domains, `domain:tech` for DNS records
+and redirects, and `domain:renew` to change auto-renew.
