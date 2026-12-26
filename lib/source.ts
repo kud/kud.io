@@ -1,23 +1,38 @@
-import { docs, readmes } from "collections/server"
+import { defineDocs } from "fumadocs-mdx/macro"
 import { loader } from "fumadocs-core/source"
 import type { Root, Node, Folder } from "fumadocs-core/page-tree"
 import type { Project } from "@/lib/projects"
 import { surfaceParent } from "@/lib/monorepo"
 
+// Per-project documentation is synced from each repo's markdown into
+// content/projects/<slug>/... at build time; Fumadocs indexes it for the
+// sidebar, table-of-contents, and search. `async: false` keeps a page's body
+// and table of contents on `page.data`, which the pages read synchronously.
+const docs = defineDocs({
+  dir: "content/projects",
+  docs: { async: false },
+})
+
+// Each repo's README, synced to content/readmes/<slug>.mdx, is rendered as the
+// project's landing page (a nicer version of the README — the repo is the source
+// of truth). Kept in its own collection so it stays out of the docs sidebar, the
+// docs routes, and the docs search index.
+const readmes = defineDocs({
+  dir: "content/readmes",
+  docs: { async: false },
+})
+
 // All per-project docs live under content/projects/<slug>/docs/**, so a single
 // loader with baseUrl "/projects" maps them to /projects/<slug>/docs/** — the
 // exact routes served by app/projects/[slug]/docs.
-export const source = loader({
+export const source = loader(docs.toFumadocsSource(), {
   baseUrl: "/projects",
-  source: docs.toFumadocsSource(),
 })
 
-// Each repo's README, synced to content/readmes/<slug>.md, lives in its own
-// collection so it never appears in the docs sidebar, docs routes, or docs
-// search — it exists purely to be rendered as the project landing page.
-export const readmeSource = loader({
+// The readmes collection never appears in the docs sidebar, docs routes, or
+// docs search — it exists purely to be rendered as the project landing page.
+export const readmeSource = loader(readmes.toFumadocsSource(), {
   baseUrl: "/projects",
-  source: readmes.toFumadocsSource(),
 })
 
 const isFolder = (node: Node): node is Folder => node.type === "folder"
