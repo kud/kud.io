@@ -215,7 +215,7 @@ jobs:
         id: comms_announce
         if: steps.comms_newsletter.outcome == 'success'
         continue-on-error: true
-        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        uses: kud/.github/comms-thread@3917f0bf173c217f5b0d21a504de3773759fc7a2
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ChJXTwsrDQncsNTd2p2Pk
