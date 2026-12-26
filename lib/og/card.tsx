@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import type { ReactNode } from "react"
+import { fetchImage, imageType } from "@/lib/remote-image"
 
 // One share-card family for the whole site (1200×630). Every card has the same
 // bones: a kicker naming what the link is, the name, one line of what it does,
@@ -77,12 +78,7 @@ const loadFonts = async () => {
   return fonts
 }
 
-const MIME: Record<string, string> = {
-  png: "image/png",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  svg: "image/svg+xml",
-}
+const EMBEDDABLE = new Set(["image/png", "image/jpeg", "image/svg+xml"])
 
 // Satori draws PNG, JPEG and SVG from data URIs reliably, and nothing it has to
 // fetch or decode itself (WebP, a site-relative path). Icons are site paths in
@@ -94,16 +90,13 @@ export const loadImage = async (
 ): Promise<string | null> => {
   if (!src) return null
   try {
-    const ext = src.split("?")[0].split(".").pop()?.toLowerCase() ?? ""
     const bytes = /^https?:\/\//.test(src)
-      ? Buffer.from(
-          await (
-            await fetch(src, { signal: AbortSignal.timeout(8000) })
-          ).arrayBuffer(),
-        )
+      ? (await fetchImage(src))?.bytes
       : await readFile(join(process.cwd(), "public", src))
-    if (MIME[ext] && !width)
-      return `data:${MIME[ext]};base64,${bytes.toString("base64")}`
+    if (!bytes) return null
+    const type = imageType(bytes)
+    if (type && EMBEDDABLE.has(type) && !width)
+      return `data:${type};base64,${bytes.toString("base64")}`
     const { default: sharp } = await import("sharp")
     const jpeg = await sharp(bytes)
       .resize({ width })
@@ -184,7 +177,7 @@ export type CardProps = {
   path: string
 }
 
-export const renderCard = async ({
+const drawCard = async ({
   ground: groundKey = "dusk",
   kicker,
   kickerInk,
@@ -365,4 +358,22 @@ export const renderCard = async ({
     </div>,
     { ...CARD_SIZE, fonts: await loadFonts() },
   )
+}
+
+// ImageResponse draws as its body is read, so an image Satori cannot parse only
+// fails there, past any catch around the call. Reading it here lets the card be
+// drawn again with its words alone.
+export const renderCard = async (props: CardProps) => {
+  const settle = async (card: ImageResponse) =>
+    new Response(await card.arrayBuffer(), { headers: card.headers })
+  try {
+    return await settle(await drawCard(props))
+  } catch (error) {
+    if (!props.icon && !props.art && !props.strip?.length) throw error
+    const reason = error instanceof Error ? error.message : String(error)
+    console.warn(`card-without-images: ${props.path} (${reason.slice(0, 200)})`)
+    return settle(
+      await drawCard({ ...props, icon: null, art: null, strip: [] }),
+    )
+  }
 }

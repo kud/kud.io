@@ -28,4 +28,4 @@ It reads each vendor's own status page, worst first, and tells you what they hav
 npm install -g @kud/incidents-cli
 ```
 
-Node 22 or later.
+Node 22.12 or later.

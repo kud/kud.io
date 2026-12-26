@@ -12,10 +12,13 @@ opening the Gandi dashboard.
 
 ## ✨ Features
 
+- 🧭 **Interactive browser** — run `gandi` on its own to browse domains, DNS
+  records, and web redirects, and edit them in place.
 - 🌐 **Domain management** — list registered domains with expiry dates and
-  statuses, and renew them for one or more years.
+  statuses, renew them for one or more years, and toggle auto-renew.
 - 🔧 **Full DNS control** — list, create, update, and delete LiveDNS records with
   custom TTLs and all standard record types.
+- ↪️ **Web redirects** — list, add, update, and delete Gandi web forwarding rules.
 - 🩺 **Permission doctor** — `gandi doctor` reports your token's name, expiry, and
   scopes, and shows which commands each scope unlocks.
 - 🔐 **PAT authentication** — fine-grained, least-privilege Gandi Personal Access
@@ -23,7 +26,7 @@ opening the Gandi dashboard.
 - ⚡ **Rich terminal UI** — built with Ink and React for spinners, aligned tables,
   and clean formatted output.
 - 🤖 **Script & AI friendly** — add `--json` to any command for structured output,
-  non-zero exit codes on failure, and `--yes` to skip confirmations.
+  non-zero exit codes on failure, and `--yes` to confirm deletions.
 
 ## 🤖 Scripting & JSON output
 
@@ -37,8 +40,11 @@ gandi domain info example.com --json | jq '.nameservers'
 gandi dns delete example.com A www --json --yes
 ```
 
-Destructive commands still require `--yes` in `--json` mode, so an automated run
-can never delete something by accident.
+`gandi dns delete` and `gandi redirect delete` refuse to run without `--yes`, in
+`--json` mode or not, so an automated run can never delete something by accident.
+
+The exit code is 0 on success and 1 on failure. Check it before parsing stderr: a
+mistyped command prints plain text there rather than JSON.
 
 ## 🧭 Where to go next
 
@@ -46,6 +52,8 @@ can never delete something by accident.
   install the `gandi` command.
 - [Authentication](/projects/gandi-cli/docs/authentication) — create a token,
   scope it, and configure the CLI.
+- [Browse](/projects/gandi-cli/docs/browse) — explore and edit in the interactive
+  browser.
 - [Domains](/projects/gandi-cli/docs/domains) — list and renew your domains.
 - [DNS](/projects/gandi-cli/docs/dns) — manage LiveDNS records.
 - [Redirects](/projects/gandi-cli/docs/redirect) — manage web forwarding.

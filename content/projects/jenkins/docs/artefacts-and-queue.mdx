@@ -30,7 +30,7 @@ await client.triggerBuildWithParameters("acme/api-gateway", {
 })
 ```
 
-Both return `{ queued: true, location }`, where `location` is the queue item URL from Jenkins' `Location` header, or `null` if none was sent. Parameter values are strings; `getJobParameters(job)` tells you the names, types, choices and defaults. A response other than 200, 201 or 202 throws, for example `Trigger failed: 403 Forbidden`.
+Both return `{ queued: true, location }`, where `location` is the queue item URL from Jenkins' `Location` header, or `null` if none was sent. Parameter values are strings; `getJobParameters(job)` tells you the names, types, choices and defaults. A refusal throws, for example `Trigger failed: 403 Forbidden`, and so does a redirect to a login page.
 
 ## Stopping a build
 
@@ -45,6 +45,6 @@ const queue = await client.getQueue()
 await client.cancelQueueItem(queue.items[0].id) // { cancelled: true }
 ```
 
-`getQueue()` returns Jenkins' raw `queue/api/json` response and is typed `any`. `cancelQueueItem(id)` accepts a number or a string and treats 302 as success alongside the 2xx codes.
+`getQueue()` returns Jenkins' raw `queue/api/json` response and is typed `any`. `cancelQueueItem(id)` accepts a number or a string and treats Jenkins' 204, or the redirect older versions send, as success.
 
 Like every mutating call, these attach a CSRF crumb and are never retried; see [Errors and retries](/projects/jenkins/docs/errors-and-retries).

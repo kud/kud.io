@@ -8,7 +8,8 @@ name: Publish newsletter
 # The editor writes from 18:30 London and sets the edition Ready. The schedules
 # look for it at 18:52, 19:52, 20:52 and 21:52 UTC, so at least two of them land
 # after it is Ready on either side of DST. A run that finds nothing Ready stops
-# after the sync, and one that finds it already Published does nothing.
+# after the sync, and one that finds it already Published does nothing. A run
+# that failed outside the edition (build, push, deploy) is retried by the next.
 #
 # GitHub starts scheduled runs late, or not at all, when it is busy, and the top
 # and half of the hour are its busiest minutes: on 2026-11-17 the runs meant for
@@ -20,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: Edition date (YYYY-MM-DD). Empty = every Ready edition.
+        description: Edition date (YYYY-MM-DD). Empty = every Ready edition, and a recent one whose run failed.
         type: string
         default: ""
       validate_only:
@@ -174,7 +175,9 @@ jobs:
 
       # The same announcement as a Todoist Comms thread in pub-newsletter. One
       # thread per run (a run nearly always publishes a single edition). Skipped
-      # without TODOIST_MOCHI_BOT_TOKEN, and never fails the publication.
+      # without TODOIST_MOCHI_BOT_TOKEN, and never fails the publication. The
+      # text goes to files the action reads, never through a step output: a
+      # later `with:` expanding one would print it in the run log.
       - name: Prepare the Comms announcement
         id: comms_newsletter
         if: steps.plan.outputs.publish != '' && env.HAS_TODOIST_MOCHI_BOT_TOKEN == 'true'
@@ -203,17 +206,26 @@ jobs:
           if (( ${#dates[@]} > 1 )); then
             title="📰 ${#dates[@]} newsletters publiées"
           fi
-          { echo "title=$title"; echo "content<<COMMS_EOF"; printf '%s\n' "$body"; echo "COMMS_EOF"; } >> "$GITHUB_OUTPUT"
+          dir="$RUNNER_TEMP/comms-newsletter"
+          mkdir -p "$dir"
+          printf '%s\n' "$title" > "$dir/title.md"
+          printf '%s\n' "$body" > "$dir/content.md"
 
       - name: Announce in Comms
+        id: comms_announce
         if: steps.comms_newsletter.outcome == 'success'
         continue-on-error: true
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ChJXTwsrDQncsNTd2p2Pk
-          title: ${{ steps.comms_newsletter.outputs.title }}
-          content: ${{ steps.comms_newsletter.outputs.content }}
+          title-file: ${{ runner.temp }}/comms-newsletter/title.md
+          content-file: ${{ runner.temp }}/comms-newsletter/content.md
+
+      # continue-on-error turns the failure into success, so this step reads outcome
+      - name: Warn if the Comms announcement failed
+        if: steps.comms_newsletter.outcome == 'failure' || steps.comms_announce.outcome == 'failure'
+        run: echo "::warning title=Comms announcement failed::The newsletter was published but its pub-newsletter thread was not posted. Check TODOIST_MOCHI_BOT_TOKEN and the step log."
 
       # After Published, never before: the script refuses any other status and
       # skips a language already sent, so a re-run never mails twice. Without

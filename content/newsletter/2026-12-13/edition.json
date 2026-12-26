@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T18:40:00.000+00:00",
+  "publishedAt": "2026-12-13T18:41:49Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on regarde un G20 qui s’ouvre demain dans le golf de Donald Trump, sans l’Afrique du Sud et peut-être sans déclaration commune. Puis les Écologistes se rangent derrière Jean-Luc Mélenchon, et un essai rappelle l’époque où la souveraineté consistait à attirer les immigrés. Côté technique, Anthropic invite les développeurs à alléger leurs agents, et un compilateur propose un sous-ensemble sûr du C++. Et deux trouvailles : des maisons conçues pour reculer devant la mer, et une police de caractères que les robots d’IA ne savent pas lire.",
+    "en": "Tonight, we look at a G20 summit opening tomorrow at Donald Trump’s golf resort, without South Africa and perhaps without a joint declaration. Then France’s Greens line up behind Jean-Luc Mélenchon, and an essay recalls a time when sovereignty meant attracting immigrants. On the technical side, Anthropic tells developers to strip back their agents, and a compiler offers a safe subset of C++. And two finds: houses designed to retreat from the sea, and a typeface that AI scrapers cannot read."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1968,
+    "en": 1830
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on regarde un G20 qui s’ouvre demain dans le golf de Donald Trump, sans l’Afrique du Sud et peut-être sans déclaration commune. Puis les Écologistes se rangent derrière Jean-Luc Mélenchon, et un essai rappelle l’époque où la souveraineté consistait à attirer les immigrés. Côté technique, Anthropic invite les développeurs à alléger leurs agents, et un compilateur propose un sous-ensemble sûr du C++. Et deux trouvailles : des maisons conçues pour reculer devant la mer, et une police de caractères que les robots d’IA ne savent pas lire.",
+      "en": "Tonight, we look at a G20 summit opening tomorrow at Donald Trump’s golf resort, without South Africa and perhaps without a joint declaration. Then France’s Greens line up behind Jean-Luc Mélenchon, and an essay recalls a time when sovereignty meant attracting immigrants. On the technical side, Anthropic tells developers to strip back their agents, and a compiler offers a safe subset of C++. And two finds: houses designed to retreat from the sea, and a typeface that AI scrapers cannot read."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "06",
+        "07"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "08"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "G20",
+        "en": "G20"
+      },
+      "title": {
+        "fr": "Un G20 dans le golf du président, sans l’Afrique du Sud",
+        "en": "A G20 at the president’s golf resort, without South Africa"
+      },
+      "summary": {
+        "fr": "Les dirigeants du G20, le forum qui réunit les plus grandes économies du monde, se retrouvent lundi 14 et mardi 15 décembre au Trump National Doral, près de Miami, un complexe de golf que Donald Trump a acheté en 2012. C’est la troisième fois que les États-Unis accueillent le sommet, et la première fois qu’un membre en est tenu à l’écart : l’Afrique du Sud, qui présidait le G20 l’an dernier, a été exclue des réunions ministérielles de l’année et n’est pas invitée. Selon Euronews, Xi Jinping fait le déplacement et doit dîner mardi avec Donald Trump ; Emmanuel Macron, Friedrich Merz, Ursula von der Leyen et le Premier ministre britannique, Andy Burnham, sont attendus ; Vladimir Poutine participera par vidéo, a indiqué Donald Trump. Volodymyr Zelensky n’est pas invité : « La Russie est membre du G20, Zelensky ne l’est pas », a justifié le président américain.",
+        "en": "The leaders of the G20, the forum of the world’s largest economies, meet on Monday 14 and Tuesday 15 December at Trump National Doral, near Miami, a golf resort Donald Trump bought in 2012. It is the third time the United States has hosted the summit, and the first time a member has been kept away: South Africa, which chaired the G20 last year, was shut out of this year’s ministerial meetings and has not been invited. According to Euronews, Xi Jinping is coming and is due to dine with Donald Trump on Tuesday; Emmanuel Macron, Friedrich Merz, Ursula von der Leyen and the British prime minister, Andy Burnham, are attending; Vladimir Putin will take part by video, Donald Trump said. Volodymyr Zelensky is not invited: “Russia’s a member of the G20, Zelenskyy’s not,” the US president said."
+      },
+      "sources": [
+        {
+          "url": "https://www.euronews.com/2026/12/13/us-gears-up-to-host-g20-leaders-summit-in-miami-as-global-conflicts-loom-large",
+          "label": {
+            "fr": "Euronews",
+            "en": "Euronews"
+          }
+        },
+        {
+          "url": "https://globalaffairs.org/commentary/analysis/g20-leaders-are-headed-miami-what-expect-2026-summit",
+          "label": {
+            "fr": "Chicago Council on Global Affairs",
+            "en": "Chicago Council on Global Affairs"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2025/11/27/can-trump-ban-south-africa-from-2026-g20-summit-as-he-says-he-will",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.news24.com/business/economy/german-chancellor-urges-trump-to-invite-south-africa-to-g20-in-miami-20261021-0839",
+          "label": {
+            "fr": "News24",
+            "en": "News24"
+          }
+        },
+        {
+          "url": "https://www.cbsnews.com/miami/news/trump-g20-summit-2026-doral-resort-florida/",
+          "label": {
+            "fr": "CBS News",
+            "en": "CBS News"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "FRANCE",
+        "en": "FRANCE"
+      },
+      "title": {
+        "fr": "Les Écologistes choisissent Jean-Luc Mélenchon, Marine Tondelier se retire",
+        "en": "The Greens choose Jean-Luc Mélenchon, and Marine Tondelier withdraws"
+      },
+      "summary": {
+        "fr": "Les adhérents des Écologistes ont approuvé l’accord de coalition avec La France insoumise (LFI), le mouvement de gauche radicale, par 67 % des suffrages exprimés, avec une participation de 75 %, un record selon le parti, au terme d’un vote ouvert de jeudi à dimanche. Marine Tondelier, secrétaire nationale du parti, créditée de 1 à 2 % des intentions de vote, a annoncé le résultat dimanche 13 décembre à Paris et renoncé à sa candidature : « Je quitte la course à l’Élysée, mais sûrement pas le débat présidentiel. » L’accord, négocié en douze jours, prévoit le soutien des Écologistes à la candidature de Jean-Luc Mélenchon, 95 circonscriptions aux prochaines législatives et des ministres écologistes dans un éventuel gouvernement insoumis ; « une coalition, ce n’est pas une fusion », a précisé Marine Tondelier. LFI a salué un « choix historique » ; Jean-Luc Mélenchon a écrit sur X qu’« un chemin vers une victoire possible s’est ouvert ». Le vote ne clôt pas le débat interne : plusieurs voix écologistes reprochent au candidat insoumis une complaisance envers la Russie et des propos jugés antisémites, et une trentaine de militants du collectif « Nous vivrons », qui l’accuse d’antisémitisme, ont retardé l’annonce. Le premier tour est fixé au 18 avril 2027.",
+        "en": "Members of Les Écologistes, France’s Green party, approved the coalition agreement with La France insoumise (LFI), the radical-left movement, by 67% of votes cast on a 75% turnout, a record according to the party, in a ballot held from Thursday to Sunday. Marine Tondelier, the party’s national secretary, who was polling at 1–2%, announced the result in Paris on Sunday 13 December and withdrew her candidacy: “I am leaving the race for the Élysée, but certainly not the presidential debate.” The deal, negotiated over twelve days, has the Greens back Jean-Luc Mélenchon’s candidacy in return for 95 constituencies at the next legislative elections and Green ministers in any LFI-led government; “a coalition is not a merger,” Tondelier said. LFI hailed a “historic choice”; Mélenchon wrote on X that “a path to possible victory has opened up”. The vote does not end the internal argument: several Green voices accuse the LFI leader of complacency towards Russia and of remarks they consider antisemitic, and around thirty activists from the “Nous vivrons” collective, which accuses him of antisemitism, delayed the announcement. The first round is set for 18 April 2027."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/fr/france/20261213-pr%C3%A9sidentielle-2027-les-%C3%A9cologistes-choisissent-67-soutenir-jean-luc-m%C3%A9lenchon-abandon-marine-tondelier",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/13/frances-greens-vote-to-back-melenchon-for-president",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Quand la souveraineté consistait à attirer les étrangers",
+        "en": "When sovereignty meant attracting foreigners"
+      },
+      "summary": {
+        "fr": "Dans The Conversation, Speranta Dumitru, maîtresse de conférences à l’Université Paris Cité, oppose les candidats de 2027 qui promettent de réduire l’immigration aux penseurs européens des XVIe-XVIIIe siècles qui voulaient l’augmenter. Pour beaucoup d’entre eux, la richesse d’un État tenait à sa population : il fallait donc attirer les étrangers et retenir les siens. Giovanni Botero observait en 1588 que les cités libres deviennent plus peuplées que les cités soumises, et que Rome avait grandi en accueillant les étrangers et en élargissant la citoyenneté ; les économistes anglais Josiah Child et Charles Davenant liaient la liberté, la tolérance et une naturalisation rapide à un pays peuplé ; le marquis de Mirabeau, dans L’Ami des hommes (1756), qualifiait le droit d’aubaine, qui permettait au roi de saisir la succession d’un étranger, de « reste de barbarie » ; Turgot proposait dix ans d’exemption d’impôts à qui s’installait en France et s’y faisait naturaliser. La thèse porte sur la souveraineté elle-même : elle consistait alors à se lier, en garantissant libertés et stabilité des institutions pour que l’on vienne et que l’on reste ; elle est aujourd’hui plus souvent présentée comme le pouvoir de refuser. L’autrice ajoute qu’on ne peut pas réduire les droits des migrants sans toucher à ceux des citoyens : la Convention européenne des droits de l’homme ne distingue pas selon la nationalité, et son article 8, sur la vie privée et familiale, protège aussi les Français. C’est un essai, et un argument tiré de l’histoire : les auteurs qu’elle cite pensaient d’abord en termes de population et de puissance, une tension que le texte laisse au lecteur.",
+        "en": "In The Conversation, Speranta Dumitru, a lecturer at Université Paris Cité, sets the 2027 candidates who promise to cut immigration against the European thinkers of the 16th to 18th centuries who wanted to increase it. For many of them, a state’s wealth lay in its population: it should therefore attract foreigners and keep its own people. Giovanni Botero observed in 1588 that free cities grow more populous than subject ones, and that Rome grew by welcoming foreigners and widening citizenship; the English economists Josiah Child and Charles Davenant tied liberty, tolerance and quick naturalisation to a populous country; the Marquis de Mirabeau, in L’Ami des hommes (1756), called the droit d’aubaine, the Crown’s right to seize a foreigner’s estate, a “remnant of barbarism”; Turgot proposed ten years’ tax exemption for anyone who settled in France and naturalised. Her thesis is about sovereignty itself: then, it meant binding oneself, guaranteeing liberties and stable institutions so that people would come and stay; today it is more often presented as the power to refuse. She adds that migrants’ rights cannot be cut without touching citizens’: the European Convention on Human Rights makes no distinction by nationality, and its Article 8, on private and family life, protects French people too. It is an essay, and an argument from history: the writers she cites thought first in terms of population and power, a tension her text leaves to the reader."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/comment-augmenter-limmigration-la-souverainete-au-siecle-des-lumieres-298047",
+          "label": {
+            "fr": "The Conversation · Speranta Dumitru",
+            "en": "The Conversation · Speranta Dumitru"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Anthropic conseille d’alléger l’échafaudage des agents",
+        "en": "Anthropic tells developers to strip back their agents’ scaffolding"
+      },
+      "summary": {
+        "fr": "Dans un guide publié le 8 décembre, Lance Martin, membre de l’équipe technique d’Anthropic, soutient que les « harnais » des agents d’IA, ces instructions, outils, règles de délégation et budgets qui encadrent un modèle, sont remplis de rustines pensées pour les faiblesses de modèles plus anciens, et qu’elles coûtent désormais plus qu’elles n’aident. Il dresse la liste de ce qu’il faut retirer : les rituels du type « vérifie ton travail », les étapes de raisonnement scriptées que la réflexion intégrée des modèles couvre déjà, la délégation obligatoire à des sous-agents, les outils redondants à usage unique, les injonctions en majuscules comme IMPORTANT ou MUST, et les budgets de jetons trop serrés pour que l’agent planifie. Il liste aussi ce qu’il faut garder : des vérifications fondées sur des critères d’achèvement clairs, des limites strictes, les outils qui font respecter une frontière et les validations obligatoires. Les chiffres viennent d’un petit banc d’essai de support client construit par Anthropic : un rituel de vérification a augmenté le coût par ticket d’environ 23 % sans gain de précision, et un budget de 6 000 jetons a fait tomber à 41 % la part des tickets de fin de service résolus, contre 100 % avec 40 000. L’audit final, qui a réduit le coût d’environ 23 %, portait sur des erreurs que les auteurs avaient eux-mêmes introduites, et le guide le qualifie d’« illustratif ». Il fournit des commandes d’audit pour Claude Code et pour les agents sur mesure, et recommande de mesurer avant et après chaque changement. InfoQ ajoute que, selon Anthropic, Claude Code a supprimé plus de 80 % de son propre prompt système pour ses derniers modèles sans perte mesurable ; aucun test indépendant ne le confirme.",
+        "en": "In a guide published on 8 December, Lance Martin, a member of Anthropic’s technical staff, argues that the “harnesses” around AI agents, the instructions, tools, delegation rules and budgets wrapped around a model, are full of patches for the weaknesses of older models, and that those patches now cost more than they help. He lists what to remove: “double-check your work” rituals, scripted reasoning steps that the models’ built-in thinking already covers, mandatory delegation to sub-agents, overlapping single-purpose tools, capitalised boosters such as IMPORTANT or MUST, and token budgets too tight for the agent to plan with. He also lists what to keep: checks against clear completion criteria, hard limits, tools that enforce a boundary and required approvals. The figures come from a small support-desk benchmark Anthropic built itself: a verification ritual raised the cost per ticket by about 23% with no gain in accuracy, and a 6,000-token budget cut the share of late-shift tickets resolved to 41%, against 100% with 40,000. The final audit, which cut cost by about 23%, was run on mistakes the authors had planted themselves, and the guide calls it “illustrative”. It ships audit commands for Claude Code and for custom agents, and recommends measuring before and after any change. InfoQ adds that, according to Anthropic, Claude Code removed more than 80% of its own system prompt for its latest models with no measurable loss; no independent test confirms it."
+      },
+      "sources": [
+        {
+          "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+          "label": {
+            "fr": "Claude · Unhobbling agent harnesses",
+            "en": "Claude · Unhobbling agent harnesses"
+          }
+        },
+        {
+          "url": "https://infoq.com/news/2026/12/anthropic-agent-harnesses",
+          "label": {
+            "fr": "InfoQ",
+            "en": "InfoQ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "SÉCURITÉ MÉMOIRE",
+        "en": "MEMORY SAFETY"
+      },
+      "title": {
+        "fr": "Safe C++, un sous-ensemble sûr du langage qu’on écrit déjà",
+        "en": "Safe C++, a safe subset of the language you already write"
+      },
+      "summary": {
+        "fr": "Les erreurs de mémoire du C et du C++, un pointeur qui survit à son objet ou un indice qui déborde d’un tableau, sont une source classique de failles de sécurité. Plutôt que de tout réécrire en Rust, Safe C et Safe C++, un projet en version alpha de Chad Smith, auteur des outils pipx et gdbgui, proposent un compilateur fondé sur Clang qui n’accepte qu’un « sous-ensemble vérifiablement sûr » du C et du C++ standard (ISO). Il refuse new et delete, l’arithmétique de pointeurs et les références pendantes ; la plupart des corrections sont de petites réécritures en C++ ordinaire, par exemple remplacer un pointeur et une longueur par un std::span. On peut l’employer à côté de son compilateur habituel, comme simple vérificateur, fichier par fichier, en isolant le code ancien dans un bloc __unsafe ; utilisé comme compilateur, il ajoute des contrôles de bornes là où l’accès ne peut pas être prouvé sûr, pour un surcoût de 0 à 9 % sur la plupart de ses portages, selon le projet. Les preuves avancées sont celles de l’auteur : 21 failles réelles (CVE) sur 21 bloquées, 8 330 cas de test NIST Juliet sans aucun raté, 46 règles prouvées dans l’assistant de preuve Lean, 23 bibliothèques portées. Licence Apache 2.0 avec exceptions LLVM.",
+        "en": "Memory errors in C and C++, a pointer that outlives its object or an index that runs past the end of an array, are a classic source of security flaws. Rather than rewriting everything in Rust, Safe C and Safe C++, an alpha project by Chad Smith, the author of the pipx and gdbgui tools, offer a Clang-based compiler that accepts only a “verifiably safe subset” of standard (ISO) C and C++. It rejects new and delete, pointer arithmetic and dangling references; most fixes are small rewrites into ordinary C++, such as replacing a pointer and a length with a std::span. It can run beside your usual compiler as a checker only, file by file, with legacy code fenced off in an __unsafe block; used as the compiler, it adds bounds checks wherever an access cannot be proved safe, at an overhead of 0 to 9% on most of its ports, according to the project. The evidence is the author’s own: 21 of 21 real vulnerabilities (CVEs) blocked, 8,330 NIST Juliet test cases with none missed, 46 rules proved in the Lean proof assistant, 23 libraries ported. It is licensed under Apache 2.0 with LLVM exceptions."
+      },
+      "sources": [
+        {
+          "url": "https://safe-c-project.github.io/",
+          "label": {
+            "fr": "Safe C / Safe C++",
+            "en": "Safe C / Safe C++"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des maisons qui savent battre en retraite",
+        "en": "Houses that know when to retreat"
+      },
+      "summary": {
+        "fr": "Sur un domaine privé d’Easton Bavents, dans le Suffolk, la côte recule de 4 à 5 mètres par an ; environ 80 hectares ont disparu en un siècle, et trois cottages sont déjà tombés dans la mer du Nord. L’agence londonienne Studio Bark a dessiné quatre maisons pour les remplacer, pensées pour déménager : construites avec U-Build, un système de pièces de bois en kit assemblées mécaniquement plutôt que collées, elles peuvent être démontées et remontées plus loin dans les terres, et leurs pièces rejoindre une « Box Library » pour resservir ailleurs. L’agence parle de « banques de matériaux ». Le permis a été accordé en appel, à condition de démolir d’abord la maison existante ; pour l’instant, ce ne sont que des plans, pour un propriétaire privé, pas un modèle de logement social.",
+        "en": "On a private estate at Easton Bavents, in Suffolk, the coast is retreating by 4 to 5 metres a year; about 200 acres have gone in a century, and three cottages have already fallen into the North Sea. The London practice Studio Bark has designed four homes to replace them that are meant to move: built with U-Build, a system of flat-pack timber parts fixed mechanically rather than glued, they can be taken apart and rebuilt further inland, and their parts can go back to a “Box Library” for reuse elsewhere. The architects call them “material banks”. Planning permission was granted on appeal, on condition that the existing house is demolished first; for now they exist only on paper, for a private landowner, not as a model for social housing."
+      },
+      "sources": [
+        {
+          "url": "https://www.dezeen.com/2026/12/10/studio-bark-coastal-erosion-houses/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        },
+        {
+          "url": "https://u-build.org/projects/box-library/",
+          "label": {
+            "fr": "U-Build · Box Library",
+            "en": "U-Build · Box Library"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une police illisible pour les machines",
+        "en": "A typeface machines can’t read"
+      },
+      "summary": {
+        "fr": "Sans AI, du studio typographique Public Letters et du Royal Melbourne Institute of Technology (RMIT), reprend exactement les proportions de Courier, la police des scénarios, pour que les pages tombent au même endroit, mais remplace chaque caractère par un code caché brouillé. Un lecteur humain voit un texte normal ; un robot qui l’aspire pour entraîner une IA récupère du charabia ou des cases vides. Il faut une extension Chrome gratuite du RMIT pour le lire. Ses créateurs sont francs sur les limites : la police ne déjoue que l’aspiration passive et massive, « l’IA va absolument dépasser Sans AI », reconnaît le cofondateur Eino Korkala, et elle empêche les lecteurs d’écran de fonctionner, un « compromis malheureux » selon son associé Daniel Coull.",
+        "en": "Sans AI, by the type studio Public Letters and the Royal Melbourne Institute of Technology (RMIT), matches the exact proportions of Courier, the screenplay typeface, so pages break where they always did, but replaces every character with a scrambled hidden code. A human reader sees normal text; a bot scraping it to train an AI gets gibberish or empty boxes. Reading it takes a free Chrome extension from RMIT. Its makers are frank about the limits: it only defeats passive, mass scraping, “AI will absolutely outpace Sans AI”, admits co-founder Eino Korkala, and it stops screen readers working, “an unfortunate trade-off” in the words of his partner Daniel Coull."
+      },
+      "sources": [
+        {
+          "url": "https://www.dezeen.com/2026/12/10/sans-ai-font/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        },
+        {
+          "url": "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai",
+          "label": {
+            "fr": "RMIT · Sans AI",
+            "en": "RMIT · Sans AI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "G20 : une déclaration commune ou celle de la présidence, mardi 15 décembre",
+        "en": "G20: a joint declaration or the chair’s own, on Tuesday 15 December"
+      },
+      "summary": {
+        "fr": "Le dernier jour du sommet, la forme du texte final dira si le G20 fonctionne encore au consensus : une déclaration des dirigeants signée par tous, ou une déclaration publiée par le seul hôte.",
+        "en": "On the summit’s last day, the form of the final text will show whether the G20 still works by consensus: a leaders’ declaration signed by all, or a statement issued by the host alone."
+      },
+      "sources": [
+        {
+          "url": "https://globalaffairs.org/commentary/analysis/g20-leaders-are-headed-miami-what-expect-2026-summit",
+          "label": {
+            "fr": "Chicago Council on Global Affairs",
+            "en": "Chicago Council on Global Affairs"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Anthropic a ouvert le 10 décembre Claude Duet, son agent qui surveille la messagerie et l’agenda connectés et lance des tâches de lui-même, à tous les abonnés Pro, Max, Ultra et Team, sauf dans l’Espace économique européen, au Royaume-Uni et en Suisse ([Claude · changelog](https://claude.com/changelog/claude-duet-out-of-research-preview)).",
+        "en": "On 10 December Anthropic opened Claude Duet, its agent that watches connected email and calendars and starts tasks on its own, to all Pro, Max, Ultra and Team subscribers, except in the European Economic Area, the UK and Switzerland ([Claude · changelog](https://claude.com/changelog/claude-duet-out-of-research-preview))."
+      },
+      "urls": [
+        "https://claude.com/changelog/claude-duet-out-of-research-preview"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Depuis le 10 décembre, Google redirige les appels à Gemini Omni 1.1 Flash vers Omni 1.2 Flash, facturés au tarif du nouveau modèle, et propose Gemini Transcribe 1, annoncé 37 % moins cher que son prédécesseur ([Google AI Studio](https://aistudio.google.com/docs/changelog)).",
+        "en": "Since 10 December Google has been routing calls to Gemini Omni 1.1 Flash to Omni 1.2 Flash, billed at the newer model’s rates, and offers Gemini Transcribe 1, which it says is 37% cheaper than its predecessor ([Google AI Studio](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    }
+  ]
+}

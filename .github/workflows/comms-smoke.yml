@@ -22,25 +22,31 @@ jobs:
           echo "::error title=Comms token missing::Set the TODOIST_MOCHI_BOT_TOKEN Actions secret before running this test."
           exit 1
 
+      # The fixed text lives in files the action reads: a `with:` value or a run
+      # script would print it in the run log.
+      - name: Check out the test message
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/comms
+
       - name: Open a thread in ops-warnings
         id: open
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ChJXTuoq3aXYwTKBfpWzP
-          title: Comms smoke test from kud.io
-          content: |
-            ✓ ${{ github.repository }}: Comms notifications are configured (test only). This thread closes itself.
-            [View run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          title-file: .github/comms/smoke-title.md
+          content-file: .github/comms/smoke-content.md
           notify: quiet
 
       - name: Close it
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           mode: close
           thread-id: ${{ steps.open.outputs.thread-id }}
-          content: ✓ Smoke test closed.
+          content-file: .github/comms/smoke-closing.md
 
       - name: Summary
         env:

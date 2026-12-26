@@ -1,11 +1,15 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import {
   choosePublishedAt,
   datesToPublish,
   invalidDates,
   issueSummary,
   markDecision,
+  markProperties,
+  pendingFilter,
+  RUN_FAILURE_PREFIX,
   notifyDecision,
   porcelainPaths,
   reportEntry,
@@ -56,6 +60,19 @@ describe("status changes", () => {
     assert.equal(markDecision("Published", "published").apply, true)
     assert.equal(markDecision(null, "published").apply, false)
   })
+  it("records publication without touching the editor's Run", () => {
+    assert.deepEqual(markProperties({ target: "published", at: new Date("2026-11-14T20:00:00Z") }), {
+      Status: { select: { name: "Published" } },
+      "Published at": { date: { start: "2026-11-14T20:00:00.000Z" } },
+      Error: { rich_text: [] },
+    })
+  })
+  it("records a failure without touching the editor's Run", () => {
+    assert.deepEqual(markProperties({ target: "failed", error: "went wrong" }), {
+      Status: { select: { name: "Failed" } },
+      Error: { rich_text: [{ text: { content: "went wrong" } }] },
+    })
+  })
 })
 
 describe("notify", () => {
@@ -91,5 +108,22 @@ describe("path guard", () => {
   })
   it("does not let a look-alike prefix through", () => {
     assert.deepEqual(strayPaths("", "?? content/newsletter-old/x.md\n"), ["content/newsletter-old/x.md"])
+  })
+})
+
+describe("pendingFilter", () => {
+  it("adds yesterday's and today's failed runs to the Ready editions", () => {
+    const [ready, failed] = pendingFilter(new Date("2026-12-26T01:56:00Z")).or
+    assert.deepEqual(ready, { property: "Status", select: { equals: "Ready" } })
+    assert.deepEqual(failed.and, [
+      { property: "Status", select: { equals: "Failed" } },
+      { property: "Error", rich_text: { starts_with: RUN_FAILURE_PREFIX } },
+      { property: "Date", date: { on_or_after: "2026-12-25" } },
+    ])
+  })
+
+  it("matches the words the workflow writes", () => {
+    const workflow = readFileSync(".github/workflows/newsletter.yml", "utf8")
+    assert.ok(workflow.includes(`--error=${RUN_FAILURE_PREFIX} `))
   })
 })

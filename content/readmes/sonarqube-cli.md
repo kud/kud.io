@@ -21,7 +21,7 @@ SonarQube from the terminal: why the quality gate is red, metrics, issues, hotsp
 npm install -g @kud/sonarqube-cli
 ```
 
-Two binaries, same program: `sonarqube` and `sonarqube-dash` (kept for existing scripts). Node 22 or later.
+Two binaries, same program: `sonarqube` and `sonarqube-dash` (kept for existing scripts). Node 22.12 or later.
 
 ## Usage
 
@@ -34,6 +34,7 @@ sonarqube                         # open the issues dashboard
 sonarqube quality-gate            # why is the gate red
 sonarqube quality-gate --fail     # same, exit 1 when it is (for CI)
 sonarqube issues --new-code -l 25
+sonarqube issues --pull-request 12
 ```
 
 Running `sonarqube` with no command opens the dashboard (issues list, detail and a highlighted code snippet; `b` switches branch and keeps your filters). Outside a terminal it prints help instead. `sonarqube issues -i` opens it with filters.
