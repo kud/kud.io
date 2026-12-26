@@ -15,6 +15,7 @@ hasDocs: true
 - **Public links** — create, list and delete them, with optional expiry and download caps.
 - **Local sync inspection** — read the pCloud Drive daemon's own database to find broken sync pairs, prune orphaned ones, and clear queued operations that can never complete. The desktop app reports these only as a bogus permissions error.
 - **Client settings** — manage what pCloud Drive refuses to sync. These live in each machine's own database rather than your account, which is how a `node_modules` tree ends up in the cloud with no machine considering itself responsible for it.
+- **Task queue** — `pcloud transfers` shows what is in the daemon's local queue, once or with `--watch`; it does not yet tell uploads from downloads or show progress.
 - **`pcloud doctor`** — one command that says what is wrong and which command fixes it.
 
 ## Screenshots
