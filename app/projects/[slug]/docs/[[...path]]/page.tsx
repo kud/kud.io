@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, ResolvingMetadata } from "next"
 import { notFound, redirect } from "next/navigation"
 import {
   DocsBody,
@@ -55,11 +55,10 @@ export const generateStaticParams = () =>
     return { slug, path: rest }
   })
 
-export const generateMetadata = async ({
-  params,
-}: {
-  params: Promise<Params>
-}): Promise<Metadata> => {
+export const generateMetadata = async (
+  { params }: { params: Promise<Params> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> => {
   const { slug, path } = await params
   const page = resolvePage(slug, path)
   if (!page) notFound()
@@ -72,10 +71,12 @@ export const generateMetadata = async ({
   const description = page.data.description ?? share?.summary ?? undefined
   const rest = path?.length ? `/${path.join("/")}` : ""
   const url = `https://kud.io/projects/${slug}/docs${rest}`
-  // Listed explicitly: this page's own openGraph replaces the project card it
-  // would otherwise inherit. The card is a static route (app/og/docs), like
-  // the blog's, so it renders per docs page rather than per project.
-  const images = [`/og/docs/${slug}${rest}`]
+  // Docs pages share their project's card (app/projects/[slug]/opengraph-image),
+  // at the same hashed URL the project page lists, so a share hits one cached
+  // image. Carried over explicitly: this page's own openGraph replaces the
+  // inherited one, images included. One card per docs page cost ~430 prerender
+  // entries, each re-seeded and refilled through ISR on every deploy.
+  const images = (await parent).openGraph?.images ?? []
   // A project with no authored docs still renders a generated index that
   // re-shows its README (the sitemap leaves it out for that reason), so its
   // canonical is the project's own landing rather than a second copy.
@@ -96,7 +97,8 @@ export const generateMetadata = async ({
       description,
       images,
     },
-    twitter: { title, description, images },
+    // No images here: Next fills twitter's from openGraph's.
+    twitter: { card: "summary_large_image", title, description },
   }
 }
 

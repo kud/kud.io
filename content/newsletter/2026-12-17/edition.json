@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T18:40:00.000+00:00",
+  "publishedAt": "2026-12-17T22:33:08Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on regarde pourquoi Bruxelles sanctionne TikTok non pour ce qu’il montre, mais pour la façon dont il est conçu. Puis le projet d’Andy Burnham de remplacer la Chambre des lords, une alerte sur les récifs coralliens, un essai sur les croyances qui survivent à leur propre catastrophe et des légumes bio sur ordonnance. Côté sciences et techniques, un supraconducteur presque à 0 °C et les nouveaux modèles ouverts de Mistral. Et quatre trouvailles : une descente à vélo dans Gênes, un moteur pour faire tourner de gros modèles chez soi, une police de code pour astigmates et un labyrinthe de verre.",
+    "en": "Tonight, we look at why Brussels is punishing TikTok not for what it shows but for how it is built. Then Andy Burnham’s plan to replace the House of Lords, a warning for coral reefs, an essay on beliefs that outlive their own catastrophe, and organic vegetables on prescription. On the science and technology side, a superconductor at almost 0°C and Mistral’s new open models. And four finds: a bike ride down Genoa, an engine for running big models at home, a coding font for astigmatism and a glass labyrinth."
+  },
+  "readingMinutes": {
+    "fr": 13,
+    "en": 11
+  },
+  "wordCount": {
+    "fr": 2560,
+    "en": 2299
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on regarde pourquoi Bruxelles sanctionne TikTok non pour ce qu’il montre, mais pour la façon dont il est conçu. Puis le projet d’Andy Burnham de remplacer la Chambre des lords, une alerte sur les récifs coralliens, un essai sur les croyances qui survivent à leur propre catastrophe et des légumes bio sur ordonnance. Côté sciences et techniques, un supraconducteur presque à 0 °C et les nouveaux modèles ouverts de Mistral. Et quatre trouvailles : une descente à vélo dans Gênes, un moteur pour faire tourner de gros modèles chez soi, une police de code pour astigmates et un labyrinthe de verre.",
+      "en": "Tonight, we look at why Brussels is punishing TikTok not for what it shows but for how it is built. Then Andy Burnham’s plan to replace the House of Lords, a warning for coral reefs, an essay on beliefs that outlive their own catastrophe, and organic vegetables on prescription. On the science and technology side, a superconductor at almost 0°C and Mistral’s new open models. And four finds: a bike ride down Genoa, an engine for running big models at home, a coding font for astigmatism and a glass labyrinth."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "06",
+        "07"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "08",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "12"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "NUMÉRIQUE",
+        "en": "TECH POLICY"
+      },
+      "title": {
+        "fr": "Bruxelles inflige 1,91 milliard d’euros à TikTok et vise la conception même de l’application",
+        "en": "Brussels fines TikTok €1.91bn, and targets the design of the app itself"
+      },
+      "summary": {
+        "fr": "La Commission européenne a infligé jeudi 17 décembre à TikTok une amende de 1,91 milliard d’euros, la plus lourde jamais prononcée au titre du règlement sur les services numériques (DSA, Digital Services Act), la loi européenne qui impose aux grandes plateformes d’évaluer et de réduire les risques que leur service fait peser sur les utilisateurs, selon l’AFP et l’Associated Press. La nouveauté tient moins au montant qu’à la cible : ce n’est pas un contenu qui est sanctionné, mais une manière de concevoir un produit. Selon les deux agences, TikTok doit payer sous trois mois et présenter d’ici fin mai des mesures correctrices : désactiver le défilement infini, couper la lecture automatique par défaut, multiplier les pauses d’écran, y compris la nuit, et empêcher les mineurs d’utiliser l’application la nuit. L’entreprise dit être « en profond désaccord », juge la décision politique et annonce un recours devant la justice de l’Union européenne (UE).",
+        "en": "The European Commission on Thursday 17 December fined TikTok €1.91bn, the largest penalty yet under the Digital Services Act (DSA), the EU law requiring large platforms to assess and reduce the risks their service poses to users, according to AFP and the Associated Press. What is new is less the amount than the target: the Commission is punishing not a piece of content but a way of designing a product. According to both agencies, TikTok must pay within three months and set out remedies by late May: switch off infinite scrolling, turn off autoplay by default, add more screen-time breaks, including at night, and stop minors using the app at night. The company says it “strongly” disagrees, calls the decision political and will appeal to the courts of the European Union (EU)."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261217-eu-fines-tiktok-record-1-9-billion-euros-over-harmful-addictive-design",
+          "label": {
+            "fr": "France 24 (AFP)",
+            "en": "France 24 (AFP)"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/17/eu-announces-record-2bn-fine-against-tiktok-for-addictive-design",
+          "label": {
+            "fr": "Al Jazeera (AFP, AP)",
+            "en": "Al Jazeera (AFP, AP)"
+          }
+        },
+        {
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act",
+          "label": {
+            "fr": "Commission européenne · conclusions préliminaires, 6 février 2026",
+            "en": "European Commission · preliminary findings, 6 February 2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "ROYAUME-UNI",
+        "en": "UK"
+      },
+      "title": {
+        "fr": "Andy Burnham veut remplacer la Chambre des lords par un Sénat des nations et des régions",
+        "en": "Andy Burnham plans to replace the House of Lords with a Senate of the Nations and Regions"
+      },
+      "summary": {
+        "fr": "Le Premier ministre britannique, Andy Burnham, a présenté jeudi 17 décembre « Hope for Britain », un plan sur dix ans d’environ 200 pages dont la mesure la plus spectaculaire est institutionnelle : supprimer la Chambre des lords, la chambre haute non élue du Parlement, pour la remplacer par un « Sénat des nations et des régions » élu au suffrage indirect et « nettement plus petit », dont la composition découlerait des voix exprimées aux prochaines élections législatives, selon Al Jazeera et l’AP. Le gouvernement promet de légiférer avant la fin de la législature, soit au plus tard en 2029 ; la taille du futur Sénat n’est pas encore fixée. Fait rare, Buckingham Palace a indiqué « discuter » des aspects pratiques avec le gouvernement et s’interroger sur la manière de préserver « les forces existantes » de la chambre haute. Le plan contient aussi, d’après l’analyse de Carbon Brief, 20 milliards de livres supplémentaires sur dix ans pour des logements sociaux économes en énergie, pris sur de futurs crédits destinés au captage et au stockage du carbone ; un plafond de 60 pence par mile sur les longs trajets en train ; un ticket de bus plafonné à 2 livres en Angleterre dès janvier 2027 ; et la possibilité pour le Parlement de soustraire les infrastructures « les plus critiques » au contrôle des tribunaux. L’association de défense des campagnes CPRE regrette qu’il n’y ait « aucune nouvelle politique significative » pour la nature et le climat.",
+        "en": "The prime minister, Andy Burnham, on Thursday 17 December published “Hope for Britain”, a ten-year plan of about 200 pages whose most striking measure is constitutional: abolishing the House of Lords, Parliament’s unelected upper chamber, and replacing it with an indirectly elected “Senate of the Nations and Regions”, “significantly smaller”, whose membership would be derived from votes cast at the next general election, according to Al Jazeera and AP. The government promises to legislate in this Parliament, which must end by 2029; the Senate’s size has not been set. Unusually, Buckingham Palace said it was “discussing” the practicalities with the government and raised how “the existing strengths of the upper chamber” would be safeguarded. According to Carbon Brief’s analysis, the plan also includes an extra £20bn over ten years for energy-efficient council homes, taken from future funding meant for carbon capture and storage; a 60p-a-mile cap on long train journeys; a £2 bus fare cap in England from January 2027; and a power for Parliament to shield the “most critical” infrastructure projects from judicial review. The countryside charity CPRE says there are “no significant new nature or climate policies”."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/17/uks-burnham-announces-plan-to-replace-house-of-lords-with-elected-senate",
+          "label": {
+            "fr": "Al Jazeera (AP)",
+            "en": "Al Jazeera (AP)"
+          }
+        },
+        {
+          "url": "https://www.carbonbrief.org/qa-what-andy-burnhams-uk-10-year-plan-means-for-climate-energy-and-nature",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "CLIMAT",
+        "en": "CLIMATE"
+      },
+      "title": {
+        "fr": "Les récifs coralliens menacés d’un blanchissement massif d’ici mai",
+        "en": "Coral reefs face mass bleaching by May"
+      },
+      "summary": {
+        "fr": "Selon une prévision publiée le 17 décembre par le Climate Risk Lab et le Centre de supercalcul de Barcelone (BSC), 77 % des récifs de l’océan Indien, de la Grande Barrière de corail et du Triangle de corail (Indonésie, Malaisie, Philippines) risquent un blanchissement « sévère » entre décembre 2026 et mai 2027, c’est-à-dire touchant plus de 30 % des coraux d’un récif. Le blanchissement survient quand une chaleur prolongée pousse les coraux à expulser les algues microscopiques qui les nourrissent ; il peut les tuer. Les auteurs, dont le chercheur Christopher Trisos (université du Cap), attribuent l’essentiel du risque au réchauffement d’origine humaine pour 89 % des récifs concernés, plus qu’au phénomène El Niño, et estiment que la Grande Barrière compterait d’ici février 2027 neuf fois plus de récifs menacés que dans un monde sans changement climatique. Prudence : l’étude n’est pas publiée dans une revue, l’étape qui convertit les températures de surface de la mer en prévision de blanchissement n’a pas encore été relue par des pairs, et l’attribution repose sur un seul modèle climatique. L’écologue David Obura, président de l’IPBES, la plateforme intergouvernementale sur la biodiversité, salue un travail « très utile » mais réclame des incertitudes plus explicites.",
+        "en": "According to a forecast published on 17 December by the Climate Risk Lab and the Barcelona Supercomputing Center (BSC), 77% of reefs in the Indian Ocean, the Great Barrier Reef and the Coral Triangle (Indonesia, Malaysia, the Philippines) face a risk of “severe” bleaching between December 2026 and May 2027, meaning more than 30% of a reef’s corals affected. Bleaching happens when prolonged heat drives corals to expel the microscopic algae that feed them; it can kill them. The authors, among them the researcher Christopher Trisos of the University of Cape Town, attribute most of the risk to human-caused warming for 89% of the reefs concerned, more than to El Niño, and estimate that by February 2027 the Great Barrier Reef will have nine times as many reefs at risk as in a world without climate change. A note of caution: the study has not been published in a journal, the step that turns sea-surface temperatures into a bleaching forecast has not yet been peer-reviewed, and the attribution rests on a single climate model. The ecologist David Obura, who chairs IPBES, the intergovernmental science body on biodiversity, calls it “very useful” but wants the uncertainties spelt out more clearly."
+      },
+      "sources": [
+        {
+          "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Quand une croyance survit à sa propre catastrophe",
+        "en": "When a belief outlives its own catastrophe"
+      },
+      "summary": {
+        "fr": "Dans un essai publié le 17 décembre par la revue en ligne Aeon, Henrick Karoliszyn, journaliste et auteur de fiction, pose une question dérangeante : comment une croyance radicale survit-elle non seulement à un démenti, mais à une catastrophe ? Son cas d’étude est Heaven’s Gate, la secte dont 39 membres se sont donné la mort en mars 1997 dans une maison de Rancho Santa Fe, près de San Diego. Vingt-neuf ans plus tard, deux anciens membres, Mark et Sarah King, qui se font appeler TELAH (« The Evolutionary Level Above Human »), entretiennent toujours le site du groupe et en partagent la doctrine ; l’auteur a correspondu avec eux par courriel pendant environ sept ans. L’essai s’appuie sur un classique de la psychologie sociale, « When Prophecy Fails » (1956) de Leon Festinger : un groupe dont la prophétie échoue ne se dissout pas forcément, il peut au contraire se durcir. « Un homme convaincu est un homme difficile à faire changer », écrivait Festinger. La thèse de Karoliszyn est que la croyance des King s’est fondue dans leur identité et leur rôle de gardiens, ce qui la met à l’abri des faits contraires. C’est un essai, pas une étude : il repose sur un seul couple et sur la littérature existante, et l’auteur reconnaît que leurs récits contredisent d’autres sources.",
+        "en": "In an essay published on 17 December by the online magazine Aeon, the journalist and fiction writer Henrick Karoliszyn asks an uncomfortable question: how does a radical belief survive not just being disproved, but ending in catastrophe? The case is Heaven’s Gate, the group whose 39 members died by suicide in March 1997 in a house in Rancho Santa Fe, near San Diego. Twenty-nine years on, two former members, Mark and Sarah King, who call themselves TELAH (“The Evolutionary Level Above Human”), still maintain the group’s website and share its teachings; the author corresponded with them by email for about seven years. The essay draws on a classic of social psychology, Leon Festinger’s “When Prophecy Fails” (1956): a group whose prophecy fails does not necessarily dissolve, and may instead harden. “A man with a conviction is a hard man to change,” Festinger wrote. Karoliszyn’s thesis is that the Kings’ belief has fused with their identity and their role as custodians, which shields it from contrary facts. It is an essay, not a study: it rests on one couple and on existing literature, and the author acknowledges that their accounts conflict with other sources."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+          "label": {
+            "fr": "Aeon · Henrick Karoliszyn",
+            "en": "Aeon · Henrick Karoliszyn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "SANTÉ",
+        "en": "HEALTH"
+      },
+      "title": {
+        "fr": "Des légumes bio sur ordonnance pour les femmes enceintes",
+        "en": "Organic vegetables on prescription for pregnant women"
+      },
+      "summary": {
+        "fr": "Nées à Strasbourg en 2022 à l’initiative du Dr Alexandre Feltz, alors adjoint à la santé, les « ordonnances vertes » permettent à une sage-femme ou à un médecin de prescrire à une femme enceinte un atelier sur les perturbateurs endocriniens (des substances qui interfèrent avec le système hormonal) et des paniers hebdomadaires gratuits de légumes bio et locaux, pendant deux à sept mois selon ses revenus. Selon une enquête de Basta! publiée le 16 décembre, la carte du réseau recense plus de 200 projets lancés en France métropolitaine, et un Réseau ordonnances vertes a été fondé le 19 octobre 2026, présidé par le Dr Pierre-Michel Périnaud. À Strasbourg, 3 000 femmes enceintes en ont bénéficié en trois ans, environ 30 % de celles du territoire, d’après le média. Ce que l’on connaît, c’est donc la participation, pas encore l’effet sur la santé : une évaluation de ce qui fonctionne et de la durée des changements de comportement doit commencer en janvier 2027. Le financement reste fragile : le plan national sur les perturbateurs endocriniens d’octobre ne prévoit pas de budget dédié, et le ministère de la Santé, qui a reçu le réseau le 11 décembre, ne s’est engagé à rien. L’enquête donne surtout la parole aux acteurs du dispositif.",
+        "en": "Launched in Strasbourg in 2022 by Dr Alexandre Feltz, then the city’s deputy mayor for health, France’s “green prescriptions” let a midwife or doctor prescribe a pregnant woman a workshop on endocrine disruptors (substances that interfere with the hormone system) and free weekly baskets of local organic vegetables, for two to seven months depending on her income. According to an investigation by the French outlet Basta! published on 16 December, the network’s map lists more than 200 projects started in mainland France, and a national network was founded on 19 October 2026, chaired by Dr Pierre-Michel Périnaud. In Strasbourg, 3,000 pregnant women have taken part over three years, about 30% of those in the area, according to the outlet. What is known, then, is uptake, not yet the effect on health: an evaluation of what works and how long behaviour changes last is due to start in January 2027. Funding is fragile: October’s national plan on endocrine disruptors sets aside no dedicated budget, and the health ministry, which met the network on 11 December, made no commitment. The investigation mostly quotes people involved in the scheme."
+      },
+      "sources": [
+        {
+          "url": "https://basta.media/ordonnances-vertes-dans-200-villes-medecins-prescrire-fruits-legumes-bio-gratuits-femmes-enceintes-prevention-pesticides-perturbateurs-endocriniens",
+          "label": {
+            "fr": "Basta!",
+            "en": "Basta!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "PHYSIQUE",
+        "en": "PHYSICS"
+      },
+      "title": {
+        "fr": "Un supraconducteur presque à 0 °C, sous 2,5 millions d’atmosphères",
+        "en": "A superconductor at almost 0°C, under 2.5 million atmospheres"
+      },
+      "summary": {
+        "fr": "Une équipe des instituts Max-Planck de chimie (MPIC) et de structure et dynamique de la matière (MPSD) rapporte dans la revue Nature, le 16 décembre, des indices de supraconductivité, c’est-à-dire de passage du courant sans aucune résistance électrique, apparaissant vers 270 kelvins (environ −3 °C) dans un hydrure de lanthane et de scandium comprimé à environ 250 gigapascals (GPa), soit près de 2,5 millions de fois la pression atmosphérique. Quatre échantillons sont devenus supraconducteurs entre 258 et 267 K (de −15 à −6 °C), quand des échantillons témoins sans scandium ne l’étaient qu’en dessous de 250 K. Ce n’est pas un matériau utilisable : une telle pression ne s’obtient qu’entre deux pointes de diamant. Et l’équipe reste prudente : l’analyse aux rayons X montre plusieurs phases cristallines, sans qu’on sache laquelle porte la supraconductivité. Le domaine a connu des controverses et des résultats contradictoires ; un autre groupe a déjà rapporté une supraconductivité proche de la température ambiante dans un composé La–Sc–H, qu’une autre étude n’a pas retrouvée. Les auteurs disent avoir mis au point un procédé de fabrication pensé pour que d’autres laboratoires puissent vérifier.",
+        "en": "A team from the Max Planck Institutes for Chemistry (MPIC) and for the Structure and Dynamics of Matter (MPSD) reports in the journal Nature, on 16 December, evidence of superconductivity, electric current flowing with no resistance at all, setting in close to 270 kelvin (about −3°C) in a lanthanum–scandium hydride squeezed to about 250 gigapascals (GPa), nearly 2.5 million times atmospheric pressure. Four samples became superconducting between 258 and 267 K (−15 to −6°C), while scandium-free reference samples did so only below 250 K. This is not a usable material: such pressures exist only between two diamond tips. And the team is cautious: X-ray analysis shows several crystal phases, and it is unclear which one carries the superconductivity. The field has seen controversy and conflicting results; another group has already reported near-room-temperature superconductivity in a La–Sc–H compound, which a different study failed to find. The authors say they developed a fabrication route designed so that other labs can check."
+      },
+      "sources": [
+        {
+          "url": "https://www.mpic.de/6132695/superconductivity-in-high-pressure-hydrides",
+          "label": {
+            "fr": "Max Planck Institute for Chemistry",
+            "en": "Max Planck Institute for Chemistry"
+          }
+        },
+        {
+          "url": "https://www.nature.com/articles/s41586-026-11367-w",
+          "label": {
+            "fr": "Nature · Du et al.",
+            "en": "Nature · Du et al."
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Mistral 5 Flash et Nano, deux modèles ouverts en préversion",
+        "en": "Mistral 5 Flash and Nano, two open models in preview"
+      },
+      "summary": {
+        "fr": "La société française Mistral AI a publié le 17 décembre, en préversion, deux modèles à poids ouverts de type « mélange d’experts » (MoE), où seule une fraction des paramètres travaille pour chaque élément de texte : Mistral 5 Flash, 422 milliards de paramètres dont 24 milliards actifs, et Mistral 5 Nano, 95 milliards dont 7 milliards actifs, qui tourne selon l’entreprise sur un seul processeur graphique Nvidia de génération Hopper. Les prix de préversion par million de tokens (unités de texte) sont de 0,21  en entrée et 0,60  en sortie pour Flash, de 0,105  et 0,30  pour Nano. La licence, « Mistral Ecosystem Open-Weight 5 », est décrite comme une licence MIT modifiée : gratuite, sauf pour ceux qui en tirent « beaucoup d’argent » comme les hébergeurs de modèles et les grandes entreprises ; tests et évaluations restent permis. Mistral annonce pour Flash un score de 40,4 à l’indice d’Artificial Analysis, un chiffre de l’éditeur non vérifié ici. La page ne donne pas la longueur de contexte, et son lien vers Hugging Face mène à une collection intitulée « mistral-large-4 » : mieux vaut vérifier avant de télécharger.",
+        "en": "The French company Mistral AI on 17 December released, in preview, two open-weight “mixture of experts” (MoE) models, in which only a fraction of the parameters work on each piece of text: Mistral 5 Flash, with 422 billion parameters of which 24 billion are active, and Mistral 5 Nano, with 95 billion of which 7 billion are active, which the company says runs on a single Nvidia Hopper-generation graphics processor. Preview prices per million tokens (units of text) are $0.21 for input and $0.60 for output for Flash, and $0.105 and $0.30 for Nano. The licence, “Mistral Ecosystem Open-Weight 5”, is described as a modified MIT licence: free unless you are making “a lot of money” from the models, as model hosts and big companies do; testing and benchmarking remain allowed. Mistral claims a score of 40.4 on the Artificial Analysis index for Flash, the vendor’s own figure and not checked here. The page gives no context length, and its Hugging Face link leads to a collection named “mistral-large-4”: worth checking before you download."
+      },
+      "sources": [
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "label": {
+            "fr": "Mistral AI",
+            "en": "Mistral AI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Dévaler Gênes à vélo, en 427 mètres",
+        "en": "Down Genoa by bike, in 427 metres"
+      },
+      "summary": {
+        "fr": "No Flat Ground, de Split82, est un petit jeu de course gratuit qui se joue dans le navigateur : une descente à vélo, en vue subjective, de 427 mètres à travers une Gênes imaginaire faite d’escaliers de pierre, de ruelles étroites et de deux sauts. Tout l’art consiste à garder assez de vitesse pour franchir le vide sans perdre la possibilité de braquer à l’atterrissage ; un mode assisté freine pour vous dans les virages, un mode manuel vous laisse tout. Publié cette semaine, il se joue au clavier comme sur écran tactile, avec des classements mondiaux et par pays. La page indique que l’essentiel du code, des graphismes et des sons a été confié à ChatGPT, le game design et la direction artistique restant l’œuvre de l’auteur.",
+        "en": "No Flat Ground, by the developer Split82, is a small free racing game that runs in the browser: a first-person bike descent of 427 metres through an imagined Genoa of stone steps, narrow alleys and two gaps to jump. The whole art lies in keeping enough speed to clear the drop without losing the room to steer on landing; an assisted mode brakes for you into corners, a manual mode leaves it all to you. Released this week, it works with a keyboard or a touchscreen, with worldwide and country leaderboards. The page says most of the code, graphics and sound were handed to ChatGPT, while game design and art direction stayed with the author."
+      },
+      "sources": [
+        {
+          "url": "https://split82.itch.io/no-flat-ground",
+          "label": {
+            "fr": "itch.io · Split82",
+            "en": "itch.io · Split82"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Un gros modèle sur la machine qu’on a déjà",
+        "en": "A big model on the machine you already own"
+      },
+      "summary": {
+        "fr": "Magnitude est un moteur d’inférence libre (licence Apache 2.0) qui répartit les modèles de type « mélange d’experts » entre la mémoire de la carte graphique, la mémoire vive et le SSD : les couches partagées et les experts les plus sollicités restent sur le processeur graphique, les autres descendent d’un étage, et le moteur précharge les experts dont il aura bientôt besoin. Il fonctionne sur Mac, Linux et Windows, expose une API compatible avec celle d’OpenAI et se branche sur des agents de programmation comme Claude Code, Codex, OpenCode ou Cline. Selon ses propres mesures, un Mac mini M5 Pro de 48 Go génère 56 tokens par seconde avec Qwen 3.8 Flash Next, mais en quantification à 2 bits, qui coûte en qualité. Limites : la carte graphique doit au moins contenir les experts actifs, un SSD lent ralentit tout, et seules les familles de modèles les plus répandues ont des optimisations dédiées.",
+        "en": "Magnitude is an open-source inference engine (Apache 2.0) that spreads “mixture of experts” models across graphics memory, system RAM and the SSD: shared layers and the busiest experts stay on the GPU, the rest move down a tier, and the engine prefetches the experts it will soon need. It runs on Mac, Linux and Windows, exposes an OpenAI-compatible API and plugs into coding agents such as Claude Code, Codex, OpenCode and Cline. By its own measurements, a 48GB Mac mini M5 Pro generates 56 tokens a second with Qwen 3.8 Flash Next, but at 2-bit quantisation, which costs quality. The limits: the graphics card must at least hold the active experts, a slow SSD slows everything, and only the most common model families get dedicated optimisations."
+      },
+      "sources": [
+        {
+          "url": "https://magnitude.dev/",
+          "label": {
+            "fr": "Magnitude",
+            "en": "Magnitude"
+          }
+        },
+        {
+          "url": "https://github.com/magnitudedev/magnitude",
+          "label": {
+            "fr": "GitHub · magnitudedev/magnitude",
+            "en": "GitHub · magnitudedev/magnitude"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une police de code taillée pour un œil astigmate",
+        "en": "A coding font evolved for one astigmatic eye"
+      },
+      "summary": {
+        "fr": "Andrew Healey a fait « évoluer » Astigmo, une police à chasse fixe de 538 glyphes, avec gras et italique, pour son propre astigmatisme, qui étire sa vision presque à la verticale. Healey a modélisé ce flou, entraîné un petit réseau de neurones « lecteur » sur 465 polices pour noter la lisibilité, puis laissé un modèle de langage piloter une boucle d’évolution : 243 générations en une dizaine d’heures, avant des retouches à la main. Le plus intéressant est sa franchise : le test est construit autour du flou de l’auteur, donc favorable à Astigmo, et l’auteur conseille aux autres Atkinson Hyperlegible Mono. Le dépôt ne précise pas de licence.",
+        "en": "The developer Andrew Healey “evolved” Astigmo, a 538-glyph monospaced font with bold and italic, for their own astigmatism, which smears their vision almost vertically. Healey modelled the blur, trained a small neural “reader” on 465 fonts to score legibility, then let a language model run an evolution loop: 243 generations in about ten hours, followed by hand fixes. The best part is the candour: the test is built around the author’s own blur, so it favours Astigmo, and the post recommends Atkinson Hyperlegible Mono to everyone else. The repository states no licence."
+      },
+      "sources": [
+        {
+          "url": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism",
+          "label": {
+            "fr": "healeycodes · Andrew Healey",
+            "en": "healeycodes · Andrew Healey"
+          }
+        },
+        {
+          "url": "https://github.com/healeycodes/astigmo",
+          "label": {
+            "fr": "GitHub · healeycodes/astigmo",
+            "en": "GitHub · healeycodes/astigmo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Un labyrinthe de verre dans le pavillon de Mies",
+        "en": "A glass labyrinth inside Mies’s pavilion"
+      },
+      "summary": {
+        "fr": "Pendant deux semaines, du 12 au 26 novembre, les architectes Ciro Najle et Josep Ferrando ont transformé le pavillon de Barcelone de Mies van der Rohe et Lilly Reich en dédale : 343 panneaux de verre feuilleté irisé de 1,1 sur 3,1 mètres, alignés sur les dalles de travertin et tenus par de petites croix d’aluminium qui rappellent les colonnes cruciformes du bâtiment. Ils citent le mythe de Dédale et les gravures de Piranèse, et voulaient que les visiteurs vivent « une transformation progressive de leur perception de l’espace ». L’installation est démontée, mais les photos publiées par Dezeen valent le détour pour qui aime voir un monument du modernisme se dédoubler dans ses reflets.",
+        "en": "For two weeks, from 12 to 26 November, the architects Ciro Najle and Josep Ferrando turned Mies van der Rohe and Lilly Reich’s Barcelona Pavilion into a maze: 343 panels of iridescent laminated glass, 1.1 by 3.1 metres, lined up with the travertine paving and held by small aluminium crosses that echo the building’s cruciform columns. They cite the myth of Daedalus and Piranesi’s engravings, and wanted visitors to “experience a gradual transformation in their perception of space”. The installation has gone, but Dezeen’s photographs are worth a look for anyone who enjoys watching a modernist landmark multiply in its own reflections."
+      },
+      "sources": [
+        {
+          "url": "https://www.dezeen.com/2026/12/17/barcelona-pavilion-labyrinth-ciro-najle-josep-ferrando/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "TikTok : un plan de mesures attendu d’ici fin mai",
+        "en": "TikTok: a plan of remedies due by late May"
+      },
+      "summary": {
+        "fr": "TikTok doit présenter d’ici fin mai les changements de conception exigés par la Commission, pendant que son recours suit son cours devant la justice européenne ; un plan jugé insuffisant pourrait entraîner de nouvelles sanctions.",
+        "en": "TikTok must set out the design changes the Commission demands by late May, while its appeal goes through the EU courts; a plan judged inadequate could bring further penalties."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261217-eu-fines-tiktok-record-1-9-billion-euros-over-harmful-addictive-design",
+          "label": {
+            "fr": "France 24 (AFP)",
+            "en": "France 24 (AFP)"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "OpenAI a fermé le 15 décembre son API de fine-tuning en libre-service : il n’est plus possible de créer de tâche ni d’en consulter l’historique, mais les modèles déjà affinés restent utilisables jusqu’à l’arrêt de leur modèle de base ([OpenAI · journal des changements de l’API](https://developers.openai.com/api/docs/changelog)).",
+        "en": "OpenAI shut down its self-serve fine-tuning API on 15 December: you can no longer create jobs or read their history, but models already fine-tuned keep working until their base model is retired ([OpenAI · API changelog](https://developers.openai.com/api/docs/changelog))."
+      },
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Anthropic a publié le 16 décembre en bêta publique un SDK officiel en Rust pour l’API Claude, susceptible de changements incompatibles avant sa version 1.0, et a rendu l’export OpenTelemetry disponible pour tous ([Claude Platform · notes de version](https://platform.claude.com/docs/en/release-notes/overview)).",
+        "en": "Anthropic released an official Rust SDK for the Claude API in public beta on 16 December, which may break compatibility before version 1.0, and made OpenTelemetry export generally available ([Claude Platform · release notes](https://platform.claude.com/docs/en/release-notes/overview))."
+      },
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Codex 0.178.0, l’agent de programmation en ligne de commande d’OpenAI, publié le 15 décembre, fait de GPT-6.3 Astra son modèle par défaut et affiche la consommation dans sa commande d’état, avec des alertes à 70 % et 85 % de la limite ([GitHub · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.178.0)).",
+        "en": "Codex 0.178.0, OpenAI’s command-line coding agent, released on 15 December, makes GPT-6.3 Astra its default model and shows spending in its status command, with warnings at 70% and 85% of the limit ([GitHub · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.178.0))."
+      },
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+      ]
+    }
+  ]
+}

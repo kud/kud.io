@@ -131,13 +131,21 @@ jobs:
             [ "$attempt" = 5 ] && exit 1
             sleep $((attempt * 5))
           done
-          # A GITHUB_TOKEN push triggers no workflow, so start the deploy here.
-          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+          # Refreshed docs and READMEs wait for the daily deploy (deploy.yml):
+          # every production deploy empties the CDN cache, and refilling it is
+          # what spends the free plan's Fast Origin Transfer. A new post is the
+          # exception, because the announcement below waits for it to be live.
+          # A GITHUB_TOKEN push triggers no workflow, so start that deploy here.
+          if [ -n "$new_posts" ]; then
+            gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Comms is the sole writing-announcement channel. The normal
       # preparation step waits for the public article to become reachable.
+      # The text goes to files the action reads, never through a step output:
+      # a later `with:` expanding one would print it in the run log.
       - name: Warn if writing Comms is not configured
         if: steps.commit.outputs.new_posts != '' && env.HAS_TODOIST_MOCHI_BOT_TOKEN != 'true'
         run: echo "::warning title=Writing Comms token missing::Articles were synced but not announced in pub-writing."
@@ -182,17 +190,21 @@ jobs:
           else
             title="✍️ $count new posts"
           fi
-          { echo "title=$title"; echo "content<<COMMS_EOF"; printf '%s\n' "$body"; echo "COMMS_EOF"; } >> "$GITHUB_OUTPUT"
+          dir="$RUNNER_TEMP/comms-writing"
+          mkdir -p "$dir"
+          printf '%s\n' "$title" > "$dir/title.md"
+          printf '%s\n' "$body" > "$dir/content.md"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Announce new posts in Comms
-        if: steps.comms_writing.outcome == 'success' && steps.comms_writing.outputs.title != ''
+        if: steps.comms_writing.outcome == 'success' && steps.comms_writing.outputs.ready == 'true'
         continue-on-error: true
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ChJXTykiPdReqTDrD3k3e
-          title: ${{ steps.comms_writing.outputs.title }}
-          content: ${{ steps.comms_writing.outputs.content }}
+          title-file: ${{ runner.temp }}/comms-writing/title.md
+          content-file: ${{ runner.temp }}/comms-writing/content.md
 
   # A failed refresh lands in the alerts channel. It runs every hour, so only a
   # change is reported: the first failure, and the run that recovers.

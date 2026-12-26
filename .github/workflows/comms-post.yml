@@ -1,7 +1,7 @@
 name: Comms post
 
-# Posts one thread to a Todoist Comms channel as Mochi, by hand or from an
-# assistant through workflow_dispatch. Automatic messages are signed by Mochi,
+# Posts one thread to a Todoist Comms channel as Mochi, by hand or from another
+# tool through workflow_dispatch. Automatic messages are signed by Mochi,
 # not by Erwann's own account, so they reach him unread.
 
 on:
@@ -15,6 +15,7 @@ on:
           - ops-warnings
           - pub-newsletter
           - pub-writing
+          - talk-decisions
         required: true
       title:
         description: Thread title
@@ -57,18 +58,20 @@ jobs:
             ops-warnings)   id=ChJXTuoq3aXYwTKBfpWzP ;;
             pub-newsletter) id=ChJXTwsrDQncsNTd2p2Pk ;;
             pub-writing)    id=ChJXTykiPdReqTDrD3k3e ;;
+            talk-decisions) id=ChxHsEY7iYDt6fVa8er55 ;;
             *) echo "::error::Unknown channel: $CHANNEL"; exit 2 ;;
           esac
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
+      # The title and content are read from the dispatch event by the action,
+      # so they never pass through a `with:` value printed in the run log.
       - name: Post the thread
         id: open
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ${{ steps.channel.outputs.id }}
-          title: ${{ inputs.title }}
-          content: ${{ inputs.content }}
+          inputs-from-event: true
           notify: ${{ inputs.notify }}
 
       - name: Summary

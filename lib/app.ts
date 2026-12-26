@@ -22,11 +22,16 @@ export type FlowStep = { label: string; note?: string }
 //   the product's landing page, which would make it a second landing.
 // - Any other app keeps the landing fields (`tagline`, `why`, `how`, `features`,
 //   `screenshots`, `launchUrl`, the CTA copy).
+//
+// `listed: true` marks a live app whose source is not public, so no tagged repo
+// lists it (lib/listed-apps.ts).
+//
+// `draft: true` keeps an app off the launcher until its record is filled in
+// (scripts/check-apps.js says what a finished record needs).
 export type AppMeta = {
   name: string | null
-  // false keeps an app off the launcher until its record is filled in
-  // (scripts/check-apps.js lists what a listed app needs).
   listed: boolean
+  draft: boolean
   icon: string | null
   accent: string | null
   beansontoast: string | null
@@ -52,7 +57,8 @@ export type AppMeta = {
 
 const EMPTY: AppMeta = {
   name: null,
-  listed: true,
+  listed: false,
+  draft: false,
   icon: null,
   accent: null,
   beansontoast: null,
@@ -85,7 +91,8 @@ export const getApp = (slug: string): AppMeta => {
     const data = JSON.parse(raw) as Partial<AppMeta>
     return {
       name: data.name ?? null,
-      listed: data.listed ?? true,
+      listed: data.listed ?? false,
+      draft: data.draft ?? false,
       icon: data.icon ?? null,
       accent: data.accent ?? null,
       beansontoast: data.beansontoast ?? null,

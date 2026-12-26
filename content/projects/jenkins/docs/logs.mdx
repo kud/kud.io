@@ -28,7 +28,9 @@ await client.streamConsole(
 )
 ```
 
-Pass `undefined` as the build number for the latest build. Aborting the signal ends the loop quietly. A non-2xx response while polling throws `HTTP <status> streaming logs`.
+Pass `undefined` as the build number for the latest build. The build is settled before the first poll, so a newer one starting meanwhile cannot take over. Aborting the signal ends the loop quietly.
+
+If the first poll fails, it throws. After that, a failed poll is tried again at the next interval, and the stream throws after 8 failures in a row, or at once on a 4xx other than 408 and 429. Pass `onRetry(failedInARow, error)` in the options to tell the reader what is going on.
 
 ## Sanitising output
 
@@ -75,7 +77,7 @@ The result is a `DiagnoseBuildResult`:
 - `job`, `build`, `result`, `url` identify the build.
 - `failedStages` lists every stage that is `FAILED` or `UNSTABLE`. Each has the first failed step, or the last step when none is marked failed, with `logTail`, `errorLines`, `logLineCount` and `reportLinks`. A step whose log cannot be fetched gets `logTail: "(log unavailable)"`.
 - `tests` is `{ failed, total, first }`, or `null` when the build has no test report.
-- `hints` explains absences, for example `no pipeline stages (not a Pipeline job)`, `no failing stage found; build result is FAILURE` or `build still running`.
+- `hints` explains absences, for example `no pipeline stages (not a Pipeline job)`, `no failing stage found; build result is FAILURE` `build still running`, or `test report unavailable (…)`.
 
 Fields that are `null` mean nothing was available: `errorLines: null` and `reportLinks: null` mean there was no log, whereas `errorLines: []` means the log was scanned and nothing matched.
 

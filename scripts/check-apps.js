@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Build-time check of every app record (content/projects/<slug>/app.json).
-// A listed app needs what its launcher tile and page cannot do without: an
+// A finished app needs what its launcher tile and page cannot do without: an
 // icon, an accent, a one-line summary and at least one screenshot of the app
 // itself, taken from fixture data. Art (lib/art.ts) stays optional.
 //
-// A record with `"listed": false` is not an app tile yet: it may hold just a
-// display name (foxhop) and is skipped until it is filled in.
+// A record with `"draft": true` is not an app tile yet: it may hold just a
+// display name (foxhop) and is skipped until it is filled in. (`listed` is
+// another matter: it marks an app with no public repository, lib/listed-apps.ts.)
 //
-// Runs as `prebuild`, so a listed app with a missing field fails the build.
+// Runs as `prebuild`, so a finished app with a missing field fails the build.
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -19,7 +20,7 @@ const isText = (value) => typeof value === "string" && value.trim() !== ""
 // The problems with one record, as readable lines; empty when it is fine.
 // `exists` tells whether a public path (e.g. "/apps/x.png") is on disk.
 export const validateApp = (data, exists = () => true) => {
-  if (data.listed === false) return []
+  if (data.draft === true) return []
   const problems = []
   if (!isText(data.icon)) problems.push("icon is missing")
   else if (!exists(data.icon))
@@ -56,11 +57,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   if (failures.length > 0) {
     console.error(
-      `${failures.length} listed app(s) incomplete. Fill them in, or set "listed": false until they are.`,
+      `${failures.length} app record(s) incomplete. Fill them in, or set "draft": true until they are.`,
     )
     process.exit(1)
   }
   console.log(
-    "Every listed app has its icon, accent, summary and a screenshot.",
+    "Every app record has its icon, accent, summary and a screenshot.",
   )
 }

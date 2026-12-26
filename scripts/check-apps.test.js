@@ -45,6 +45,12 @@ test("paths must exist in public/", () => {
   )
 })
 
-test("an unlisted record is skipped", () => {
-  assert.deepEqual(validateApp({ name: "Fox Hop", listed: false }), [])
+test("a draft record is skipped", () => {
+  assert.deepEqual(validateApp({ name: "Fox Hop", draft: true }), [])
+})
+
+test("a listed record is checked like any other", () => {
+  assert.deepEqual(validateApp({ ...complete, listed: true, summary: "" }), [
+    "summary is missing",
+  ])
 })

@@ -15,6 +15,8 @@ Show every web redirect configured for a domain:
 gandi redirect list example.com
 ```
 
+Long lists are fetched page by page, so every redirect is shown.
+
 ## ➕ Add a redirect
 
 Forward a source host to a target URL. The `--type` flag controls how the
@@ -31,22 +33,49 @@ gandi redirect add example.com shop https://shop.example.org --type http302
 | `http302` | Temporary redirect — not cached                                     |
 | `cloak`   | Frame the target so the original URL stays in the address bar       |
 
+The source can be a bare label (`www`) or a full host name (`www.example.com`).
+Use `@` for the domain itself. The same goes for `update` and `delete`.
+
+## ✏️ Update a redirect
+
+Change an existing redirect in place. Only the settings you pass are sent; the
+rest, including the certificate, stay as they are:
+
+```sh
+gandi redirect update example.com www https://example.net
+gandi redirect update example.com www --type http302
+gandi redirect update example.com www --protocol httpsonly
+```
+
+| Option                         | Effect                                                        |
+| ------------------------------ | ------------------------------------------------------------- |
+| `--type <type>`                | `http301`, `http302`, or `cloak`, as above                    |
+| `--protocol <protocol>`        | `http`, `https`, or `httpsonly`                               |
+| `--override` / `--no-override` | Overwrite a conflicting DNS record, or fail rather than do so |
+
+The target is optional, but pass at least one thing to change: without any, the
+command sends nothing and exits with code 1. The source host cannot be changed:
+delete the redirect and add a new one instead.
+
 ## 🗑️ Delete a redirect
 
-Remove the redirect on a source host. This asks for confirmation — pass `--yes`
-to skip the prompt:
+Remove the redirect on a source host. Deletes only run with `--yes` (or `-y`):
 
 ```sh
 gandi redirect delete example.com www --yes
 ```
+
+Without it, the command shows what it would delete and exits with code 1.
 
 **Requires:** the **Manage technical configuration** (`domain:tech`) permission
 on your token (the same one used for DNS).
 
 ## 📖 Command reference
 
-| Command                                                       | Description                     |
-| ------------------------------------------------------------- | ------------------------------- |
-| `gandi redirect list <domain>`                                | List web redirects              |
-| `gandi redirect add <domain> <source> <target> --type <type>` | Add a web redirect              |
-| `gandi redirect delete <domain> <source> --yes`               | Delete a redirect (skip prompt) |
+| Command                                                       | Description                |
+| ------------------------------------------------------------- | -------------------------- |
+| `gandi redirect list <domain>`                                | List web redirects         |
+| `gandi redirect add <domain> <source> <target>`               | Add a web redirect         |
+| `gandi redirect add <domain> <source> <target> --type <type>` | Add with a specific type   |
+| `gandi redirect update <domain> <source> [target] [options]`  | Update a redirect in place |
+| `gandi redirect delete <domain> <source> --yes`               | Delete a redirect          |
