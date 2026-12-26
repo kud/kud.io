@@ -1,0 +1,60 @@
+---
+title: Transfers and the local task queue
+description: See what is in pCloud Drive's local task queue, without altering the daemon's database.
+---
+
+# Transfers and the local task queue
+
+The desktop daemon records work in its local SQLite database. `pcloud transfers`
+shows **the rows of its `task` table**, without logging in to the pCloud API.
+
+```bash
+pcloud transfers
+pcloud transfers --watch
+pcloud transfers --json
+pcloud transfers --watch --json
+```
+
+- Each row shows its id, name, sync pair, local folder where the pair is known,
+  and the raw `type` and `inprogress` values. A value the database leaves empty
+  reads `not set` (`null` under `--json`).
+- `--watch` takes a new snapshot until Ctrl-C, pausing **5 seconds** after each
+  one, so two never overlap. `--interval` sets the pause, from 2 to 3600
+  seconds.
+- `--db /path/to/data.db` reads another database file.
+- `--json` returns `{ capturedAt, tasks }`. With `--watch --json`, each line is
+  a **separate JSON object** (NDJSON), suitable for a log pipeline.
+
+## What it does not tell you
+
+This is a **task queue**, not a list of uploads and downloads:
+
+- the meaning of `type` and `inprogress` is **unverified**, so neither direction
+  nor state is derived from them;
+- there is no byte progress;
+- only `task` is read. The database has other tables that may track transfers
+  (`fstask`, `fstaskupload`, `localfileupload`, `upload_tasks`,
+  `uptask_fileupload`), so **an empty queue does not show that nothing is
+  transferring**.
+
+Settling this takes a trace of the real client: start a large upload and a large
+download with pCloud Drive, record which rows change in those tables, then map
+the observed codes to directions and progress.
+
+## Safety and cost
+
+The database is only ever copied from, never opened in place or written to. The
+query names its columns, and none of them holds a credential or Crypto key. If
+`task` or `syncfolder`, or a column the command reads, is missing, it says which
+and stops.
+
+pCloud Drive locks its database, so every snapshot **copies the whole file** to
+a private temporary folder, then removes it. That copy contains everything the
+database does, credentials included. It is removed when the command fails or is
+stopped by Ctrl-C, `SIGTERM` or a closed terminal; a `SIGKILL` or a power cut
+can leave a `pcloud-cli-*` folder behind in the system's temporary directory.
+
+The copying is real work: a database of 120 MB watched every 5 seconds is copied
+at roughly 80 GB an hour. Raise `--interval` for a long watch. A copy taken
+while the daemon is writing can also come out damaged; the command then says so
+and exits, and running it again takes a fresh one.
