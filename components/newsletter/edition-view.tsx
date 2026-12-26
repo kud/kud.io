@@ -318,13 +318,22 @@ export const EditionView = ({
                                 <a
                                   href={source.url}
                                   target="_blank"
-                                  rel="noreferrer"
+                                  rel="noopener noreferrer"
+                                  className={styles.sourceLink}
                                 >
-                                  {source.label[lang]}
+                                  <span className={styles.sourceName}>
+                                    {source.label[lang]}
+                                  </span>
+                                  <span className={styles.host}>
+                                    {hostOf(source.url)}
+                                  </span>
+                                  <span
+                                    className={styles.sourceArrow}
+                                    aria-hidden="true"
+                                  >
+                                    ↗
+                                  </span>
                                 </a>
-                                <span className={styles.host}>
-                                  {hostOf(source.url)}
-                                </span>
                               </li>
                             ))}
                           </ul>
