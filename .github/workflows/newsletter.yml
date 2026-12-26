@@ -218,7 +218,7 @@ jobs:
         uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
-          channel-id: ${{ vars.COMMS_CHANNEL_PUB_NEWSLETTER }}
+          channel-id: ChJXTwsrDQncsNTd2p2Pk
           title-file: ${{ runner.temp }}/comms-newsletter/title.md
           content-file: ${{ runner.temp }}/comms-newsletter/content.md
 
