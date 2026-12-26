@@ -116,6 +116,56 @@
   color: transparent;
 }
 
+/* The project's icon beside its name, as on the README landing's hero
+   (app/projects/[slug]/page.module.css .recordTitleRow): sized in em of the
+   title, so it scales with it. */
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  font-size: clamp(40px, 7vw, 84px);
+  margin: 0 0 20px;
+}
+
+.titleRow .title {
+  font-size: inherit;
+  margin: 0;
+  /* Extend the gradient-clip box so descenders are not clipped. */
+  padding-bottom: 0.12em;
+}
+
+.titleIcon {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  /* Sit on the title's glyphs, not on its descender padding. */
+  margin-bottom: 0.12em;
+  border-radius: 27%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 0.5);
+}
+
+.titleIcon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A glyph on a transparent ground: no frame or shade, rounded corners kept. */
+.titleGlyph {
+  border: 0;
+  border-radius: 22%;
+  box-shadow: none;
+}
+
+.titleGlyph img {
+  object-fit: contain;
+}
+
 .tagline {
   color: var(--muted);
   font-size: clamp(16px, 2vw, 20px);
