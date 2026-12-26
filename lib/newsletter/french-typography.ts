@@ -7,6 +7,11 @@ const NBSP = "\u00a0"
 // https://…, a?b=1, TL;DR, std::vector), which is left as written.
 const ENDS_WORD = /^(?:$|[\s\u00a0\u202f»)\]"”’'….,!?])/u
 
+// A closed list: a number followed by any short word is far too often prose
+// (3 mois, 5 hommes). The look-ahead keeps elisions apart (les 3 m'ont dit).
+const UNIT =
+  /(\d)[ \t]+((?:%|‰|[kM]?[€$£]|Md[€$]|°[CF]?|[kMGT]o|[kMG]?Hz|[kMGT]?Wh?|[mck]?m|[mk]?g|[mc]?[lL]|m?s|min|h|px|ppm)(?:\/[a-z]+)?)(?![\p{L}\p{N}'’])/gu
+
 /** Use non-breaking spaces in French prose without changing times, URLs and other tokens. */
 export const frenchTypography = (text: string): string =>
   text
@@ -21,6 +26,8 @@ export const frenchTypography = (text: string): string =>
         return before + (mark === ":" ? NBSP : NARROW) + mark
       },
     )
+    // 90 % and 48 Go stay whole: a line never starts with the unit.
+    .replace(UNIT, `$1${NBSP}$2`)
 
 // A tiny structural HAST walk, without touching code blocks or link targets.
 export type TypographyNode = {
