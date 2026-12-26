@@ -1,6 +1,6 @@
 ---
 title: 🧩 Components
-description: Messages, text, layout, badges, pills, boxes, and tables.
+description: Messages, text, layout, badges, pills, boxes, tables, rows, banners, and links.
 ---
 
 ## 💬 Messages
@@ -76,6 +76,61 @@ command's exit code.
 shui screen "Building" -- npm run build
 ```
 
+## 🪟 Full screen
+
+`shui screen enter` switches to the terminal's alternate screen, the way fzf,
+lazygit or an Ink app does: a top bar, a footer bar pinned to the last row, and
+between them a body that scrolls on its own. Everything shui prints (messages,
+a timeline, `radio`, `multiselect`) lands in the body unchanged. On the way out
+the main screen comes back as it was, and the receipt lines you queued are
+printed there, where they stay.
+
+```zsh
+shui screen enter --title="secrets rotate" --right="1 pick · 2 rotate · 3 receipt" \
+  --footer="↑↓ move  space select  ⏎ rotate  esc quit"
+
+picked=$(shui multiselect "Rotate which secrets?" STRIPE_KEY SENTRY_TOKEN NPM_TOKEN)
+shui screen frame --right="2 rotate" --footer="esc quit"
+shui screen clear
+# … the rotation, printed into the body …
+
+shui screen receipt "✓ Rotated 3 · ${(j:, :)${(f)picked}}"
+shui screen leave
+```
+
+| Command                                                     | What it does                                                                              |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `enter [--title=<text>] [--right=<text>] [--footer=<text>]` | Switch to the alternate screen and draw the frame                                         |
+| `frame [--title=…] [--right=…] [--footer=…]`                | Change the text of the bars and redraw them                                               |
+| `clear`                                                     | Empty the body and put the cursor on its first row                                        |
+| `tick`                                                      | Redraw the frame if the window was resized since the last draw                            |
+| `receipt [--clear] <line>…`                                 | Queue lines to print in the main screen after leaving; `--clear` replaces what was queued |
+| `leave`                                                     | Back to the main screen, then print the receipt                                           |
+| `active`                                                    | Exit 0 while the screen is up                                                             |
+
+- **One restore path.** `leave`, `exit`, the end of the script, Ctrl-C and
+  `TERM` all reset the scroll region, show the cursor, leave the alternate
+  screen and print the receipt, once. An `INT` or `TERM` trap you set before
+  `enter` is put back and still runs; a timeline open inside the screen closes
+  its rail first, then the screen leaves.
+- **A receipt that stays current.** `receipt --clear -- <line>…` replaces the
+  queue, so a long flow can rewrite its receipt after each step and a Ctrl-C at
+  any point leaves the latest one.
+- **Resize.** zsh holds `SIGWINCH` back while it waits in `read`, so the size
+  is checked on every tick instead. shui's own prompts and the timeline's live
+  line already do it; in a loop of your own, call `shui screen tick` between
+  `read -t` calls.
+- **The body's size.** While the screen is up, components see the body's
+  height as the terminal's, so a long list windows inside it.
+- **Bar text is plain.** Escape sequences are dropped from `--title`, `--right`
+  and `--footer`; the right side is cut first when the window is narrow. Under
+  six rows there are no bars and the whole window is body.
+- **Inline when it cannot be full screen.** Not a terminal, `TERM=dumb` or
+  `SHUI_NO_SCREEN=1`: every call does nothing, the output stays inline, and
+  `receipt` prints its line at once.
+- `receipt` queues only from the shell that entered the screen; from a
+  subshell it returns 1 and keeps nothing.
+
 ## ⏱️ Timer
 
 Lightweight per-step timing.
@@ -90,6 +145,29 @@ shui timer-end "Plugin index update"
 ⏱ Plugin index update · 2s
 ```
 
+## ⌨️ Cursor
+
+Moves and erases for a line you redraw in place. Use them instead of raw escape
+codes, so a full screen's bars stay where they are.
+
+| Verb                  | Does                                                    |
+| --------------------- | ------------------------------------------------------- |
+| `shui clear-line`     | Back to the start of the line, then erase it            |
+| `shui clear-below`    | Erase from the cursor down; with `shui screen enter` up, only to the bottom of the body, never through the footer |
+| `shui hide-cursor`    | Hide the cursor while a line turns                      |
+| `shui show-cursor`    | Show it again                                           |
+| `shui save-cursor`    | Remember where the cursor is                            |
+| `shui restore-cursor` | Go back there                                           |
+| `shui move-cursor R C`| Go to row R, column C                                   |
+| `shui cleanup`        | Show the cursor and reset colours, for a trap           |
+
+```zsh
+printf '%s' "Working…"
+long_task
+shui clear-line
+print "Done"
+```
+
 ## 🏷️ Badge
 
 Solid background inline label. Writes to stdout **without a newline** — use
@@ -100,7 +178,15 @@ echo "Version: $(shui badge success v2.0)"
 echo "Build:   $(shui badge error FAIL)  $(shui badge success PASS)"
 ```
 
-Available types: `success` `error` `warning` `info` `primary` `muted`.
+Available types: `success` `error` `warning` `info` `primary` `muted` `prod`.
+
+`prod` is the one that must not be missed: bold, uppercase, black on orange
+(256-colour 208), padded one space each side. The text defaults to `PROD`.
+Without colour (`NO_COLOR`, the `plain` theme) it reads `[PROD]`.
+
+```zsh
+echo "$(shui badge prod) STRIPE_SECRET_KEY"
+```
 
 ## 💊 Pill
 
@@ -148,3 +234,316 @@ shui table \
 │ python  │ 3.12.0   │  outdated│
 └─────────┴──────────┴──────────┘
 ```
+
+## 🧾 Row
+
+One streaming status line: a tag, a name, a detail. Use it when a command
+decides one item at a time and should say so as it goes.
+
+```zsh
+shui row <variant> <tag> <name> [detail]
+```
+
+`shui table` has to measure every column before it draws, so it must hold all
+the rows first. `shui row` prints each line the moment you call it, so the
+widths are fixed rather than computed.
+
+| Variant   | Tag colour |
+| --------- | ---------- |
+| `success` | success    |
+| `error`   | error      |
+| `warning` | warning    |
+| `info`    | info       |
+| `muted`   | muted      |
+
+An unknown variant prints `shui: unknown row variant '<name>'` to stderr and
+returns 1. Two options set the column widths, which pad but never truncate:
+
+| Option           | Default | Meaning                  |
+| ---------------- | ------- | ------------------------ |
+| `--tag-width=N`  | `9`     | Width of the tag column  |
+| `--name-width=N` | `28`    | Width of the name column |
+
+```zsh
+for key in API_TOKEN DB_HOST CACHE_URL SMTP_KEY; do
+  case $key in
+    API_TOKEN) shui row success added  $key "stored in the vault" ;;
+    DB_HOST)   shui row muted   same   $key "vault already matches" ;;
+    CACHE_URL) shui row warning differs $key "vault has a different value" ;;
+    SMTP_KEY)  shui row error   failed $key "permission denied" ;;
+  esac
+done
+```
+
+```console
+  added     API_TOKEN                    stored in the vault
+  same      DB_HOST                      vault already matches
+  differs   CACHE_URL                    vault has a different value
+  failed    SMTP_KEY                     permission denied
+```
+
+The name is the column you scan down, so it stays bright while the tag carries
+the colour and the detail is muted.
+
+**Plain output.** The tag word carries the meaning (`added` against `differs`),
+and colour only reinforces it. With `NO_COLOR`, the `plain` theme or a pipe, the
+escapes disappear and the lines above are exactly what you get, so a log still
+reads correctly.
+
+## 🗂️ Record card
+
+Three pieces that draw one record, top to bottom: a status line, the one fact
+that changes what to do, then its fields. They share the timeline's glyphs and
+width, so they line up with `shui timeline` and fall back the same way.
+
+```zsh
+T=$'\t'
+shui headline --pill=accent:linked --pill=warning:"expires in 9d" done ACME_API_TOKEN
+print
+shui lead --tag=tools.yml --hint="Rotate ACME_DEPLOY_TOKEN to change both." \
+  "Linked to ACME_DEPLOY_TOKEN, reads its token"
+print
+shui fields \
+  "schema${T}api-token${T}attribute" \
+  "provider${T}acme${T}tools.yml" \
+  "" \
+  "expires${T}2027-01-01 · in 13d${T}attribute" \
+  "access${T}" "owner${T}"
+```
+
+```console
+✓  ACME_API_TOKEN  [linked]  [expires in 9d]
+
+   → Linked to ACME_DEPLOY_TOKEN, reads its token  · tools.yml
+     Rotate ACME_DEPLOY_TOKEN to change both.
+
+   schema    api-token            · attribute
+   provider  acme                 · tools.yml
+
+   expires   2027-01-01 · in 13d  · attribute
+
+   not set   access, owner
+```
+
+### `shui headline`
+
+```zsh
+shui headline [--live] [--frame=N] [--pill=variant:text]… <state> <name> [note] [-- cmd…]
+```
+
+| State     | Glyph | Colour  |
+| --------- | ----- | ------- |
+| `done`    | `✓`   | success |
+| `failed`  | `✗`   | error   |
+| `skipped` | `-`   | muted   |
+| `pending` | `○`   | muted   |
+| `asking`  | `◆`   | primary |
+| `opening` | `◐`   | primary |
+| `running` | `⠋`…  | primary |
+
+`--live` redraws the line in place with no newline, for a state that will be
+replaced (`asking`, `opening`, a `running` frame); `shui headline --clear` wipes
+it. With `-- cmd`, the glyph slot turns on stderr while the command runs, then
+the line clears and the command's exit code is returned: its stdout stays yours,
+so `shui headline running NAME "Reading…" -- read_fields >| out` captures only
+the data. With no terminal on stderr the command just runs.
+
+### `shui lead`
+
+```zsh
+shui lead [--indent=N] [--tag=source] [--hint=text] <text>
+```
+
+An arrow, the text, an optional dim `· source`, and a muted hint under it. Use
+it once per card, above the fields, for the fact a reader must act on.
+
+### `shui fields`
+
+```zsh
+shui fields [--indent=N] [--label-max=N] [--value-max=N] [--unset=label] <row>…
+```
+
+Each row is `label<TAB>value[<TAB>tag]`. An empty row starts a new group (a
+blank line; leading and doubled gaps are dropped). A row with no value is not
+drawn on its own: every unset label is folded into one muted line at the end,
+`not set` by default, renamed with `--unset=missing` or dropped with `--unset=`.
+
+| Option          | Default | Meaning                                       |
+| --------------- | ------- | --------------------------------------------- |
+| `--indent=N`    | `3`     | Spaces before the label column                |
+| `--label-max=N` | `16`    | Widest label; longer ones end in `…`          |
+| `--value-max=N` | `32`    | Where the tag column sits, at most            |
+| `--unset=label` | not set | Label of the folded line; empty to drop it    |
+
+Tags line up after the widest value, capped at `--value-max`, so one long value
+pushes only its own tag. On a terminal, values wrap inside their column; when
+the terminal is too narrow for value and tag side by side, the tag drops to a
+line of its own under the value.
+
+**Plain output.** Pills read `[linked]`, the source dot is `-` in ASCII, and no
+escape is written to a pipe, so the card reads the same in a log.
+
+## 🔖 Banner
+
+A callout with a coloured bar down the left edge. The first argument is the type
+(`success`, `error`, `warning` or `info`, the default), then one argument per line.
+
+```zsh
+shui banner warning "Heads up" "The cache is rebuilt on every run."
+```
+
+The first line sits next to the type icon and later lines are indented under it.
+With `SHUI_ICONS=none` the icon and its gutter are dropped. Without colour the
+bar is still drawn, so the block keeps its shape.
+
+## 🪧 Title, tasks and steps
+
+Headings and progress lines for a script that runs in stages.
+
+```zsh
+shui title "Deploy"                  # bold heading
+shui title-action Deploying api      # action, then target
+shui title-install jq                # "Installing jq"
+shui title-update jq                 # "Updating jq"
+
+shui task-start "Fetching"           # arrow + message
+shui task-done  "Fetched"            # check + message
+
+shui set-total-steps 3
+shui next-step "Build"               # [1/3] arrow + Build
+shui next-step "Test"                # [2/3] arrow + Test
+
+shui final-success "All done"        # ruled block, success colour
+shui final-fail    "Build failed"    # ruled block, error colour
+```
+
+`set-total-steps` also resets the counter, so call it at the start of each run.
+`final-success` and `final-fail` draw a rule the width of the terminal above and
+below the message. Without colour the text and icons are unchanged and only the
+colour is lost.
+
+## 🔗 Link
+
+Clickable terminal hyperlinks.
+
+```zsh
+shui hyperlink "docs" "https://example.com"   # no newline, for use in $(...)
+shui print-link "docs" "https://example.com"  # same, with a newline
+```
+
+Where colour is on, the text is an OSC 8 hyperlink. Without colour (`NO_COLOR`,
+a pipe) no escape is written and the URL stays visible as `docs (https://example.com)`,
+or the URL alone when the text is empty or equal to it. `FORCE_COLOR` brings
+the hyperlink back.
+
+## 🧭 Usage
+
+A command's help, in one shape. The caller declares what the command is and
+`shui usage` lays it out: the name, the ways to run it, then Commands, Options,
+any sections of your own, Examples and a See line, always in that order.
+
+Two words name the ways to run a command, and they are the same in every help:
+`direct` for the form you can script, `interactive` for the bare form that opens
+a picker.
+
+```zsh
+shui usage --name=tmp --summary="temporary file manager" \
+  --direct="tmp <command> [options]" \
+  --interactive="tmp|opens a picker" \
+  --command="open|open tmp folder in Finder" \
+  --command="clean|move all contents to trash" \
+  --option="-y, --yes|do not ask" \
+  --option="--dry-run|list what would be trashed, touch nothing" \
+  --example="tmp clean --dry-run|list what would be trashed" \
+  --example="tmp prune --older 14" \
+  --see="ambre tools --help"
+```
+
+```console
+tmp · temporary file manager
+
+Usage
+  direct       tmp <command> [options]
+  interactive  tmp · opens a picker
+
+Commands
+  open        open tmp folder in Finder
+  clean       move all contents to trash
+
+Options
+  -y, --yes   do not ask
+  --dry-run   list what would be trashed, touch nothing
+  -h, --help  show this help
+
+Examples
+  tmp clean --dry-run · list what would be trashed
+  tmp prune --older 14
+
+See ambre tools --help
+```
+
+| Flag             | Repeats | Value                                                                 |
+| ---------------- | ------- | --------------------------------------------------------------------- |
+| `--name=`        |         | the command; required                                                 |
+| `--summary=`     |         | what it is, in a few words                                            |
+| `--direct=`      | yes     | a scriptable form, written as it reads                                |
+| `--interactive=` | yes     | `form` or `form\|note`                                                |
+| `--command=`     | yes     | `term\|description`                                                   |
+| `--option=`      | yes     | `term\|description`                                                   |
+| `--group=`       | yes     | title of a section of your own, such as `Environment` or `Exit codes` |
+| `--row=`         | yes     | `term\|description`, added to the last `--group`                      |
+| `--example=`     | yes     | `command` or `command\|note`                                          |
+| `--see=`         |         | where to read more; `See ` is added in front                          |
+| `--no-help-row`  |         | leave out the `-h, --help` row                                        |
+| `--width=`       |         | wrap at this many columns instead of the terminal's                   |
+
+Repeated flags keep the order you gave them, within their kind: the sections
+themselves never move, so `--example` may come before `--option` in the call.
+A section with nothing in it is left out. A command that declares no form at all
+gets `direct  <name>`.
+
+**The pipe.** The first `|` splits a term from its description, and every pipe
+after it is part of the description. Spaces around that first pipe are dropped,
+so declarations can be aligned in the source. When the term itself needs a
+pipe, write it `\|`, which matters most for examples:
+
+```zsh
+--example='cat notes.md \| pbcopy|copy the notes'
+```
+
+A `--direct` form takes no note, so its pipes are always its own:
+`--direct="fmt [--mode=a|b] <file>"` needs no escaping.
+
+**The help row.** `-h, --help  show this help` closes every Options section. It
+is left out when one of your own options names `--help`, or with
+`--no-help-row`.
+
+**Columns.** In Commands, Options and your own sections the description column
+starts two spaces after the widest term of that section, and never closer than
+after `-h, --help`, so sections of short terms line up with each other. A
+description too long for the terminal wraps under the description column:
+
+```console
+Options
+  --older <days>  only what has not been
+                  touched for that many days
+  -h, --help      show this help
+```
+
+The width is the terminal's, or 80 when there is none to ask. Examples are never
+wrapped: they are there to be copied.
+
+**Style.** The text is the design and style reinforces it, by weight before
+hue. What you type (a command, a flag, an example) is bold; what you replace
+(`<path>`, `[options]`) is muted italic; what you read is plain. The mode
+labels, the notes and the See line are muted. Hue marks two things only, the
+name in the primary colour and the headings in the accent, and both are bold
+too, so nothing depends on telling two colours apart. No icon, box or rule.
+Piped, under `NO_COLOR` or with any icon set, the output is the same characters
+with no escapes. The `·` becomes `-` when the locale is not
+UTF-8.
+
+Help goes to stdout, so `tmp --help | less` works; a caller printing it after a
+usage error redirects it: `shui usage … >&2`. A missing `--name`, an argument
+`shui usage` does not know, or a `--row` before any `--group` is an error on
+stderr with exit 1.

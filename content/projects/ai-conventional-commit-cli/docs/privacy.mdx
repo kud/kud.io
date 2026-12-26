@@ -18,16 +18,75 @@ variable or the `privacy` config key.
 Higher privacy reduces stylistic richness — choose based on your repository's
 sensitivity.
 
+## 🔑 Secrets
+
+Before anything is sent, values that look like secrets are replaced with
+`[secret removed]`, whatever the privacy mode. This covers added, removed and
+unchanged lines, and the messages sent by `reword` and `refine`.
+
+| What                                                                                                                                                | Treated as |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Private key blocks                                                                                                                                  | a secret   |
+| Tokens with a known format: GitHub, GitLab, AWS key IDs, Slack, Anthropic, OpenAI, Stripe live, Google, npm, PyPI, SendGrid, Hugging Face           | a secret   |
+| A value assigned to a name ending in `password`, `token`, `secret`, `api_key` and the like, a password in a URL, a bearer token or a JSON Web Token | a guess    |
+
+When the commit would add a secret, it is refused: nothing is sent, nothing is
+committed, the staged files stay as they are and the run exits 1. The message gives the
+file and line, never the value. If it is meant to be there, a fixture for instance, run
+again with `--allow-secrets`; a warning then stands in for the refusal.
+
+A guess never stops a commit. It only gives a warning on stderr. **The value is then
+still in the commit.**
+
+The check is a short list of patterns, not a secret scanner. It cannot see:
+
+- a secret with no known format and no telling name next to it, an AWS secret key on
+  its own for instance
+- an unquoted value with spaces around the `=`, or one split over several lines
+- anything encoded, or inside a binary file
+- a secret in a file name
+
+Keep a dedicated scanner in a pre-commit hook if secrets are a real risk in your
+repository.
+
+## 🗝️ Environment files
+
+A commit that adds or changes a `.env` file is refused, whatever is in it. This covers
+`.env` and `.env.<anything>`, such as `.env.local`, in any folder. Nothing is sent to
+the model, nothing is committed and the staged files stay as they are. The message gives
+the file name and the command to unstage it, never what is inside.
+
+| What you stage                                                                                   | What happens                                        |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| A new or changed `.env` file                                                                     | Refused                                             |
+| Any file renamed to `.env`                                                                       | Refused                                             |
+| A deleted `.env` file                                                                            | Committed, the model is only given the name         |
+| A `.env` file renamed to something else                                                          | Committed, the model is only given the names        |
+| An example: a name ending in `.example`, `.sample`, `.template` or `.dist`, as in `.env.example` | Committed, and checked for secrets like other files |
+
+If the file is meant to be there, run again with `--allow-secrets`. It is then committed
+with a warning, and the model is still only given its name.
+
+The rule goes by the file name. It does not recognise a copy under another name, or other
+conventions such as `.envrc` or `prod.env`. Those are checked like any other file.
+
 ## 🛡️ Skip-file defaults
 
 Files that add noise rather than signal are excluded from the AI prompt by
 default, but are still committed normally:
 
 - Lock files — `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lockb`,
-  `Cargo.lock`, …
-- TypeScript declarations — `**/*.d.ts`
-- Build output — `dist/**`, `build/**`, `.next/**`
+  `composer.lock`, `Gemfile.lock`, `Cargo.lock`, `poetry.lock`
+- TypeScript declarations — `*.d.ts`
+- Build output — `dist`, `build`, `out`, `coverage`, `.next`, `.nuxt`, `.svelte-kit`
+- Tool caches — `.vite`, `.parcel-cache`, `.turbo`, `.cache`
 - Minified assets — `*.min.js`, `*.min.css`, `*.map`
+
+They match in any folder, the root included. The model still gets each file's name and
+its added and removed line counts.
+
+In a pattern, `*` stands for anything within a folder, `**` for any number of folders,
+and `?` for one character.
 
 Override via the `skipFilePatterns` config key; set it to `[]` to disable
 entirely.

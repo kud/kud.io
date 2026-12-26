@@ -22,20 +22,24 @@ Commands that show a single object (`issue`, `hotspot`, `rule`, `duplications`) 
 
 ```sh
 sonarqube issues --new-code --severities CRITICAL,MAJOR -l 25
+sonarqube issues --pull-request 12
 sonarqube issues:summary
 sonarqube issue <key> --open
 ```
 
-| Flag           | Values                                                          |
-| -------------- | --------------------------------------------------------------- |
-| `--severities` | `BLOCKER,CRITICAL,MAJOR,MINOR,INFO`                             |
-| `--types`      | `BUG,VULNERABILITY,CODE_SMELL,SECURITY_HOTSPOT`                 |
-| `--statuses`   | `OPEN,CONFIRMED,REOPENED,RESOLVED,CLOSED` (default: unresolved) |
-| `--new-code`   | Only issues in the new-code period                              |
-| `-l, --limit`  | Max issues (default 10)                                         |
-| `-i`           | Open the dashboard instead of printing                          |
+| Flag                  | Values                                                          |
+| --------------------- | --------------------------------------------------------------- |
+| `--severities`        | `BLOCKER,CRITICAL,MAJOR,MINOR,INFO`                             |
+| `--types`             | `BUG,VULNERABILITY,CODE_SMELL,SECURITY_HOTSPOT`                 |
+| `--statuses`          | `OPEN,CONFIRMED,REOPENED,RESOLVED,CLOSED` (default: unresolved) |
+| `--new-code`          | Only issues in the new-code period                              |
+| `--pull-request <id>` | Only issues of that pull request; not with `--branch`           |
+| `-l, --limit`         | Max issues (default 10)                                         |
+| `-i`                  | Open the dashboard instead of printing                          |
 
 Each issue shows its author (the part before `@`) and creation date as `YYYY-MM-DD`. `issues:summary` prints counts by severity, type and status; `--facets <list>` changes the facets.
+
+`--pull-request` takes over from a branch set in the environment or the config file.
 
 ## Hotspots
 

@@ -5,7 +5,7 @@ date: "2026-10-24"
 slug: "filtering-the-internet-before-it-reaches-my-apps"
 tags: ["engineering","tools"]
 cover: "/blog/filtering-the-internet-before-it-reaches-my-apps/50f785939814.jpg"
-updated: "2026-11-13T22:06:00.000Z"
+updated: "2026-12-04T19:44:00.000Z"
 ---
 
 On my phone I had already got used to [Rethink DNS + Firewall](https://rethinkdns.com/app). I liked the idea that blocking ads, trackers and known malicious domains did not stop at the browser: the policy applied to the whole device.

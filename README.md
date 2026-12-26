@@ -104,7 +104,8 @@ pipeline has three parts, each with one job:
 Statuses in Notion: **Draft** (being written, never published), **Ready**
 (publish it), **Published** (live; set by the workflow, with *Published at*),
 **Failed** (not published; the reason is in *Error*, and setting it back to
-Ready retries).
+Ready retries). When the run failed rather than the edition, the next scheduled
+run retries it by itself, until the day after its date.
 
 ```bash
 # Every Ready edition, without writing anything
@@ -134,32 +135,6 @@ language, with an unsubscribe link.
 | `RESEND_SEGMENT_FR`, `_EN`      | variable        | Actions, Vercel             | One Resend segment per language                              |
 | `NEWSLETTER_FROM`               | variable        | Actions, Vercel             | Sender, e.g. `kud.io <newsletter@your-domain>`               |
 | `NEXT_PUBLIC_NEWSLETTER_EMAIL`  | variable (`1`)  | Vercel                      | Shows the sign-up form; set it once the values above exist   |
-
-## ▲ Vercel watch
-
-`.github/workflows/vercel-watch.yml` runs `scripts/vercel-watch.js` every ten
-minutes. It reads the last 30 minutes of deployments across every Vercel team
-the token sees and takes the newest finished one per project and branch
-(cancelled deployments are ignored). A failure opens a thread in the Comms
-ops-alerts channel, posted by Mochi, titled `▲ <project> · <branch> failed to
-deploy`; a later successful deployment of the same project and branch closes
-it. The channel is the only state: an open thread with that title means the
-failure is already reported, so nothing is posted twice. At most ten new
-threads open per run.
-
-| Name                      | Kind     | Purpose                                     |
-| ------------------------- | -------- | ------------------------------------------- |
-| `VERCEL_TOKEN`            | secret   | Vercel token, shared with `deploy.yml`      |
-| `TODOIST_MOCHI_BOT_TOKEN` | secret   | Mochi's Comms token                         |
-| `VERCEL_TEAM_ID`          | variable | Optional: watch one team instead of all     |
-
-Without either secret the workflow skips with a notice. To run it by hand,
-`gh workflow run vercel-watch.yml --repo kud/kud.io`, or locally, printing what
-it would post instead of posting:
-
-```bash
-VERCEL_TOKEN=… TODOIST_MOCHI_BOT_TOKEN=… node scripts/vercel-watch.js --dry-run
-```
 
 ## 🤝 Contributing
 

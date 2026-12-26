@@ -7,20 +7,24 @@ description: "Scriptable command reference — the cheat sheet, non-interactive 
 
 | Task                | Command                                       | Notes                                           |
 | ------------------- | --------------------------------------------- | ----------------------------------------------- |
-| Latest build status | `jenkins status job`                          | Add `--pretty` for coloured state + icon        |
-| List builds         | `jenkins list job -l 15`                      | Uses latest N builds                            |
+| Latest build status | `jenkins status job`                          | Result, duration, cause and parameters          |
+| List builds         | `jenkins list job -l 15`                      | Result, duration and date of the last N builds  |
+| Filter by parameter | `jenkins list job --param PR_NUMBER=123`      | Only builds started with that parameter         |
+| List a folder       | `jenkins list acme/api-gateway`               | Its jobs and folders, with their last build     |
 | Stream logs         | `jenkins logs job -f`                         | Progressive API polling                         |
-| Static logs JSON    | `jenkins logs job --json`                     | Outputs `{ text }`                              |
+| Static logs JSON    | `jenkins logs job --json`                     | Outputs `{ job, build, text }`                  |
 | Trigger build       | `jenkins trigger job`                         | Param jobs need every `--param` or `--defaults` |
 | Trigger param job   | `jenkins trigger job --defaults`              | Jenkins fills unpassed params                   |
 | Param build         | `jenkins build job --param KEY=V --param X=Y` | Same rules as `trigger`                         |
 | Stop build          | `jenkins stop job 456`                        | Aborts running build                            |
 | Artifacts list      | `jenkins artifacts job 456`                   | Tab separated list                              |
-| Download artifacts  | `jenkins artifacts job 456 -o out/`           | All artifacts                                   |
+| Download artifacts  | `jenkins artifacts job 456 -o out/`           | Artifacts sharing a name keep their own path    |
 | Filter artifacts    | `jenkins artifacts job 456 -p .jar`           | Simple substring                                |
-| Test summary        | `jenkins test-report job 456`                 | Add `--json` for details                        |
-| Why it failed       | `jenkins why job 456`                         | Failing stages, log tail, failed tests          |
-| Pipeline stages     | `jenkins stages job 456`                      | Needs workflow-api plugin                       |
+| Failed tests        | `jenkins test-report job 456`                 | Every failing test, with its error              |
+| Why it failed       | `jenkins why job 456`                         | Failing stages and tests, with their errors     |
+| Pipeline stages     | `jenkins stages job 456`                      | What ran, failed, or was never reached          |
+| Watch the stages    | `jenkins stages job --watch`                   | Live until that build ends                      |
+| Every skipped stage | `jenkins stages job 456 --all`                | `--ids` adds stage ids                          |
 | Queue list          | `jenkins queue`                               | Items with flags                                |
 | Cancel queue        | `jenkins queue-cancel 123`                    | Immediate POST                                  |
 | Search jobs         | `jenkins search api -l 200`                   | BFS substring matching                          |
@@ -36,8 +40,8 @@ argument.
 Common patterns:
 
 ```bash
-# Latest build status (pretty colors)
-jenkins status my-service --pretty
+# Latest build: result, duration, cause and parameters
+jenkins status my-service
 
 # Follow live logs of latest (or specific) build
 jenkins logs my-service -f
@@ -49,6 +53,10 @@ jenkins console https://ci.example.com/job/my-service/128/
 
 # List recent builds (limit 20)
 jenkins list my-service -l 20
+
+# Only builds started with these parameters (repeatable, all must match;
+# looks back 50 builds). Matches a deploy to its PR.
+jenkins list deploy-job --param PR_NUMBER=123
 ```
 
 `<jobOrUrl>` accepts either:

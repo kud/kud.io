@@ -57,6 +57,7 @@ export const Prose = async ({
   citationClassName,
   citations = false,
   inline = false,
+  blockLeads = false,
 }: {
   markdown: string
   lang: Lang
@@ -64,6 +65,7 @@ export const Prose = async ({
   citationClassName?: string
   citations?: boolean
   inline?: boolean
+  blockLeads?: boolean
 }) => {
   const file = await unified()
     .use(remarkParse)
@@ -72,7 +74,7 @@ export const Prose = async ({
     .use(() => (tree: unknown) => {
       if (lang === "fr") typographFrenchTree(tree as TypographyNode)
     })
-    .use(inline ? [] : [rehypeLead])
+    .use(inline ? [] : [[rehypeLead, { blockLeads }]])
     .use(rehypeReact, {
       Fragment,
       jsx,
