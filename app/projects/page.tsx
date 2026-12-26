@@ -6,7 +6,7 @@ import { ThemePicker } from "@/components/theme-picker"
 import { ThemeScopeScript } from "@/components/scoped-theme"
 import { getProjects } from "@/lib/projects"
 import { getEcosystems } from "@/lib/ecosystems"
-import { getIcons } from "@/lib/icons"
+import { getIcons, isTiledIcon } from "@/lib/icons"
 import { getApp, appDisplayName, isProduct } from "@/lib/app"
 import { getListedApps } from "@/lib/listed-apps"
 import { isAppCategory, groupByCategory } from "@/lib/categories"
@@ -19,6 +19,7 @@ import {
 import { ProjectList, type ReleaseSummary } from "@/components/project-list"
 import { MorphArrival } from "@/components/morph-arrival"
 import { getRelease, releaseAge } from "@/lib/release"
+import { releasesBestEffort } from "@/lib/release-policy"
 import { Contributions } from "@/components/contributions"
 import { ProjectsTop } from "@/components/projects-top"
 import { PINNED, RECENT_COUNT } from "@/lib/pinned"
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   twitter: { title: TITLE, description: PROJECTS_COPY.description },
 }
 
-// Static, rebuilt every six hours by the deploy workflow; ISR used up the free tier's writes.
+// Static, rebuilt daily by the deploy workflow; ISR used up the free tier's writes.
 export const revalidate = false
 
 const AVATAR =
@@ -74,9 +75,10 @@ const ProjectsIndex = async () => {
       )
     ).filter((entry) => entry !== null),
   )
-  // Every release comes from the GitHub API, which allows an unauthenticated
-  // caller 60 requests an hour and this page makes a few hundred. None at all
-  // means GitHub refused us, not that nothing was ever released: throwing keeps
+  // Releases come from content/projects/repo-facts.json (written by the sync)
+  // and the npm registry; only a repo the sync has not seen yet asks GitHub.
+  // None at all means a source refused us or the file is missing, not that
+  // nothing was ever released: throwing keeps
   // the last good render on a background revalidation instead of replacing it
   // with an empty "Recently released" column, and fails a build loudly.
   //
@@ -85,17 +87,19 @@ const ProjectsIndex = async () => {
   // again with a token. Those guard builds set RELEASES_BEST_EFFORT: a GitHub
   // outage must not hold back an unrelated post or edition, and nothing they
   // render ships. They still say so: the workflow turns this line into a
-  // warning. A production build never sets it, so production keeps its last
-  // good deployment instead of shipping an empty column.
+  // warning. A Vercel preview is best-effort too: it builds with no token,
+  // against GitHub's shared anonymous limit, and nothing it renders ships. A
+  // production build is neither, so production keeps its last good deployment
+  // instead of shipping an empty column.
   if (projects.length > 0 && Object.keys(releases).length === 0) {
-    if (process.env.RELEASES_BEST_EFFORT !== "1") {
+    if (!releasesBestEffort(process.env)) {
       throw new Error("No release could be read from GitHub (rate limit?)")
     }
     console.log("releases-unavailable: no release could be read from GitHub, rendered without them")
   }
   // Apps overlay a curated icon + accent from app.json (their PWA icons live
   // outside the sync detector's reach); every other project keeps the synced icon.
-  const withIcons = projects.map((project) => {
+  const overlaid = projects.map((project) => {
     if (isAppCategory(project.category)) {
       const app = getApp(project.slug)
       // A beansontoast product moves into its own section, whose tiles open
@@ -112,6 +116,12 @@ const ProjectsIndex = async () => {
     }
     return { ...project, icon: icons[project.slug] ?? project.icon ?? null }
   })
+  const withIcons = await Promise.all(
+    overlaid.map(async (project) => ({
+      ...project,
+      iconTiled: await isTiledIcon(project.icon),
+    })),
+  )
   // Live apps with no public source join their section here: no release lookup,
   // no pin, and a page only when they carry a record (lib/listed-apps.ts).
   const listed = getListedApps().filter(

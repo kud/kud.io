@@ -5,7 +5,7 @@ date: "2026-11-13"
 slug: "is-it-me-or-is-it-them"
 tags: ["engineering","tools"]
 cover: "/blog/is-it-me-or-is-it-them/b7ae7c147980.png"
-updated: "2026-11-17T14:40:00.000Z"
+updated: "2026-12-04T19:46:00.000Z"
 ---
 
 _A first check before debugging your own code, for you and your AI assistant._

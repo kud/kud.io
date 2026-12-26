@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T18:37:00.000+00:00",
+  "publishedAt": "2026-12-18T22:29:11Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on se demande pourquoi la Banque centrale européenne relève ses taux alors que le pétrole baisse. Puis un essai d’une ancienne doula sur la guerre entre sécurité et souveraineté autour de l’accouchement, et une promesse britannique pour les forêts tenue moins bien qu’annoncé. Côté sciences, Anthropic publie des centaines d’hypothèses de biologie produites par ses agents et paie des laboratoires pour les tester. Et deux trouvailles : un petit jeu sur la vie de graphiste indépendante et un vocabulaire québécois de l’intelligence artificielle.",
+    "en": "Tonight, we ask why the European Central Bank is raising interest rates while oil prices fall. Then an essay by a former doula on the war between safety and sovereignty in childbirth, and a British pledge for forests that fell short of what ministers claimed. On the science side, Anthropic publishes hundreds of biology hypotheses produced by its agents and will pay labs to test them. And two finds: a small game about life as a freelance designer, and a Quebec vocabulary of artificial intelligence."
+  },
+  "readingMinutes": {
+    "fr": 9,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1869,
+    "en": 1716
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on se demande pourquoi la Banque centrale européenne relève ses taux alors que le pétrole baisse. Puis un essai d’une ancienne doula sur la guerre entre sécurité et souveraineté autour de l’accouchement, et une promesse britannique pour les forêts tenue moins bien qu’annoncé. Côté sciences, Anthropic publie des centaines d’hypothèses de biologie produites par ses agents et paie des laboratoires pour les tester. Et deux trouvailles : un petit jeu sur la vie de graphiste indépendante et un vocabulaire québécois de l’intelligence artificielle.",
+      "en": "Tonight, we ask why the European Central Bank is raising interest rates while oil prices fall. Then an essay by a former doula on the war between safety and sovereignty in childbirth, and a British pledge for forests that fell short of what ministers claimed. On the science side, Anthropic publishes hundreds of biology hypotheses produced by its agents and will pay labs to test them. And two finds: a small game about life as a freelance designer, and a Quebec vocabulary of artificial intelligence."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "04"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "ÉCONOMIE",
+        "en": "ECONOMY"
+      },
+      "title": {
+        "fr": "La BCE relève ses taux pour la troisième fois de l’année, alors que le pétrole recule",
+        "en": "The ECB raises rates for the third time this year, as oil retreats"
+      },
+      "summary": {
+        "fr": "La Banque centrale européenne (BCE), qui fixe la politique monétaire des 21 pays de la zone euro, a relevé jeudi 17 décembre ses trois taux directeurs de 0,25 point. Son taux de dépôt, celui qu’elle verse aux banques sur leurs liquidités et qui guide le coût du crédit, passe à 2,75 % le 23 décembre, après 2,25 % en juin et 2,50 % en septembre. La décision a de quoi surprendre : selon France 24, le baril de Brent est passé de 110 dollars en octobre à 87 dollars en décembre. Pourquoi serrer la vis quand la cause première de l’inflation se dissipe ? Toute la question est là, et elle oppose ceux qui craignent que l’inflation s’installe à ceux qui redoutent d’étouffer une croissance déjà faible.",
+        "en": "The European Central Bank (ECB), which sets monetary policy for the 21 countries of the euro area, raised its three key interest rates by 0.25 percentage points on Thursday 17 December. Its deposit rate, the rate it pays banks on their reserves and the one that steers the cost of credit, rises to 2.75% on 23 December, after 2.25% in June and 2.50% in September. The decision may seem odd: according to France 24, Brent crude fell from $110 a barrel in October to $87 in December. Why tighten when the original cause of inflation is fading? That is the whole question, and it divides those who fear inflation is taking root from those who fear choking already weak growth."
+      },
+      "sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+          "label": {
+            "fr": "BCE · déclaration de politique monétaire, 17 décembre 2026",
+            "en": "ECB · monetary policy statement, 17 December 2026"
+          }
+        },
+        {
+          "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+          "label": {
+            "fr": "BCE · taux directeurs",
+            "en": "ECB · key interest rates"
+          }
+        },
+        {
+          "url": "https://www.france24.com/fr/%C3%A9co-tech/20261218-en-europe-la-crainte-d-une-inflation-persistante-malgr%C3%A9-la-baisse-des-cours-du-p%C3%A9trole",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Accoucher entre sécurité et souveraineté : le témoin plutôt que l’expert",
+        "en": "Giving birth between safety and sovereignty: a witness, not an expert"
+      },
+      "summary": {
+        "fr": "Dans un essai publié le 18 décembre par la revue en ligne Aeon, Sunni Hart, ancienne doula (une accompagnante de la naissance, sans rôle médical) installée à Melbourne, décrit le débat sur l’accouchement comme une guerre entre deux camps qui ne voient chacun que la moitié du risque. D’un côté, la « sécurité » : le modèle obstétrical de l’hôpital, organisé autour de ce qui peut mal tourner et de ce qui se mesure. De l’autre, la « souveraineté » : l’accouchement non assisté (freebirth), qui refuse échographies et soignants au nom de la confiance dans le corps. Hart s’appuie sur l’anthropologue Robbie Davis-Floyd, pour qui les routines hospitalières sont aussi des rituels porteurs de valeurs, et sur Ivan Illich, qui accusait la médecine de confisquer les savoirs des communautés. Mais elle rappelle aussi le revers : selon l’enquête du Guardian qu’elle cite, la Free Birth Society, qui promeut l’accouchement non assisté, a généré plus de 13 millions de dollars et a été associée à 48 morts in utero, décès de nouveau-nés ou autres préjudices graves. Sa thèse : aucun camp ne détient ce dont chaque naissance a besoin, un témoin attentif, des mains compétentes, l’accès à des secours et un vrai consentement. « Une doula n’a jamais été censée être une experte. Elle est censée être un miroir. » C’est un essai, pas une étude : il repose surtout sur l’expérience de l’autrice, plus de 40 naissances, et sur des données australiennes, et elle reconnaît son propre parti pris.",
+        "en": "In an essay published on 18 December by the online magazine Aeon, Sunni Hart, a former doula (a non-medical birth companion) based in Melbourne, describes the debate over childbirth as a war between two camps that each see only half the risk. On one side, “safety”: the obstetric model of the hospital, organised around what can go wrong and what can be measured. On the other, “sovereignty”: freebirth, unassisted birth that rejects scans and attendants in the name of trust in the body. Hart draws on the anthropologist Robbie Davis-Floyd, for whom hospital routines are also rituals carrying values, and on Ivan Illich, who accused medicine of taking knowledge away from communities. But she also sets out the other side: according to the Guardian investigation she cites, the Free Birth Society, which promotes unassisted birth, generated more than $13m and has been linked to 48 stillbirths, newborn deaths or other serious harms. Her thesis: neither camp holds what every birth needs, an attentive witness, skilled hands, access to emergency help and real consent. “A doula was never meant to be an expert. She is supposed to be a mirror.” It is an essay, not a study: it rests mainly on the author’s experience of more than 40 births and on Australian data, and she acknowledges her own bias."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/the-work-of-a-doula-is-not-as-midwife-or-doctor-but-witness",
+          "label": {
+            "fr": "Aeon · Sunni Hart",
+            "en": "Aeon · Sunni Hart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "FORÊTS",
+        "en": "FORESTS"
+      },
+      "title": {
+        "fr": "Le Royaume-Uni a manqué de 170 millions de livres sa promesse pour les forêts tropicales",
+        "en": "The UK fell £170m short of its pledge for tropical forests"
+      },
+      "summary": {
+        "fr": "En 2021, lors de la conférence de Glasgow sur le climat (COP26), le gouvernement britannique avait promis de consacrer au moins 1,5 milliard de livres de son aide au développement à la protection des forêts entre 2021 et 2026. Selon des données officielles obtenues par le site spécialisé Carbon Brief grâce à des demandes d’accès à l’information, le total atteint environ 1,3 milliard, soit près de 170 millions de moins que l’objectif ; les dépenses annuelles ont même reculé, de 352 millions de livres en 2024-2025 à 322,3 millions en 2025-2026. Or, en mai, des ministres affirmaient que les objectifs pour la nature et pour les forêts avaient été atteints et « dépassés ». L’objectif plus large pour la nature, 3 milliards, a bien été tenu, autour de 3,3 milliards ; une réponse parlementaire semble désormais reconnaître que celui des forêts ne l’a pas été. Carbon Brief n’établit pas de cause unique, mais rappelle que l’aide britannique est réduite à des niveaux historiquement bas et que des projets forestiers, dont environ la moitié d’un engagement de 200 millions pour le bassin du Congo, font partie des coupes. Le gouvernement n’a pas répondu sur le fond, se bornant à rappeler que le changement climatique et la perte de nature menacent la sécurité mondiale. Ces chiffres reposent sur la seule enquête de Carbon Brief, le Royaume-Uni ne publiant pas le détail de ces dépenses.",
+        "en": "In 2021, at the Glasgow climate conference (COP26), the British government pledged at least £1.5bn of its overseas aid to forest protection between 2021 and 2026. According to official data obtained by the specialist site Carbon Brief through freedom-of-information requests, the total comes to about £1.3bn, nearly £170m short of the goal; annual spending even fell, from £352m in 2024-25 to £322.3m in 2025-26. Yet in May, ministers said the nature and forest targets had both been met and “exceeded”. The broader £3bn nature target was indeed met, at around £3.3bn; a parliamentary answer now appears to concede that the forest one was not. Carbon Brief identifies no single cause, but notes that British aid is being cut to historically low levels and that forest projects, including about half of a £200m pledge for the Congo basin, are among the cuts. The government did not address the substance, saying only that climate change and nature loss threaten global security. These figures rest on Carbon Brief’s investigation alone, as the UK does not publish a breakdown of this spending."
+      },
+      "sources": [
+        {
+          "url": "https://www.carbonbrief.org/revealed-uk-falls-170m-short-of-forest-finance-pledge-after-claiming-it-was-exceeded",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "techsci",
+      "kicker": {
+        "fr": "BIOLOGIE",
+        "en": "BIOLOGY"
+      },
+      "title": {
+        "fr": "Anthropic publie des centaines d’hypothèses trouvées par ses agents, et paie pour les tester",
+        "en": "Anthropic publishes hundreds of hypotheses found by its agents, and pays to test them"
+      },
+      "summary": {
+        "fr": "Anthropic, l’entreprise américaine qui développe les modèles d’IA Claude, a publié le 17 décembre Claude Conjectures, un catalogue ouvert de plusieurs centaines de « conjectures » en biologie, qu’elle définit comme des affirmations étayées par des indices solides mais pas encore confirmées par l’expérience. Selon l’entreprise, des équipes d’agents Claude ont fouillé des données génomiques publiques, produit des dizaines de milliers de pistes, se sont critiquées mutuellement, ont vérifié la nouveauté dans la littérature et tenté de reproduire leurs analyses ; ses biologistes ont ensuite retenu les meilleures. Parmi les exemples : des codes génétiques lus par unités de huit lettres ou plus au lieu de trois, un gène négligé actif dans le cerveau humain, des éditeurs de gènes naturels, ou une nouvelle famille possible de récepteurs olfactifs chez les requins. Anthropic dit disposer d’indices expérimentaux préliminaires pour quatre d’entre elles, dont une famille d’enzymes qui coupent l’ADN guidées par de l’ARN, baptisée FRIDGE, décrite dans une prépublication non relue par des pairs. Le pari est surtout financier : jusqu’à 100 millions de dollars au total, à raison de 120 000 dollars par projet (dont 20 000 au maximum de frais indirects) plus 100 000 dollars de crédits Claude, réservés aux chercheurs d’institutions académiques ou à but non lucratif disposant d’une offre Claude Team ou Enterprise. Les laboratoires conçoivent leurs expériences, en gardent les résultats et doivent les publier sous six mois, résultats négatifs compris ; l’examen des candidatures commence début janvier. Anthropic prévient elle-même que certaines conjectures seront fausses et que d’autres sont peut-être déjà connues. Selon le site spécialisé pharmaphorum, certains scientifiques saluent la démarche quand d’autres reprochent à l’entreprise de vanter trop tôt les capacités de Claude, sans preuve en laboratoire.",
+        "en": "Anthropic, the US company that develops the Claude AI models, on 17 December published Claude Conjectures, an open catalogue of several hundred biology “conjectures”, which it defines as claims backed by strong evidence but not yet confirmed by experiment. According to the company, teams of Claude agents searched public genomics data, produced tens of thousands of leads, critiqued one another, checked novelty against the literature and tried to reproduce their analyses; its biologists then kept the best. Examples include genetic codes read in units of eight or more letters rather than three, an overlooked gene active in the human brain, naturally occurring gene editors, and a possible new family of olfactory receptors in sharks. Anthropic says it has preliminary experimental support for four of them, including a family of RNA-guided DNA-cutting enzymes it has named FRIDGE, described in a preprint that has not been peer-reviewed. The bet is above all financial: up to $100m in total, at $120,000 per project (including at most $20,000 in indirect costs) plus $100,000 in Claude credits, for researchers at academic or non-profit institutions with a Claude Team or Enterprise plan. Labs design their own experiments, own the results and must publish them within six months, null results included; review of applications begins in early January. Anthropic itself warns that some conjectures will prove false and others may already be known. According to the specialist site pharmaphorum, some scientists have welcomed the effort while others accuse the company of hyping Claude’s abilities prematurely, without lab proof."
+      },
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "label": {
+            "fr": "Anthropic",
+            "en": "Anthropic"
+          }
+        },
+        {
+          "url": "https://conjectures.claude.com/",
+          "label": {
+            "fr": "Claude Conjectures · catalogue",
+            "en": "Claude Conjectures · catalogue"
+          }
+        },
+        {
+          "url": "https://pharmaphorum.com/news/anthropic-puts-100m-offer-test-biology-conjectures",
+          "label": {
+            "fr": "pharmaphorum",
+            "en": "pharmaphorum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le client a encore changé d’avis",
+        "en": "The client has changed their mind again"
+      },
+      "summary": {
+        "fr": "Girl Design est un petit jeu gratuit, jouable dans le navigateur, où l’on incarne Jada, graphiste indépendante qui doit satisfaire des clients aux courriels contradictoires, défaire ce qu’ils ont demandé la veille, supporter un logiciel de dessin qui plante, tout en gagnant de quoi nourrir son chat. Créé par une équipe de trois femmes pour la game jam She Jams 2025, il se joue à la souris et revendique de n’utiliser aucune IA générative. Indie Games Plus, qui l’a essayé, y voit l’expression de frustrations professionnelles très concrètes, avec un ton doux et drôle. Une version complète existe sur Steam ; la version gratuite a encore quelques bugs signalés par ses autrices, dont une fin qui tourne en boucle dans le navigateur.",
+        "en": "Girl Design is a small free game, playable in the browser, in which you are Jada, a freelance graphic designer who must satisfy clients with contradictory emails, undo what they asked for the day before and put up with a drawing program that crashes, all while earning enough to feed her cat. Made by a team of three women for the She Jams 2025 game jam, it is played with the mouse and says it uses no generative AI. Indie Games Plus, which tried it, sees in it a very concrete expression of workplace frustrations, with a gentle, funny tone. A full version exists on Steam; the free version still has a few bugs its makers list, including an ending that loops in the browser."
+      },
+      "sources": [
+        {
+          "url": "https://galaxylina.itch.io/girl-design",
+          "label": {
+            "fr": "itch.io · galaxylina",
+            "en": "itch.io · galaxylina"
+          }
+        },
+        {
+          "url": "https://indiegamesplus.com/girl-designer-preview/",
+          "label": {
+            "fr": "Indie Games Plus",
+            "en": "Indie Games Plus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Dire l’IA en français, selon le Québec",
+        "en": "Saying AI in French, the Quebec way"
+      },
+      "summary": {
+        "fr": "L’Office québécois de la langue française (OQLF), l’organisme public chargé de la politique linguistique au Québec, tient en ligne un vocabulaire de l’intelligence artificielle de plus de 200 notions, mis à jour en avril 2026 et qui remplace une publication de 2018. Chaque terme, de « grand modèle de langage » à « hallucination d’IA » ou « modèle de fondation », renvoie à une fiche détaillée de sa base terminologique. C’est un bon outil pour qui écrit sur la technique en français sans vouloir tout laisser en anglais. Le même site propose des vocabulaires sur la sécurité informatique, l’informatique quantique ou les métiers du jeu vidéo.",
+        "en": "The Office québécois de la langue française (OQLF), the public body in charge of language policy in Quebec, keeps an online vocabulary of artificial intelligence covering more than 200 concepts, updated in April 2026 to replace a 2018 publication. Each term, from « grand modèle de langage » (large language model) to « hallucination d’IA » or « modèle de fondation » (foundation model), links to a detailed entry in its terminology database. It is a handy tool for anyone writing about technology in French who would rather not leave everything in English. The same site offers vocabularies on cybersecurity, quantum computing and video-game jobs."
+      },
+      "sources": [
+        {
+          "url": "https://www.oqlf.gouv.qc.ca/ressources/bibliotheque/dictionnaires/vocabulaire-intelligence-artificielle.aspx",
+          "label": {
+            "fr": "OQLF · Vocabulaire de l’intelligence artificielle",
+            "en": "OQLF · Vocabulaire de l’intelligence artificielle"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Le Conseil de sécurité de l’ONU a adopté vendredi 18 décembre, par 13 voix et deux abstentions (Russie et Chine), une résolution française qui permet à la Finul, la force de l’ONU au Liban d’environ 7 500 membres, de poursuivre quatre missions, dont l’aide au déminage, pendant son retrait, qui commence après l’expiration de son mandat le 31 décembre et doit s’achever fin 2027 ([France 24](https://www.france24.com/fr/moyen-orient/20261218-liban-finul-autoris%C3%A9e-poursuivre-certaines-missions-2027-onu-r%C3%A9solution-france), [Al Jazeera](https://www.aljazeera.com/news/2026/12/18/un-votes-on-terms-of-peacekeepers-exit-what-that-means-for-lebanon)).",
+        "en": "The UN Security Council on Friday 18 December adopted, by 13 votes with two abstentions (Russia and China), a French resolution allowing UNIFIL, the UN force in Lebanon of about 7,500 personnel, to continue four tasks, including help with demining, during its withdrawal, which begins once its mandate expires on 31 December and is due to end in late 2027 ([France 24](https://www.france24.com/fr/moyen-orient/20261218-liban-finul-autoris%C3%A9e-poursuivre-certaines-missions-2027-onu-r%C3%A9solution-france), [Al Jazeera](https://www.aljazeera.com/news/2026/12/18/un-votes-on-terms-of-peacekeepers-exit-what-that-means-for-lebanon))."
+      },
+      "urls": [
+        "https://www.france24.com/fr/moyen-orient/20261218-liban-finul-autoris%C3%A9e-poursuivre-certaines-missions-2027-onu-r%C3%A9solution-france",
+        "https://www.aljazeera.com/news/2026/12/18/un-votes-on-terms-of-peacekeepers-exit-what-that-means-for-lebanon"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Google a rendu disponible pour tous le 18 décembre Gemini Helium, successeur de Gemini 4 Hydrogen dans son API, avec une fenêtre de contexte d’un million de tokens (unités de texte) et cinq niveaux de réflexion, y compris en offre gratuite ([Gemini API · journal des changements](https://aistudio.google.com/docs/changelog)).",
+        "en": "Google made Gemini Helium generally available on 18 December, succeeding Gemini 4 Hydrogen in its API, with a context window of one million tokens (units of text) and five thinking levels, on the free tier too ([Gemini API · changelog](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    },
+    {
+      "text": {
+        "fr": "OpenAI a lancé le 18 décembre GPT-Live-1.2, qui accepte la vidéo en direct pendant une conversation vocale dans son API, tandis que, dans l’application ChatGPT, les abonnés Plus et Pro peuvent partager caméra ou écran sur iOS et Android ([OpenAI · journal des changements de l’API](https://developers.openai.com/api/docs/changelog), [ChatGPT · notes de version](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)).",
+        "en": "OpenAI launched GPT-Live-1.2 on 18 December, which accepts live video during a voice conversation in its API, while in the ChatGPT app Plus and Pro subscribers can share their camera or screen on iOS and Android ([OpenAI · API changelog](https://developers.openai.com/api/docs/changelog), [ChatGPT · release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes))."
+      },
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Claude Code 2.1.352, publié le 17 décembre, permet d’interdire ou de soumettre à confirmation un outil MCP (le protocole qui branche des outils externes sur un agent d’IA) selon la valeur d’un seul de ses paramètres, par exemple n’autoriser la création de pull requests que sur certains dépôts ([GitHub · anthropics/claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)).",
+        "en": "Claude Code 2.1.352, released on 17 December, can deny an MCP tool (MCP being the protocol that plugs outside tools into an AI agent), or ask before using it, depending on the value of a single parameter, for instance allowing pull requests only on certain repositories ([GitHub · anthropics/claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.352))."
+      },
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Ollama 0.40.24, publié le 17 décembre, fait tourner en local MolmoWeb2, les modèles d’agent de navigation web de l’institut Ai2 (de 2 à 27 milliards de paramètres) qui accomplissent des tâches en lisant des captures d’écran ([GitHub · ollama/ollama](https://github.com/ollama/ollama/releases/tag/v0.40.24)).",
+        "en": "Ollama 0.40.24, released on 17 December, runs MolmoWeb2 locally, the Ai2 institute’s web-browsing agent models (from 2 to 27 billion parameters), which complete tasks by reading screenshots ([GitHub · ollama/ollama](https://github.com/ollama/ollama/releases/tag/v0.40.24))."
+      },
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.24"
+      ]
+    }
+  ]
+}

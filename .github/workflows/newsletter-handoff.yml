@@ -1,0 +1,72 @@
+name: Newsletter hand-off
+
+# Starts newsletter.yml within minutes of an edition being Ready in Notion.
+#
+# GitHub starts scheduled runs hours late, so a schedule aimed at the evening
+# publishes at night. This one is aimed at the whole day: a run that arrives in
+# the afternoon waits for the editor, then dispatches the publication. It reads
+# the edition's status and changes nothing itself. The waiting window, in
+# London time, is in lib/newsletter/handoff.ts.
+#
+# newsletter.yml keeps its own schedules as the fallback. Two hand-offs for one
+# edition are harmless: its runs queue, and the second finds nothing Ready.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 0-16/2 * * *"
+
+permissions:
+  contents: read
+  # To start newsletter.yml: a GITHUB_TOKEN may trigger workflow_dispatch.
+  actions: write
+
+# A newer run takes over the wait, so at most one runner is ever idle.
+concurrency:
+  group: newsletter-handoff
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    # The script stops itself after 340 minutes.
+    timeout-minutes: 355
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      # Node's own type stripping, as in newsletter.yml.
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Wait for a Ready edition
+        id: wait
+        run: node scripts/newsletter-handoff.js
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_NEWSLETTER_DATABASE_ID: ${{ vars.NOTION_NEWSLETTER_DATABASE_ID }}
+
+      # Undated, like newsletter.yml's own schedules: every Ready edition.
+      - name: Start the publication
+        if: steps.wait.outputs.ready == 'true'
+        run: gh workflow run newsletter.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # A run taken over by a newer one is cancelled, not failed: nothing to report.
+  notify:
+    needs: wait
+    if: ${{ !cancelled() }}
+    permissions:
+      actions: read
+      checks: read
+    uses: ./.github/workflows/notify-comms.yml
+    with:
+      on_change_only: true
+    secrets: inherit

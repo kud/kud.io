@@ -41,6 +41,64 @@ shui spinner \
   "Installing…" -- npm install
 ```
 
+## 🪜 Timeline
+
+One rail from title to ending, for a command that runs top to bottom. What each
+line means, how text wraps and how a question is answered is the
+[timeline contract](/projects/shui/docs/timeline); this is how to call it.
+
+```zsh
+stopped() { shui timeline end stopped "Nothing was published." }
+
+shui timeline start "Release 1.4.0" --steps="Check|Build|Publish" --on-interrupt=stopped
+
+shui timeline step "Check" --detail -- run-tests || { stopped; exit 1 }
+shui timeline step "Build" -- npm run build      || { stopped; exit 1 }
+
+if ! shui timeline confirm "Publish 1.4.0?"; then
+  shui timeline end skipped "Nothing was published."
+  exit 0
+fi
+
+shui timeline step "Publish" --terminal -- npm publish || { stopped; exit 1 }
+shui timeline end done "1.4.0 is published."
+```
+
+Steps can carry an id, so the plan can say what is to be done and the finished line what was. A password asked on the rail looks like this:
+
+```zsh
+shui timeline start "Replace GITHUB_TOKEN" --steps="keepass:Open KeePass|paste:Paste it here|test:Test it"
+
+while :; do
+  shui timeline secret --id=keepass "KeePass password (hidden)" ||
+    { shui timeline end skipped "Nothing changed."; exit 1 }
+  unlock "$REPLY" && break
+  shui timeline note "That did not open it."
+done
+shui timeline step "Opened KeePass" --id=keepass -- true
+shui timeline plan "paste:Paste it here"   # the test is not needed after all
+```
+
+| Call      | What it does                                                                                                                                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`   | Draws the title. `--steps="id:Label\|…"` announces the steps: they show dimmed under the live line, and `end` lists the ones that never ran.                                                                                |
+| `step`    | Runs the command and returns its exit code. `--detail` shows the last line of its output beside the label. `--terminal` hands it the keyboard and the screen. `--id` takes its entry off the plan, whatever the label says. |
+| `plan`    | Replaces the steps still to come, for a plan that changes mid-run.                                                                                                                                                          |
+| `note`    | Draws text beside the rail, one line or several.                                                                                                                                                                            |
+| `raw`     | Prints the output of another program untouched, without the rail.                                                                                                                                                           |
+| `confirm` | Exits 0 for yes, 1 for no, 2 when there is no terminal to ask. `--default=y` makes Enter a yes.                                                                                                                             |
+| `secret`  | Asks for one hidden line on the rail and leaves it in `$REPLY`. Exits 0, 1 for closed input, 2 when there is no terminal, 130 for Ctrl-C. `--id` keeps that step out of the rows under it.                                  |
+| `end`     | `done`, `stopped` or `skipped`, then the sentence that says what changed. Always call it: a command that exits without it leaves the rail hanging.                                                                          |
+
+- **Output.** A step captures what its command prints, and shows all of it under the exit code if the command fails. With `--detail`, a failure of a single line is shown in place of the exit code. Either way the output is in `$SHUI_TIMELINE_OUTPUT` until the next step: `shui timeline raw "$SHUI_TIMELINE_OUTPUT"` prints it.
+- **Functions.** A step can run a function of yours, in a subshell: the variables it sets do not come back.
+- **One shell.** The timeline lives in the shell that called `start`. Call `step` and `end` there too, not inside `$(…)` or `( … )`.
+- **Ctrl-C.** The step and every process under it are stopped, the `--on-interrupt` function runs, then an `INT` trap you had set before `start`, and the script exits 130. At an interactive prompt the function stops and your shell stays.
+- **Quiet.** With `SHUI_QUIET=1` nothing is drawn, steps still run and keep their exit codes, and `confirm` exits 2.
+
+Pressing Enter while a step is running leaves a stray `running` line behind,
+because the terminal echoes the key.
+
 ## ⌛ Loader
 
 Indeterminate loading indicator — loops for a fixed duration then clears the
@@ -89,4 +147,168 @@ choices=$(shui multiselect "Which packages?" brew npm cargo)
 
 # Input — prints the entered value to stdout
 name=$(shui input --default="world" "Your name:")
+
+# Password — nothing echoed, prints the value to stdout
+secret=$(shui password "Passphrase:")
+```
+
+`password` reads the line the way `sudo` does, with echo off, so terminals that
+watch for password prompts (iTerm2's padlock, Terminal.app's Secure Keyboard
+Entry) engage secure input while you type. In place of stars, a muted
+`(typing hidden)` hint follows the prompt, drawn like `input`'s default.
+`--mask` shows a `*` per keystroke
+instead, but it reads key by key in raw mode, which hides the prompt from that
+check: secure input stays off. Ctrl-C is a real signal here, as under `sudo`:
+echo comes back, the prompt exits 130, and a script that does not trap `INT`
+stops.
+
+`radio` and `multiselect` take options as `label⇥hint` and print only the labels.
+A list taller than the terminal scrolls with the cursor, under a position line
+such as `12–30 of 76`, and a line wider than the terminal is cut with an
+ellipsis on screen, never in what is printed. `q`, Esc and Ctrl-C cancel with
+exit 130.
+
+### Columns, a detail pane and a footer
+
+`multiselect` can draw each row as aligned columns, with a pane under the list
+that follows the cursor and a footer that follows the ticks. Every flag is
+opt-in; without them the list is the plain `label⇥hint` one above.
+
+```zsh
+rows=(
+  $'alpha\t{success:●●●}\talpha\t1.2.0 → 1.2.{success:1}\t{success:patch}\t~2m'
+  $'beta\t{muted:●}\tbeta\t2.4.0 → {error:3.0.0}\t{error:MAJOR}\t~8m'
+)
+details=(
+  $'alpha · a small example library\nVersion   1.2.0 → 1.2.1  patch\nBuild     ~2m estimated'
+  $'beta · another one\nVersion   2.4.0 → 3.0.0  MAJOR\nBuild     ~8m estimated\nNote      may change behaviour'
+)
+total() { print -r -- "$# ticked · {bold:about $(( $# * 5 ))m}" }
+
+ids=$(shui multiselect \
+  --columns='l:3:1,l:*:0,r:16:3,l:7:0,r:4:0' \
+  --header=$'\tname\tfrom → to\tlevel\ttime' \
+  --keys='↑↓ move · space tick · a all · enter build · q later' \
+  --details=details --footer=total \
+  "Build which now?" "${rows[@]}")
+```
+
+- **Rows** are `id⇥cell⇥cell…`. The id is never drawn; it is what comes back
+  for each ticked row, one per line.
+- **`--columns`** takes one `align:width:drop` entry per cell: `l` or `r`; a
+  width, or `*` for the one flexible column, which takes the room left up to
+  its widest cell (at least 12 wide, `*N` for a larger minimum); and a drop
+  number. When a row does not fit, the column with the highest drop number goes
+  first, then the next; `0` never goes. Fixed widths come from you and the
+  flexible one is measured once over every row, so nothing shifts as the list
+  scrolls.
+- **`--header`** is a row of cells with no id, drawn muted above the list.
+- **`--keys`** replaces the key hint, so the words can match what enter does.
+- **`--details`** names an array with one element per row. Its lines are joined
+  by newlines; the first is drawn as a rule (`── text ───`), the rest under it.
+  The pane keeps the height of the longest element (at most 6 lines), so the
+  list never jumps, and it is the first thing given up in a short terminal.
+- **`--footer`** names a function. It runs in a subshell with the ticked ids as
+  arguments, once at the start and again whenever the ticks change, never on a
+  cursor move. Its first line of output is the footer; no output or a failure
+  is an empty footer. Keep it fast and free of side effects: a footer that
+  hangs cannot be interrupted.
+
+Cells, the header, detail lines and the footer take colour spans:
+`{success:text}`, `{warning:…}`, `{error:…}`, `{info:…}`, `{muted:…}` and
+`{bold:…}`, mapped to the theme, so they disappear under `plain`. `{{` is a
+literal `{`, and inside a span `}}` is a literal `}`. Anything else in braces is
+drawn as written; still, escape text you did not write with `${s//\{/{{}`.
+The cursor row's flexible cell is drawn bold, beside the pointer.
+
+Environments are pills, the shape `shui pill` draws: rounded Nerd Font caps
+either end, the text as written on the pill's colour. `{prod:prod}` is bold
+black on orange; `{pill:staging}` is the quiet one, light text on grey, for
+every other environment. Shape and weight carry the difference as much as
+colour. Without colour or without a Nerd Font both read `[prod]`, `[staging]`,
+the same width, so the columns stay aligned. A
+cell that is exactly `—` is drawn blank: a dash per row is ink with no
+information.
+
+`--details` and `--footer` name things in the calling shell, so they work with
+a sourced shui only, which is how shui is used. A malformed flag prints the
+reason to stderr and exits 1 before anything is drawn.
+
+### Groups, custom keys and a pinned detail pane
+
+On top of `--columns`, five more flags turn the list into a grouped picker.
+Try it on invented data with `zsh examples/picker.zsh` (full screen) or
+`zsh examples/picker.zsh --inline`.
+
+```zsh
+groups=(open:'{warning:▲} Exposed' open:'{warning:▲} Exposed'
+        collapsed:'○ Other values' done:'{success:✓} Done')
+detail() { print -r -- "{bold:$1}"; print -r -- "{muted:How}  roll it, then paste the new one" }
+count()  { print -r -- "↑↓ move  space select  tab other values  ⏎ rotate $#  esc quit" }
+
+out=$(shui multiselect --columns='l:*:0,l:9:1,l:12:2' --header=$'Token\tEnv\tProvider' \
+  --groups=groups --detail=detail --footer=count --bind=v \
+  --selected=ticked --resume="$state" \
+  "Rotate which secrets?" "${rows[@]}")
+```
+
+- **`--groups`** names an array with one element per row, `mode:title`.
+  Consecutive rows with the same element are one group, drawn under a header
+  with its title and count; the cursor steps over headers. `open` groups always
+  show their rows. A `collapsed` group is one line (`○ Other values 6  tab to
+show`) until opened. A `done` group is one muted line of its ids, its rows
+  drawn muted once opened, and still tickable.
+- **`tab`** opens or closes the cursor's group when it is `collapsed` or
+  `done`, the cursor's line when that group is closed; from an `open` group it
+  opens or closes the first `collapsed` group. **`a`** ticks every row of the
+  cursor's group.
+- **`--bind=v,tab`** lists keys that hand control back to you: a single
+  character, `tab`, `space` or a named key (`up`, `pgdn`). The picker exits
+  **3** and prints a state line, then the ticked ids. The state line is
+  `key⇥cursor⇥open groups⇥top`, the cursor a row id (or `#k` for closed group
+  `k`). A bound key wins over shui's own use of it.
+- **`--resume=<state line>`** and **`--selected=<array of ids>`** open the
+  picker where it was: same cursor (found by id), same open groups, same
+  ticks. Together with `--bind` they let a key do work of yours and come back:
+
+  ```zsh
+  while true; do
+    out=$(shui multiselect … --bind=v --selected=ticked --resume="$state" …)
+    (( $? == 3 )) || break
+    lines=("${(@f)out}")
+    state=${lines[1]} ticked=("${(@)lines[2,-1]}")
+    view "${${state#*$'\t'}%%$'\t'*}"    # the cursor row's id
+  done
+  ```
+
+- **`--detail=<function>`** draws a pane for the cursor row: the function runs
+  in a subshell with the row's id, whenever the cursor lands on another row,
+  and its lines (colour spans welcome) fill the pane under a rule.
+  **`--detail-height=N`** sets its height, 4 lines by default. The list area
+  keeps one height for the whole run, so the pane never moves as the list
+  scrolls or a group opens: inside `shui screen` it is the body's, the pane
+  pinned at its bottom; inline it is the longest the list can get.
+- **Inside `shui screen`** the picker owns the body: it empties it, redraws
+  from its first row, follows a resize, and sends the `--footer` line, as plain
+  text, to the screen's footer bar, so the bar can carry the keys and a live
+  count (`⏎ rotate 3`). Set the bar again once the picker returns. Inline the
+  footer is drawn under the pane, and a resize redraws the picker too.
+- The prompt line shows how many rows are ticked.
+
+Without any of these five flags, `multiselect --columns` draws exactly as
+before.
+
+Every prompt reads its answer from the terminal, not from stdin. When there is no
+terminal to ask (cron, CI, a detached process), it draws nothing, prints
+`shui: no terminal to ask; pass --yes` to stderr and exits **2** — a default is
+never taken on the user's behalf, so `--default=y` cannot turn into consent
+nobody gave. Scripts can tell the three outcomes apart:
+
+```zsh
+shui confirm "Deploy to production?"
+case $? in
+  0) deploy ;;
+  1) echo "cancelled" ;;
+  2) echo "no terminal: rerun with --yes" >&2; exit 2 ;;
+esac
 ```

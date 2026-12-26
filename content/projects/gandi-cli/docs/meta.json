@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "installation",
+    "browse",
     "domains",
     "dns",
     "redirect",

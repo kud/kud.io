@@ -1,0 +1,335 @@
+name: Notify Comms
+
+# Report a calling workflow's failed jobs and warning annotations only to
+# Todoist Comms. On-change callers announce transitions, not every hourly run.
+# The Mochi account opens or closes the previous threads as appropriate.
+# Requires TODOIST_MOCHI_BOT_TOKEN; no other messaging transport is used.
+# Message text travels in files under $RUNNER_TEMP/comms-notify, never in a
+# step output or a `with:` value, both of which reach the run log.
+
+on:
+  workflow_call:
+    inputs:
+      on_change_only:
+        description: Report failures and warnings only when they appear or clear.
+        type: boolean
+        default: false
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  checks: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      # Only whether the secret exists: `if:` cannot read secrets directly.
+      HAS_TODOIST_MOCHI_BOT_TOKEN: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN != '' }}
+      ALERTS_CHANNEL: ChJXTt3RDFYYZr9oTkUJu
+      WARNINGS_CHANNEL: ChJXTuoq3aXYwTKBfpWzP
+    steps:
+      # The fixed text lives in files the action reads: a `with:` value or a run
+      # script would print it in the run log.
+      - name: Check out the test message
+        if: github.workflow == 'Notify Comms'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/comms
+
+      - name: Test Comms notifier
+        if: github.workflow == 'Notify Comms'
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        with:
+          token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          channel-id: ${{ env.WARNINGS_CHANNEL }}
+          title-file: .github/comms/notifier-test-title.md
+          content-file: .github/comms/notifier-test-content.md
+          notify: quiet
+
+      - name: Warn if Comms is not configured
+        if: github.workflow != 'Notify Comms' && env.HAS_TODOIST_MOCHI_BOT_TOKEN != 'true'
+        run: echo "::warning title=Comms bot token missing::Cannot report run alerts in Comms without TODOIST_MOCHI_BOT_TOKEN."
+
+      - name: Report problems in the calling run
+        id: report
+        if: github.workflow != 'Notify Comms'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ON_CHANGE_ONLY: ${{ inputs.on_change_only }}
+        run: |
+          set -euo pipefail
+          # A failing command inside $(...) must stop the step too, or a broken
+          # annotations call would read as "no warnings".
+          shopt -s inherit_errexit
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          dir="$RUNNER_TEMP/comms-notify"
+          mkdir -p "$dir"
+
+          # Emit Comms actions: open a thread, close the previous one or
+          # stay silent. The following steps act on these outputs; the text
+          # itself goes to files the action reads, never to an output.
+          comms() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+          comms_text() { printf '%s\n' "$2" > "$dir/$1.md"; }
+          comms_list() { sed 's/^• /- /' <<<"$1"; }
+          comms ready true
+          comms_text title "${GITHUB_REPOSITORY#*/} · ${GITHUB_WORKFLOW}"
+          comms_text warning-closing "$(printf '✓ Warnings cleared in run %s' "${GITHUB_RUN_NUMBER}")"
+          comms_text alert-superseded "$(printf '✗ Still failing in run %s' "${GITHUB_RUN_NUMBER}")"
+          comms_text warning-superseded "$(printf '⚠ Still warning in run %s' "${GITHUB_RUN_NUMBER}")"
+
+          # How long the branch stayed broken: from the oldest run of the
+          # failing streak just before this one, to now. Empty when unknown.
+          broken_for() {
+            local workflow_id since secs
+            workflow_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq '.workflow_id')
+            since=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow_id}/runs?status=completed&branch=${GITHUB_REF_NAME}&per_page=30" \
+              --jq '[.workflow_runs[] | select(.id != '"${GITHUB_RUN_ID}"')] | reduce .[] as $r ({done: false, at: ""};
+                if .done then . elif $r.conclusion == "failure" then .at = $r.created_at else .done = true end) | .at')
+            [[ -z "$since" ]] && return 0
+            secs=$(( $(date -u +%s) - $(date -u -d "$since" +%s) ))
+            if (( secs >= 86400 )); then printf '%dd %dh' $(( secs / 86400 )) $(( secs % 86400 / 3600 ))
+            elif (( secs >= 3600 )); then printf '%dh %dmin' $(( secs / 3600 )) $(( secs % 3600 / 60 ))
+            else printf '%dmin' $(( (secs + 59) / 60 ))
+            fi
+          }
+          alert_closing() {
+            local took
+            took=$(broken_for || true)
+            if [[ -n "$took" ]]
+            then
+              printf '✓ Recovered in run %s, %s after it broke' "$GITHUB_RUN_NUMBER" "$took"
+            else
+              printf '✓ Recovered in run %s' "$GITHUB_RUN_NUMBER"
+            fi
+          }
+
+          # What a run's jobs left behind, one line each, notices left out.
+          # Runs cancelled by the concurrency group (a newer deploy took over) leave
+          # two failure-level annotations; they are not failures, so they never alert.
+          run_notes() {
+            local run_jobs id out=""
+            run_jobs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$1/jobs" --paginate \
+              --jq '.jobs[] | select(.name | endswith("notify") | not) | .id')
+            for id in $run_jobs
+            do
+              out+=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${id}/annotations" \
+                --jq '.[] | select(.annotation_level != "notice") | select(.message | test("^(Canceling since a higher priority waiting request|The operation was canceled)") | not) | "• \(if .annotation_level == "failure" then "✗" else "⚠" end) \(.message | split("\n")[0] | .[0:200])"')
+              out+=$'\n'
+            done
+            awk 'NF && !seen[$0]++' <<<"$out" | head -n 10
+          }
+
+          # The alert thread: the first real error quoted, one line per failed
+          # job (its failing step, branch, event and run number), and a single
+          # link to the first failing job. Reads $jobs, set below.
+          alert_body() {
+            local first_id first_url quote lines
+            first_id=$(jq -rs 'map(select(.conclusion == "failure" or .conclusion == "timed_out")) | .[0].id // ""' <<<"$jobs")
+            first_url=$(jq -rs 'map(select(.conclusion == "failure" or .conclusion == "timed_out")) | .[0].html_url // ""' <<<"$jobs")
+            quote=""
+            if [[ -n "$first_id" ]]
+            then
+              quote=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${first_id}/annotations" \
+                --jq '[.[] | select(.annotation_level == "failure") | .message | split("\n")[0] | select(test("^Process completed with exit code [0-9]+\\.$|^Canceling since a higher priority waiting request|^The operation was canceled") | not)][0] // "" | .[0:300]')
+            fi
+            lines=$(jq -r --arg ref "$GITHUB_REF_NAME" --arg event "$GITHUB_EVENT_NAME" --arg run "$GITHUB_RUN_NUMBER" \
+              'select(.conclusion == "failure" or .conclusion == "timed_out")
+               | "✗ **\(.name)** › `\([.steps[]? | select(.conclusion == "failure") | .name][0] // .conclusion)` · `\($ref)` · \($event) · run \($run)"' <<<"$jobs")
+            if [[ -n "$quote" ]]
+            then
+              printf '> %s\n\n' "$quote"
+            fi
+            printf '%s\n' "$lines"
+            if [[ -n "$first_url" ]]
+            then
+              printf '[Open the failing step](%s)\n' "$first_url"
+            fi
+          }
+
+          # The warnings thread: one "⚠ **what**" block per warning, its fix
+          # (the rest of the message) underneath, and one run link at the end.
+          warning_body() {
+            local id out=""
+            for id in $(jq -r '.id' <<<"$jobs")
+            do
+              out+=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${id}/annotations" \
+                --jq '.[] | select(.annotation_level == "warning")
+                  | (.message | split("\n") | map(select(length > 0))) as $lines
+                  | if (.title // "") != "" then "⚠ **\(.title)**\n\($lines[0] // "" | .[0:300])"
+                    else "⚠ **\($lines[0] // "" | .[0:200])**\n\($lines[1] // "" | .[0:300])" end
+                  | sub("\n$"; "")')
+              out+=$'\n'
+            done
+            # Blocks are separated by a blank line; duplicates dropped, at most ten.
+            awk 'BEGIN { RS = ""; ORS = "\n\n" } !seen[$0]++ && n++ < 10' <<<"$(sed 's/^⚠/\n⚠/' <<<"$out")"
+            printf '[View run](%s)\n' "$run_url"
+          }
+
+          jobs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs" --paginate \
+            --jq '.jobs[] | select(.name | endswith("notify") | not)')
+          failed=$(jq -r 'select(.conclusion == "failure" or .conclusion == "timed_out") | "• ✗ \(.name): \(.conclusion)"' <<<"$jobs")
+          notes=$(run_notes "$GITHUB_RUN_ID")
+          warnings=$(awk '/^• ⚠/' <<<"$notes")
+
+          if [[ "${ON_CHANGE_ONLY:-false}" == "true" ]]
+          then
+            # The run this job belongs to is still in progress, so the newest
+            # completed run of its workflow is the one before it.
+            workflow_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq '.workflow_id')
+            previous_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow_id}/runs?status=completed&branch=${GITHUB_REF_NAME}&per_page=1" \
+              --jq '.workflow_runs[0].id // ""')
+            previous=""
+            previous_warnings=""
+            if [[ -n "$previous_id" ]]
+            then
+              previous=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${previous_id}" --jq '.conclusion // ""')
+              previous_warnings=$(run_notes "$previous_id" | awk '/^• ⚠/')
+            fi
+            echo "Previous run: ${previous_id:-none} ${previous}"
+
+            if [[ -z "$failed" ]]
+            then
+              comms alert close
+              comms_text alert-closing "$(alert_closing)"
+            fi
+            if [[ -z "$warnings" ]]
+            then
+              comms warning close
+            fi
+
+            # Existing alerts are closed above on recovery.
+            if [[ -n "$failed" && "$previous" != "failure" ]]
+            then
+              comms alert open
+              comms_text alert-body "$(alert_body)"
+            elif [[ -n "$failed" ]]
+            then
+              echo "Still failing; no repeated notification."
+            fi
+            if [[ -n "$warnings" && -z "$previous_warnings" ]]
+            then
+              comms warning open
+              comms_text warning-body "$(warning_body)"
+            fi
+            exit 0
+          fi
+
+          if [[ -z "$failed" ]]
+          then
+            comms alert close
+            comms_text alert-closing "$(alert_closing)"
+          fi
+          if [[ -z "$failed" && -z "$notes" ]]
+          then
+            comms warning close
+            echo "Nothing to report."
+            exit 0
+          fi
+
+          if [[ -n "$failed" ]]
+          then
+            comms alert open
+            comms_text alert-body "$(alert_body)"
+          else
+            comms warning open
+            comms_text warning-body "$(warning_body)"
+          fi
+
+      # workflow, read from the newest of its last ten completed runs whose
+      # notify job left a "Comms threads" notice.
+      - name: Find the open Comms threads
+        id: comms_prev
+        if: ${{ !cancelled() && github.workflow != 'Notify Comms' && env.HAS_TODOIST_MOCHI_BOT_TOKEN == 'true' && steps.report.outputs.ready == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s inherit_errexit
+          workflow_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq '.workflow_id')
+          runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow_id}/runs?status=completed&branch=${GITHUB_REF_NAME}&per_page=10" \
+            --jq '.workflow_runs[].id')
+          state=""
+          for run in $runs
+          do
+            for job in $(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run}/jobs" --paginate \
+              --jq '.jobs[] | select(.name | endswith("notify")) | .id')
+            do
+              state=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${job}/annotations" \
+                --jq '[.[] | select(.title == "Comms threads") | .message][0] // ""')
+              [[ -n "$state" ]] && break 2
+            done
+          done
+          echo "Previous Comms threads: ${state:-none}"
+          alert=$(sed -n 's/.*alert=\([A-Za-z0-9]*\).*/\1/p' <<<"$state")
+          warning=$(sed -n 's/.*warning=\([A-Za-z0-9]*\).*/\1/p' <<<"$state")
+          echo "alert=$alert" >> "$GITHUB_OUTPUT"
+          echo "warning=$warning" >> "$GITHUB_OUTPUT"
+
+      - name: Open a Comms thread in ops-alerts
+        id: alert_open
+        if: ${{ !cancelled() && steps.comms_prev.outcome == 'success' && steps.report.outputs.alert == 'open' }}
+        continue-on-error: true
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        with:
+          token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          channel-id: ${{ env.ALERTS_CHANNEL }}
+          title-file: ${{ runner.temp }}/comms-notify/title.md
+          content-file: ${{ runner.temp }}/comms-notify/alert-body.md
+
+      - name: Close the previous ops-alerts thread
+        id: alert_close
+        if: ${{ !cancelled() && steps.comms_prev.outputs.alert != '' && (steps.report.outputs.alert == 'close' || steps.alert_open.outcome == 'success') }}
+        continue-on-error: true
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        with:
+          token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          mode: close
+          thread-id: ${{ steps.comms_prev.outputs.alert }}
+          content-file: ${{ runner.temp }}/comms-notify/${{ steps.report.outputs.alert == 'open' && 'alert-superseded' || 'alert-closing' }}.md
+
+      - name: Open a Comms thread in ops-warnings
+        id: warning_open
+        if: ${{ !cancelled() && steps.comms_prev.outcome == 'success' && steps.report.outputs.warning == 'open' }}
+        continue-on-error: true
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        with:
+          token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          channel-id: ${{ env.WARNINGS_CHANNEL }}
+          title-file: ${{ runner.temp }}/comms-notify/title.md
+          content-file: ${{ runner.temp }}/comms-notify/warning-body.md
+
+      - name: Close the previous ops-warnings thread
+        id: warning_close
+        if: ${{ !cancelled() && steps.comms_prev.outputs.warning != '' && (steps.report.outputs.warning == 'close' || steps.warning_open.outcome == 'success') }}
+        continue-on-error: true
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        with:
+          token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          mode: close
+          thread-id: ${{ steps.comms_prev.outputs.warning }}
+          content-file: ${{ runner.temp }}/comms-notify/${{ steps.report.outputs.warning == 'open' && 'warning-superseded' || 'warning-closing' }}.md
+
+      # The threads still open after this run, for the next run to find. A
+      # thread whose close failed stays listed, so the next clean run retries.
+      - name: Record the open Comms threads
+        if: ${{ !cancelled() && steps.comms_prev.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          PREV_ALERT: ${{ steps.comms_prev.outputs.alert }}
+          PREV_WARNING: ${{ steps.comms_prev.outputs.warning }}
+          ALERT_OPENED: ${{ steps.alert_open.outcome == 'success' && steps.alert_open.outputs.thread-id || '' }}
+          ALERT_CLOSED: ${{ steps.alert_close.outcome == 'success' }}
+          WARNING_OPENED: ${{ steps.warning_open.outcome == 'success' && steps.warning_open.outputs.thread-id || '' }}
+          WARNING_CLOSED: ${{ steps.warning_close.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          alert=$PREV_ALERT
+          [[ "$ALERT_CLOSED" == "true" ]] && alert=""
+          [[ -n "$ALERT_OPENED" ]] && alert=$ALERT_OPENED
+          warning=$PREV_WARNING
+          [[ "$WARNING_CLOSED" == "true" ]] && warning=""
+          [[ -n "$WARNING_OPENED" ]] && warning=$WARNING_OPENED
+          echo "::notice title=Comms threads::alert=${alert} warning=${warning}"

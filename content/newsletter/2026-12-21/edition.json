@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T18:38:00.000+00:00",
+  "publishedAt": "2026-12-22T01:02:55Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on revient sur Beyrouth, où la justice libanaise vise enfin, six ans après l’explosion du port, d’anciens chefs de l’armée, un ancien Premier ministre et un ancien président. Puis l’usine d’explosifs de Barič, en Serbie, que des responsables américains attribuent au renseignement militaire russe, l’exploitation minière des grands fonds que Washington fait avancer seul, et un essai sur ce que nos récits de Néandertal disent de nous. Côté sciences, des étoiles peut-être parmi les toutes premières, le modèle qu’OpenAI réserve à quelques partenaires et la nouvelle constitution de Claude. Et quatre trouvailles, des clés SSH post-quantiques à une machine solaire de 1876.",
+    "en": "Tonight, we return to Beirut, where six years after the port explosion Lebanon’s courts are finally going after former army chiefs, a former prime minister and a former president. Then the explosives plant at Barič in Serbia, which US officials blame on Russian military intelligence, deep-sea mining that Washington is pushing ahead alone, and an essay on what our Neanderthal stories say about us. In science and technology, what may be some of the very first stars, the model OpenAI is keeping for a few partners and Claude’s new constitution. And four finds, from post-quantum SSH keys to a solar engine from 1876."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1966,
+    "en": 1850
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on revient sur Beyrouth, où la justice libanaise vise enfin, six ans après l’explosion du port, d’anciens chefs de l’armée, un ancien Premier ministre et un ancien président. Puis l’usine d’explosifs de Barič, en Serbie, que des responsables américains attribuent au renseignement militaire russe, l’exploitation minière des grands fonds que Washington fait avancer seul, et un essai sur ce que nos récits de Néandertal disent de nous. Côté sciences, des étoiles peut-être parmi les toutes premières, le modèle qu’OpenAI réserve à quelques partenaires et la nouvelle constitution de Claude. Et quatre trouvailles, des clés SSH post-quantiques à une machine solaire de 1876.",
+      "en": "Tonight, we return to Beirut, where six years after the port explosion Lebanon’s courts are finally going after former army chiefs, a former prime minister and a former president. Then the explosives plant at Barič in Serbia, which US officials blame on Russian military intelligence, deep-sea mining that Washington is pushing ahead alone, and an essay on what our Neanderthal stories say about us. In science and technology, what may be some of the very first stars, the model OpenAI is keeping for a few partners and Claude’s new constitution. And four finds, from post-quantum SSH keys to a solar engine from 1876."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "08",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "LIBAN",
+        "en": "LEBANON"
+      },
+      "title": {
+        "fr": "Port de Beyrouth : six ans après, la justice remonte jusqu’au sommet de l’État",
+        "en": "Beirut port: six years on, justice reaches the top of the state"
+      },
+      "summary": {
+        "fr": "Lundi 21 décembre, le juge d’instruction Tarek Bitar a délivré des mandats d’arrêt contre au moins dix personnes qui occupaient des postes de responsabilité au moment de l’explosion du port de Beyrouth, selon France 24, qui s’appuie sur Reuters et l’AFP. Parmi elles figurent l’ancien Premier ministre Hassan Diab, l’ancien chef de l’armée Jean Kahwaji et l’ancien directeur de la Sûreté générale Abbas Ibrahim. Jean Kahwaji et sept autres anciens responsables de la sécurité, venus à leur audition au palais de justice, ont été placés en détention sur-le-champ ; Abbas Ibrahim, hospitalisé après une opération, est gardé dans sa chambre. Selon une source judiciaire citée par l’AFP, un mandat d’arrêt par contumace vise aussi l’ancien président Michel Aoun. Les médias libanais font état d’un acte d’accusation, mais il n’a pas été rendu public : les chefs d’inculpation restent inconnus.",
+        "en": "On Monday 21 December the investigating judge Tarek Bitar issued arrest warrants for at least ten people who held senior posts at the time of the Beirut port explosion, according to France 24, drawing on Reuters and AFP. They include the former prime minister Hassan Diab, the former army chief Jean Kahwaji and the former head of General Security, Abbas Ibrahim. Kahwaji and seven other former security officials who came to their hearings at the Justice Palace were detained on the spot; Ibrahim, in hospital after surgery, is under guard in his room. According to a judicial source cited by AFP, an arrest warrant in absentia also targets the former president Michel Aoun. Lebanese media report an indictment, but it has not been made public, so the charges are not yet known."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/monde/proche-orient/liban/explosions-a-beyrouth/aucun-responsable-ne-sera-protege-six-ans-apres-l-explosion-meurtriere-au-port-de-beyrouth-le-premier-ministre-libanais-salue-une-etape-essentielle-vers-la-justice_8338868.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "SERBIE",
+        "en": "SERBIA"
+      },
+      "title": {
+        "fr": "Explosion de Barič : le renseignement américain soupçonne Moscou",
+        "en": "The Barič explosion: US intelligence suspects Moscow"
+      },
+      "summary": {
+        "fr": "L’explosion de l’usine de munitions de Barič, près de Belgrade, le 12 décembre, a fait 16 morts et plus de 1 700 blessés, selon la BBC. Le New York Times, citant des responsables américains anonymes et une source du renseignement allié, rapporte que le renseignement américain attribue l’explosion au service de renseignement militaire russe ; le quotidien affirme aussi que des usines serbes livraient discrètement des armes à des intermédiaires européens pour l’Ukraine. Moscou dénonce des « insinuations » et demande à être associé à l’enquête. La Commission européenne se dit « profondément préoccupée » et rappelle, par la voix de son porte-parole Olof Gill, qu’il revient aux autorités serbes d’établir les causes. Une équipe d’Eurojust, l’agence européenne de coopération judiciaire pénale, arrive ce lundi pour comparer l’affaire à d’autres sabotages présumés en Europe. Le procureur serbe Branko Stamenković assure que toutes les pistes restent ouvertes ; l’attribution à la Russie repose, à ce stade, sur des sources anonymes. Le drame tombe à un moment sensible : un nouveau gouvernement doit être nommé cette semaine, et une présidentielle a lieu le week-end prochain.",
+        "en": "The explosion at the Barič munitions plant near Belgrade on 12 December killed 16 people and injured more than 1,700, the BBC reports. The New York Times, citing unnamed US officials and an allied intelligence source, reports that US intelligence attributes the blast to Russia’s military intelligence service; the paper also says Serbian factories had quietly been shipping weapons to European intermediaries for Ukraine. Moscow denounces “insinuations” and wants to join the investigation. The European Commission says it is “deeply concerned”, and its spokesman, Olof Gill, said it is for the Serbian authorities to establish the cause. A team from Eurojust, the EU’s agency for cooperation in criminal justice, arrives on Monday to compare the case with other suspected sabotage in Europe. The Serbian prosecutor Branko Stamenković says all options remain open; for now, the Russian attribution rests on anonymous sources. It comes at a sensitive moment: a new government is due to be named this week, and a presidential election takes place next weekend."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cvrllr2w18n0o",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/explosion-meurtriere-dans-une-usine-en-serbie-l-union-europeenne-se-dit-profondement-preoccupee-par-les-informations-evoquant-l-implication-de-la-russie_8338667.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "OCÉANS",
+        "en": "OCEANS"
+      },
+      "title": {
+        "fr": "Grands fonds : les États-Unis avancent seuls vers l’exploitation minière",
+        "en": "Deep-sea mining: the United States goes it alone"
+      },
+      "summary": {
+        "fr": "La NOAA, l’agence américaine chargée des océans et de l’atmosphère, a certifié la semaine dernière le plan d’exploration et d’extraction de The Metals Company USA, rapporte Inside Climate News le 18 décembre. C’est la première demande commerciale de ramassage de nodules polymétalliques (des concrétions riches en cuivre, nickel, cobalt et manganèse) à franchir cette étape du droit américain. La certification n’autorise pas encore l’extraction : elle ouvre une évaluation environnementale, avec une nouvelle consultation publique avant toute licence. La zone visée couvre environ 65 000 km² dans la zone de Clarion-Clipperton, entre Hawaï et le Mexique, en eaux internationales. C’est là que le bât blesse : la Convention des Nations unies sur le droit de la mer fait des fonds marins internationaux un « patrimoine commun de l’humanité », et les États-Unis ne l’ont ni signée ni ratifiée. « Une certification au titre du droit américain ne peut créer de droits internationaux », objecte Duncan Currie, de la Deep Sea Conservation Coalition ; selon cette coalition, 46 pays soutiennent un moratoire, une pause ou une interdiction.",
+        "en": "NOAA, the US agency for oceans and the atmosphere, last week certified The Metals Company USA’s exploration and recovery plan, Inside Climate News reported on 18 December. It is the first commercial application to collect polymetallic nodules (lumps rich in copper, nickel, cobalt and manganese) to clear this stage under US law. Certification does not yet authorise mining: it opens an environmental review, with another public consultation before any licence. The area covers about 25,000 square miles in the Clarion-Clipperton Zone, between Hawaii and Mexico, in international waters. That is the rub: the UN Convention on the Law of the Sea treats the international seabed as “the common heritage of mankind”, and the United States has neither signed nor ratified it. “Certification under US domestic legislation cannot create international rights,” objects Duncan Currie of the Deep Sea Conservation Coalition; according to the coalition, 46 countries support a moratorium, pause or ban."
+      },
+      "sources": [
+        {
+          "url": "https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/",
+          "label": {
+            "fr": "Inside Climate News",
+            "en": "Inside Climate News"
+          }
+        },
+        {
+          "url": "https://www.noaa.gov/news-release/noaa-advances-review-of-first-ever-deep-seabed-mining-commercial-recovery-application",
+          "label": {
+            "fr": "NOAA",
+            "en": "NOAA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Néandertal, le miroir que l’on ne cesse de repolir",
+        "en": "The Neanderthal, a mirror we keep repolishing"
+      },
+      "summary": {
+        "fr": "Dans un essai publié par Aeon le 21 décembre, l’historien Peter Sahlins, professeur émérite à Berkeley, soutient que Néandertal a existé dans les récits avant d’être trouvé dans le sol. L’homme sauvage médiéval, velu et sans raison, préparait déjà la place quand des carriers mirent au jour une calotte crânienne dans une grotte allemande en 1856. Depuis, chaque époque a refait Néandertal à son image : brute voûtée des monographies de 1908 et 1909, être sensible du roman de William Golding Les Héritiers (1955), victime de discriminations dans la fiction des années 2000. La génétique a pourtant tranché un point : environ 2 % de l’ADN des humains hors d’Afrique vient de Néandertal, et Svante Pääbo a reçu le Nobel en 2022 pour ces travaux. La thèse de Sahlins, elle, reste une interprétation : les indices étant minces, nos histoires de Néandertal parlent moins de lui que de « qui nous avons eu besoin qu’il soit ». Une lecture qui vaut pour bien d’autres « autres ».",
+        "en": "In an essay published by Aeon on 21 December, the historian Peter Sahlins, emeritus professor at UC Berkeley, argues that the Neanderthal existed in stories before it was found in the ground. The hairy, unreasoning Wild Man of the Middle Ages was already keeping the place warm when quarrymen dug up a skullcap in a German cave in 1856. Since then each era has remade the Neanderthal in its own image: the stooping brute of the 1908 and 1909 monographs, the feeling creature of William Golding’s The Inheritors (1955), the victim of discrimination in fiction of the 2000s. Genetics has settled one point: about 2% of the DNA of people outside Africa comes from Neanderthals, and Svante Pääbo won the Nobel prize in 2022 for that work. Sahlins’s thesis remains an interpretation: the evidence being thin, our Neanderthal stories say less about them than about “who we have needed them to be”. A reading that holds for many other “others”."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us",
+          "label": {
+            "fr": "Aeon",
+            "en": "Aeon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "ASTRONOMIE",
+        "en": "ASTRONOMY"
+      },
+      "title": {
+        "fr": "Hebe, une lueur peut-être allumée par les premières étoiles",
+        "en": "Hebe, a glow that the first stars may have lit"
+      },
+      "summary": {
+        "fr": "Le télescope spatial James-Webb a peut-être fourni un premier aperçu des toutes premières étoiles, annonce la NASA. Baptisée Hebe, une petite galaxie vue telle qu’elle était 440 millions d’années après le Big Bang montre de nettes raies d’hydrogène et d’hélium, sans trace d’éléments plus lourds comme l’oxygène ou le néon. C’est la signature attendue des étoiles dites de population III, la première génération, formée à partir du seul gaz primordial, très massive et éphémère. Les chercheurs écartent d’autres explications : des étoiles Wolf-Rayet laisseraient une autre signature de l’hélium, un petit trou noir ne produirait pas une émission aussi brillante. Trois articles, parus dans Astronomy & Astrophysics, les Monthly Notices of the Royal Astronomical Society et The Astrophysical Journal Letters, défendent cette lecture, avec prudence : Hebe serait « probablement » riche en ces étoiles, qui pourraient dépasser en moyenne 100 fois la masse du Soleil.",
+        "en": "The James Webb Space Telescope may have given a first look at some of the very first stars, NASA says. A small galaxy named Hebe, seen as it was 440 million years after the Big Bang, shows sharp lines of hydrogen and helium with no trace of heavier elements such as oxygen or neon. That is the signature expected from so-called Population III stars, the first generation, formed from primordial gas alone, very massive and short-lived. The researchers set aside other explanations: Wolf-Rayet stars would leave a different helium signature, and a small black hole would not produce such bright emission. Three papers, in Astronomy & Astrophysics, the Monthly Notices of the Royal Astronomical Society and The Astrophysical Journal Letters, make the case, cautiously: Hebe is “likely” rich in such stars, which may exceed 100 times the mass of the Sun on average."
+      },
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+          "label": {
+            "fr": "NASA",
+            "en": "NASA"
+          }
+        },
+        {
+          "url": "https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/",
+          "label": {
+            "fr": "Ars Technica",
+            "en": "Ars Technica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "OpenAI garde son modèle le plus puissant pour quelques partenaires",
+        "en": "OpenAI keeps its most powerful model for a few partners"
+      },
+      "summary": {
+        "fr": "OpenAI a lancé le 21 décembre Voyager, un programme qui donne à un petit groupe d’entreprises et d’organismes de recherche invités un accès anticipé à ses capacités les plus avancées. Premier modèle concerné : GPT-Ada, utilisable par ces seuls partenaires dans Codex, par l’API et via des plateformes partenaires, sans tarif annoncé. La raison de cette porte étroite figure dans la page elle-même : selon l’évaluation d’OpenAI, GPT-Ada atteint le seuil « critique » de son cadre de préparation pour la cybersécurité, et le seuil « élevé » pour les risques biologiques et chimiques et pour l’auto-amélioration de l’IA. OpenAI met aussi en avant deux prépublications de physique ; dans l’une, déposée le 18 décembre, les physiciens G. Bruno De Luca, Eva Silverstein et Gonzalo Torroba présentent un modèle explicite d’univers en expansion accélérée en théorie M, « développé avec un modèle de pointe d’OpenAI », avec des calculs en Python et une vérification partielle dans l’assistant de preuve Lean. Ces travaux ne sont pas encore relus par des pairs, et les performances revendiquées viennent d’OpenAI ou de ses partenaires.",
+        "en": "On 21 December OpenAI launched Voyager, a programme that gives a small group of invited companies and research organisations early access to its most advanced capabilities. The first model is GPT-Ada, available to those partners only, in Codex, through the API and via partner platforms, with no price announced. The reason for the narrow door is on the page itself: by OpenAI’s own assessment, GPT-Ada reaches the “Critical” threshold of its Preparedness Framework for cybersecurity, and the “High” threshold for biological and chemical risk and for AI self-improvement. OpenAI also highlights two physics preprints; in one, posted on 18 December, the physicists G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba present an explicit model of an accelerating universe in M-theory, “developed with a frontier OpenAI model”, with Python numerics and partial verification in the Lean proof assistant. The work has not yet been peer reviewed, and the claimed performance figures come from OpenAI or its partners."
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/voyager/",
+          "label": {
+            "fr": "OpenAI · Voyager",
+            "en": "OpenAI · Voyager"
+          }
+        },
+        {
+          "url": "https://openai.com/index/gpt-ada-physics/",
+          "label": {
+            "fr": "OpenAI · GPT-Ada en physique",
+            "en": "OpenAI · GPT-Ada in physics"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.30255",
+          "label": {
+            "fr": "arXiv · 2612.30255",
+            "en": "arXiv · 2612.30255"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Anthropic réécrit la constitution de Claude",
+        "en": "Anthropic rewrites Claude’s constitution"
+      },
+      "summary": {
+        "fr": "Anthropic a publié le 21 décembre la deuxième version de la « constitution » de Claude, le texte qui décrit le caractère et le comportement visés par l’entraînement de ses modèles, et qui sert aussi de matériau d’entraînement. L’entreprise assure que le comportement quotidien de Claude ne change pas sensiblement, mais le texte est nettement plus court et se réorganise : les quatre valeurs hiérarchisées de la première version laissent place à l’articulation entre le « rôle » de Claude, désormais « collaborateur IA », et son « caractère », la sécurité restant la priorité. Le terme de « corrigibilité », jugé ambigu, disparaît. Si la chaîne de commandement légitime est compromise, par exemple après un vol des poids du modèle, Claude doit désormais devenir « passif » en conservant ses garde-fous, et il lui est explicitement demandé de ne pas lancer d’alerte de sa propre initiative. Une nouvelle section traite du travail autonome avec d’autres agents, que l’entreprise juge particulièrement risqué. Anthropic dit avoir recueilli l’avis de plus de 100 personnes extérieures ; le texte est publié sous licence libre CC0.",
+        "en": "On 21 December Anthropic published the second version of Claude’s “constitution”, the text that describes the character and behaviour its training aims for, and which is also used as training material. The company says Claude’s everyday behaviour does not change significantly, but the text is much shorter and reorganised: the first version’s four ranked values give way to the interplay between Claude’s “role”, now “AI collaborator”, and its “character”, with safety still the top priority. The term “corrigibility”, judged ambiguous, is gone. If the legitimate chain of command is compromised, for instance after the model’s weights are stolen, Claude should now become “safely passive” while keeping its safeguards, and it is explicitly told not to blow the whistle on its own initiative. A new section covers autonomous work with other agents, which the company sees as especially high-risk. Anthropic says more than 100 outside people gave feedback; the text is released under the CC0 public-domain licence."
+      },
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "label": {
+            "fr": "Anthropic",
+            "en": "Anthropic"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/constitution",
+          "label": {
+            "fr": "La constitution de Claude",
+            "en": "Claude’s constitution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des clés SSH à l’épreuve du quantique",
+        "en": "SSH keys ready for the quantum era"
+      },
+      "summary": {
+        "fr": "Le cryptographe Filippo Valsorda publie la version 0.2.0 de yubikey-agent, son agent SSH pour clés YubiKey, qui sait désormais générer des clés hybrides post-quantiques. Le type ssh-mldsa44-ed25519, reconnu depuis OpenSSH 10.6, associe ML-DSA, un algorithme de signature conçu pour résister aux ordinateurs quantiques, et Ed25519, plus classique : la moitié la plus faible reste dans la puce, l’autre est stockée chiffrée derrière le code PIN. L’auteur prévient lui-même qu’il n’est « pas fan » des clés hybrides pour l’authentification, faute de mieux dans OpenSSH, et qu’une authentification ne vaut que par son option la plus faible.",
+        "en": "The cryptographer Filippo Valsorda has released version 0.2.0 of yubikey-agent, his SSH agent for YubiKeys, which can now generate hybrid post-quantum keys. The ssh-mldsa44-ed25519 type, supported since OpenSSH 10.6, pairs ML-DSA, a signature algorithm designed to withstand quantum computers, with the more classical Ed25519: the weaker half stays in the chip, the other is stored encrypted behind the PIN. The author himself warns that he is “no fan” of hybrid keys for authentication, using them for want of better in OpenSSH, and that authentication is only as strong as its weakest option."
+      },
+      "sources": [
+        {
+          "url": "https://words.filippo.io/yubikey-agent-pqc/",
+          "label": {
+            "fr": "Filippo Valsorda",
+            "en": "Filippo Valsorda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Les dates JavaScript, enfin en version 1.0",
+        "en": "JavaScript dates, at last in 1.0"
+      },
+      "summary": {
+        "fr": "La bibliothèque Rust qui fait tourner l’API Temporal, la nouvelle gestion des dates et des fuseaux horaires de JavaScript, passe en 1.0 et change de nom : temporal_rs devient temporal. Elle alimente déjà Temporal dans Chrome, Node, Boa et Kiesel, et la proposition est complète, attendue dans ECMAScript 2027. Désormais, les changements incompatibles n’arriveront qu’avec une nouvelle version majeure ; la mise à jour intègre aussi les données de fuseaux horaires IANA 2026e. Une bonne nouvelle pour quiconque a souffert de l’objet Date.",
+        "en": "The Rust library behind the Temporal API, JavaScript’s new handling of dates and time zones, reaches 1.0 and changes its name: temporal_rs becomes temporal. It already powers Temporal in Chrome, Node, Boa and Kiesel, and the proposal is complete, due in ECMAScript 2027. From now on breaking changes will come only with a new major version; the release also brings IANA 2026e time-zone data. Good news for anyone who has suffered the Date object."
+      },
+      "sources": [
+        {
+          "url": "https://boajs.dev/blog/2026/12/21/temporal-release-1-0",
+          "label": {
+            "fr": "Boa",
+            "en": "Boa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une rue qui traverse un palais des congrès",
+        "en": "A street through a congress centre"
+      },
+      "summary": {
+        "fr": "À Nîmes, l’agence danoise 3XN signe un centre des congrès de 10 000 m² habillé de pierre calcaire, qui semble coupé en deux par une rue existante du centre historique. Le bâtiment réunit un auditorium, un hall d’exposition, des salles de réunion et un restaurant, de part et d’autre de la voie. Une manière de bâtir grand sans effacer le tracé de la ville.",
+        "en": "In Nîmes the Danish practice 3XN has built a 10,000-square-metre congress centre clad in limestone, which appears to have been cut in two by an existing street in the historic centre. The building holds an auditorium, an exhibition hall, meeting rooms and a restaurant on either side of the road. A way of building big without erasing the city’s street plan."
+      },
+      "sources": [
+        {
+          "url": "https://www.dezeen.com/2026/12/19/centre-des-congres-nimes-3xn/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le soleil de Bombay, éteint par l’Empire",
+        "en": "Bombay’s sunshine, switched off by empire"
+      },
+      "summary": {
+        "fr": "En 1876, à Bombay, l’ingénieur William Grylls Adams fait tourner une machine à vapeur de 3 chevaux chauffée par un miroir concave de 7,3 mètres. Le gouverneur conclut que la chaleur solaire ne peut servir à grande échelle ; le chercheur Sebastian Egholm Lund, de l’université d’Oxford, y voit aussi la défense des exportations de charbon britannique vers l’Inde, une lecture qu’il assume comme interprétation. Un récit qui éclaire, un siècle et demi plus tard, une Inde devenue troisième productrice mondiale d’électricité solaire.",
+        "en": "In 1876 in Bombay the engineer William Grylls Adams ran a 3-horsepower steam engine heated by a 7.3-metre concave mirror. The governor concluded that solar heat could not be used on a large scale; the Oxford researcher Sebastian Egholm Lund also sees in it the defence of British coal exports to India, a reading he presents as his interpretation. A story that, a century and a half later, sheds light on an India that has become the world’s third-largest producer of solar electricity."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/le-moteur-solaire-invente-a-bombay-par-william-adams-trop-subversif-pour-lempire-britannique-298027",
+          "label": {
+            "fr": "The Conversation",
+            "en": "The Conversation (French)"
+          }
+        },
+        {
+          "url": "https://theconversation.com/my-unsung-hero-of-science-william-adams-the-bombay-bureaucrat-whose-vision-of-a-solar-future-was-dashed-by-colonial-conservatism-283799",
+          "label": {
+            "fr": "The Conversation (en anglais)",
+            "en": "The Conversation"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "OpenAI cessera le 15 janvier 2027 de prendre officiellement en charge l’application ChatGPT, l’outil en ligne de commande Codex et son extension pour éditeurs sur les Mac à processeur Intel, sans désactiver les installations existantes ([notes de version de ChatGPT](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)).",
+        "en": "On 15 January 2027 OpenAI will end official support for the ChatGPT desktop app, the Codex command-line tool and its editor extension on Intel-based Macs, without disabling existing installations ([ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes))."
+      },
+      "urls": [
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ]
+    },
+    {
+      "text": {
+        "fr": "La décision d’Anthropic, annoncée vendredi, de bloquer l’aide à la recherche sur le préentraînement dans son prochain modèle Opus suscite de vives critiques, du patron d’Epic Games, Tim Sweeney, qui n’y voit « absolument pas » une mesure de sécurité, au conseiller de la Maison Blanche David Sacks ([TechCrunch](https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/)).",
+        "en": "Anthropic’s decision, announced on Friday, to block help with pretraining research in its next Opus model is drawing heavy criticism, from Epic Games’ chief executive Tim Sweeney, who says it is “absolutely not a safety feature”, to the White House adviser David Sacks ([TechCrunch](https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/))."
+      },
+      "urls": [
+        "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T18:39:00.000+00:00",
+  "publishedAt": "2026-12-11T09:28:06Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, deux essais se demandent ce qu’il reste du métier de développeur quand écrire du code ne coûte presque plus rien. Puis EDF engage six réacteurs EPR2, le budget 2027 retourne à l’Assemblée par la voie du 49.3, l’ONU dresse l’état des terres du monde et une étude trouve nos rêveries aussi étranges que nos rêves. Côté technique, Hugging Face passe ses clés SSH au post-quantique, Claude apprend à attendre un outil lent et Firefox 162 arrive. Et trois trouvailles : une app qui transcrit la musique en code, un jeu raconté en couplets et le nouveau film de Ryūsuke Hamaguchi.",
+    "en": "Tonight, two essays ask what is left of a developer’s job once writing code costs almost nothing. Then EDF commits to six EPR2 reactors, France’s 2027 budget heads back to the Assembly under Article 49.3, the UN takes stock of the world’s land and a study finds our daydreams almost as strange as our dreams. On the technical side, Hugging Face moves its SSH keys to post-quantum cryptography, Claude learns to wait for a slow tool and Firefox 162 is out. And three finds: an app that turns music into code, a game told in verse and Ryūsuke Hamaguchi’s new film."
+  },
+  "readingMinutes": {
+    "fr": 13,
+    "en": 12
+  },
+  "wordCount": {
+    "fr": 2629,
+    "en": 2442
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, deux essais se demandent ce qu’il reste du métier de développeur quand écrire du code ne coûte presque plus rien. Puis EDF engage six réacteurs EPR2, le budget 2027 retourne à l’Assemblée par la voie du 49.3, l’ONU dresse l’état des terres du monde et une étude trouve nos rêveries aussi étranges que nos rêves. Côté technique, Hugging Face passe ses clés SSH au post-quantique, Claude apprend à attendre un outil lent et Firefox 162 arrive. Et trois trouvailles : une app qui transcrit la musique en code, un jeu raconté en couplets et le nouveau film de Ryūsuke Hamaguchi.",
+      "en": "Tonight, two essays ask what is left of a developer’s job once writing code costs almost nothing. Then EDF commits to six EPR2 reactors, France’s 2027 budget heads back to the Assembly under Article 49.3, the UN takes stock of the world’s land and a study finds our daydreams almost as strange as our dreams. On the technical side, Hugging Face moves its SSH keys to post-quantum cryptography, Claude learns to wait for a slow tool and Firefox 162 is out. And three finds: an app that turns music into code, a game told in verse and Ryūsuke Hamaguchi’s new film."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "13"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "PROGRAMMATION",
+        "en": "PROGRAMMING"
+      },
+      "title": {
+        "fr": "Quand le code ne coûte plus rien, deux façons de lire ce qui reste",
+        "en": "When code costs nothing: two readings of what remains"
+      },
+      "summary": {
+        "fr": "Le 1er décembre, le magazine en ligne Aeon a publié « What was coding? » (« Qu’était-ce que programmer ? »), un essai de Samuel Arbesman, chercheur associé à la Long Now Foundation et professeur adjoint à l’université Case Western Reserve. Il y décrit son fils de 10 ans transformant un jeu griffonné sur papier en programme jouable grâce à un outil d’IA, et cite une enquête d’octobre 2026 auprès de plus de 30 000 professionnels de la tech, dont environ deux tiers utilisent un assistant de code au travail. En septembre, le développeur Laurie Voss avait tiré de la même évolution une conclusion plus inquiète, dans un texte intitulé « We are all product engineers now ». Les deux essais s’accordent sur le diagnostic et divergent sur ce qu’il coûte.",
+        "en": "On 1 December, the online magazine Aeon published “What was coding?”, an essay by Samuel Arbesman, a research fellow at the Long Now Foundation and adjunct professor at Case Western Reserve University. He describes his 10-year-old son turning a game doodled on paper into a playable program with an AI tool, and cites an October 2026 survey of more than 30,000 technologists, about two-thirds of whom use a coding assistant at work. In September the developer Laurie Voss had drawn a more anxious conclusion from the same shift, in a piece called “We are all product engineers now”. The two essays agree on the diagnosis and disagree about its cost."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
+          "label": {
+            "fr": "Aeon · Samuel Arbesman",
+            "en": "Aeon · Samuel Arbesman"
+          }
+        },
+        {
+          "url": "https://seldo.com/posts/we-are-all-product-engineers-now/",
+          "label": {
+            "fr": "Seldo.com · Laurie Voss",
+            "en": "Seldo.com · Laurie Voss"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "NUCLÉAIRE",
+        "en": "NUCLEAR"
+      },
+      "title": {
+        "fr": "EDF engage six EPR2, pour 72,8 milliards d’euros et sous deux conditions",
+        "en": "EDF commits to six EPR2 reactors, at €72.8bn and on two conditions"
+      },
+      "summary": {
+        "fr": "Le conseil d’administration d’EDF a autorisé à l’unanimité, jeudi 10 décembre, la décision finale d’investissement, le feu vert qui engage la construction, pour les six premiers réacteurs EPR2, à Penly (Seine-Maritime), Gravelines (Nord) et Bugey (Ain). Le devis s’élève à 72,8 milliards d’euros, exprimés en euros de 2020. Le financement repose, selon le communiqué d’EDF, sur un prêt de la Caisse des dépôts couvrant 60 % de ce coût, garanti et bonifié par l’État : 0 % pendant la construction, 3 % par an en exploitation. S’y ajoute, pour chaque réacteur, un « contrat pour différence » de 40 ans autour de 100 € le mégawattheure (en euros de 2024) : si le prix de marché est plus bas, l’État compense ; s’il est plus haut, EDF reverse l’écart. La décision reste suspendue à deux conditions : l’autorisation de ces aides par la Commission européenne, dont l’accord de principe doit être formalisé début 2027 selon l’Élysée, et la publication de la loi de finances 2027, qui doit autoriser la garantie de l’État. Le premier réacteur, à Penly, est visé pour 2038, les suivants tous les 12 à 18 mois. Les huit réacteurs supplémentaires annoncés le 8 décembre, à Chinon, Nogent-sur-Seine, Creys-Mépieu et au Blayais, n’entrent qu’en phase d’études, avec une décision visée pour 2030.",
+        "en": "EDF’s board unanimously authorised on Thursday 10 December the final investment decision, the green light that commits it to construction, for the first six EPR2 reactors, at Penly, Gravelines and Bugey. The estimate is €72.8bn, in 2020 euros. According to EDF’s statement, the financing rests on a loan from the Caisse des Dépôts, France’s public financial institution, covering 60% of that cost, guaranteed and subsidised by the state: 0% during construction, 3% a year once operating. Each reactor also gets a 40-year “contract for difference” at around €100 per megawatt-hour (in 2024 euros): if the market price is lower, the state makes up the gap; if it is higher, EDF pays the difference back. The decision still hangs on two conditions: European Commission approval of this aid, whose agreement in principle is to be formalised in early 2027 according to the Élysée, and publication of the 2027 finance law, which must authorise the state guarantee. The first reactor, at Penly, is targeted for 2038, with the next ones every 12 to 18 months. The eight further reactors announced on 8 December, at Chinon, Nogent-sur-Seine, Creys-Mépieu and Le Blayais, only enter the study phase, with a decision targeted for 2030."
+      },
+      "sources": [
+        {
+          "url": "https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/le-conseil-d-administration-d-edf-autorise-la-decision-finale-d-investissement-pour-les-six-premiers-reacteurs-du-programme-epr2-et-le-lancement-des-etudes-pour-les-huit-reacteurs",
+          "label": {
+            "fr": "EDF · communiqué du 10 décembre 2026",
+            "en": "EDF · statement of 10 December 2026"
+          }
+        },
+        {
+          "url": "https://www.elysee.fr/emmanuel-macron/2026/12/08/annonces-importantes-pour-lavenir",
+          "label": {
+            "fr": "Élysée · Conseil de politique nucléaire",
+            "en": "Élysée · Nuclear Policy Council"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "BUDGET",
+        "en": "BUDGET"
+      },
+      "title": {
+        "fr": "Le Sénat vote le budget 2027, l’Assemblée le recevra par un nouveau 49.3",
+        "en": "France’s Senate passes the 2027 budget; the Assembly will get it through 49.3 again"
+      },
+      "summary": {
+        "fr": "Le Sénat a adopté mercredi 9 décembre le projet de loi de finances pour 2027, par 188 voix contre 123 et 32 abstentions. Selon le sénateur Jean-François Husson (LR), la majorité de droite et du centre y a ajouté environ 3 milliards d’euros d’économies ; le déficit public atteindrait 5,1 % du produit intérieur brut (PIB) dans cette version, pour un objectif gouvernemental de 5 % en 2027, après 5,4 % attendus cette année. Le gouvernement a abaissé sa prévision de croissance pour 2027 de 1 % à 0,5 %, et le ministre de l’Économie, Roland Lescure, prévient qu’il faudra « sans doute » trouver 3 à 4 milliards supplémentaires. Le soir même, la commission mixte paritaire, sept députés et sept sénateurs chargés de trouver un texte commun, a échoué en une heure environ. Le Premier ministre, Sébastien Lecornu, devrait donc recourir de nouveau à l’article 49.3 de la Constitution, qui fait adopter un texte sans vote sauf si une motion de censure est votée. Sa survie dépend du Rassemblement national (RN), qui réclame le rétablissement complet de l’abattement fiscal de 10 % sur les pensions de retraite. Pour le sénateur socialiste Thierry Cozic, le gouvernement « s’est mis dans les mains du RN ».",
+        "en": "The French Senate adopted the 2027 finance bill on Wednesday 9 December, by 188 votes to 123 with 32 abstentions. According to the senator Jean-François Husson (LR, the centre-right Republicans), the right-and-centre majority added about €3bn of savings; the public deficit would reach 5.1% of gross domestic product (GDP) in this version, against a government target of 5% in 2027, after 5.4% expected this year. The government has cut its 2027 growth forecast from 1% to 0.5%, and the economy minister, Roland Lescure, warns that another €3–4bn will “probably” have to be found. That evening the joint committee, seven deputies and seven senators charged with agreeing a common text, broke up after about an hour. The prime minister, Sébastien Lecornu, is therefore expected to use Article 49.3 of the Constitution again, which passes a text without a vote unless a no-confidence motion succeeds. His survival depends on the far-right Rassemblement National (RN), which wants the 10% tax allowance on pensions fully restored. For the Socialist senator Thierry Cozic, the government has “put itself in the hands of the RN”."
+      },
+      "sources": [
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-le-projet-de-loi-de-finances-apres-une-serie-de-modifications",
+          "label": {
+            "fr": "Public Sénat · vote du Sénat",
+            "en": "Public Sénat · Senate vote"
+          }
+        },
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-pas-daccord-entre-deputes-et-senateurs-un-nouveau-49-3-se-profile-a-lassemblee",
+          "label": {
+            "fr": "Public Sénat · échec de la CMP",
+            "en": "Public Sénat · joint committee fails"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "SOLS",
+        "en": "LAND"
+      },
+      "title": {
+        "fr": "L’ONU fait l’état des terres : la dégradation gagne au moins 100 millions d’hectares par an",
+        "en": "The UN takes stock: degraded land grows by at least 100 million hectares a year"
+      },
+      "summary": {
+        "fr": "La Convention des Nations unies sur la lutte contre la désertification (UNCCD) a publié jeudi 10 décembre son troisième « Global Land Outlook », présenté à la conférence de l’ONU sur l’eau à Abou Dhabi. Selon l’UNCCD, près d’un quart des terres agricoles sont dégradées. D’après la synthèse du site spécialisé Carbon Brief, les surfaces dégradées s’étendent d’au moins 100 millions d’hectares par an, et environ trois quarts des terres ont été significativement transformées par l’humain, contre 70 % dans l’édition de 2022. Désertification, dégradation et sécheresse coûteraient quelque 878 milliards de dollars par an, dont 307 milliards liés à la sécheresse. En 2023, près de la moitié des terres émergées ont connu au moins un mois de sécheresse extrême, et 1,7 milliard de personnes vivent là où la dégradation réduit déjà certains rendements. Le rapport relie ainsi climat, alimentation et biodiversité dans un même problème, et prévient que des « solutions techniques » seules ne suffiront pas à l’inverser. Les projections à 2050 restent des fourchettes larges.",
+        "en": "The UN Convention to Combat Desertification (UNCCD) published its third Global Land Outlook on Thursday 10 December, launched at the UN Water Conference in Abu Dhabi. According to the UNCCD, nearly a quarter of agricultural land is degraded. According to a summary by the specialist site Carbon Brief, degraded land is spreading by at least 100 million hectares a year, and about three-quarters of land has been significantly altered by humans, up from 70% in the 2022 edition. Desertification, degradation and drought are put at some $878bn a year, of which $307bn is linked to drought. In 2023, nearly half of the world’s land saw at least one month of extreme drought, and 1.7 billion people live where degradation is already cutting some crop yields. The report thus ties climate, food and biodiversity into a single problem, and warns that “technical solutions alone” will not reverse it. Its projections to 2050 remain wide ranges."
+      },
+      "sources": [
+        {
+          "url": "https://www.unccd.int/resources/global-land-outlook/glo3",
+          "label": {
+            "fr": "UNCCD · Global Land Outlook 3",
+            "en": "UNCCD · Global Land Outlook 3"
+          }
+        },
+        {
+          "url": "https://www.carbonbrief.org/un-land-report-five-key-takeaways-for-climate-food-nature-and-people",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "PHILOSOPHIE",
+        "en": "PHILOSOPHY"
+      },
+      "title": {
+        "fr": "Nos rêveries sont presque aussi étranges que nos rêves",
+        "en": "Our daydreams are almost as strange as our dreams"
+      },
+      "summary": {
+        "fr": "Depuis les Méditations de Descartes (1641), on distingue la veille du rêve par sa cohérence : l’éveil s’enchaîne et se souvient, le rêve est bizarre. Les philosophes Jennifer Windt et Manuela Kirberg, de l’université Monash (Australie), ont mis ce critère à l’épreuve et en tirent un essai pour le magazine Psyche. Pendant plusieurs jours, 21 participants ont enregistré chaque matin le récit d’un rêve et, dans la journée, celui d’un moment où leur esprit vagabondait : 379 récits au total selon PsyPost, qui a rendu compte de l’étude parue dans la revue Consciousness and Cognition ; deux évaluateurs indépendants les ont notés. Mesurée par récit, la différence semble nette : un peu plus de la moitié des récits de rêve contiennent un élément bizarre, contre un peu moins de 40 % des rêveries. Mais les récits de rêve sont plus longs ; rapportée à chaque élément, la proportion tombe à 8 % pour les rêves et 9 % pour les rêveries. Les ruptures de fil sont même deux fois plus fréquentes éveillé. Seules les identités fusionnées et les métamorphoses restent propres au rêve. Les autrices en concluent que la bizarrerie ne permet pas de trancher entre rêve et veille, et, avec le philosophe Eric Schwitzgebel, que nous connaissons peut-être moins bien notre vie intérieure que le monde extérieur. L’échantillon est petit et repose sur des récits subjectifs.",
+        "en": "Since Descartes’s Meditations (1641), waking has been told apart from dreaming by its coherence: waking life hangs together and remembers, dreams are bizarre. The philosophers Jennifer Windt and Manuela Kirberg, of Monash University in Australia, put that criterion to the test and have written it up for Psyche magazine. Over several days, 21 participants recorded a dream each morning and, during the day, a moment when their mind wandered: 379 reports in all according to PsyPost, which reported on the study published in the journal Consciousness and Cognition; two independent raters scored them. Measured per report, the gap looks clear: just over half of dream reports contain a bizarre element, against just under 40% of daydreams. But dream reports are longer; per element, the share falls to 8% for dreams and 9% for daydreams. Breaks in the thread are even twice as common when awake. Only fused identities and transformations remain peculiar to dreams. The authors conclude that bizarreness cannot settle whether we are dreaming or awake and, with the philosopher Eric Schwitzgebel, that we may know our inner life less well than the outside world. The sample is small and rests on self-reports."
+      },
+      "sources": [
+        {
+          "url": "https://psyche.co/ideas/your-daydreams-are-stranger-than-you-think",
+          "label": {
+            "fr": "Psyche",
+            "en": "Psyche"
+          }
+        },
+        {
+          "url": "https://www.psypost.org/why-your-daydreams-might-be-just-as-bizarre-as-your-nighttime-dreams/",
+          "label": {
+            "fr": "PsyPost",
+            "en": "PsyPost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "brief",
+      "kicker": {
+        "fr": "ARCHITECTURE",
+        "en": "ARCHITECTURE"
+      },
+      "title": {
+        "fr": "Le dernier grand musée de Frank Gehry ouvre à Abou Dhabi",
+        "en": "Frank Gehry’s last great museum opens in Abu Dhabi"
+      },
+      "summary": {
+        "fr": "Le Guggenheim Abu Dhabi, dessiné par Frank Gehry, ouvre au public vendredi 11 décembre sur l’île de Saadiyat, près de vingt ans après la présentation du projet en 2006. Avec 84 000 m², c’est la plus grande antenne du Guggenheim et le second musée de la fondation signé Gehry après Bilbao (1997) ; l’architecte est mort en décembre 2025, à 96 ans. Selon Dezeen, les œuvres occupent 28 galeries et dix cônes reliés par un atrium central, hauts jusqu’à 88 mètres et conçus pour ventiler et ombrager : neuf sont habillés de maille d’acier inoxydable, un d’onyx et de verre. L’exposition d’ouverture porte sur la méthode de Gehry, ses croquis et ses maquettes. Le chantier traîne aussi une histoire que l’article de Dezeen n’évoque pas : dès 2007, Human Rights Watch alertait sur les conditions des ouvriers migrants des Émirats arabes unis, endettés par des frais de recrutement, privés de leur passeport, payés en retard et sans droit de se syndiquer, et avertissait que le musée risquait d’« exposer des violations du droit du travail ».",
+        "en": "The Guggenheim Abu Dhabi, designed by Frank Gehry, opens to the public on Friday 11 December on Saadiyat Island, nearly twenty years after the project was unveiled in 2006. At 84,000 m², it is the largest Guggenheim outpost and the foundation’s second Gehry museum after Bilbao (1997); the architect died in December 2025, aged 96. According to Dezeen, the art fills 28 galleries and ten cones linked by a central atrium, up to 88 metres high and designed for ventilation and shade: nine are clad in stainless-steel mesh, one in onyx and glass. The opening exhibition is about Gehry’s method, his sketches and models. The project also carries a history Dezeen’s article leaves out: as early as 2007, Human Rights Watch warned about conditions for migrant workers in the United Arab Emirates, indebted by recruitment fees, deprived of their passports, paid late and with no right to organise, and said the museum risked “exhibiting labor violations”."
+      },
+      "sources": [
+        {
+          "url": "https://www.dezeen.com/2026/12/10/frank-gehry-guggenheim-abu-dhabi-opens/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        },
+        {
+          "url": "https://www.hrw.org/news/2007/07/18/guggenheim-labor-rights-risk-abu-dhabi-branch",
+          "label": {
+            "fr": "Human Rights Watch · 2007",
+            "en": "Human Rights Watch · 2007"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "SÉCURITÉ",
+        "en": "SECURITY"
+      },
+      "title": {
+        "fr": "Hugging Face passe ses clés SSH au post-quantique",
+        "en": "Hugging Face moves its SSH keys to post-quantum"
+      },
+      "summary": {
+        "fr": "Hugging Face, la plateforme de partage de modèles d’IA, a changé le 9 décembre à 9 h UTC les clés d’hôte SSH de ses trois serveurs SSH : celui de Git, celui des Spaces et celui des Jobs. Ces clés permettent à votre machine de vérifier qu’elle parle bien au bon serveur. Les nouvelles incluent une clé hybride, ssh-mldsa44-ed25519, qui combine une signature post-quantique (ML-DSA-44, conçue pour résister à un futur ordinateur quantique) et une signature classique (Ed25519) : il faudrait casser les deux. Depuis le 3 décembre, l’échange de clés propose déjà l’hybride mlkem768x25519-sha256. Conséquence pratique : tout client Git en SSH, intégration continue comprise, affiche désormais un avertissement de changement d’identité. Hugging Face demande d’ajouter les nouvelles lignes à known_hosts en vérifiant les empreintes, de ne pas les récupérer avec ssh-keyscan, dont la sortie n’est pas authentifiée, et de ne pas ajouter les lignes post-quantiques avec une version d’OpenSSH antérieure à 10.6. Les signatures RSA en SHA-1 et les clés DSA sont refusées ; les clés RSA, Ed25519 et ECDSA fonctionnent toujours. L’accès HTTPS et les jetons ne changent pas.",
+        "en": "Hugging Face, the platform for sharing AI models, changed the host keys of its three SSH servers, for Git, Spaces and Jobs, on 9 December at 09:00 UTC. Host keys let your machine check that it is talking to the right server. The new set includes a hybrid key, ssh-mldsa44-ed25519, which combines a post-quantum signature (ML-DSA-44, designed to withstand a future quantum computer) with a classical one (Ed25519): an attacker would have to break both. Since 3 December the key exchange has already offered the hybrid mlkem768x25519-sha256. The practical upshot: every Git client using SSH, continuous integration included, now shows a host-identification warning. Hugging Face asks users to add the new lines to known_hosts after checking the fingerprints, not to fetch them with ssh-keyscan, whose output is not authenticated, and not to add the post-quantum lines on OpenSSH older than 10.6. RSA signatures using SHA-1 and DSA keys are refused; RSA, Ed25519 and ECDSA keys still work. HTTPS access and tokens are unaffected."
+      },
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/ssh-post-quantum",
+          "label": {
+            "fr": "Hugging Face",
+            "en": "Hugging Face"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Avec Claude, un outil lent ne bloque plus la conversation",
+        "en": "With Claude, a slow tool no longer holds up the conversation"
+      },
+      "summary": {
+        "fr": "Anthropic a rendu disponibles le 9 décembre les « outils asynchrones » de son API Messages, qui alimente les applications construites sur Claude. Jusqu’ici, quand Claude appelait un outil long, une suite de tests ou une compilation de plusieurs minutes, la conversation attendait son résultat, y compris celui d’outils plus rapides appelés en même temps. Désormais, selon la documentation d’Anthropic, l’application peut répondre aussitôt que l’appel est « en cours » ; Claude continue alors à appeler d’autres outils ou à répondre à l’utilisateur, et l’application envoie le résultat final quand il arrive. Quand Claude n’a plus rien à faire, il appelle un outil d’attente que l’application déclare elle-même. L’API ne garde aucune connexion ouverte et ne mesure aucun délai : c’est l’application qui suit les appels en cours. La fonction est présentée comme stable sur l’API d’Anthropic, Amazon Bedrock, Google Cloud et Microsoft Foundry, pour les modèles récents. Anthropic la déconseille pour les outils qui répondent en quelques secondes, et recommande des précautions particulières pour ceux qui déclenchent une action risquée, comme un déploiement ou un paiement. Il s’agit de la documentation de l’éditeur ; aucun retour indépendant n’existe encore.",
+        "en": "On 9 December Anthropic made “async tools” available on its Messages API, which powers applications built on Claude. Until now, when Claude called a long-running tool, a test suite or a build taking several minutes, the conversation waited for its result, even for faster tools called at the same time. Now, according to Anthropic’s documentation, the application can reply at once that the call is “running”; Claude then carries on calling other tools or answering the user, and the application sends the final result when it arrives. When Claude has nothing left to do, it calls a wait tool that the application declares itself. The API keeps no connection open and measures no timeout: the application tracks the running calls. The feature is described as stable on Anthropic’s API, Amazon Bedrock, Google Cloud and Microsoft Foundry, for recent models. Anthropic advises against it for tools that answer within seconds, and recommends particular care for those that take a risky action, such as a deployment or a payment. This is the vendor’s documentation; there is no independent account yet."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+          "label": {
+            "fr": "Claude Platform · documentation",
+            "en": "Claude Platform · documentation"
+          }
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "label": {
+            "fr": "Claude Platform · notes de version",
+            "en": "Claude Platform · release notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "techsci",
+      "kicker": {
+        "fr": "WEB",
+        "en": "WEB"
+      },
+      "title": {
+        "fr": "Firefox 162 envoie des notifications sans service worker",
+        "en": "Firefox 162 sends notifications without a service worker"
+      },
+      "summary": {
+        "fr": "Firefox 162, sorti le 8 décembre, apporte plusieurs nouveautés utiles aux développeurs web. Le « Declarative Web Push » permet d’afficher une notification poussée directement, sans passer par un service worker, ce script d’arrière-plan jusqu’ici obligatoire ; les abonnements se gèrent depuis window.pushManager. La fonction fetch accepte un corps de requête en flux (ReadableStream), pour envoyer de gros fichiers sans tout charger en mémoire. Une page peut déclarer plusieurs import maps, ces tables qui disent au navigateur où trouver chaque module JavaScript. Les attributs headingoffset et headingreset décalent le niveau des titres d’un bloc sans toucher à ses balises, ce qui aide les composants réutilisés. Les boutons « précédent » et « suivant » des souris déclenchent enfin des événements que la page peut intercepter. Côté utilisateur, le raccourci pour copier l’adresse d’un onglet retire désormais les paramètres de pistage, mais il faut lui attribuer une touche dans about:keyboard. Comme toujours, mieux vaut vérifier la prise en charge des autres navigateurs avant de s’appuyer sur ces fonctions.",
+        "en": "Firefox 162, released on 8 December, brings several changes useful to web developers. Declarative Web Push lets a push notification be shown directly, without the service worker, the background script that was required until now; subscriptions are managed from window.pushManager. Fetch accepts a streaming request body (ReadableStream), so large uploads no longer need to sit in memory. A page can declare several import maps, the tables that tell the browser where to find each JavaScript module. The headingoffset and headingreset attributes shift the heading levels inside a block without touching its tags, which helps reusable components. Mouse back and forward buttons finally fire events a page can intercept. For users, the shortcut that copies a tab’s address now strips tracking parameters, though you have to assign it a key in about:keyboard. As ever, check support in other browsers before relying on any of this."
+      },
+      "sources": [
+        {
+          "url": "https://www.firefox.com/en-US/firefox/162.0/releasenotes/",
+          "label": {
+            "fr": "Firefox · notes de version 162",
+            "en": "Firefox · 162 release notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "La chanson, réécrite en code",
+        "en": "The song, rewritten as code"
+      },
+      "summary": {
+        "fr": "Toaster écoute ce qui passe sur votre ordinateur, un onglet, un fichier, un micro, et l’écrit en direct sous forme de code Strudel, l’outil de « live coding » musical dans le navigateur : batterie, basse, accords, mélodie, chacun sur sa ligne, que l’on peut ensuite ouvrir et modifier dans Strudel. Il exporte aussi un fichier MIDI et anime des visuels au rythme du morceau. L’analyse se fait sur votre machine, sans IA, par traitement du signal. Son auteur prévient honnêtement que c’est « une esquisse du morceau, pas une copie » : les sons sont des remplaçants, et la basse reste la partie la plus approximative. Projet libre (licence MIT), utilisable dans le navigateur.",
+        "en": "Toaster listens to whatever is playing on your computer, a tab, a file, a microphone, and writes it out live as Strudel code, the in-browser live-coding music tool: drums, bass, chords and melody, each on its own line, which you can then open and edit in Strudel. It also exports a MIDI file and drives visuals in time with the track. The analysis runs on your machine, using signal processing rather than AI. Its author honestly warns that it is “a live sketch of the song, not a perfect copy”: the sounds are stand-ins, and the bass is the roughest part. Free software (MIT licence), usable in the browser."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/StopBanning/toaster",
+          "label": {
+            "fr": "GitHub · Toaster",
+            "en": "GitHub · Toaster"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une ballade à remettre dans l’ordre",
+        "en": "A ballad to put back in order"
+      },
+      "summary": {
+        "fr": "The Marvelous Raincaster of Yell Holler, du studio Brain&Brain, se présente comme une « ballade-puzzle en boucle temporelle » sur les superstitions des monts Ozarks, aux États-Unis. On y démêle, en vers, la légende d’un coq (plus ou moins) faiseur de pluie : chaque strophe que l’on déplace est aussi un moment dans le temps, et l’ordre du récit devient l’énigme. Le jeu est annoncé sur Windows et macOS, avec une interface et des sous-titres en français, mais sans date de sortie.",
+        "en": "The Marvelous Raincaster of Yell Holler, from the studio Brain&Brain, bills itself as “a time-looping puzzle ballad of Ozark folk superstition”. You untangle, in verse, the legend of a (somewhat) rain-making rooster: each stanza you move is also a moment in time, so the order of the story becomes the puzzle. It is announced for Windows and macOS, with French among its interface languages, but has no release date yet."
+      },
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/3800300/The_Marvelous_Raincaster_of_Yell_Holler/",
+          "label": {
+            "fr": "Steam · The Marvelous Raincaster of Yell Holler",
+            "en": "Steam · The Marvelous Raincaster of Yell Holler"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Trois heures pour une amitié",
+        "en": "Three hours for a friendship"
+      },
+      "summary": {
+        "fr": "Dans All of a Sudden, présenté à Cannes cette année, Ryūsuke Hamaguchi (Drive My Car) suit Marie-Lou (Virginie Efira), directrice d’un Ehpad de banlieue parisienne, et Mari (Tao Okamoto), metteuse en scène atteinte d’un cancer en phase terminale, entre la France et Kyoto. Le film s’inspire librement d’un livre de lettres échangées par un philosophe atteint d’un cancer et un anthropologue de la médecine, et de la pensée de la contingence du philosophe japonais Shūzō Kuki. Dans Sight and Sound, Nicolas Rapold y voit une tendresse née « de la chose la plus radicale qui soit : le dialogue ». Il dure 197 minutes, et assume sa lenteur.",
+        "en": "In All of a Sudden, shown at Cannes this year, Ryūsuke Hamaguchi (Drive My Car) follows Marie-Lou (Virginie Efira), who runs a care home in the Paris suburbs, and Mari (Tao Okamoto), a theatre director with terminal cancer, between France and Kyoto. The film is loosely based on an exchange of letters between a philosopher with cancer and a medical anthropologist, and on the Japanese philosopher Shūzō Kuki’s thinking about contingency. In Sight and Sound, Nicolas Rapold finds in it a tenderness born “out of that most radical of things: dialogue”. It runs 197 minutes and is unhurried by design."
+      },
+      "sources": [
+        {
+          "url": "https://mubi.com/en/notebook/posts/a-sharing-of-souls-ryusuke-hamaguchi-discusses-all-of-a-sudden",
+          "label": {
+            "fr": "MUBI Notebook · entretien avec Hamaguchi",
+            "en": "MUBI Notebook · interview with Hamaguchi"
+          }
+        },
+        {
+          "url": "https://www.bfi.org.uk/sight-and-sound/reviews/all-sudden-hamaguchi-questions-philosophies-care-radically-tender-enriching-drama",
+          "label": {
+            "fr": "Sight and Sound",
+            "en": "Sight and Sound"
+          }
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "section": "watch",
+      "kicker": null,
+      "title": {
+        "fr": "Budget : censure et 49.3, vendredi à l’Assemblée",
+        "en": "Budget: no-confidence motions and 49.3 on Friday"
+      },
+      "summary": {
+        "fr": "Vendredi 11 décembre à partir de 9 heures, les députés examinent deux motions de censure de la gauche contre le 49.3 utilisé sur le budget de la Sécurité sociale ; le RN a annoncé qu’il ne les voterait pas. Un nouveau 49.3 sur la partie recettes du budget de l’État ouvrirait la voie à d’autres motions.",
+        "en": "From 09:00 on Friday 11 December, French deputies debate two left-wing no-confidence motions against the use of 49.3 on the social security budget; the RN has said it will not back them. A fresh 49.3 on the revenue side of the state budget would open the way to further motions."
+      },
+      "sources": [
+        {
+          "url": "https://www.publicsenat.fr/actualites/politique/budget-2027-pas-daccord-entre-deputes-et-senateurs-un-nouveau-49-3-se-profile-a-lassemblee",
+          "label": {
+            "fr": "Public Sénat · échec de la CMP",
+            "en": "Public Sénat · joint committee fails"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Du 9 décembre au 9 janvier, Google permet aux abonnés individuels de Google AI Ultra d’utiliser ses modèles Gemini dans sept agents de code tiers, dont OpenCode et Amp, sans frais supplémentaires de sa part ([Google](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)).",
+        "en": "From 9 December to 9 January, Google lets individual Google AI Ultra subscribers use its Gemini models in seven third-party coding agents, including OpenCode and Amp, at no extra charge from Google ([Google](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/))."
+      },
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Google lance le modèle de transcription gemini-transcribe-1 (93 langues, jusqu’à 8 heures d’audio, environ 0,0032 dollar la minute selon Google) et fermera le 15 décembre Lyria RealTime, son générateur de musique en temps réel, sans remplaçant équivalent ([Google AI Studio](https://aistudio.google.com/docs/changelog)).",
+        "en": "Google has launched the gemini-transcribe-1 transcription model (93 languages, up to 8 hours of audio, about $0.0032 a minute according to Google) and will shut Lyria RealTime, its real-time music generator, on 15 December with no equivalent replacement ([Google AI Studio](https://aistudio.google.com/docs/changelog))."
+      },
+      "urls": [
+        "https://aistudio.google.com/docs/changelog"
+      ]
+    }
+  ]
+}

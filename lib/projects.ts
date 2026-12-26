@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { getRaycastProjects } from "@/lib/raycast"
 import { enrichWebextProjects } from "@/lib/webext"
 import { applyMonorepos } from "@/lib/monorepo"
 import { getApp } from "@/lib/app"
 import { getListedRecords } from "@/lib/listed-apps"
 import { fetchWithRetry } from "@/lib/fetch-retry"
+import { createRepoSource, parseSavedRepos, type Repo } from "@/lib/tagged-repos"
 
 const OWNER = "kud"
 const TOPIC = "kud-site"
@@ -23,6 +26,9 @@ export type Project = {
   readmeLanding: boolean
   tags: string[]
   icon?: string | null
+  // The icon draws its own tile (lib/icons isTiledIcon), so it bleeds to the
+  // edge of its rounded plate instead of sitting padded on it.
+  iconTiled?: boolean
   // Decorative accent (hex) for the app-launcher tiles, overlaid from app.json
   // for `kud-site-app` projects. Absent for every other category.
   accent?: string | null
@@ -72,21 +78,6 @@ const tagsFromTopics = (topics: string[]): string[] =>
 const ecoFromTopics = (topics: string[]): string | null => {
   const topic = topics.find((item) => item.startsWith(ECO_PREFIX))
   return topic ? topic.slice(ECO_PREFIX.length) : null
-}
-
-type Repo = {
-  name: string
-  description: string | null
-  topics?: string[]
-  html_url: string
-  homepage: string | null
-  stargazers_count: number
-  language: string | null
-  license: { spdx_id: string | null } | null
-  archived?: boolean
-  private?: boolean
-  pushed_at: string
-  created_at: string
 }
 
 export const ghHeaders = (): HeadersInit => {
@@ -141,19 +132,34 @@ const toProject = (repo: Repo): Project => ({
   isPrivate: repo.private ?? false,
 })
 
+// Written by scripts/sync-content.js. No file reads as no saved list, which the
+// source below turns into a failed build only if GitHub fails too.
+const readSavedRepos = (): Repo[] => {
+  try {
+    return parseSavedRepos(
+      readFileSync(
+        join(process.cwd(), "content", "projects", "repos.json"),
+        "utf8",
+      ),
+    )
+  } catch {
+    return []
+  }
+}
+
+const getTaggedRepos = createRepoSource({
+  query: `user:${OWNER}+topic:${TOPIC}+archived:false`,
+  headers: ghHeaders,
+  readSaved: readSavedRepos,
+})
+
 export const getProjects = async (): Promise<Project[]> => {
-  const res = await fetchWithRetry(
-    `https://api.github.com/search/repositories?q=user:${OWNER}+topic:${TOPIC}+archived:false&sort=updated&per_page=100`,
-    { headers: ghHeaders(), next: { revalidate: false } },
-  )
-  // Raycast extensions come from content/raycast.json (no GitHub repo to tag), so
-  // they're appended regardless — even when the topic search fails or is empty.
+  const repos = await getTaggedRepos()
+  // Raycast extensions come from content/raycast.json: no GitHub repo to tag.
   const raycast = getRaycastProjects()
-  if (!res.ok) return raycast
-  const data = (await res.json()) as { items?: Repo[] }
   // Firefox add-ons need a live AMO lookup (listing URL + user count) layered on
   // top of their GitHub metadata; every other category passes through untouched.
-  const items = await enrichWebextProjects((data.items ?? []).map(toProject))
+  const items = await enrichWebextProjects(repos.map(toProject))
   // Expand monorepos into their per-surface cards + stamp shared ecosystems.
   // Runs last, so it can see both repo cards and synthesised Raycast cards.
   return applyMonorepos([...items, ...raycast])
@@ -167,11 +173,13 @@ export const getProject = async (slug: string): Promise<Project | null> => {
   const listed = getListedRecords().find((project) => project.slug === slug)
   if (listed) return listed
 
+  // Only a slug the list above does not hold gets here, so GitHub failing to
+  // answer costs that one page, never the build.
   const res = await fetchWithRetry(`https://api.github.com/repos/${OWNER}/${slug}`, {
     headers: ghHeaders(),
     next: { revalidate: false },
-  })
-  if (!res.ok) return null
+  }).catch(() => null)
+  if (!res?.ok) return null
   const repo = (await res.json()) as Repo
   // Only catalogue repos get a page: a public repo without the topic (one that
   // is just a link elsewhere, like referrals) must 404, not render a landing.

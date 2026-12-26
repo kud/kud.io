@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { createMDX } from "fumadocs-mdx/next"
+import { demoRewrites, readDemos } from "./lib/demos.mjs"
 
 // Written by scripts/sync-notion.js from posts marked Retired in Notion.
 const readBlogRedirects = () => {
@@ -58,7 +59,6 @@ const config = {
       "./public/apps/**",
       "./public/projects/art/**",
     ],
-    "/og/docs/**": ["./lib/og/fonts/**", "./public/apps/**"],
   },
 
   // Post URLs nest by date, so a reader can truncate to /blog/2020/06/ or
@@ -107,6 +107,10 @@ const config = {
       permanent: true,
     })),
   ],
+
+  // Hosted demos (content/projects/demos.json) live in their own Vercel
+  // projects and are served under /projects/<slug>/demo. See lib/demos.mjs.
+  rewrites: async () => demoRewrites(readDemos()),
 }
 
 const withMDX = createMDX()

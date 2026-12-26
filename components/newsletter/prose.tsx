@@ -5,11 +5,13 @@ import remarkGfm from "remark-gfm"
 import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
 import { unified } from "unified"
+import { rehypeLead } from "@/lib/newsletter/lead"
 
 // An item's prose: paragraphs, lists, quotes, emphasis and links. No raw HTML
 // (remark-rehype drops it unless rehype-raw is added, and it must not be), no
 // code highlighting, no slugs: an item is a few paragraphs, not a post, and its
-// anchor is the item's own id.
+// anchor is the item's own id. Links leave in a new tab, as everywhere else on
+// the site, so the reader keeps their place in the edition.
 const External = ({
   href,
   children,
@@ -17,7 +19,7 @@ const External = ({
   href?: string
   children?: ReactNode
 }) => (
-  <a href={href} rel="noreferrer">
+  <a href={href} target="_blank" rel="noreferrer">
     {children}
   </a>
 )
@@ -34,7 +36,7 @@ const citationLink = (className?: string) => {
     href?: string
     children?: ReactNode
   }) => (
-    <a href={href} rel="noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noreferrer" className={className}>
       {children}
       <span aria-hidden> ↗</span>
     </a>
@@ -52,17 +54,20 @@ export const Prose = async ({
   citationClassName,
   citations = false,
   inline = false,
+  blockLeads = false,
 }: {
   markdown: string
   className?: string
   citationClassName?: string
   citations?: boolean
   inline?: boolean
+  blockLeads?: boolean
 }) => {
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(inline ? [] : [[rehypeLead, { blockLeads }]])
     .use(rehypeReact, {
       Fragment,
       jsx,

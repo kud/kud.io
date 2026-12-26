@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T18:38:00.000+00:00",
+  "publishedAt": "2026-12-25T19:23:22Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on raconte comment une porte dérobée a passé un an cachée dans anacron, un petit outil présent sur de nombreuses machines Linux, avant d’être repérée la veille de Noël. Puis la Finlande, qui a très probablement abattu un missile de croisière russe, et la loi américaine sur les puces qui fait monter le ton à Pékin. Une idée à méditer : ce que les skateurs voient dans une ville. Côté technique, le bouton « Tout refuser » mis à l’épreuve et le Ruby de Noël, avant deux trouvailles : un client de synchronisation libre et un éditeur de pixel art.",
+    "en": "Tonight, we tell how a backdoor spent a year hidden in anacron, a small tool found on many Linux machines, before it was spotted on Christmas Eve. Then Finland, which very probably shot down a Russian cruise missile, and the US chip law that has Beijing raising its voice. An idea to ponder: what skateboarders see in a city. On the technical side, the “Reject all” button put to the test and the Christmas Ruby, before two finds: an open-source sync client and a pixel art editor."
+  },
+  "readingMinutes": {
+    "fr": 10,
+    "en": 9
+  },
+  "wordCount": {
+    "fr": 1948,
+    "en": 1824
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on raconte comment une porte dérobée a passé un an cachée dans anacron, un petit outil présent sur de nombreuses machines Linux, avant d’être repérée la veille de Noël. Puis la Finlande, qui a très probablement abattu un missile de croisière russe, et la loi américaine sur les puces qui fait monter le ton à Pékin. Une idée à méditer : ce que les skateurs voient dans une ville. Côté technique, le bouton « Tout refuser » mis à l’épreuve et le Ruby de Noël, avant deux trouvailles : un client de synchronisation libre et un éditeur de pixel art.",
+      "en": "Tonight, we tell how a backdoor spent a year hidden in anacron, a small tool found on many Linux machines, before it was spotted on Christmas Eve. Then Finland, which very probably shot down a Russian cruise missile, and the US chip law that has Beijing raising its voice. An idea to ponder: what skateboarders see in a city. On the technical side, the “Reject all” button put to the test and the Christmas Ruby, before two finds: an open-source sync client and a pixel art editor."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Joyeux Noël à celles et ceux qui le fêtent, et une douce soirée à tout le monde.",
+      "en": "A merry Christmas to those celebrating, and a gentle evening to everyone."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "LOGICIEL LIBRE",
+        "en": "OPEN SOURCE"
+      },
+      "title": {
+        "fr": "Une porte dérobée dans anacron, cachée dans un message d’erreur",
+        "en": "A backdoor in anacron, hidden in an error message"
+      },
+      "summary": {
+        "fr": "Jeudi 24 décembre, une équipe de sécurité de Google a révélé sur oss-security, la liste où les distributions Linux échangent sur leurs failles, avoir découvert une porte dérobée dans anacron lors d’un audit des paquets Debian. Anacron lance les tâches planifiées (sauvegardes, nettoyages) qu’une machine éteinte aurait manquées ; il tourne avec les droits de l’administrateur, root. Les versions 2.3-46 à 2.3-53 du paquet Debian sont touchées. Le code avait été ajouté en décembre 2025, présenté comme la correction d’un bug signalé par la personne même qui proposait le changement : une nouvelle fonction censée vérifier l’empreinte des fichiers d’anacron.",
+        "en": "On Thursday 24 December, a Google security team disclosed on oss-security, the list where Linux distributions discuss vulnerabilities, that it had found a backdoor in anacron during an audit of Debian packages. Anacron runs the scheduled jobs (backups, clean-ups) that a machine missed while it was switched off, and it runs with administrator rights, as root. Versions 2.3-46 to 2.3-53 of the Debian package are affected. The code was added in December 2025, presented as the fix for a bug reported by the very person proposing the change: a new feature meant to check the hashes of anacron’s files."
+      },
+      "sources": [
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "label": {
+            "fr": "oss-security · signalement de Google Security",
+            "en": "oss-security · Google Security report"
+          }
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/20",
+          "label": {
+            "fr": "oss-security · réponse de l’équipe de sécurité Debian",
+            "en": "oss-security · Debian security team reply"
+          }
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/22",
+          "label": {
+            "fr": "oss-security · Michal Zalewski",
+            "en": "oss-security · Michal Zalewski"
+          }
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/25/1",
+          "label": {
+            "fr": "oss-security · état d’Ubuntu",
+            "en": "oss-security · Ubuntu status"
+          }
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/25/6",
+          "label": {
+            "fr": "oss-security · Florian Weimer",
+            "en": "oss-security · Florian Weimer"
+          }
+        },
+        {
+          "url": "https://tracker.debian.org/pkg/anacron",
+          "label": {
+            "fr": "Debian · suivi du paquet anacron",
+            "en": "Debian · anacron package tracker"
+          }
+        },
+        {
+          "url": "https://lwn.net/Articles/1116500/",
+          "label": {
+            "fr": "LWN",
+            "en": "LWN"
+          }
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+          "label": {
+            "fr": "oss-security · signalement xz (2024)",
+            "en": "oss-security · xz report (2024)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "FINLANDE",
+        "en": "FINLAND"
+      },
+      "title": {
+        "fr": "Un missile russe probablement abattu au-dessus de la Finlande",
+        "en": "A Russian missile, probably, shot down over Finland"
+      },
+      "summary": {
+        "fr": "Mercredi 23 décembre, un objet volant a franchi la frontière orientale de la Finlande à 11 h 18 ; des chasseurs F/A-18 Hornet l’ont suivi puis abattu à 11 h 55 au-dessus d’une zone boisée, à une vingtaine de kilomètres de Pihtipudas, dans le centre du pays, selon la radio publique Yle. Personne n’a été blessé. Vendredi, le président Alexander Stubb a déclaré qu’il s’agissait « très probablement » d’un missile de croisière russe armé, lancé depuis un bombardier, un Kh-101, selon les agences AFP, AP et Reuters. Ce modèle vole bas pour échapper aux radars et peut porter une charge de 450 kg ; il est employé massivement contre les villes ukrainiennes. Selon les autorités finlandaises, les contrôleurs aériens de Saint-Pétersbourg avaient prévenu de son approche, et l’engin est resté environ 35 minutes dans l’espace aérien finlandais. Alexander Stubb dit que rien n’indique que la Finlande était visée et que le pays ne fait face à aucune menace militaire directe ; la ministre des Affaires étrangères, Elina Valtonen, a convoqué l’ambassadeur de Russie, et le Kremlin attend l’enquête avant de commenter. D’après le commandant de l’armée de l’air, ce serait le premier engagement contre une cible hostile sur le sol finlandais depuis la Seconde Guerre mondiale. La Finlande, membre de l’OTAN depuis 2023, partage 1 340 km de frontière avec la Russie.",
+        "en": "On Wednesday 23 December, a flying object crossed Finland’s eastern border at 11.18am; F/A-18 Hornet fighters followed it and shot it down at 11.55am over a forested area about 20km from Pihtipudas, in the centre of the country, according to the public broadcaster Yle. Nobody was hurt. On Friday, President Alexander Stubb said it was “highly likely” an armed Russian cruise missile launched from a bomber, a Kh-101, according to the AFP, AP and Reuters news agencies. The model flies low to evade radar and can carry a 450kg warhead; it has been used extensively against Ukrainian cities. According to the Finnish authorities, air traffic controllers in St Petersburg warned of its approach, and it spent about 35 minutes in Finnish airspace. Stubb said nothing suggests Finland was targeted and that the country faces no direct military threat; the foreign minister, Elina Valtonen, has summoned Russia’s ambassador, and the Kremlin says it will await the investigation before commenting. According to the air force commander, this would be the first engagement with a hostile target on Finnish soil since the Second World War. Finland, a Nato member since 2023, shares a 1,340km border with Russia."
+      },
+      "sources": [
+        {
+          "url": "https://yle.fi/a/74-20263893",
+          "label": {
+            "fr": "Yle",
+            "en": "Yle"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "PUCES",
+        "en": "CHIPS"
+      },
+      "title": {
+        "fr": "La loi américaine sur les puces fragilise la trêve avec Pékin",
+        "en": "America’s chip law puts the truce with Beijing in doubt"
+      },
+      "summary": {
+        "fr": "Le Congrès américain a adopté cette semaine une loi qui durcit les exportations de puces : licences plus strictes, obligation de suivre où se trouvent les puces exportées, contrôles élargis sur les machines servant à les fabriquer. Donald Trump a déclaré jeudi soir qu’il la signerait. Dans une déclaration inhabituellement directe, le ministère chinois du Commerce affirme que le texte « interfère gravement avec la souveraineté d’autres pays » et provoquera, s’il entre en vigueur, « une perturbation et un chaos massifs » dans les chaînes d’approvisionnement ; la Chine promet des « contre-mesures résolues ». Donald Trump avait lui-même dit au Wall Street Journal que ces lois allaient « probablement provoquer une guerre commerciale à grande échelle, et pire », tout en soulignant que « beaucoup de détails dépendent du président ». La loi touche aussi les alliés : l’Union européenne et le Japon l’ont critiquée, le néerlandais ASML, qui fabrique les machines de gravure les plus avancées, prévient que ses équipements moins sophistiqués et sa maintenance pourraient être touchés, et la Chambre de commerce européenne en Chine redoute que ses membres soient pris entre les sanctions américaines et les représailles chinoises. Le tout survient quelques jours après la prolongation de six mois de la trêve commerciale sino-américaine, rapporte la BBC.",
+        "en": "The US Congress passed a law this week tightening chip exports: stricter licensing, a requirement to keep track of where exported chips end up, and wider controls on the machines used to make them. Donald Trump said on Thursday evening that he would sign it. In an unusually direct statement, China’s commerce ministry says the law “seriously interferes with the sovereignty of other countries” and, if implemented, will cause “massive disruption and chaos” in supply chains; China promises “resolute countermeasures”. Trump had himself told the Wall Street Journal that the laws would “likely cause a large-scale trade war, and worse”, while stressing that “a lot of the details are up to the president”. Allies are caught up too: the European Union and Japan have criticised it, the Dutch firm ASML, which makes the most advanced chipmaking machines, warns that its less advanced equipment and maintenance services could be affected, and the EU Chamber of Commerce in China worries that its members will be caught between US penalties and Chinese retaliation. All this comes days after China and the US extended their trade truce by six months, the BBC reports."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno",
+          "label": {
+            "fr": "BBC News",
+            "en": "BBC News"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Voir la ville avec des yeux de skateur",
+        "en": "Seeing the city with a skater’s eye"
+      },
+      "summary": {
+        "fr": "Là où un passant voit une rambarde, un skateur voit une figure possible. Dans un essai pour le magazine Psyche, les philosophes Andrei Buckareff (Marist College) et Brian Glenney (Norwich University) partent de cette expérience, l’« œil du skateur », pour défendre une thèse sur la perception. Ils s’appuient sur la notion d’affordance du psychologue James J. Gibson : nous percevons dans l’environnement des possibilités d’action, pas seulement des formes. Ce que chacun juge praticable dépend de son corps, de son niveau, de son histoire ; pourtant, ces regards individuels se ressemblent, parce qu’ils s’acquièrent par une pratique commune et sociale. Les auteurs empruntent à la psychologue Cecilia Heyes l’idée de « gadget cognitif », une compétence culturelle bâtie sur des capacités générales, comme la lecture. Leur point le plus fort tient au risque : « Sans le risque, la compétence ne s’acquiert jamais et n’est jamais fiable. » C’est une thèse conceptuelle, nourrie d’exemples plus que d’expériences ; leur conclusion, selon laquelle toute pratique virtuelle n’est qu’une « imitation », reste une affirmation plus qu’une démonstration. L’essai offre une belle porte d’entrée vers la cognition incarnée, et une autre façon de regarder le mobilier urbain.",
+        "en": "Where a passer-by sees a handrail, a skateboarder sees a possible trick. In an essay for Psyche magazine, the philosophers Andrei Buckareff (Marist College) and Brian Glenney (Norwich University) start from that experience, the “skater’s eye”, to argue a point about perception. They draw on the psychologist James J. Gibson’s notion of affordances: we perceive possibilities for action in our surroundings, not just shapes. What each skater considers skateable depends on their body, ability and history; yet these individual ways of seeing resemble one another, because they are acquired through a shared, social practice. The authors borrow from the psychologist Cecilia Heyes the idea of a “cognitive gadget”, a cultural skill built on general abilities, like reading. Their strongest point is about risk: “Absent the risk, the skill will never be acquired nor be reliable.” It is a conceptual thesis, fed by examples rather than experiments; their conclusion that any virtual practice is only “an imitation” is asserted more than shown. The essay is a fine way into embodied cognition, and another way to look at street furniture."
+      },
+      "sources": [
+        {
+          "url": "https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye",
+          "label": {
+            "fr": "Psyche",
+            "en": "Psyche"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "VIE PRIVÉE",
+        "en": "PRIVACY"
+      },
+      "title": {
+        "fr": "« Tout refuser » ne coupe pas toujours le pistage",
+        "en": "“Reject all” does not always stop the tracking"
+      },
+      "summary": {
+        "fr": "En Europe, un site doit obtenir votre accord avant d’activer des traceurs non essentiels. OpenDingo, un service gratuit qui note la sécurité et la confidentialité des sites, a voulu vérifier que le bouton « Tout refuser » est respecté. Entre novembre et décembre, son robot a visité 40 215 sites depuis l’Union européenne. Parmi les 9 260 sites où le refus a bien été enregistré, 3 877, soit 41,9 %, ont continué à charger des traceurs connus après le clic. Le problème commence souvent avant : 49,5 % des sites testés chargeaient déjà un traceur avant tout choix, et 59,5 % des sites dotés d’un bandeau le faisaient pendant que celui-ci attendait une réponse. Après un refus, Google Analytics apparaît sur 14,9 % des sites concernés, Meta Pixel sur 8,2 % et Microsoft Clarity sur 6,6 %. Les sites en domaine européen font un peu mieux (34,3 % de pistage persistant) que ceux en .com (43,7 %). L’étude présente ces chiffres comme un minimum, puisqu’elle ne compte que les services les plus connus. Deux réserves : OpenDingo vend sa propre lecture du problème, et, comme le rappelle Les Numériques, voir un traceur se charger ne suffit pas à prouver une infraction au RGPD, le règlement européen sur les données personnelles.",
+        "en": "In Europe, a website must get your consent before switching on non-essential trackers. OpenDingo, a free service that grades websites on security and privacy, set out to check whether the “Reject all” button is respected. In November and December, its crawler visited 40,215 sites from the European Union. Of the 9,260 sites where the refusal was confirmed, 3,877, or 41.9%, kept loading well-known trackers after the click. The problem often starts earlier: 49.5% of the sites tested loaded a tracker before any choice was made, and 59.5% of sites with a banner did so while it was still waiting for an answer. After a refusal, Google Analytics appeared on 14.9% of the sites concerned, Meta Pixel on 8.2% and Microsoft Clarity on 6.6%. Sites on European domains did a little better (34.3% persistent tracking) than .com sites (43.7%). The study presents these figures as a lower bound, since it counts only the best-known services. Two caveats: OpenDingo is promoting its own reading of the problem, and, as Les Numériques points out, seeing a tracker load is not enough to prove a breach of GDPR, the EU’s data protection law."
+      },
+      "sources": [
+        {
+          "url": "https://opendingo.com/research/2026-11-popular-websites",
+          "label": {
+            "fr": "OpenDingo · étude",
+            "en": "OpenDingo · study"
+          }
+        },
+        {
+          "url": "https://www.lesnumeriques.com/societe-numerique/refuser-tous-les-cookies-ne-suffit-plus-42-des-sites-continuent-de-vous-pister-avec-des-traceurs-n269882.html",
+          "label": {
+            "fr": "Les Numériques",
+            "en": "Les Numériques"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "PROGRAMMATION",
+        "en": "PROGRAMMING"
+      },
+      "title": {
+        "fr": "Ruby 4.1, le cadeau de Noël des rubyistes",
+        "en": "Ruby 4.1, the Rubyists’ Christmas present"
+      },
+      "summary": {
+        "fr": "Comme chaque 25 décembre, le langage Ruby publie sa version annuelle. Ruby 4.1 met en avant trois chantiers. La mémoire d’abord : sur le banc d’essai railsbench, il consomme 96 Mo, 16 % de moins que Ruby 4.0. Le parallélisme ensuite : le ramasse-miettes fonctionne désormais séparément pour chaque Ractor, l’unité d’exécution parallèle de Ruby, et l’équipe annonce un test huit fois plus rapide avec 16 Ractors ; ceux-ci restent toutefois expérimentaux. Enfin, ZJIT, le nouveau compilateur à la volée, est déclaré prêt pour la production : plus rapide que son prédécesseur YJIT sur 30 tests sur 49, mais environ 3 % plus lent en moyenne sur les 16 plus proches d’applications réelles. Ruby gagne aussi la cryptographie post-quantique, conçue pour résister aux futurs ordinateurs quantiques, à condition d’utiliser la bibliothèque de chiffrement OpenSSL en version 3.5 ou plus : RubyGems crée désormais par défaut des clés de signature ML-DSA pour les gems. Quelques changements peuvent casser du code existant, comme les expressions régulières désormais figées, et certaines bibliothèques changent de statut ou quittent la distribution par défaut.",
+        "en": "As every 25 December, the Ruby language has published its annual release. Ruby 4.1 highlights three areas. Memory first: on the railsbench benchmark it uses 96MB, 16% less than Ruby 4.0. Parallelism next: the garbage collector now runs separately for each Ractor, Ruby’s unit of parallel execution, and the team reports one test running eight times faster with 16 Ractors, though Ractors remain experimental. Finally, ZJIT, the new just-in-time compiler, is declared ready for production: faster than its predecessor YJIT on 30 of 49 benchmarks, but about 3% slower on average on the 16 closest to real applications. Ruby also gains post-quantum cryptography, designed to withstand future quantum computers, provided it is built against version 3.5 or later of the OpenSSL encryption library: RubyGems now creates ML-DSA signing keys for gems by default. A few changes may break existing code, such as regular expressions now being frozen, and some libraries change status or leave the default distribution."
+      },
+      "sources": [
+        {
+          "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+          "label": {
+            "fr": "Ruby · annonce de version",
+            "en": "Ruby · release announcement"
+          }
+        },
+        {
+          "url": "https://lwn.net/Articles/1116502/",
+          "label": {
+            "fr": "LWN",
+            "en": "LWN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Vos nuages, sans intermédiaire",
+        "en": "Your clouds, with no middleman"
+      },
+      "summary": {
+        "fr": "DriveCraft synchronise dans un même dossier vos fichiers OneDrive, Google Drive, Dropbox et d’autres services, avec une vraie copie locale et une synchronisation dans les deux sens. Sous le capot, il s’appuie sur rclone, l’outil en ligne de commande de référence, auquel il ajoute une fenêtre, une icône et des garde-fous : rien ne se télécharge avant votre feu vert, un conflit garde les deux versions, et aucun serveur ni télémétrie ne s’intercale. Il est libre, écrit en Rust, pour macOS, Windows et Linux. C’est un projet jeune : l’installeur Windows n’est pas signé, Google Drive demande de créer sa propre application Google, et une suppression se propage partout, d’où le conseil de garder des sauvegardes.",
+        "en": "DriveCraft syncs your OneDrive, Google Drive, Dropbox and other cloud files into a single folder, with real local copies and two-way sync. Under the bonnet it relies on rclone, the go-to command-line tool, and adds a window, a tray icon and safety checks: nothing downloads until you say so, a conflict keeps both versions, and no server or telemetry sits in between. It is open source, written in Rust, for macOS, Windows and Linux. It is a young project: the Windows installer is unsigned, Google Drive requires you to create your own Google app, and deletions propagate everywhere, hence the advice to keep backups."
+      },
+      "sources": [
+        {
+          "url": "https://drivecraft.fabrizioballiano.com/",
+          "label": {
+            "fr": "DriveCraft",
+            "en": "DriveCraft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des lutins, pixel par pixel",
+        "en": "Sprites, pixel by pixel"
+      },
+      "summary": {
+        "fr": "Microsprite est un éditeur de pixel art et d’animation qui tourne dans le navigateur : crayon, remplissage, tramage, dessin en miroir, images clés avec la précédente en transparence, puis export en GIF ou en planche de sprites. Sa particularité : on peut le relier à Claude, ChatGPT ou Cursor par MCP, le protocole qui connecte les assistants à des outils, et demander un sprite dans une conversation pour le retrouver ensuite dans l’éditeur. Le résultat d’une IA reste un brouillon à retoucher, et le lien demande un compte. Le site se présente comme gratuit, avec une démonstration qui donne envie de dessiner.",
+        "en": "Microsprite is a pixel art and animation editor that runs in the browser: pen, fill, dithering, mirror drawing, frames with the previous one shown faintly underneath, then export as a GIF or a sprite sheet. Its twist: you can connect it to Claude, ChatGPT or Cursor through MCP, the protocol that links assistants to tools, ask for a sprite in a chat and find it waiting in the editor. What an AI draws is a draft to touch up, and the connection needs an account. The site bills itself as free, with a demo that makes you want to start drawing."
+      },
+      "sources": [
+        {
+          "url": "https://microsprite.com/",
+          "label": {
+            "fr": "Microsprite",
+            "en": "Microsprite"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "La trêve de Noël de 48 heures en Ukraine tient malgré plus de 3 000 violations dénoncées par Moscou et plus de 500 par Kyiv, sans frappe majeure signalée ; le Kremlin dit vouloir respecter les deux trêves suivantes mais refuse un cessez-le-feu continu ([BBC News](https://www.bbc.co.uk/news/articles/c6eww2r589vzo)).",
+        "en": "Ukraine’s 48-hour Christmas truce is holding despite more than 3,000 violations alleged by Moscow and more than 500 by Kyiv, with no major strikes reported; the Kremlin says it intends to respect the next two truces but resists a continuous ceasefire ([BBC News](https://www.bbc.co.uk/news/articles/c6eww2r589vzo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c6eww2r589vzo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Au moins 115 personnes sont mortes cette semaine dans les inondations de Kinshasa, en République démocratique du Congo, selon les autorités locales, qui redoutent une épidémie de choléra ([BBC News](https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o)).",
+        "en": "At least 115 people have died this week in floods in Kinshasa, in the Democratic Republic of Congo, local officials say, amid fears of a cholera outbreak ([BBC News](https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o"
+      ]
+    },
+    {
+      "text": {
+        "fr": "En Bolivie, des plongeurs militaires ont secouru 26 mineurs bloqués deux jours sous terre après la crue d’une rivière liée à El Niño ; un mineur est mort ([The Guardian](https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground)).",
+        "en": "In Bolivia, military divers rescued 26 miners trapped underground for two days after a river flooded by El Niño rains blocked their exit; one miner died ([The Guardian](https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground))."
+      },
+      "urls": [
+        "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground"
+      ]
+    }
+  ]
+}

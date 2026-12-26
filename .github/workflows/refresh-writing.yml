@@ -1,42 +1,44 @@
 name: Refresh writing
 
-# Every blog post from Notion, without the repo and docs sync. The optional
-# Slack test sends one message to #pub-writing without refreshing any content.
+# Refresh Notion blog posts or test Todoist Comms without syncing/publishing.
 on:
   workflow_dispatch:
     inputs:
-      test_slack:
-        description: Test #pub-writing only; do not sync, deploy or publish any articles.
+      test_comms:
+        description: Test pub-writing in Comms; no content sync or publishing.
         type: boolean
         default: false
 
 permissions:
   contents: write
   actions: write
-  # Passed down to the refresh's failure notifier.
   checks: read
 
 jobs:
   refresh:
-    if: ${{ !inputs.test_slack }}
+    if: ${{ !inputs.test_comms }}
     uses: ./.github/workflows/refresh-project-content.yml
     with:
       scope: writing
     secrets: inherit
 
-  test-slack:
-    if: ${{ inputs.test_slack }}
+  test-comms:
+    if: ${{ inputs.test_comms }}
     runs-on: ubuntu-latest
     steps:
-      - name: Send writing Slack test
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WRITING_WEBHOOK_URL }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$SLACK_WEBHOOK_URL" ]]; then
-            echo "::error title=Writing Slack webhook missing::Set the SLACK_WRITING_WEBHOOK_URL Actions secret before testing."
-            exit 1
-          fi
-          jq -n --arg text "✓ kud.io writing: Slack notifications are configured (test only)." '{text: $text}' \
-            | curl --fail --silent --show-error --max-time 20 -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL" > /dev/null
-          echo "✅ #pub-writing webhook delivered a test message." >> "$GITHUB_STEP_SUMMARY"
+      # The fixed text lives in files the action reads: a `with:` value or a run
+      # script would print it in the run log.
+      - name: Check out the test message
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/comms
+
+      - name: Send writing Comms test
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        with:
+          token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
+          channel-id: ChJXTykiPdReqTDrD3k3e
+          title-file: .github/comms/writing-test-title.md
+          content-file: .github/comms/writing-test-content.md
+          notify: quiet

@@ -30,7 +30,12 @@ import { frameworksOf, getPackageFacts } from "@/lib/package-facts"
 import { getLandingMdx } from "@/lib/landings"
 import { projectShare } from "@/lib/project-share"
 import { getProjectReadme, projectDocsHref } from "@/lib/source"
-import { getIcons } from "@/lib/icons"
+import { demoPath } from "@/lib/demos.mjs"
+// Bundled rather than read from disk, so a revalidating function still has it.
+import demos from "@/content/projects/demos.json"
+import { getIcons, isTiledIcon } from "@/lib/icons"
+import { postsAboutProject } from "@/lib/post-project-links"
+import { ProjectPosts } from "@/components/project-posts"
 import { landingComponents } from "@/components/landing-kit"
 import { getMDXComponents } from "@/components/mdx"
 import { getRelease, releaseAge, type Release } from "@/lib/release"
@@ -43,7 +48,7 @@ import {
 } from "@/components/product-record"
 import styles from "./page.module.css"
 
-// The release pill says how old the latest version is, so the deploy workflow rebuilds the site every six hours; ISR used up the free tier's writes.
+// The release pill says how old the latest version is, so the deploy workflow rebuilds the site daily; ISR used up the free tier's writes.
 export const revalidate = false
 
 // Unknown slugs 404 without a write: crawlers probing made-up paths each cost one.
@@ -66,19 +71,25 @@ export const generateMetadata = async ({
   const share = projectShare(project)
   const title = `${share.name} — Erwann Mest`
   const description = share.summary ?? undefined
-  // The opengraph-image.tsx / twitter-image.tsx in this segment are attached by
-  // Next automatically; here we just override the canonical URL so the share card
-  // points at the project, not the site root inherited from the root metadata.
+  // The opengraph-image.tsx in this segment is attached by Next automatically,
+  // and Next fills twitter's image from it (no twitter-image.tsx: it doubled
+  // every card's prerender entry for the same PNG). Here we just override the
+  // canonical URL so the share card points at the project, not the site root.
+  // openGraph replaces the root's whole, so siteName and locale are restated.
   return {
     title,
     description,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       type: "article",
       url: `https://kud.io/projects/${slug}`,
+      siteName: "kud.io",
+      locale: "en_GB",
       title,
       description,
     },
-    twitter: { title, description },
+    // Restated: this twitter object replaces the root's, card type included.
+    twitter: { card: "summary_large_image", title, description },
   }
 }
 
@@ -89,6 +100,15 @@ const DocsButton = ({ href, lead }: { href: string; lead?: boolean }) => (
     <ButtonIcon name="docs" />
     Documentation →
   </Link>
+)
+
+// A hosted demo (content/projects/demos.json) is served on this site by a
+// rewrite, so it is a plain anchor: client-side navigation cannot reach it.
+const DemoButton = ({ href }: { href: string }) => (
+  <a href={href} className={styles.secondary}>
+    <ButtonIcon name="web" />
+    Live demo →
+  </a>
 )
 
 const DocsCta = ({ href }: { href: string }) => (
@@ -433,6 +453,7 @@ const ReadmeLanding = async ({
     )
     .map(linkTo)
   const readme = getProjectReadme(project.readmeSlug ?? project.slug)
+  const demoHref = project.slug in demos ? demoPath(project.slug) : null
   const cover = coverOf(project)
   const Body = readme?.data.body
   // Section headings (depth 2) drive a simple right-rail TOC.
@@ -585,6 +606,7 @@ const ReadmeLanding = async ({
                 </a>
               </>
             )}
+            {demoHref ? <DemoButton href={demoHref} /> : null}
           </div>
           <RecordTimeline project={project} />
         </div>
@@ -631,31 +653,35 @@ const getFamily = async (
 ): Promise<{ name: string; members: FamilyMember[] } | null> => {
   if (!project.ecosystem) return null
   const [projects, icons] = await Promise.all([getProjects(), getIcons()])
-  const members = projects
-    .filter(
-      (other) =>
-        other.ecosystem === project.ecosystem && other.slug !== project.slug,
-    )
-    .sort(
-      (a, b) =>
-        Number(b.category === "lib") - Number(a.category === "lib") ||
-        a.name.localeCompare(b.name),
-    )
-    .map((other): FamilyMember => {
-      const app = isAppCategory(other.category) ? getApp(other.slug) : null
-      const product = app !== null && isProduct(app)
-      const icon = app?.icon ?? icons[other.slug] ?? other.icon ?? null
-      return {
-        slug: other.slug,
-        name: app ? appDisplayName(other.slug, app) : other.name,
-        type: typeFor(other.category),
-        summary: (product ? app.summary : null) ?? other.description ?? null,
-        icon,
-        morphIcon: Boolean(
-          app?.icon && (product || appHasContent(app)) && icon === app.icon,
-        ),
-      }
-    })
+  const members = await Promise.all(
+    projects
+      .filter(
+        (other) =>
+          other.ecosystem === project.ecosystem && other.slug !== project.slug,
+      )
+      .sort(
+        (a, b) =>
+          Number(b.category === "lib") - Number(a.category === "lib") ||
+          a.name.localeCompare(b.name),
+      )
+      .map(async (other): Promise<FamilyMember> => {
+        const app = isAppCategory(other.category) ? getApp(other.slug) : null
+        const product = app !== null && isProduct(app)
+        const icon = app?.icon ?? icons[other.slug] ?? other.icon ?? null
+        return {
+          slug: other.slug,
+          name: app ? appDisplayName(other.slug, app) : other.name,
+          type: typeFor(other.category),
+          summary:
+            (product ? app.summary : null) ?? other.description ?? null,
+          icon,
+          tiled: await isTiledIcon(icon),
+          morphIcon: Boolean(
+            app?.icon && (product || appHasContent(app)) && icon === app.icon,
+          ),
+        }
+      }),
+  )
   return members.length > 0
     ? { name: ecosystemName(project.ecosystem), members }
     : null
@@ -684,6 +710,7 @@ const ProjectLanding = async ({
       ? null
       : ((await getIcons())[slug] ?? project.icon ?? null)
   const family = await getFamily(project)
+  const posts = await postsAboutProject(slug)
 
   return (
     <main
@@ -712,6 +739,7 @@ const ProjectLanding = async ({
           release={await getRelease(project.slug)}
         />
       )}
+      <ProjectPosts posts={posts} />
       {family ? (
         <ProjectFamily name={family.name} members={family.members} />
       ) : null}
