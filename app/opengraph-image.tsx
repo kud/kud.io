@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og"
+import { loadImage } from "@/lib/og/card"
 
 // Branded share card (1200×630) rendered at build time. Inherited by every route
 // that doesn't define its own, so links to kud.io unfurl as a designed card
@@ -11,8 +12,10 @@ export const contentType = "image/png"
 const AVATAR =
   "https://www.gravatar.com/avatar/e6eaeaa6da69e804c27c2d4cd55107e0?s=512"
 
-const Image = () =>
-  new ImageResponse(
+// Loaded here rather than by Satori, which embeds whatever the host answers.
+const Image = async () => {
+  const avatar = await loadImage(AVATAR)
+  return new ImageResponse(
     <div
       style={{
         width: "100%",
@@ -26,17 +29,19 @@ const Image = () =>
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
-        <img
-          src={AVATAR}
-          alt=""
-          width={200}
-          height={200}
-          style={{
-            borderRadius: 100,
-            border: "5px solid #e7e0d6",
-            boxShadow: "0 0 0 8px rgba(194,112,61,0.10)",
-          }}
-        />
+        {avatar ? (
+          <img
+            src={avatar}
+            alt=""
+            width={200}
+            height={200}
+            style={{
+              borderRadius: 100,
+              border: "5px solid #e7e0d6",
+              boxShadow: "0 0 0 8px rgba(194,112,61,0.10)",
+            }}
+          />
+        ) : null}
         <div
           style={{
             display: "flex",
@@ -102,5 +107,6 @@ const Image = () =>
     </div>,
     { ...size },
   )
+}
 
 export default Image

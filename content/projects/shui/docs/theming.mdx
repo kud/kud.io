@@ -5,11 +5,11 @@ description: Built-in themes, icon sets, custom themes, and the token reference.
 
 ## 🌈 Built-in themes
 
-| Theme     | Description                                  |
-| --------- | -------------------------------------------- |
-| `default` | 256-colour with automatic 16-colour fallback |
-| `minimal` | Clean 16-colour ANSI palette                 |
-| `plain`   | No colour — text and ASCII icons only        |
+| Theme     | Description                                                    |
+| --------- | -------------------------------------------------------------- |
+| `default` | The CLI design system roles at 256 colours, 16-colour fallback |
+| `minimal` | The same roles pinned to their 16-colour index                 |
+| `plain`   | No colour — text and ASCII icons only                          |
 
 ```zsh
 SHUI_THEME=minimal source shui.zsh
@@ -21,6 +21,12 @@ export SHUI_THEME=minimal
 
 shui respects the [NO_COLOR](https://no-color.org/) convention. When `$NO_COLOR`
 is set, inline components fall back to ASCII and no colour codes are emitted.
+
+### NO_MOTION
+
+With `$NO_MOTION` or `$REDUCE_MOTION` set, nothing animates: `spinner` runs its
+command and draws only the final line, `loader` shows its message once, and
+`typewriter` and `fade-in` print their text whole.
 
 ## 🔣 Icon sets
 
@@ -51,8 +57,7 @@ A custom theme sources `default.zsh` first — only override the tokens you want
 # src/themes/mytheme.zsh
 source "${SHUI_DIR}/src/themes/default.zsh"
 
-SHUI_COLOR_PRIMARY=$(_shui_color "38;5;135" "0;35")  # purple
-SHUI_COLOR_ACCENT=$(_shui_color  "38;5;135" "0;35")
+SHUI_COLOR_ACCENT=$(_shui_color "38;5;135" "0;35")  # purple
 ```
 
 ```zsh
@@ -62,12 +67,44 @@ shui theme validate   # check all required tokens are defined
 
 ## 📖 Token reference
 
-| Token                                                        | Purpose                  |
-| ------------------------------------------------------------ | ------------------------ |
-| `SHUI_RESET`                                                 | Reset all styles         |
-| `SHUI_BOLD` `SHUI_DIM` `SHUI_ITALIC` `SHUI_UNDERLINE`        | Text styles              |
-| `SHUI_COLOR_PRIMARY`                                         | Primary accent colour    |
-| `SHUI_COLOR_SUCCESS` `SHUI_COLOR_WARNING` `SHUI_COLOR_ERROR` | Status colours           |
-| `SHUI_COLOR_INFO` `SHUI_COLOR_MUTED` `SHUI_COLOR_ACCENT`     | Info / muted / accent    |
-| `SHUI_BG_SUCCESS` … `SHUI_BG_MUTED`                          | Badge background colours |
-| `SHUI_ICON_SUCCESS` `SHUI_ICON_ERROR` …                      | Status & UI icons        |
+Colours are named by role, after the [CLI design system](https://github.com/kud/cli-design-system)'s
+`tokens.json`. `src/tokens/spec.zsh` is generated from it (`zsh scripts/sync-spec.zsh <tag>`),
+and every theme takes its roles from there.
+
+| Token                                                      | Purpose                                     |
+| ---------------------------------------------------------- | ------------------------------------------- |
+| `SHUI_RESET`                                               | Reset all styles                            |
+| `SHUI_BOLD` `SHUI_DIM` `SHUI_ITALIC` `SHUI_UNDERLINE`      | Text styles                                 |
+| `SHUI_COLOR_ACCENT`                                        | The brand orange; running work              |
+| `SHUI_COLOR_SUCCESS` `_WARNING` `_ERROR` `_INFO`           | States                                      |
+| `SHUI_COLOR_GROUP` `SHUI_COLOR_LINK`                       | Group labels, links                         |
+| `SHUI_COLOR_ADDED` `SHUI_COLOR_REMOVED`                    | Diffs                                       |
+| `SHUI_COLOR_SECONDARY` `SHUI_COLOR_MUTED` `SHUI_COLOR_DIM` | Neutrals: context, furniture, skippable     |
+| `SHUI_COLOR_TRACK`                                         | The unlit part of a bar                     |
+| `SHUI_COLOR_HEADING`                                       | Usage section heads, subsection (see below) |
+| `SHUI_BG_<ROLE>`                                           | The same roles as fills (badges)            |
+| `SHUI_INK_BLACK` `SHUI_INK_WHITE`                          | Text on a fill                              |
+| `SHUI_ICON_SUCCESS` `SHUI_ICON_ERROR` …                    | Status & UI icons                           |
+
+The three neutrals are fixed greys from the 256-colour ramp, so a theme can't repaint them below
+readable contrast: `secondary` 250, `muted` 247, `dim` 245, each at least 4.5:1 on the dark
+ground. Every pill and badge fill takes black ink. `SHUI_COLOR_HEADING` is shui's own blue
+until the spec defines heading tiers.
+
+### Deprecated hue names
+
+Kept for one release as aliases of their role; switch to the role.
+
+| Old                     | Use                 |
+| ----------------------- | ------------------- |
+| `SHUI_COLOR_PRIMARY`    | `SHUI_COLOR_ACCENT` |
+| `SHUI_COLOR_DANGER`     | `SHUI_COLOR_ERROR`  |
+| `SHUI_COLOR_CYAN`       | `SHUI_COLOR_INFO`   |
+| `SHUI_COLOR_MAGENTA`    | `SHUI_COLOR_GROUP`  |
+| `SHUI_COLOR_WHITE`      | `SHUI_INK_WHITE`    |
+| `SHUI_COLOR_BOLD_WHITE` | `SHUI_BOLD`         |
+| `SHUI_BG_PRIMARY`       | `SHUI_BG_ACCENT`    |
+
+`SHUI_COLOR_ACCENT` itself changes meaning: it was a blue (110) and is now the spec's accent,
+the orange `SHUI_COLOR_PRIMARY` used to be. Code that wanted the old blue for a heading wants
+`SHUI_COLOR_HEADING`.

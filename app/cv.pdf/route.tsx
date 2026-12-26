@@ -13,6 +13,7 @@ import {
 } from "@react-pdf/renderer"
 import { experience, yearsOfExperience } from "@/lib/experience"
 import { focus, coreTech } from "@/lib/focus"
+import { fetchImage } from "@/lib/remote-image"
 
 // Rendered once at build time (force-static) and served as a cached static asset
 // from /cv.pdf. Reads the same experience + focus data as the site, so the CV can
@@ -439,15 +440,10 @@ const Cv = ({ avatar }: { avatar: string | null }) => (
 )
 
 const loadAvatar = async (): Promise<string | null> => {
-  try {
-    const response = await fetch(AVATAR_URL)
-    if (!response.ok) return null
-    const type = response.headers.get("content-type") ?? "image/png"
-    const base64 = Buffer.from(await response.arrayBuffer()).toString("base64")
-    return `data:${type};base64,${base64}`
-  } catch {
-    return null
-  }
+  const avatar = await fetchImage(AVATAR_URL)
+  return avatar
+    ? `data:${avatar.type};base64,${avatar.bytes.toString("base64")}`
+    : null
 }
 
 export const GET = async () => {

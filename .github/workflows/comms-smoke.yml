@@ -22,24 +22,22 @@ jobs:
           echo "::error title=Comms token missing::Set the TODOIST_MOCHI_BOT_TOKEN Actions secret before running this test."
           exit 1
 
-      # The action reads the text from files, never from a printed `with:` value.
-      - name: Write the messages
-        run: |
-          dir="$RUNNER_TEMP/comms"
-          mkdir -p "$dir"
-          printf '%s\n' 'Comms smoke test from kud.io' > "$dir/title.md"
-          printf '✓ %s: Comms notifications are configured (test only). This thread closes itself.\n[View run](%s/%s/actions/runs/%s)\n' \
-            "$GITHUB_REPOSITORY" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$dir/content.md"
-          printf '%s\n' '✓ Smoke test closed.' > "$dir/closing.md"
+      # The fixed text lives in files the action reads: a `with:` value or a run
+      # script would print it in the run log.
+      - name: Check out the test message
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/comms
 
       - name: Open a thread in ops-warnings
         id: open
         uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
-          channel-id: ${{ vars.COMMS_CHANNEL_OPS_WARNINGS }}
-          title-file: ${{ runner.temp }}/comms/title.md
-          content-file: ${{ runner.temp }}/comms/content.md
+          channel-id: ChJXTuoq3aXYwTKBfpWzP
+          title-file: .github/comms/smoke-title.md
+          content-file: .github/comms/smoke-content.md
           notify: quiet
 
       - name: Close it
@@ -48,7 +46,7 @@ jobs:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           mode: close
           thread-id: ${{ steps.open.outputs.thread-id }}
-          content-file: ${{ runner.temp }}/comms/closing.md
+          content-file: .github/comms/smoke-closing.md
 
       - name: Summary
         env:

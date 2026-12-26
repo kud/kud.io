@@ -13,7 +13,9 @@ Show every registered domain with its expiry date and status:
 gandi domain list
 ```
 
-Output is rendered as an aligned table, sorted and formatted for quick scanning.
+Output is an aligned table with the domain, expiry date, status, and nameserver.
+Common registry codes are shortened: `clientTransferProhibited`, for example,
+appears as `locked`. Use `--json` for the raw values.
 
 **Requires:** the **View and renew domains** (`domain:view`) permission on your
 token.
@@ -32,12 +34,15 @@ Renew for a specific number of years with `--duration`:
 gandi domain renew example.com --duration 3
 ```
 
+The renewal is sent straight away, with no confirmation step.
+
 **Requires:** the **View and renew domains** (`domain:renew`) permission on your
 token.
 
 ## ℹ️ Show domain details
 
-Print a domain's status, registration dates, nameservers, and auto-renew state:
+Print a domain's status, creation and expiry dates, nameservers, auto-renew
+state, and active services:
 
 ```sh
 gandi domain info example.com
@@ -54,6 +59,9 @@ Check whether a domain can be registered, along with its price:
 gandi domain available example.com
 ```
 
+The exit code is 0 whether or not the domain is available, so scripts should read
+the `status` of the entries under `products` in the `--json` output.
+
 ## ♻️ Toggle auto-renew
 
 Turn automatic renewal on or off:
@@ -62,6 +70,9 @@ Turn automatic renewal on or off:
 gandi domain autorenew example.com on
 gandi domain autorenew example.com off
 ```
+
+Only the exact words `on` and `off` are accepted. Anything else is refused with
+exit code 1, and nothing is changed.
 
 **Requires:** the **View and renew domains** (`domain:renew`) permission on your
 token.

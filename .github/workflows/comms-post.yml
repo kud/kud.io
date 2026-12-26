@@ -1,7 +1,7 @@
 name: Comms post
 
-# Posts one thread to a Todoist Comms channel as Mochi, by hand or from an
-# assistant through workflow_dispatch. Automatic messages are signed by Mochi,
+# Posts one thread to a Todoist Comms channel as Mochi, by hand or from another
+# tool through workflow_dispatch. Automatic messages are signed by Mochi,
 # not by Erwann's own account, so they reach him unread.
 
 on:
@@ -52,24 +52,15 @@ jobs:
         id: channel
         env:
           CHANNEL: ${{ inputs.channel }}
-          OPS_ALERTS: ${{ vars.COMMS_CHANNEL_OPS_ALERTS }}
-          OPS_WARNINGS: ${{ vars.COMMS_CHANNEL_OPS_WARNINGS }}
-          PUB_NEWSLETTER: ${{ vars.COMMS_CHANNEL_PUB_NEWSLETTER }}
-          PUB_WRITING: ${{ vars.COMMS_CHANNEL_PUB_WRITING }}
-          TALK_DECISIONS: ${{ vars.COMMS_CHANNEL_TALK_DECISIONS }}
         run: |
           case "$CHANNEL" in
-            ops-alerts)     id=$OPS_ALERTS ;;
-            ops-warnings)   id=$OPS_WARNINGS ;;
-            pub-newsletter) id=$PUB_NEWSLETTER ;;
-            pub-writing)    id=$PUB_WRITING ;;
-            talk-decisions) id=$TALK_DECISIONS ;;
+            ops-alerts)     id=ChJXTt3RDFYYZr9oTkUJu ;;
+            ops-warnings)   id=ChJXTuoq3aXYwTKBfpWzP ;;
+            pub-newsletter) id=ChJXTwsrDQncsNTd2p2Pk ;;
+            pub-writing)    id=ChJXTykiPdReqTDrD3k3e ;;
+            talk-decisions) id=ChxHsEY7iYDt6fVa8er55 ;;
             *) echo "::error::Unknown channel: $CHANNEL"; exit 2 ;;
           esac
-          if [ -z "$id" ]; then
-            echo "::error title=Comms channel missing::Set the repository variable for $CHANNEL first."
-            exit 2
-          fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
       # The title and content are read from the dispatch event by the action,

@@ -14,6 +14,9 @@ List every DNS record for a domain:
 gandi dns list example.com
 ```
 
+The table shortens values longer than 60 characters. Use `gandi dns get` or
+`--json` to see them in full.
+
 **Requires:** the **Manage technical configuration** (`domain:tech`) permission
 on your token.
 
@@ -26,7 +29,7 @@ same type and name:
 gandi dns set example.com A www 1.2.3.4
 ```
 
-Provide a custom TTL in seconds with `--ttl`:
+The TTL is 10800 seconds (3 hours) unless you set another with `--ttl`:
 
 ```sh
 gandi dns set example.com A www 1.2.3.4 --ttl 300
@@ -55,8 +58,9 @@ gandi dns add example.com TXT @ "google-site-verification=…"
 ```
 
 `add` reads the current record, adds your value, and keeps the existing TTL
-(override it with `--ttl`). If the value is already present, it's left
-untouched.
+(override it with `--ttl`). If the record doesn't exist yet, it is created with a
+TTL of 10800 seconds. If the value is already present, nothing changes, even when
+you pass a new `--ttl`.
 
 **Requires:** the **Manage technical configuration** (`domain:tech`) permission
 on your token.
@@ -68,6 +72,9 @@ Print a single record — its values and TTL:
 ```sh
 gandi dns get example.com A www
 ```
+
+If the record doesn't exist, the command says so and exits with code 0. With
+`--json`, it is an error instead: `{ "error": "…" }` on stderr and exit code 1.
 
 **Requires:** the **Manage technical configuration** (`domain:tech`) permission
 on your token.
@@ -81,17 +88,21 @@ review. Redirect it to a file:
 gandi dns export example.com > example.com.zone
 ```
 
+With `--json`, the same text comes back in a `zone` field.
+
 **Requires:** the **Manage technical configuration** (`domain:tech`) permission
 on your token.
 
 ## 🗑️ Delete a record
 
-Remove a record by type and name. Deletes ask for confirmation — pass `--yes`
-to skip the prompt (for example, in scripts):
+Remove a record by type and name, with all its values. Deletes only run with
+`--yes` (or `-y`):
 
 ```sh
 gandi dns delete example.com A www --yes
 ```
+
+Without it, the command shows what it would delete and exits with code 1.
 
 **Requires:** the **Manage technical configuration** (`domain:tech`) permission
 on your token.
@@ -104,9 +115,10 @@ on your token.
 | `gandi dns set <domain> <type> <name> <value>`                 | Create or replace a DNS record    |
 | `gandi dns set <domain> <type> <name> <value> --ttl <seconds>` | Set with a custom TTL in seconds  |
 | `gandi dns add <domain> <type> <name> <value>`                 | Append a value without replacing  |
+| `gandi dns add <domain> <type> <name> <value> --ttl <seconds>` | Append and change the TTL         |
 | `gandi dns get <domain> <type> <name>`                         | Show a single record              |
 | `gandi dns export <domain>`                                    | Export the zone as a BIND file    |
-| `gandi dns delete <domain> <type> <name> --yes`                | Delete a record (skip the prompt) |
+| `gandi dns delete <domain> <type> <name> --yes`                | Delete a record                   |
 
 Not sure which commands your token can run? Use
 [`gandi doctor`](/projects/gandi-cli/docs/doctor) to check your scopes.

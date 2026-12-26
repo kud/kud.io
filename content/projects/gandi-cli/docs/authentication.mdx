@@ -8,12 +8,14 @@ keys. Gandi has **no CLI login**: there is no API to mint a token, so you create
 one once in the dashboard and hand it to the CLI.
 
 Any command run **without a token**, or with one Gandi **rejects**, prints
-step-by-step setup guidance — so you never have to memorise the steps below.
+step-by-step setup guidance and exits with code 1 — so you never have to memorise
+the steps below. With `--json` you get the error message without the guidance.
 
 ## 🔑 Create a token
 
 Generate a token at **[admin.gandi.net](https://admin.gandi.net) → Account →
-Personal Access Tokens → Create**, granting only the permissions you need.
+Security → Personal Access Tokens → Create**, granting only the permissions you
+need.
 
 | Dashboard permission                      | Scope                        | Unlocks                              |
 | ----------------------------------------- | ---------------------------- | ------------------------------------ |
@@ -57,8 +59,8 @@ The error you see tells you which case you're in:
 ## ✅ Best practices
 
 - ✅ Only grant the permissions each command actually needs.
-- ✅ Set an expiry date on the token — Gandi has no API to read or renew it, so
-  rotate it manually when [`gandi doctor`](/projects/gandi-cli/docs/doctor)
+- ✅ Set an expiry date on the token — Gandi has no API to renew it, so rotate it
+  manually when [`gandi doctor`](/projects/gandi-cli/docs/doctor)
   shows the expiry approaching.
 - ✅ Use [`gandi doctor`](/projects/gandi-cli/docs/doctor) to verify scopes
   before running commands.

@@ -134,7 +134,8 @@ carries provenance that no selectable item carries.
     bulleted list, each bullet starting with a bold year or date),
     **Le saviez-vous ?** / **Did you know?**, **Pour aller plus loin** /
     **Further reading**. A label may stand alone in its paragraph or open it,
-    with the text following on the same line; both render.
+    with the text following on the same line; both render. Omit a colon after
+    the bold label: it is displayed as a separate heading.
   - An `explainer` item opens two paragraphs with bold lead-ins:
     **Pourquoi on en parle.** / **Why it's in the news.** and
     **En quoi ça consiste.** / **What it is.**

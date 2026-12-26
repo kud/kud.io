@@ -26,16 +26,17 @@ jobs:
     env:
       # Only whether the secret exists: `if:` cannot read secrets directly.
       HAS_TODOIST_MOCHI_BOT_TOKEN: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN != '' }}
-      ALERTS_CHANNEL: ${{ vars.COMMS_CHANNEL_OPS_ALERTS }}
-      WARNINGS_CHANNEL: ${{ vars.COMMS_CHANNEL_OPS_WARNINGS }}
+      ALERTS_CHANNEL: ChJXTt3RDFYYZr9oTkUJu
+      WARNINGS_CHANNEL: ChJXTuoq3aXYwTKBfpWzP
     steps:
-      - name: Write the notifier test message
+      # The fixed text lives in files the action reads: a `with:` value or a run
+      # script would print it in the run log.
+      - name: Check out the test message
         if: github.workflow == 'Notify Comms'
-        run: |
-          dir="$RUNNER_TEMP/comms-notify"
-          mkdir -p "$dir"
-          printf '%s\n' 'Comms notifier test' > "$dir/title.md"
-          printf '%s\n' 'Manual notification test only. No workflow incident.' > "$dir/test-body.md"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/comms
 
       - name: Test Comms notifier
         if: github.workflow == 'Notify Comms'
@@ -43,8 +44,8 @@ jobs:
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ${{ env.WARNINGS_CHANNEL }}
-          title-file: ${{ runner.temp }}/comms-notify/title.md
-          content-file: ${{ runner.temp }}/comms-notify/test-body.md
+          title-file: .github/comms/notifier-test-title.md
+          content-file: .github/comms/notifier-test-content.md
           notify: quiet
 
       - name: Warn if Comms is not configured

@@ -9,8 +9,10 @@ hasDocs: true
 - **Unified message API** — `shui message <type> <text>` covers success, error, warning, info, and muted in one consistent command
 - **Token-based theme engine** — swap colours, icons, and styles via environment variables without touching component code; ships with `default`, `minimal`, and `plain` themes
 - **Inline components** — `badge` and `pill` write to stdout without a newline, composing naturally inside `$(...)` expressions
-- **Interactive prompts** — `confirm`, `select`, `radio`, `multiselect`, and `input` with keyboard navigation and sensible defaults; `multiselect` can also draw aligned columns, a detail pane that follows the cursor and a live footer
+- **Interactive prompts** — `confirm`, `select`, `radio`, `multiselect`, and `input` with keyboard navigation and sensible defaults; `multiselect` can also draw aligned columns, a detail pane that follows the cursor and a live footer, or a grouped full-screen picker with collapsible groups, custom keys and a pinned detail pane (`zsh examples/picker.zsh`)
 - **Progress & spinners** — `progress`, `spinner`, and `loader` with optional native iTerm2 dock-badge integration
+- **Timeline** — one rail from title to ending for a command that runs top to bottom: steps that keep their exit code, notes, a question, and a clean stop on Ctrl-C
+- **Full screen** — `shui screen enter` takes the alternate screen with a top bar, a scrolling body and a pinned footer; every exit, Ctrl-C included, puts the terminal back and leaves a receipt in the main screen
 - **Zero dependencies** — a single `source shui.zsh` is all you need; no npm, no brew, no external tools
 - **NO_COLOR aware** — respects the [NO_COLOR](https://no-color.org/) convention and degrades gracefully to plain ASCII
 
@@ -70,9 +72,40 @@ $ shui confirm "Deploy to production?"
 ? Deploy to production? [y/N]
 ```
 
+`shui usage` gives every command the same help, with the two ways to run it side by side:
+
+```console
+$ shui usage --name=tmp --summary="temporary file manager" \
+    --direct="tmp <command> [options]" --interactive="tmp|opens a picker" \
+    --command="clean|move all contents to trash" --option="-y, --yes|do not ask"
+tmp · temporary file manager
+
+Usage
+  direct       tmp <command> [options]
+  interactive  tmp · opens a picker
+
+Commands
+  clean       move all contents to trash
+
+Options
+  -y, --yes   do not ask
+  -h, --help  show this help
+```
+
 `multiselect` with `--columns`, `--details` and `--footer`: aligned columns, a pane that follows the cursor, and a total that follows the ticks.
 
 ![multiselect with columns, a detail pane and a footer](https://raw.githubusercontent.com/kud/shui/HEAD/assets/multiselect-columns.png)
+
+`shui screen` runs a flow full screen, then leaves one line behind:
+
+```zsh
+shui screen enter --title="secrets rotate" --footer="⏎ rotate  esc quit"
+shui timeline start "Rotate"
+shui timeline step "Roll the key" -- roll_key
+shui timeline end done "Rotated."
+shui screen receipt "$(shui badge prod) STRIPE_SECRET_KEY rotated"
+shui screen leave
+```
 
 Switch icon sets with `SHUI_ICONS`:
 
