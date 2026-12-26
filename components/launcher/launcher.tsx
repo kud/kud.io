@@ -131,7 +131,7 @@ type Filter = {
   key: string
   // The token as typed, for the chip: "cli:", "#jenkins".
   token: string
-  // The words, for the heading and the screen reader: "CLIs & Tools".
+  // The words, for the heading and the screen reader: "CLIs & tools".
   name: string
 }
 

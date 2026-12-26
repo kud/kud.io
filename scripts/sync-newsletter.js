@@ -4,7 +4,7 @@
 // the publication workflow (.github/workflows/newsletter.yml). The format the
 // page body must follow is newsletter/FORMAT.md; lib/newsletter/ enforces it.
 //
-//   node scripts/sync-newsletter.js                     sync every Ready edition
+//   node scripts/sync-newsletter.js                     sync every Ready edition, and a recent one whose run failed
 //   node scripts/sync-newsletter.js --date=2026-11-14   one date (Ready, Failed or Published)
 //     --dry-run          parse and report, write nothing
 //     --report=<file>    JSON per date: { state, previousStatus, issues }
@@ -31,7 +31,9 @@ import {
   invalidDates,
   issueSummary,
   markDecision,
+  markProperties,
   notifyDecision,
+  pendingFilter,
   reportEntry,
   strayPaths,
 } from "../lib/newsletter/publish.ts"
@@ -140,7 +142,7 @@ const props = (page) => {
 const queryEditions = async (client, dataSourceId, date) => {
   const filter = date
     ? { property: "Date", date: { equals: date } }
-    : { property: "Status", select: { equals: "Ready" } }
+    : pendingFilter(new Date())
   return collectAll((cursor) =>
     client.dataSources.query({ data_source_id: dataSourceId, filter, start_cursor: cursor }),
   )
@@ -249,8 +251,6 @@ const sync = async () => {
     process.exit(1)
 }
 
-const nowIso = () => new Date().toISOString()
-
 const failureMessage = () => {
   if (args.fromReport) {
     const entry = readJson(args.fromReport)?.[args.date]
@@ -269,19 +269,11 @@ const mark = async () => {
     if (!page) process.exit(1)
     return
   }
-  const text = (content) => ({ rich_text: content ? [{ text: { content } }] : [] })
-  const properties =
+  const properties = markProperties(
     args.mark === "published"
-      ? {
-          Status: { select: { name: "Published" } },
-          "Published at": { date: { start: nowIso() } },
-          Error: text(""),
-        }
-      : {
-          Status: { select: { name: "Failed" } },
-          Error: text(redact(failureMessage(), 300)),
-        }
-  if (process.env.GITHUB_RUN_ID) properties.Run = text(String(process.env.GITHUB_RUN_ID))
+      ? { target: "published", at: new Date() }
+      : { target: "failed", error: redact(failureMessage(), 300) },
+  )
   await pace()
   await client.pages.update({ page_id: page.id, properties })
   console.log(`newsletter ${args.date}: marked ${args.mark}`)

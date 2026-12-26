@@ -1,11 +1,12 @@
 ---
 title: 🤖 Automation rules
-description: List, export, import, update and switch Jira Automation rules from the terminal.
+description: List, read, export, create, update and switch Jira Automation rules from the terminal.
 ---
 
 ```sh
 jira automation list --project SHOP          # --state ENABLED|DISABLED, --limit, --json
 jira automation get 0192e5ac-0e25-71de-ba7b-d972e6a2049a > rule.json
+jira automation export 0192e5ac-0e25-71de-ba7b-d972e6a2049a -o rules/close-stale.json
 jira automation update 0192e5ac-0e25-71de-ba7b-d972e6a2049a --file rule.json
 jira automation create --file rule.json      # prints the new rule's UUID; - reads stdin
 jira automation disable 0192e5ac-0e25-71de-ba7b-d972e6a2049a
@@ -18,20 +19,27 @@ jira automation enable 0192e5ac-0e25-71de-ba7b-d972e6a2049a
 | --------------------------- | ----------------------------------------------------------------- |
 | `automation list`           | `-p, --project`, `--state`, `-n, --limit` (default 100), `--json` |
 | `automation get <uuid>`     | `--redact` hides sensitive fields such as web request secrets     |
+| `automation export <uuid>`  | `-o, --output <path>` (`-` for stdout, the default), `--redact`   |
 | `automation create`         | `-f, --file <path>` (required), `-` for stdin                     |
 | `automation update <uuid>`  | `-f, --file <path>` (required)                                    |
 | `automation enable <uuid>`  |                                                                   |
 | `automation disable <uuid>` |                                                                   |
 
-Every subcommand also takes `--host <site|api>`.
+Rules are addressed by UUID, which `automation list` prints; a numeric rule ID is refused. `--state` takes either case. Every subcommand also takes `--host <site|api>`.
+
+## Export for git
+
+`export` prints the same JSON as `get`, with every object's keys sorted and a trailing newline, so exporting an unchanged rule twice gives identical bytes and a diff shows only what changed in the rule. Array order is kept, since a rule's components run in that order. `-o` creates missing folders and overwrites an existing file. The export holds the rule in full, secrets in web request actions included; `--redact` is worth considering before committing one.
 
 ## Permissions
 
-These use Atlassian's Automation REST API with the same classic API token as everything else; nothing new to configure. The account needs the **Jira administrator** global permission. Jira answers even a project admin with a bare 403, which the CLI reports before exiting 4. Project admins can still manage their project's rules in the Jira web UI.
+These use Atlassian's Automation REST API with the same classic API token as everything else; nothing new to configure. The account needs the **Jira administrator** global permission. Jira answers even a project admin with a bare 403. The CLI explains it, then checks the account's permissions and says whether it is a project admin (on the `--project` given to `list`, otherwise on any project) who can manage those rules in the Jira web UI instead, under Project settings > Automation, unless a Jira admin has turned off "Allow project administrators to manage project rules". It exits 4 either way. `jira whoami --permissions --project SHOP` runs the same check on its own.
+
+There is no link to that page: Atlassian documents the menu path, not a URL for it. The web UI's rule import is no way around the permission either, since Atlassian reserves importing and exporting rules for global administrators.
 
 ## File shape
 
-`create` and `update` accept what `get` prints, `{ "rule": { … } }`, or a bare rule object.
+`create` and `update` accept what `get` and `export` print, `{ "rule": { … } }`, or a bare rule object.
 
 ## Cloud ID and host
 

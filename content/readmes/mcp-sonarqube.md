@@ -39,7 +39,7 @@ Your MCP client then exposes six tools:
 | `sonarqube_quality_gate` | Explains why a quality gate is red, failing conditions first   | `project`, `branch?`, `pullRequest?`                                                             |
 | `sonarqube_issues`       | Searches unresolved issues                                     | `project`, `newCode?`, `severities?`, `types?`, `statuses?`, `branch?`, `pullRequest?`, `limit?` |
 | `sonarqube_measures`     | Reads measures such as `coverage`, `bugs` or `new_coverage`    | `project`, `metricKeys`, `branch?`, `pullRequest?`                                               |
-| `sonarqube_issue_source` | Shows the source lines around an issue                         | `component`, `line`, `contextLines?`                                                             |
+| `sonarqube_issue_source` | Shows the source lines around an issue                         | `issue`, or `component` and `line`; `contextLines?`                                              |
 | `sonarqube_branches`     | Lists branches with quality gate status and last analysis date | `project`                                                                                        |
 | `sonarqube_projects`     | Lists or searches the projects the token can see               | `query?`, `limit?`                                                                               |
 
@@ -47,6 +47,6 @@ A few details worth knowing:
 
 - `severities` accepts `INFO`, `MINOR`, `MAJOR`, `CRITICAL`, `BLOCKER`; `types` accepts `CODE_SMELL`, `BUG`, `VULNERABILITY`.
 - `statuses` defaults to unresolved issues. `limit` defaults to 10 for issues and 50 for projects, with a maximum of 500.
-- `sonarqube_issue_source` takes the `component` and `line` exactly as `sonarqube_issues` returns them, for example `my-project:src/index.ts`. `contextLines` defaults to 5, maximum 50.
+- `sonarqube_issue_source` takes an `issue` key, or the `component` and `line` exactly as `sonarqube_issues` returns them, for example `my-project:src/index.ts`. The source is read from the main branch: for an issue key on another branch or a pull request, the result carries a `warning`. `contextLines` defaults to 5, maximum 50.
 
 Typical questions to put to your client: "why is the gate red on my-project?", "list the blocker bugs in new code on pull request 42", "what is the new coverage on the main branch?".

@@ -7,7 +7,7 @@
         "bin": {
           "ai-conventional-commit": "dist/index.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22.22.2",
         "peers": [],
         "dependencies": [
           "@anthropic-ai/sdk",
@@ -18,7 +18,6 @@
           "cosmiconfig",
           "execa",
           "fast-glob",
-          "inquirer",
           "keyv",
           "lru-cache",
           "ora",
@@ -30,10 +29,10 @@
       }
     },
     "tag": {
-      "name": "v4.4.1",
-      "version": "4.4.1",
-      "sha": "b95919f0c7c19d25ab414f7e10b746ea73c51b91",
-      "date": "2026-11-18T16:57:08Z"
+      "name": "v6.0.1",
+      "version": "6.0.1",
+      "sha": "522c40307577049b0da89e8800d1d8d28999ed28",
+      "date": "2026-12-17T12:55:54Z"
     }
   },
   "am-i-admin-cli": {
@@ -174,7 +173,7 @@
         "bin": {
           "bsky": "./dist/index.js"
         },
-        "node": ">=20",
+        "node": ">=22",
         "peers": [],
         "dependencies": [
           "@inkjs/ui",
@@ -195,7 +194,7 @@
         "bin": {
           "bt-switch": "dist/index.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22",
         "peers": [],
         "dependencies": [
           "chalk",
@@ -246,7 +245,7 @@
         "bin": {
           "claude-sessions": "dist/index.js"
         },
-        "node": ">=24.0.0",
+        "node": ">=22",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -264,6 +263,24 @@
       "date": "2026-10-05T18:33:17Z"
     }
   },
+  "cli-design-system": {
+    "packages": {
+      "": {
+        "name": "cli-design-system",
+        "private": true,
+        "bin": null,
+        "node": null,
+        "peers": [],
+        "dependencies": []
+      }
+    },
+    "tag": {
+      "name": "v0.5.2",
+      "version": "0.5.2",
+      "sha": "5ed1453cea7d83db37ac953d5c63b62a7bc658ba",
+      "date": "2026-12-23T17:10:44Z"
+    }
+  },
   "cli-shot": {
     "packages": {
       "": {
@@ -273,20 +290,23 @@
           "cli-shot": "dist/cli.js"
         },
         "node": ">=20",
-        "peers": [],
+        "peers": [
+          "playwright"
+        ],
         "dependencies": [
           "@xterm/addon-serialize",
           "@xterm/headless",
+          "@xterm/xterm",
           "commander",
           "node-pty"
         ]
       }
     },
     "tag": {
-      "name": "v0.2.1",
-      "version": "0.2.1",
-      "sha": "742cea1b0291b510cbab42954fe608aa821b3f10",
-      "date": "2026-08-02T20:11:36Z"
+      "name": "v0.3.2",
+      "version": "0.3.2",
+      "sha": "73e1f69d1de5128f19c75dd0db40ca24d4b5c479",
+      "date": "2026-11-22T16:04:34Z"
     }
   },
   "cli-testing": {
@@ -337,7 +357,7 @@
         "bin": {
           "ding": "dist/bin.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22.0.0",
         "peers": [],
         "dependencies": [
           "@inkjs/ui",
@@ -384,7 +404,7 @@
         "bin": {
           "duux": "dist/index.js"
         },
-        "node": ">=22.0.0",
+        "node": ">=22.22.2",
         "peers": [],
         "dependencies": [
           "@kud/cli-update",
@@ -470,9 +490,9 @@
         "name": "@kud/gandi-cli",
         "private": false,
         "bin": {
-          "gandi": "./dist/index.js"
+          "gandi": "./dist/bin.js"
         },
-        "node": ">=20",
+        "node": ">=22",
         "peers": [],
         "dependencies": [
           "@kud/gandi",
@@ -591,10 +611,10 @@
       }
     },
     "tag": {
-      "name": "v0.5.0",
-      "version": "0.5.0",
-      "sha": "012f8c5a4fcc97642c4a78753b277b1696a43ac8",
-      "date": "2026-11-21T00:42:58Z"
+      "name": "v0.7.0",
+      "version": "0.7.0",
+      "sha": "40c372e1051a58f8243d0c3b0ec71e75a9d1e413",
+      "date": "2026-12-20T01:12:41Z"
     }
   },
   "gpuswitch-cli": {
@@ -603,9 +623,9 @@
         "name": "@kud/gpuswitch-cli",
         "private": false,
         "bin": {
-          "gpuswitch": "dist/index.js"
+          "gpuswitch": "dist/cli.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22",
         "peers": [],
         "dependencies": [
           "chalk",
@@ -648,7 +668,7 @@
         "name": "@kud/gtv-cli",
         "private": false,
         "bin": {
-          "gtv": "dist/index.js"
+          "gtv": "dist/bin.js"
         },
         "node": ">=22.0.0",
         "peers": [],
@@ -682,7 +702,12 @@
         "dependencies": []
       }
     },
-    "tag": null
+    "tag": {
+      "name": "v0.2.0",
+      "version": "0.2.0",
+      "sha": "c3119b2f6345b93f7001f48c217c59fa4bec930a",
+      "date": "2026-11-24T12:53:51Z"
+    }
   },
   "harness-fme-cli": {
     "packages": {
@@ -692,7 +717,7 @@
         "bin": {
           "harness-fme": "./dist/index.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22.0.0",
         "peers": [],
         "dependencies": [
           "@kud/harness-fme",
@@ -704,7 +729,12 @@
         ]
       }
     },
-    "tag": null
+    "tag": {
+      "name": "v0.2.0",
+      "version": "0.2.0",
+      "sha": "dedc78eecf8822861d7829ec236a6f3ac5d9608d",
+      "date": "2026-11-24T14:13:00Z"
+    }
   },
   "incidents-cli": {
     "packages": {
@@ -714,7 +744,7 @@
         "bin": {
           "incidents": "dist/bin/incidents.js"
         },
-        "node": ">=22",
+        "node": ">=22.12",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -766,7 +796,7 @@
         "name": "@kud/ink-ui",
         "private": false,
         "bin": null,
-        "node": ">=20",
+        "node": ">=22",
         "peers": [
           "ink",
           "react"
@@ -780,10 +810,10 @@
       }
     },
     "tag": {
-      "name": "v0.44.1",
-      "version": "0.44.1",
-      "sha": "7c5e03774086d064dce79a60961bdf4dac8c8fd1",
-      "date": "2026-11-13T21:02:17Z"
+      "name": "v0.50.1",
+      "version": "0.50.1",
+      "sha": "76fafd79d9739ea43d835b1df91db97c0b65b865",
+      "date": "2026-12-20T07:52:08Z"
     }
   },
   "inkblot": {
@@ -811,10 +841,10 @@
       }
     },
     "tag": {
-      "name": "v2.8.0",
-      "version": "2.8.0",
-      "sha": "54a078f5c888b1dbbf41d52ae9df1dab5bcf8b79",
-      "date": "2026-11-20T14:35:11Z"
+      "name": "v2.11.0",
+      "version": "2.11.0",
+      "sha": "c4bfaba7c6c5e7acab1895802182600ea4b2f778",
+      "date": "2026-12-17T12:11:00Z"
     }
   },
   "jenkins-cli": {
@@ -825,7 +855,7 @@
         "bin": {
           "jenkins": "dist/bin/jenkins-cli.js"
         },
-        "node": ">=22",
+        "node": ">=22.12",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -836,15 +866,16 @@
           "highlight.js",
           "ink",
           "react",
+          "string-width",
           "wrap-ansi"
         ]
       }
     },
     "tag": {
-      "name": "v2.6.2",
-      "version": "2.6.2",
-      "sha": "083345067b1dc5da9d56e9dc91bcbf07da4feed4",
-      "date": "2026-11-09T12:47:40Z"
+      "name": "v2.10.0",
+      "version": "2.10.0",
+      "sha": "4ff13a4c3e1acd5c939b9a6eb04b576085078056",
+      "date": "2026-12-18T16:54:39Z"
     }
   },
   "jenkins-ink": {
@@ -853,7 +884,7 @@
         "name": "@kud/jenkins-ink",
         "private": false,
         "bin": null,
-        "node": ">=20",
+        "node": ">=22",
         "peers": [
           "@kud/jenkins",
           "ink",
@@ -868,10 +899,10 @@
       }
     },
     "tag": {
-      "name": "v0.6.0",
-      "version": "0.6.0",
-      "sha": "48a69b5bfac954ef27925a687f58cbf508e008bb",
-      "date": "2026-11-09T11:34:19Z"
+      "name": "v0.8.0",
+      "version": "0.8.0",
+      "sha": "1c050379981f02bb6a72f1e7cbb15d9741e6876c",
+      "date": "2026-12-16T15:55:25Z"
     }
   },
   "jira": {
@@ -886,10 +917,10 @@
       }
     },
     "tag": {
-      "name": "v0.6.0",
-      "version": "0.6.0",
-      "sha": "6a06220acd21d048b8d7b0d491d5a585e64d3d3a",
-      "date": "2026-10-30T12:00:13Z"
+      "name": "v0.8.1",
+      "version": "0.8.1",
+      "sha": "7350344df08e79ee81b2da464b5866df1fdca9c4",
+      "date": "2026-12-09T18:44:54Z"
     }
   },
   "jira-cli": {
@@ -900,7 +931,7 @@
         "bin": {
           "jira": "dist/index.js"
         },
-        "node": ">=20.0.0",
+        "node": ">=22.0.0",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -913,10 +944,10 @@
       }
     },
     "tag": {
-      "name": "v0.13.0",
-      "version": "0.13.0",
-      "sha": "bde26b36ec39a85f4abbb4bb18fd8c518180ba85",
-      "date": "2026-11-04T15:55:42Z"
+      "name": "v0.18.0",
+      "version": "0.18.0",
+      "sha": "d713cc5c59ee7b89a2378b85254c640672bc7017",
+      "date": "2026-12-18T16:54:25Z"
     }
   },
   "jira-ink": {
@@ -1054,30 +1085,6 @@
       "date": "2026-04-10T19:53:23Z"
     }
   },
-  "mcp-github-copilot": {
-    "packages": {
-      "": {
-        "name": "@kud/mcp-github-copilot",
-        "private": false,
-        "bin": {
-          "mcp-github-copilot": "./dist/index.js"
-        },
-        "node": ">=20.0.0",
-        "peers": [],
-        "dependencies": [
-          "@github/copilot-sdk",
-          "@modelcontextprotocol/sdk",
-          "zod"
-        ]
-      }
-    },
-    "tag": {
-      "name": "v1.2.0",
-      "version": "1.2.0",
-      "sha": "5bc592caa7bbacd7e99ea66ab4405bc24b07db03",
-      "date": "2026-08-03T16:19:47Z"
-    }
-  },
   "mcp-google-keep": {
     "packages": {
       "": null
@@ -1126,10 +1133,10 @@
       }
     },
     "tag": {
-      "name": "v1.7.0",
-      "version": "1.7.0",
-      "sha": "ffbc46f4d9a43c330d9e68e5d86b48fd1b5458a8",
-      "date": "2026-11-12T16:08:48Z"
+      "name": "v1.8.0",
+      "version": "1.8.0",
+      "sha": "7a84cd46c3e3b86a8d2a43cae4b54214505e1209",
+      "date": "2026-11-24T13:07:37Z"
     }
   },
   "mcp-jenkins": {
@@ -1149,10 +1156,10 @@
       }
     },
     "tag": {
-      "name": "v4.0.0",
-      "version": "4.0.0",
-      "sha": "27e56a3cf3179bea4bc4a7fc87afd0cf7d1d09d0",
-      "date": "2026-11-10T13:06:48Z"
+      "name": "v4.1.0",
+      "version": "4.1.0",
+      "sha": "fd11b8889ac3ffe00fad57d50a3dcf5c1ba01618",
+      "date": "2026-12-17T12:17:12Z"
     }
   },
   "mcp-lastfm": {
@@ -1191,10 +1198,10 @@
       }
     },
     "tag": {
-      "name": "v2.1.0",
-      "version": "2.1.0",
-      "sha": "4613d9cc63cd8b12c3495f1eb66e15a077083b31",
-      "date": "2026-10-28T18:29:00Z"
+      "name": "v2.3.0",
+      "version": "2.3.0",
+      "sha": "e233fd43e262fbd958ef04cb0a507b6376d2369f",
+      "date": "2026-12-11T15:22:42Z"
     }
   },
   "mcp-pcloud": {
@@ -1348,7 +1355,7 @@
           "models-dev": "./index.js",
           "mdl": "./index.js"
         },
-        "node": ">=18",
+        "node": ">=22.22.2",
         "peers": [],
         "dependencies": [
           "blessed",
@@ -1433,7 +1440,7 @@
           "opencode-sessions": "dist/cli.js",
           "ocs": "dist/cli.js"
         },
-        "node": ">=20",
+        "node": ">=22",
         "peers": [],
         "dependencies": [
           "@kud/ink-ui",
@@ -1464,10 +1471,10 @@
       }
     },
     "tag": {
-      "name": "v1.2.1",
-      "version": "1.2.1",
-      "sha": "8ae1b46b5fc908ea73365c3500d6c980117a7307",
-      "date": "2026-08-02T11:12:32Z"
+      "name": "v1.3.0",
+      "version": "1.3.0",
+      "sha": "435f014812089c32505abc480165453320ade62f",
+      "date": "2026-12-18T00:48:14Z"
     }
   },
   "pcloud-cli": {
@@ -1476,7 +1483,7 @@
         "name": "@kud/pcloud-cli",
         "private": false,
         "bin": {
-          "pcloud": "./dist/cli.js"
+          "pcloud": "./dist/bin.js"
         },
         "node": ">=24",
         "peers": [],
@@ -1606,7 +1613,7 @@
         "bin": {
           "qobuz": "./dist/index.js"
         },
-        "node": ">=20",
+        "node": ">=22",
         "peers": [
           "playwright"
         ],
@@ -1620,10 +1627,10 @@
       }
     },
     "tag": {
-      "name": "v1.1.0",
-      "version": "1.1.0",
-      "sha": "a4e838b7a15e959657903024e4aae2504bb5453d",
-      "date": "2026-11-21T00:55:09Z"
+      "name": "v1.1.1",
+      "version": "1.1.1",
+      "sha": "99e00ff01f0b0c3fba9fe9fe9905695983b49623",
+      "date": "2026-11-24T00:25:23Z"
     }
   },
   "revu-cli": {
@@ -1686,10 +1693,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.6.0",
-      "version": "1.6.0",
-      "sha": "a3e69bfce26773bdd4597d9914755b0f3410e844",
-      "date": "2026-11-21T22:41:15Z"
+      "name": "v1.19.1",
+      "version": "1.19.1",
+      "sha": "b452621764758fbf36e4b3f38f09dfe392fcdbb5",
+      "date": "2026-12-24T12:57:09Z"
     }
   },
   "sim-crafter-cli": {
@@ -1755,7 +1762,7 @@
         "bin": {
           "soap": "dist/index.js"
         },
-        "node": null,
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
         "peers": [],
         "dependencies": [
           "chalk",
@@ -1785,10 +1792,10 @@
       }
     },
     "tag": {
-      "name": "v0.2.0",
-      "version": "0.2.0",
-      "sha": "dfa84ef973bf4b0cd3af6841b8030b2186ff74a4",
-      "date": "2026-11-21T00:37:42Z"
+      "name": "v0.2.1",
+      "version": "0.2.1",
+      "sha": "cc3b533e4346ef315b310c8948a32d92e507e8d2",
+      "date": "2026-11-22T15:45:53Z"
     }
   },
   "sonarqube-cli": {
@@ -1800,7 +1807,7 @@
           "sonarqube": "dist/bin/sonarqube.js",
           "sonarqube-dash": "dist/bin/sonarqube.js"
         },
-        "node": ">=22",
+        "node": ">=22.12",
         "peers": [],
         "dependencies": [
           "@kud/sonarqube",
@@ -1823,10 +1830,10 @@
       "": null
     },
     "tag": {
-      "name": "v0.3.1",
-      "version": "0.3.1",
-      "sha": "97a19b53a520e01e3db6f1eb50e0b916154be508",
-      "date": "2026-11-13T23:12:08Z"
+      "name": "v0.3.4",
+      "version": "0.3.4",
+      "sha": "0470e8f5b86246ffde998877ed826ddd93c61c20",
+      "date": "2026-12-24T23:02:21Z"
     }
   },
   "webext": {

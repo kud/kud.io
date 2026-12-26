@@ -1,3 +1,5 @@
+import { FETCH_TIMEOUT_MS } from "@/lib/fetch-retry"
+
 // Erwann's own recent Bluesky posts, from the public AppView (no auth).
 // Fetched on the server and refreshed by the six-hourly rebuild; any failure
 // returns nothing.
@@ -129,7 +131,10 @@ export const PROFILE_URL = `https://bsky.app/profile/${HANDLE}`
 
 const getPosts = async (): Promise<BlueskyPost[]> => {
   try {
-    const response = await fetch(FEED, { next: { revalidate: REVALIDATE } })
+    const response = await fetch(FEED, {
+      next: { revalidate: REVALIDATE },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    })
     if (!response.ok) return []
     const { feed } = (await response.json()) as { feed?: FeedItem[] }
     return (feed ?? [])

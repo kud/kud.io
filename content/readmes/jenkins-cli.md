@@ -19,31 +19,41 @@ hasDocs: true
 npm install -g @kud/jenkins-cli
 ```
 
-Binary: `jenkins` · Requires Node.js >= 22
+Binary: `jenkins` · Requires Node.js >= 22.12
 
 ## Usage
 
 ```console
 $ jenkins why acme/api-gateway/feature/login
-acme/api-gateway/feature/login #12  FAILURE
+  ✗ acme/api-gateway/feature/login #12 · failed at E2E tests · 6m 12s
+  https://ci.example.com/job/acme/job/api-gateway/job/feature%2Flogin/12/
 
-stage Image scan  UNSTABLE  error signal: 3 high vulnerabilities
+  ⚠ unstable  Image scan
+              3 high vulnerabilities
 
-stage E2E tests  FAILED
-step  npm test  FAILED
-  line 1 of 15
-     FAIL  src/cart.test.ts > applies the coupon
-    Error: expected 3 to be 4
+  ✗ failed    E2E tests, in npm test
+               FAIL  src/cart.test.ts > applies the coupon
+              Error: expected 3 to be 4
+              line 1 of 15
 
-    ⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯
-     Test Files  1 failed | 4 passed (5)
-    chmod 644 out/0
-  last lines hidden (--tail to show)
+  - not run   Deploy
 
-skipped (earlier failure): Deploy
+  Tests · 1 of 5 failed
+
+  ✗ failed    cart.applies the coupon
+              Error: expected 3 to be 4
+
+  Log: jenkins why acme/api-gateway/feature/login 12 --tail
 
 $ jenkins status my-pipeline
-✔ my-pipeline #42  SUCCESS  (2m 14s)
+  ✓ my-pipeline #42 · passed · 2m 14s
+
+  Started  today 14:02
+  Cause    Started by an SCM change
+
+  Parameters
+
+  BRANCH  main
 
 $ jenkins logs my-pipeline --follow
 $ jenkins interactive

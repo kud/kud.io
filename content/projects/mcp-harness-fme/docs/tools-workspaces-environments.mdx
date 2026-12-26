@@ -15,12 +15,14 @@ identifiers. Start here, then feed the IDs into the
 
 List all FME workspaces in the account.
 
-| Argument | Type   | Default | Description                 |
-| -------- | ------ | ------- | --------------------------- |
-| `limit`  | number | `20`    | Number of results to return |
-| `offset` | number | `0`     | Pagination offset           |
+| Argument | Type   | Default | Description                          |
+| -------- | ------ | ------- | ------------------------------------ |
+| `limit`  | number | `20`    | Number of results to return (max 50) |
+| `offset` | number | `0`     | Pagination offset                    |
 
-The returned objects contain the `id` you pass as `workspace_id` everywhere else.
+The returned objects contain the `id` you pass as `workspace_id` everywhere else, and
+`requiresTitleAndComments`, which says whether changes to a definition need a `title`
+and a `comment`.
 
 ## 🌍 Environments
 
@@ -28,9 +30,9 @@ The returned objects contain the `id` you pass as `workspace_id` everywhere else
 
 List all environments in a workspace (e.g. _Staging_, _Production_).
 
-| Argument       | Type   | Description      |
-| -------------- | ------ | ---------------- |
-| `workspace_id` | string | The workspace ID |
+| Argument       | Type   | Description              |
+| -------------- | ------ | ------------------------ |
+| `workspace_id` | string | The workspace ID or name |
 
 Environment tools accept either the environment **ID or name** as
 `environment_id`.
@@ -42,9 +44,9 @@ Environment tools accept either the environment **ID or name** as
 List all traffic types in a workspace (e.g. `user`, `account`). You need a traffic
 type to create a feature flag or a rule-based segment.
 
-| Argument       | Type   | Description      |
-| -------------- | ------ | ---------------- |
-| `workspace_id` | string | The workspace ID |
+| Argument       | Type   | Description              |
+| -------------- | ------ | ------------------------ |
+| `workspace_id` | string | The workspace ID or name |
 
 ## 🧭 A typical discovery flow
 

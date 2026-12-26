@@ -6,57 +6,29 @@ hasDocs: true
 
 ## Features
 
-- **38 tools** — covers workspaces, environments, feature flags, flag definitions, segments, rule-based segments, and change requests.
-- **Kill & restore** — instantly kill a flag to force all traffic to the default treatment, or restore it with a single tool call.
-- **Safety guard** — every destructive operation (delete, kill, archive, disable) requires `confirm: true`, preventing accidental changes.
-- **Rule-based segments** — create, update, enable, disable, and submit change requests for rule-based segments per environment.
-- **Change request flow** — submit segment definition changes with optional approvers for teams that require approval gates.
-- **Zero-config startup** — reads `MCP_HARNESS_FME_API_KEY` from the environment and exits immediately if it is missing.
+- **40 tools** — workspaces, environments, feature flags and their definitions, classic and rule-based segments, and change requests
+- **One flag, every environment** — `compare_flag_environments` reads them all in one call and lists the fields that differ; `get_flag_history` shows what changed and when, for changes made through an approval flow
+- **Kill and restore** — kill a flag to send all traffic to its default treatment, and bring it back with one more call
+- **A guard on destructive calls** — every delete, kill, archive and disable needs `confirm: true`
+- **Readable by default** — times come with an ISO 8601 twin, owners with their names, and you can pass workspaces and environments by name or ID
+- **Approval flows** — submit a rule-based segment change as a request, with approvers if you need them
 
 ## Install
 
-Add to your MCP client config (see Usage below), or install globally to run manually:
+There's nothing to install: your MCP client runs the server with `npx`. You need Node.js 20 or later and a [Harness FME API key](https://kud.io/projects/mcp-harness-fme/docs). To check that it starts:
 
 ```sh
-npx --yes @kud/mcp-harness-fme@latest
+MCP_HARNESS_FME_API_KEY=your_api_key npx --yes @kud/mcp-harness-fme@latest
 ```
-
-Set the environment variable `MCP_HARNESS_FME_API_KEY` to your Harness FME API key before starting the server.
 
 ## Usage
 
-This is a standard stdio MCP server — it works with any MCP client (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Zed, …). Add it to your client's MCP config:
+Ask in plain words, and your assistant picks the tool:
 
-```json
-{
-  "mcpServers": {
-    "harness-fme": {
-      "command": "npx",
-      "args": ["--yes", "@kud/mcp-harness-fme@latest"],
-      "env": {
-        "MCP_HARNESS_FME_API_KEY": "your_api_key"
-      }
-    }
-  }
-}
+```console
+> Is new-checkout set up the same way in Staging and Production?
+
+compare_flag_environments  workspace: Shop  flag: new-checkout
+  Not quite. Both default to "off", but Staging lets all its traffic
+  into the rules and Production only 20%.
 ```
-
-Most clients read this `mcpServers` shape — Claude Desktop's config file, Cursor's `.cursor/mcp.json`, Windsurf, Cline, and so on. For **Claude Code**, there's a CLI shortcut:
-
-```sh
-claude mcp add --transport stdio --scope user harness-fme \
-  --env MCP_HARNESS_FME_API_KEY=your_api_key \
-  -- npx --yes @kud/mcp-harness-fme@latest
-```
-
-To enable the `get_flag_url` deep-link tool, also set two optional keys — add them to the `env` block above (or as extra `--env` flags for the CLI). See [Configuration](#configuration) for where to find their values.
-
-```json
-"env": {
-  "MCP_HARNESS_FME_API_KEY": "your_api_key",
-  "MCP_HARNESS_FME_ACCOUNT_ID": "your_account_id",
-  "MCP_HARNESS_FME_ORG_GUID": "your_org_guid"
-}
-```
-
-Leave them out and every other tool still works — `get_flag_url` just reports what's missing.
