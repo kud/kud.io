@@ -324,14 +324,16 @@ export const EditionView = ({
                                   <span className={styles.sourceName}>
                                     {source.label[lang]}
                                   </span>
-                                  <span className={styles.host}>
-                                    {hostOf(source.url)}
-                                  </span>
-                                  <span
-                                    className={styles.sourceArrow}
-                                    aria-hidden="true"
-                                  >
-                                    ↗
+                                  <span className={styles.sourceWhere}>
+                                    <span className={styles.host}>
+                                      {hostOf(source.url)}
+                                    </span>
+                                    <span
+                                      className={styles.sourceArrow}
+                                      aria-hidden="true"
+                                    >
+                                      ↗
+                                    </span>
                                   </span>
                                 </a>
                               </li>

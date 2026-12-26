@@ -958,6 +958,15 @@
   text-underline-offset: 3px;
 }
 
+/* The host and its outbound mark wrap as one, so the mark never sits alone on
+   a line. */
+.sourceWhere {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
+}
+
 .sourceArrow {
   font-size: 0.9em;
   color: var(--fg-3);
