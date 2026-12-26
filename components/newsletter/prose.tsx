@@ -6,6 +6,8 @@ import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
 import { unified } from "unified"
 import { rehypeLead } from "@/lib/newsletter/lead"
+import { typographFrenchTree, type TypographyNode } from "@/lib/newsletter/french-typography"
+import type { Lang } from "@/lib/newsletter/language"
 
 // An item's prose: paragraphs, lists, quotes, emphasis and links. No raw HTML
 // (remark-rehype drops it unless rehype-raw is added, and it must not be), no
@@ -50,6 +52,7 @@ const Bare = ({ children }: { children?: ReactNode }) => <>{children}</>
 
 export const Prose = async ({
   markdown,
+  lang,
   className,
   citationClassName,
   citations = false,
@@ -57,6 +60,7 @@ export const Prose = async ({
   blockLeads = false,
 }: {
   markdown: string
+  lang: Lang
   className?: string
   citationClassName?: string
   citations?: boolean
@@ -67,6 +71,9 @@ export const Prose = async ({
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(() => (tree: unknown) => {
+      if (lang === "fr") typographFrenchTree(tree as TypographyNode)
+    })
     .use(inline ? [] : [[rehypeLead, { blockLeads }]])
     .use(rehypeReact, {
       Fragment,
