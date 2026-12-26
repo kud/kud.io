@@ -815,10 +815,11 @@
   fill: var(--sticker-ink) !important;
 }
 
-/* An edge label stays a plain patch of the diagram's ground, not a framed tag. */
+/* An edge label stays a faint patch over its line, not a framed tag. */
 .diagram :global(.edgeLabel rect) {
   rx: 0;
   stroke: none !important;
+  opacity: 0.5;
 }
 
 .diagramZoom,

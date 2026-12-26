@@ -39,11 +39,14 @@ const renderMermaid = (id: string, source: string, root: HTMLElement) => {
       fontFamily: style.fontFamily,
       fontSize: "14px",
       nodePaddingX: 16,
+      arrowheadLength: 10,
+      arrowheadWidth: 11,
     },
     flowchart: {
       useMaxWidth: true,
       htmlLabels: false,
       curve: "rounded" as const,
+      rankSpacing: 42,
     },
   }
 
