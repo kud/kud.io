@@ -101,6 +101,7 @@ export const EditionView = ({
       lang={lang}
       styles={styles}
     >
+      <div className={styles.progress} aria-hidden="true" />
       <div
         id={EDITION_ROOT_ID}
         className={styles.edition}
