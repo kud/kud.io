@@ -922,7 +922,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 8px;
-  margin: 0;
+  /* Pull the list out by the links' side padding, so their text starts under
+     the "Sources" label and the tap area hangs in the margin. */
+  margin: 0 -9px;
   padding: 0;
   list-style: none;
 }
