@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T18:38:00.000+00:00",
+  "publishedAt": "2026-12-16T08:51:43Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on se demande si l’intelligence artificielle a vraiment « résolu » le repliement des protéines, avec un philosophe des sciences qui répond non. Puis le plus grand échange de prisonniers de la guerre en Ukraine, la dernière ligne droite du budget français, la mort du chef kayapo Raoni et la Cour pénale internationale qui demande à l’Europe de la protéger. On explique Corsia, le mécanisme carbone de l’aviation que la Chine rejoint, et, côté technique, une filière de recrutement pour l’armée russe qu’Anthropic dit avoir démantelée. Et trois trouvailles : des maisons chauffées par le seul soleil himalayen, un jeu d’enquête musicale et un Ruby écrit en Zig.",
+    "en": "Tonight, we ask whether artificial intelligence really “solved” protein folding, with a philosopher of science who says it did not. Then the largest prisoner exchange of the war in Ukraine, the final stretch of France’s budget, the death of the Kayapó chief Raoni and the International Criminal Court asking Europe for protection. We explain Corsia, the aviation carbon scheme China is joining, and, on the technical side, a recruitment pipeline for Russia’s army that Anthropic says it has dismantled. And three finds: homes heated by Himalayan sunshine alone, a musical detective game and a Ruby written in Zig."
+  },
+  "readingMinutes": {
+    "fr": 12,
+    "en": 11
+  },
+  "wordCount": {
+    "fr": 2473,
+    "en": 2297
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on se demande si l’intelligence artificielle a vraiment « résolu » le repliement des protéines, avec un philosophe des sciences qui répond non. Puis le plus grand échange de prisonniers de la guerre en Ukraine, la dernière ligne droite du budget français, la mort du chef kayapo Raoni et la Cour pénale internationale qui demande à l’Europe de la protéger. On explique Corsia, le mécanisme carbone de l’aviation que la Chine rejoint, et, côté technique, une filière de recrutement pour l’armée russe qu’Anthropic dit avoir démantelée. Et trois trouvailles : des maisons chauffées par le seul soleil himalayen, un jeu d’enquête musicale et un Ruby écrit en Zig.",
+      "en": "Tonight, we ask whether artificial intelligence really “solved” protein folding, with a philosopher of science who says it did not. Then the largest prisoner exchange of the war in Ukraine, the final stretch of France’s budget, the death of the Kayapó chief Raoni and the International Criminal Court asking Europe for protection. We explain Corsia, the aviation carbon scheme China is joining, and, on the technical side, a recruitment pipeline for Russia’s army that Anthropic says it has dismantled. And three finds: homes heated by Himalayan sunshine alone, a musical detective game and a Ruby written in Zig."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "SCIENCES",
+        "en": "SCIENCE"
+      },
+      "title": {
+        "fr": "AlphaFold a-t-il résolu le repliement des protéines ?",
+        "en": "Did AlphaFold solve protein folding?"
+      },
+      "summary": {
+        "fr": "AlphaFold, le programme de Google DeepMind qui prédit la forme des protéines, est souvent présenté comme la plus belle réussite de l’IA en science : ses principaux auteurs ont reçu la moitié du prix Nobel de chimie 2024. Dans un essai publié ce 15 décembre par Aeon, Gregor Greslehner, philosophe des sciences formé à la biologie moléculaire et chercheur postdoctoral à l’université de Vienne, conteste pourtant la formule selon laquelle le « problème du repliement » serait résolu. Prédire une structure, écrit-il, n’est pas expliquer comment et pourquoi une protéine se replie.",
+        "en": "AlphaFold, Google DeepMind’s program for predicting the shape of proteins, is often held up as AI’s finest achievement in science: its lead researchers shared half of the 2024 Nobel Prize in Chemistry. In an essay published by Aeon on 15 December, Gregor Greslehner, a philosopher of science trained in molecular biology and a postdoctoral researcher at the University of Vienna, nonetheless disputes the claim that the “protein folding problem” has been solved. Predicting a structure, he writes, is not the same as explaining how and why a protein folds."
+      },
+      "sources": [
+        {
+          "url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+          "label": {
+            "fr": "Aeon · Gregor Greslehner",
+            "en": "Aeon · Gregor Greslehner"
+          }
+        },
+        {
+          "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+          "label": {
+            "fr": "Quanta Magazine · Mohammed AlQuraishi",
+            "en": "Quanta Magazine · Mohammed AlQuraishi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "UKRAINE",
+        "en": "UKRAINE"
+      },
+      "title": {
+        "fr": "Le plus grand échange de prisonniers de la guerre a commencé",
+        "en": "The war’s largest prisoner exchange has begun"
+      },
+      "summary": {
+        "fr": "La Russie et l’Ukraine ont échangé mardi 15 décembre 500 prisonniers de guerre chacune, dans la région de Homel, au Bélarus, près de leurs deux frontières : c’est la première étape de l’échange le plus important depuis l’invasion de février 2022. Donald Trump avait annoncé vendredi que 1 702 prisonniers seraient rendus de chaque côté, soit 3 404 au total ; l’accord avait été négocié en novembre lors de pourparlers à Abou Dhabi, avec la médiation des États-Unis et, selon Al Jazeera, des Émirats arabes unis. Volodymyr Zelensky a confirmé le retour de 500 Ukrainiens, dont certains gravement malades ou blessés et détenus depuis 2022, et a souhaité que « les prochaines étapes » suivent « très bientôt ». L’opération doit se poursuivre mercredi ; les chiffres définitifs ne sont pas encore connus. Lundi, Moscou avait annoncé trois cessez-le-feu de 48 heures pendant les fêtes de Noël et du Nouvel An, que Kyiv dit soutenir ; leur respect reste à vérifier, et les négociations de paix restent bloquées, notamment sur la question des territoires.",
+        "en": "Russia and Ukraine each handed over 500 prisoners of war on Tuesday 15 December, in Belarus’s Homel region, close to both their borders: the first stage of the largest exchange since the full-scale invasion of February 2022. Donald Trump had said on Friday that 1,702 prisoners would be returned by each side, 3,404 in all; the deal was negotiated in November at talks in Abu Dhabi, mediated by the United States and, according to Al Jazeera, the United Arab Emirates. Volodymyr Zelensky confirmed that 500 Ukrainians were coming home, some seriously ill or wounded and some held since 2022, and said “the next stages” should follow “in the very near future”. The operation is due to continue on Wednesday; final figures are not yet known. On Monday, Moscow announced three 48-hour ceasefires over Christmas and New Year, which Kyiv says it supports; whether they hold remains to be seen, and peace talks are still deadlocked, not least over territory."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.france24.com/en/europe/20261215-russia-and-ukraine-begin-largest-prisoner-swap-of-war-russian-state-media-says",
+          "label": {
+            "fr": "France 24 · AFP",
+            "en": "France 24 · AFP"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "FRANCE",
+        "en": "FRANCE"
+      },
+      "title": {
+        "fr": "Budget 2027 : la gauche censure, le RN s’abstient, le 49.3 continue",
+        "en": "The 2027 budget: the left moves to censure, the National Rally holds back, Article 49.3 rolls on"
+      },
+      "summary": {
+        "fr": "L’Assemblée nationale a rejeté lundi 14 décembre quatre motions de censure déposées par la gauche contre le recours au 49.3, l’article de la Constitution qui permet de faire passer un texte sans vote, sur les recettes du budget de l’État et de la Sécurité sociale pour 2027. Il a manqué à chacune une centaine de voix pour atteindre la majorité absolue : le Rassemblement national ne les a pas votées. Son député Jean-Philippe Tanguy a invoqué le risque d’une crise financière et revendiqué deux gains, la réindexation des pensions sur l’inflation et un répit fiscal pour certains nouveaux retraités ; la socialiste Dieynaba Diop a dénoncé un « pacte de non-censure ». Le Premier ministre, Sébastien Lecornu, a aussitôt engagé le 49.3 sur les dépenses des deux budgets ; de nouvelles motions doivent être votées mercredi matin, et le gouvernement vise une adoption définitive le 18 décembre, après le Sénat. Le texte vise un déficit public de 5 % du PIB. Selon le ministre de l’Économie, Roland Lescure, l’effort sur les dépenses de l’État atteint 11 milliards d’euros, avec 1 800 postes supprimés en administration centrale et 3 000 chez les opérateurs ; MaPrimeRénov’, l’aide à la rénovation énergétique, perd environ 1 milliard.",
+        "en": "On Monday 14 December, France’s National Assembly rejected four no-confidence motions tabled by the left against the use of Article 49.3, the constitutional provision that lets a bill pass without a vote, on the revenue side of the 2027 state and social security budgets. Each fell about a hundred votes short of an absolute majority: the far-right National Rally did not back them. Its deputy Jean-Philippe Tanguy cited the risk of a financial crisis and claimed two wins, pensions re-indexed to inflation and a tax reprieve for some new retirees; the Socialist Dieynaba Diop denounced a “non-censure pact”. The prime minister, Sébastien Lecornu, immediately invoked 49.3 again on the spending side of both budgets; new motions are due to be voted on Wednesday morning, and the government is aiming for final adoption on 18 December, after the Senate. The budget targets a public deficit of 5% of GDP. According to the economy minister, Roland Lescure, savings on state spending total €11bn, with 1,800 posts cut in central government and 3,000 in public agencies; MaPrimeRénov’, the home energy-renovation grant, loses about €1bn."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/fr/france/20261214-budget-2027-s%C3%A9bastien-lecornu-affronte-quatre-nouvelles-motions-de-censure-lundi",
+          "label": {
+            "fr": "France 24",
+            "en": "France 24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "BRÉSIL",
+        "en": "BRAZIL"
+      },
+      "title": {
+        "fr": "Raoni, la voix de l’Amazonie, est mort",
+        "en": "Raoni, the voice of the Amazon, has died"
+      },
+      "summary": {
+        "fr": "Le chef kayapo Raoni Metuktire est mort lundi 14 décembre, à 94 ans selon sa famille, a annoncé son petit-fils à l’AFP. Il avait été hospitalisé samedi à Peixoto de Azevedo, dans l’État du Mato Grosso, pour un choc septique ; son institut avait révélé en septembre un cancer de l’appareil digestif et des soins palliatifs à domicile. Devenu célèbre au Brésil dans les années 1970 en s’opposant à la route transamazonienne sous la dictature militaire (1964-1985), il avait fait en 1989 sa première tournée internationale après sa rencontre avec le chanteur Sting. Selon l’Articulation des peuples autochtones du Brésil (APIB), il a « consacré sa vie à la défense des territoires autochtones, de l’Amazonie et de la vie ». Il avait aussi dénoncé Jair Bolsonaro devant la Cour pénale internationale pour crimes contre l’humanité, et critiqué Lula pour des projets pétroliers près de l’embouchure de l’Amazone. Le président brésilien a décrété trois jours de deuil national et salué un « géant » ; Emmanuel Macron a dit perdre « un ami ». Son corps devait être conduit mardi à Piaraçu, son village au bord du Xingu, pour des funérailles selon les rites kayapos.",
+        "en": "The Kayapó chief Raoni Metuktire died on Monday 14 December, aged 94 according to his family, his grandson told AFP. He had been admitted to hospital on Saturday in Peixoto de Azevedo, in the state of Mato Grosso, with septic shock; in September his institute had disclosed a cancer of the digestive tract and palliative care at home. He became famous in Brazil in the 1970s by opposing the Trans-Amazonian highway under the military dictatorship (1964–1985), and made his first international tour in 1989 after meeting the singer Sting. He “devoted his life to defending Indigenous territories, the Amazon and life”, said the Articulation of Indigenous Peoples of Brazil (APIB). He also accused Jair Bolsonaro of crimes against humanity before the International Criminal Court, and criticised Lula over oil exploration near the mouth of the Amazon. Brazil’s president declared three days of national mourning and hailed a “giant”; Emmanuel Macron said he had lost “a friend”. His body was to be taken on Tuesday to Piaraçu, his village on the Xingu river, for a funeral according to Kayapó rites."
+      },
+      "sources": [
+        {
+          "url": "https://www.lalibre.be/international/amerique/2026/12/14/bresil-le-cacique-raoni-defenseur-emblematique-de-lamazonie-est-decede-TG37UIDRQVAK3KSGUFD7UAIUZU/",
+          "label": {
+            "fr": "La Libre · Belga",
+            "en": "La Libre · Belga"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "JUSTICE",
+        "en": "JUSTICE"
+      },
+      "title": {
+        "fr": "La Cour pénale internationale demande à l’Europe de la protéger des sanctions américaines",
+        "en": "The International Criminal Court asks Europe to shield it from US sanctions"
+      },
+      "summary": {
+        "fr": "En recevant mardi 15 décembre à Strasbourg le prix Sakharov, la récompense du Parlement européen pour les droits humains, la Cour pénale internationale (CPI) a demandé à l’Union européenne de passer aux actes. Son vice-président, le juge Rosario Aitala, a jugé « urgentes et inévitables » deux mesures, selon l’AFP : que la Commission active le « règlement de blocage », qui interdit aux entreprises européennes de se conformer à des sanctions extraterritoriales, et que la Cour obtienne un compte auprès d’une banque centrale de la zone euro. Neuf transactions sur dix de la CPI ont lieu dans l’UE, a-t-il souligné. Le greffier, Osvaldo Zavala Giler, décrit des banques et des assureurs qui ne veulent plus travailler avec elle par excès de zèle vis-à-vis des mesures américaines. Washington, qui avait déjà sanctionné juges et procureurs après les mandats d’arrêt de 2024 contre Benyamin Nétanyahou et Yoav Gallant, a étendu en octobre ses sanctions à toute la Cour ; elles doivent entrer en vigueur en avril. L’UE se dit « prête à prendre toutes les mesures nécessaires » mais n’a rien activé ; l’efficacité du règlement de blocage, utilisé contre les sanctions visant l’Iran et Cuba, est discutée.",
+        "en": "Accepting the Sakharov Prize, the European Parliament’s human rights award, in Strasbourg on Tuesday 15 December, the International Criminal Court (ICC) asked the European Union to act. Its vice-president, Judge Rosario Aitala, called two measures “urgent and unavoidable”, according to AFP: that the European Commission activate the “blocking statute”, which bars European companies from complying with extraterritorial sanctions, and that the court be given an account at a eurozone central bank. Nine in ten of the ICC’s financial transactions take place in the EU, he said. The registrar, Osvaldo Zavala Giler, described banks and insurers no longer willing to work with the court, out of “overcompliance” with the US measures. Washington, which had already sanctioned judges and prosecutors after the 2024 arrest warrants for Benjamin Netanyahu and Yoav Gallant, extended its sanctions to the whole court in October; they are due to take effect in April. The EU says it is “ready to take any necessary measures” but has activated nothing; the blocking statute, used against US sanctions on Iran and Cuba, is of disputed effectiveness."
+      },
+      "sources": [
+        {
+          "url": "https://www.france24.com/en/europe/20261215-icc-urges-eu-to-act-now-and-protect-it-against-looming-us-sanctions",
+          "label": {
+            "fr": "France 24 · AFP",
+            "en": "France 24 · AFP"
+          }
+        },
+        {
+          "url": "https://aljazeera.com/news/2026/10/22/us-sanctioned-icc-wins-sakharov-prize-eus-top-human-rights-award",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "Corsia, la compensation carbone des vols internationaux",
+        "en": "Corsia, carbon offsetting for international flights"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. La Chine participera pour la première fois à Corsia, de 2027 à 2029. Annoncé à la COP31 en novembre par le vice-président Han Zheng et confirmé par l’autorité chinoise de l’aviation civile, ce ralliement est décortiqué ce 15 décembre par Carbon Brief, un site britannique spécialisé dans le climat. Avec le Brésil, l’Inde et la Russie, eux aussi engagés à partir de 2027, les 134 États tenus de participer ont désormais confirmé, et le dispositif devrait couvrir au moins 86 % du CO2 de l’aviation internationale, selon l’IATA, l’association des compagnies aériennes.",
+        "en": "Why it's in the news. China will take part in Corsia for the first time, from 2027 to 2029. Announced at COP31 in November by Vice-President Han Zheng and confirmed by China’s civil aviation authority, the move is unpacked on 15 December by Carbon Brief, a UK website specialising in climate. With Brazil, India and Russia also signed up from 2027, all 134 states required to take part have now confirmed, and the scheme should cover at least 86% of international aviation’s CO2, according to IATA, the airlines’ trade association."
+      },
+      "sources": [
+        {
+          "url": "https://www.carbonbrief.org/qa-why-china-is-joining-corsia-and-what-it-means-for-aviation-emissions",
+          "label": {
+            "fr": "Carbon Brief",
+            "en": "Carbon Brief"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Anthropic dit avoir démantelé une filière de recrutement pour l’armée russe qui s’appuyait sur Claude",
+        "en": "Anthropic says it dismantled a recruitment pipeline for Russia’s army that relied on Claude"
+      },
+      "summary": {
+        "fr": "Anthropic, l’entreprise qui développe l’assistant Claude, a publié le 15 décembre un rapport sur une opération qui cherchait à enrôler des étrangers dans l’armée russe pour des contrats d’un an. Les annonces promettaient des emplois hors combat (chauffeurs, plombiers, techniciens), environ 15 000 dollars à la signature et 2 500 dollars par mois ; selon les documents examinés par l’entreprise, la prime n’était pas destinée à être versée en entier et les recrues devaient aller au front. Les cibles : des demandeurs d’emploi précaires au Zimbabwe, en Eswatini, en République démocratique du Congo, au Botswana, en Équateur et dans au moins dix autres pays. Anthropic attribue « avec un haut degré de confiance » l’opération à Skala Technologies, une société informatique moscovite qu’il décrit comme une façade, et dit n’avoir trouvé aucune preuve que l’État russe la dirige ou la finance. Claude servait de « back-office » : logiciel de suivi des recrues, scripts en anglais, en français et en espagnol, et une application qui suivait la position des recrues et accédait à leurs appels et SMS ; il a refusé, selon le rapport, de falsifier un relevé bancaire ou de fabriquer de fausses lettres de garantie. D’après les documents, environ 190 personnes sont entrées dans la filière en septembre, au moins 15 sont arrivées en Russie et une seule est enregistrée comme engagée. Anthropic a banni les comptes et partagé ses indicateurs ; Meta a supprimé le réseau. C’est le rapport d’une partie intéressée, qui n’a pas été vérifié de façon indépendante.",
+        "en": "Anthropic, the company behind the Claude assistant, published a report on 15 December about an operation that sought to enlist foreign nationals in Russia’s armed forces on one-year contracts. The ads promised non-combat jobs (drivers, plumbers, technicians), about $15,000 on signing and $2,500 a month; according to the documents the company reviewed, the signing payment was never meant to be paid in full and recruits were destined for the front. The targets: economically vulnerable job-seekers in Zimbabwe, Eswatini, the Democratic Republic of the Congo, Botswana, Ecuador and at least ten other countries. Anthropic attributes the operation “with high confidence” to Skala Technologies, a Moscow software company it describes as a front, and says it found no evidence that the Russian state directs or funds it. Claude served as the “back office”: software to track recruits, scripts in English, French and Spanish, and an app that tracked recruits’ location and accessed their calls and texts; according to the report, it refused to falsify a bank statement or produce fake guarantee letters. Per the documents, about 190 people entered the pipeline in September, at least 15 reached Russia and one is recorded as enlisted. Anthropic banned the accounts and shared its indicators; Meta removed the network. This is an interested party’s report and has not been independently verified."
+      },
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          "label": {
+            "fr": "Anthropic",
+            "en": "Anthropic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Google ouvre Lyria 4 aux développeurs et coupe sa musique en temps réel",
+        "en": "Google opens Lyria 4 to developers and switches off its real-time music"
+      },
+      "summary": {
+        "fr": "Google a rendu disponible le 15 décembre, dans l’API Gemini, Lyria 4, son modèle de génération musicale : réservé à l’offre payante, il coûte 0,10 dollar par requête, retouches comprises, et produit des morceaux stéréo en 48 kHz, en MP3 par défaut ou en WAV, avec édition par itérations et par pistes séparées. Chaque sortie porte automatiquement un filigrane SynthID et des métadonnées de provenance C2PA. Le même jour, Google a éteint Lyria RealTime, son modèle expérimental de musique générée en continu, et l’API Live Music qui l’exposait : l’arrêt avait été annoncé le 8 décembre, les requêtes ne sont pas redirigées et, comme le reconnaissait alors le journal des modifications, il n’existe « aucun remplacement direct » pour le streaming en temps réel. Pour une application qui s’appuyait sur ce flux continu, c’est donc une fonction qui disparaît, pas une migration.",
+        "en": "On 15 December Google made Lyria 4, its music-generation model, available in the Gemini API: paid tier only, it costs $0.10 per request, edits included, and produces 48 kHz stereo songs, in MP3 by default or WAV, with iterative and per-stem editing. Every output automatically carries a SynthID watermark and C2PA provenance metadata. The same day, Google switched off Lyria RealTime, its experimental model for continuously generated music, along with the Live Music API that exposed it: the shutdown was announced on 8 December, requests are not rerouted and, as the changelog acknowledged at the time, there is “no drop-in real-time streaming replacement”. For an app built on that continuous stream, a feature disappears rather than migrates."
+      },
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/changelog",
+          "label": {
+            "fr": "Google AI Studio · journal des modifications",
+            "en": "Google AI Studio · changelog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le chauffage central, c’est le soleil",
+        "en": "Central heating by sunshine"
+      },
+      "summary": {
+        "fr": "Au Ladakh, dans l’Himalaya indien, où le thermomètre plonge loin sous zéro l’hiver mais où le soleil brille environ 325 jours par an, des architectes construisent des bâtiments qui se chauffent sans combustible : façades vitrées au sud, murs épais qui stockent la chaleur, parfois remplis de bouteilles d’eau salée, isolation en laine de rebut et en blocs de paille. Le reportage de Reasons to be Cheerful mesure aussi les limites : un surcoût, qu’on amortirait en une quinzaine d’années selon l’ingénieur Sonam Wangchuk, une maison qu’on ne peut pas construire par étapes, et des banques qui refusent de financer des murs en terre. Une leçon d’architecture bioclimatique très concrète.",
+        "en": "In Ladakh, in the Indian Himalayas, where winter temperatures fall far below freezing but the sun shines about 325 days a year, architects are putting up buildings that heat themselves without fuel: south-facing glazing, thick walls that store heat, sometimes filled with bottles of salt water, insulation made from waste wool and straw blocks. The Reasons to be Cheerful report also weighs the limits: a higher build cost, which the engineer Sonam Wangchuk reckons pays for itself in about fifteen years, houses that cannot be built in stages, and banks that will not lend against earth walls. A very concrete lesson in climate-responsive architecture."
+      },
+      "sources": [
+        {
+          "url": "https://reasonstobecheerful.world/passive-solar-heating-ladakh/",
+          "label": {
+            "fr": "Reasons to be Cheerful",
+            "en": "Reasons to be Cheerful"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une enquête qui se joue à l’oreille",
+        "en": "A mystery you solve by ear"
+      },
+      "summary": {
+        "fr": "Family, de Tim Sheinman, qui en signe la musique, les images et le code, vous plonge dans une scène indé des années 1980 imaginaire et oubliée : il faut identifier trente musiciens en écoutant leurs morceaux et en recoupant leurs histoires. Le jeu date de 2020, se joue dans le navigateur ou sous Windows, à prix libre, et compte une note de 4,7 sur 5 sur 415 avis de la plateforme indépendante itch ; un joueur parle d’« une heure environ » très satisfaisante. Un petit bijou pour qui aime la musique autant que les énigmes, en anglais.",
+        "en": "Family, by Tim Sheinman, who made its music, art and code, drops you into an imaginary, forgotten 1980s indie scene: you have to identify thirty musicians by listening to their songs and piecing together their stories. The game dates from 2020, plays in the browser or on Windows, is pay-what-you-want, and holds a 4.7 out of 5 rating from 415 reviews on the independent platform itch; one player describes “a really satisfying hour or so”. A small gem for anyone who loves music as much as puzzles."
+      },
+      "sources": [
+        {
+          "url": "https://owlskip-games.itch.io/family",
+          "label": {
+            "fr": "itch.io · Owlskip Games",
+            "en": "itch.io · Owlskip Games"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Ruby, réécrit en Zig",
+        "en": "Ruby, rewritten in Zig"
+      },
+      "summary": {
+        "fr": "ZRuby est une implémentation du langage Ruby écrite en Zig, publiée sous licence Apache 2.0 par le développeur tenderlove. Le projet assume de troquer un peu de compatibilité contre des optimisations : chaînes littérales figées par défaut, méthodes de base non redéfinissables, annotations de types RBS vérifiées, et des Ractors qui tournent en vrai parallélisme, sans verrou global. Son README est honnête : ZRuby est « plus lent que CRuby aujourd’hui », il faut la version de développement de Zig, et le projet n’est développé que sur macOS (puces Apple) et testé sous Linux x86_64. À lire pour comprendre les compromis qui rendent un langage dynamique difficile à accélérer.",
+        "en": "ZRuby is an implementation of the Ruby language written in Zig, released under the Apache 2.0 licence by the developer tenderlove. The project openly trades some compatibility for optimisation: string literals frozen by default, core methods that cannot be redefined, enforced RBS type annotations, and Ractors that run in true parallel, with no global lock. Its README is candid: ZRuby “is slower than CRuby today”, it needs Zig’s development branch, and it is developed only on macOS (Apple silicon) and tested on x86_64 Linux. Worth reading to understand the trade-offs that make a dynamic language hard to speed up."
+      },
+      "sources": [
+        {
+          "url": "https://github.com/tenderlove/zruby",
+          "label": {
+            "fr": "GitHub · ZRuby",
+            "en": "GitHub · ZRuby"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "La cheffe de la diplomatie européenne, Kaja Kallas, première dirigeante étrangère reçue en Israël depuis l’arrivée au pouvoir de Gadi Eisenkot, a évoqué mardi « une occasion de remettre les relations entre l’UE et Israël sur de nouvelles bases », sans qu’aucune mesure concrète soit annoncée ([Al Jazeera](https://www.aljazeera.com/news/2026/12/15/eu-and-israel-to-reset-ties-kallas-says-new-government-wants-change)).",
+        "en": "The EU’s foreign policy chief, Kaja Kallas, the first foreign dignitary to visit Israel since Gadi Eisenkot took office, spoke on Tuesday of “an opportunity to put EU-Israel relations on a new footing”, though no concrete measure was announced ([Al Jazeera](https://www.aljazeera.com/news/2026/12/15/eu-and-israel-to-reset-ties-kallas-says-new-government-wants-change))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/15/eu-and-israel-to-reset-ties-kallas-says-new-government-wants-change"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Claude Code peut désormais, en bêta et sur activation, s’abonner aux événements envoyés par des serveurs MCP (Model Context Protocol), par exemple la fin d’un build, pour y réagir, à partir de la version 2.1.345 ([Claude · journal des modifications](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code)).",
+        "en": "Claude Code can now, in an opt-in beta, subscribe to events sent by MCP (Model Context Protocol) servers, such as a build finishing, and act on them, from version 2.1.345 ([Claude · changelog](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code))."
+      },
+      "urls": [
+        "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code"
+      ]
+    }
+  ]
+}

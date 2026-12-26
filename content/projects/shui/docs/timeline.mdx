@@ -1,0 +1,122 @@
+---
+title: 🪜 Timeline
+description: The contract for commands that run from top to bottom and leave their log in the scrollback.
+---
+
+A timeline is one rail with steps on it, a question, and an ending that states the outcome. It suits a command that runs from top to bottom and exits. A screen you stay in is not a timeline.
+
+This page is the contract. shui follows it in Zsh and [kud/ink-ui](https://github.com/kud/ink-ui) in Node, and both test against the same [fixtures](https://github.com/kud/shui/tree/main/tests/fixtures/timeline). When the two disagree, the fixtures decide.
+
+```console
+┌  Release 1.4.0
+│
+✓  done       Check · 212 tests
+│
+│             Changes since 1.3.0
+│             - Lists accept a trailing comma
+│
+◇  answered   Publish 1.4.0? yes
+│
+✓  done       Publish
+│
+✓  done       1.4.0 is published.
+```
+
+## 🚦 States
+
+A state is always a glyph **and** a word, never colour alone.
+
+| State        | Line           | ASCII          | Means                                         |
+| ------------ | -------------- | -------------- | --------------------------------------------- |
+| `running`    | spinner + word | spinner + word | happening now, drawn in a terminal only       |
+| `done`       | `✓ done`       | `+ done`       | finished                                      |
+| `stopped`    | `✗ stopped`    | `x stopped`    | failed or interrupted                         |
+| `skipped`    | `- not run`    | `- not run`    | never started, because of what came before it |
+| `asking`     | `◆ your turn`  | `* your turn`  | a question waiting for an answer              |
+| `answered`   | `◇ answered`   | `o answered`   | a question, then its answer: `yes` or `no`    |
+| `unanswered` | `- no answer`  | `- no answer`  | a question nobody answered, then why          |
+| `pending`    | `○` + label    | `.` + label    | a step still to come, under the live line     |
+
+The glyph stands **on the rail**, in the rail's own column, and the line runs on between the glyphs. Nothing else interrupts it. Two spaces, then the word padded to 11 cells, so text always starts in the fifteenth column.
+
+A `pending` row has no word: it is not a state yet, only the road ahead. Its label starts in the fifteenth column like every other entry.
+
+Every glyph, spinner frames included, is one cell wide, or the rail would jog. Nerd Font icons are often drawn wider, so a timeline never uses them.
+
+Without UTF-8 the rail is `/` and `|` instead of `┌` and `│`, and `·` becomes `-`.
+
+## 🧱 Lines
+
+- **One empty rail line between any two entries**: the title, steps, notes, questions, another program's output, the ending. Never two in a row. The one exception is steps that never ran, which follow each other without a gap, so a long list of them does not push the failure off the screen.
+- **A finished step leaves one entry**: its label, then `·` and a short detail if it has one. A step too small to matter can leave none.
+- **A failed step gives its reason** in the same place. Every announced step that never started follows as `not run`.
+- **A note** is text with no state, such as a file list or a proposed message. It stays right of the rail, in the same column as the text of the steps. Below 54 columns that leaves it less than 40, so it starts two spaces after the rail instead. Empty lines at its start and end are dropped.
+- **The ending** is the last glyph on the rail, drawn like a step, with its text in bold and never dimmed, `not run` included. The rail starts at `┌` and stops there. It says what changed, or that nothing did. The caller writes that sentence, and it is drawn once. Announced steps that never ran are listed before it, whatever the ending.
+
+## 📏 Wrapping
+
+- Text wraps on spaces, under the column where it started. A word that does not fit starts the next line. Only a word longer than a whole line is cut.
+- The rail is drawn on every continuation line. After the ending there is no rail, so its continuation lines are indented only.
+- In a note, a line that starts with `- ` or `* ` continues under its text, not under its bullet.
+- Colour inside wrapped text never leaks onto the rail.
+- A width of zero or unknown counts as 80. Below 24 columns nothing is promised.
+- Finished lines belong to the scrollback and are not redrawn when the window changes size. The live line is cut to one row, so a narrower window cannot break it.
+
+## ⏳ The live step
+
+Only the current step is live, and only in a terminal. Its spinner turns on the rail, where the finished step's glyph will be, and the finished line replaces it.
+
+**Output from another program** is captured, never written over a live line. The caller can print it untouched between two steps, without the rail, because it has its own format. The rail goes on after it.
+
+**A step that needs the terminal**, such as a signing passphrase, pauses the live line: nothing is drawn while it runs, the program has the keyboard and the screen to itself, and the finished line comes after it. This is asked for per step, because a timeline cannot guess it.
+
+### What is still to come
+
+The announced steps that have not started yet are drawn under the live line, dimmed, as `pending` rows: the plan, shrinking as the run goes. The live line is a running step, or a question still waiting.
+
+```console
+◆  your turn  KeePass password (hidden)
+│
+○             Paste it here
+○             Test it
+```
+
+- One empty rail line between the live line and the rows, none between the rows.
+- At most five rows. Past that, the fifth reads `and 3 more`.
+- Each row is cut to one line, like the live line.
+- Not drawn when output is piped, or in a window under 12 rows.
+- Cleared with the live line, so it never reaches the scrollback, and never drawn under a note or a finished entry. When the run stops, the same steps follow as `not run`.
+
+A step is announced as `id:Label`. The label is the plan (`Test it`), the finished line says what happened (`Tested the new token · it works`), and the id ties them together. An entry with no id, or whose part before the colon is not one word, is its own id. The plan can be replaced mid-run: what was pending is dropped, and the new labels are the ones listed as `not run`.
+
+## 🙋 Asking
+
+- The question appears once everything above it is printed.
+- `y` and `n` answer at once, in either case. Other keys do nothing.
+- **Enter means no**, shown as `(y/N)`. A command can opt into yes for one question, shown as `(Y/n)`.
+- Keys typed before the question was on screen do not answer it.
+- Ctrl-C, closed input, no terminal and any error are all a no, whatever Enter means.
+- `◆ your turn` is only for a question still waiting. Once answered, the line is replaced by `◇ answered`, with `yes` or `no` after the question, in bold.
+- When nobody answered, the line reads `- no answer`, then `interrupted` after the question for Ctrl-C, or `could not ask` when it could not be drawn. An error never looks like the person's own answer.
+- With no terminal, nothing is asked and no question is drawn. A command that can go ahead without asking offers a flag, and says so in its ending.
+- After a no, the steps that are left follow as `not run`.
+
+### A hidden answer
+
+A secret, such as a password, is asked on the rail as `◆ your turn` and its label, with the steps still to come under it. It reads one line with echo off and the line discipline left canonical, the shape a terminal watches for before it turns on secure keyboard entry. Nothing typed is drawn, not even stars.
+
+- Once answered, the line is cleared: what the command draws next takes its place, the step the answer was for, or a note and the same question again.
+- Ctrl-C reads `- no answer` with `interrupted`, then follows the Ctrl-C rules. Closed input reads `- no answer` with `no input`. When it cannot be asked, `could not ask`.
+- With no terminal, nothing is asked and nothing is drawn.
+
+## 🛑 Ctrl-C
+
+The current step is finished as `stopped`, with `interrupted` as its reason. The rest follow as `not run`, the ending follows, the cursor is restored, and the command exits 130. The caller hears about it first, so it can stop its own work and write the ending. Without a sentence from the caller it reads `Interrupted.` A second Ctrl-C quits at once.
+
+## 🚰 Piped output
+
+The same words on the same lines, with no colour, spinner, cursor codes or wrapping. There is no live line.
+
+## 🚫 Not in the first version
+
+Nested or parallel steps, a list to pick from on the rail, a heavier rail for risky moments, and a still glyph for a running step when motion is off.

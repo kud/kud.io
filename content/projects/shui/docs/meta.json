@@ -1,4 +1,4 @@
 {
   "title": "shui",
-  "pages": ["index", "quick-start", "components", "async", "theming"]
+  "pages": ["index", "quick-start", "components", "async", "timeline", "theming"]
 }

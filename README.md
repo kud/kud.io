@@ -104,7 +104,8 @@ pipeline has three parts, each with one job:
 Statuses in Notion: **Draft** (being written, never published), **Ready**
 (publish it), **Published** (live; set by the workflow, with *Published at*),
 **Failed** (not published; the reason is in *Error*, and setting it back to
-Ready retries).
+Ready retries). When the run failed rather than the edition, the next scheduled
+run retries it by itself, until the day after its date.
 
 ```bash
 # Every Ready edition, without writing anything

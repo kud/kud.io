@@ -15,9 +15,9 @@ gandi doctor
 Token gandi-cli
 Expires in 59 days · 1 entity
 
-✓  domain:view   gandi domain list
+✓  domain:view  gandi domain list
 ○  domain:renew  gandi domain renew
-✓  domain:tech   gandi dns list / set / delete
+✓  domain:tech  gandi dns list / set / delete
 ```
 
 Each scope row tells you what the token can do:
@@ -26,6 +26,10 @@ Each scope row tells you what the token can do:
 - **`○` (dim)** — the scope is not granted. This is **not an error** — it's
   usually an intentional least-privilege choice. The matching command stays
   locked until you re-create the token with that permission ticked.
+
+Each row names the main commands for its scope, not all of them: `domain:tech`,
+for example, also covers `gandi redirect`. Add `--json` for the full token info,
+including every scope Gandi granted.
 
 ## ⏰ When to run it
 
@@ -39,5 +43,6 @@ Each scope row tells you what the token can do:
 
 If no token is configured, or Gandi rejects the one you have, `doctor` (and
 every other command) prints step-by-step setup guidance instead of a cryptic
-error. See [Authentication](/projects/gandi-cli/docs/authentication) to widen or
-narrow your scopes.
+error, and exits with code 1. See
+[Authentication](/projects/gandi-cli/docs/authentication) to widen or narrow your
+scopes.

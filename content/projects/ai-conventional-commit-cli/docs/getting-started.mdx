@@ -34,6 +34,10 @@ AICC_YES=true ai-conventional-commit
 
 When stdout is not a terminal the run is quiet: one line, `✓ <sha> <subject> · <N> files +<ins> −<del>`, on success, and full errors on stderr. Pass `--verbose` (or `AICC_QUIET=0`) to keep the full output.
 
+If the staged files change while the message is being written (another program or another
+terminal sharing the checkout, for instance), nothing is committed: the run names the files,
+leaves the index alone and exits 1.
+
 Pick and save your preferred model:
 
 ```bash
@@ -42,30 +46,31 @@ ai-conventional-commit models --interactive --save
 
 ## ⚡ Commands
 
-| Command                                           | Description                                                    |
-| ------------------------------------------------- | -------------------------------------------------------------- |
-| `ai-conventional-commit`                          | Generate a single commit suggestion from staged diff (default) |
-| `ai-conventional-commit generate`                 | Explicit alias of the root command                             |
-| `ai-conventional-commit split [n]`                | Cluster staged changes into `n` commits and execute each       |
-| `ai-conventional-commit refine`                   | Refine the last generated commit message                       |
-| `ai-conventional-commit reword [hash]`            | AI-assisted reword of an existing commit                       |
-| `ai-conventional-commit models`                   | List models across providers; `-i --save` to pick a default    |
-| `ai-conventional-commit config show`              | Show the merged resolved configuration and its sources         |
-| `ai-conventional-commit config get <key>`         | Read a single configuration value                              |
-| `ai-conventional-commit config set <key> <value>` | Persist a configuration value globally                         |
+| Command                                           | Description                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `ai-conventional-commit`                          | Generate a single commit suggestion from staged diff (default)                             |
+| `ai-conventional-commit generate`                 | Explicit alias of the root command                                                         |
+| `ai-conventional-commit split`                    | Switched off, see [Splitting Commits](/projects/ai-conventional-commit-cli/docs/splitting) |
+| `ai-conventional-commit refine`                   | Refine the last generated commit message                                                   |
+| `ai-conventional-commit reword [hash]`            | AI-assisted reword of an existing commit                                                   |
+| `ai-conventional-commit models`                   | List models across providers; `-i --save` to pick a default                                |
+| `ai-conventional-commit config show`              | Show the merged resolved configuration and its sources                                     |
+| `ai-conventional-commit config get <key>`         | Read a single configuration value                                                          |
+| `ai-conventional-commit config set <key> <value>` | Persist a configuration value globally                                                     |
 
 ## 🔧 Flags
 
-| Flag                                        | Description                                                                                    |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `--style <standard\|gitmoji\|gitmoji-pure>` | Override the commit style for this run                                                         |
-| `--model <provider/name>`                   | Override the active model for this run                                                         |
-| `-y, --yes`                                 | Skip all confirmation prompts                                                                  |
-| `--shorter`                                 | Ask the model to shorten the message (refine)                                                  |
-| `--longer`                                  | Ask the model to expand the message (refine)                                                   |
-| `--scope <scope>`                           | Force a specific scope (refine)                                                                |
-| `-q, --quiet`                               | One line after committing (generate); default when stdout is not a terminal, or `AICC_QUIET=1` |
-| `--verbose`                                 | Full output even when stdout is not a terminal (generate), or `AICC_QUIET=0`                   |
+| Flag                                        | Description                                                                                           |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `--style <standard\|gitmoji\|gitmoji-pure>` | Override the commit style for this run                                                                |
+| `--model <provider/name>`                   | Override the active model for this run                                                                |
+| `-y, --yes`                                 | Skip all confirmation prompts                                                                         |
+| `--allow-secrets`                           | Commit even if an environment file, a private key or a token with a known format is staged (generate) |
+| `--shorter`                                 | Ask the model to shorten the message (refine)                                                         |
+| `--longer`                                  | Ask the model to expand the message (refine)                                                          |
+| `--scope <scope>`                           | Force a specific scope (refine)                                                                       |
+| `-q, --quiet`                               | One line after committing (generate); default when stdout is not a terminal, or `AICC_QUIET=1`        |
+| `--verbose`                                 | Full output even when stdout is not a terminal (generate), or `AICC_QUIET=0`                          |
 
 ## ✏️ Refine & reword
 
