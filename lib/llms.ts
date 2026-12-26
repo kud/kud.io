@@ -1,4 +1,5 @@
 import { getAllPosts, postPath } from "@/lib/blog"
+import { dossierPath, getAllDossiers } from "@/lib/dossiers"
 import { getProjects, type Project } from "@/lib/projects"
 import { getApp, appDisplayName, productUrl } from "@/lib/app"
 import { groupByCategory, isAppCategory } from "@/lib/categories"
@@ -118,11 +119,14 @@ const newsletterLinks = async (): Promise<LlmsLink[]> =>
   )
 
 export const buildLlmsDocument = async (): Promise<LlmsDocument> => {
-  const [projects, posts, editions] = await Promise.all([
+  const [projects, posts, allDossiers, editions] = await Promise.all([
     getProjects(),
     getAllPosts(),
+    getAllDossiers(),
     newsletterLinks(),
   ])
+  // A draft placeholder is not something to point a model at.
+  const dossiers = allDossiers.filter((dossier) => !dossier.draft)
   const groups = groupByCategory(projects)
 
   const apps = groups
@@ -145,6 +149,17 @@ export const buildLlmsDocument = async (): Promise<LlmsDocument> => {
       name: post.title,
       url: `${SITE}${postPath(post)}`,
       notes: [post.date.slice(0, 10), post.description]
+        .filter(Boolean)
+        .join(" — "),
+    })),
+  }
+
+  const dossierLinks = {
+    title: "Dossiers",
+    links: dossiers.map((dossier) => ({
+      name: dossier.title,
+      url: `${SITE}${dossierPath(dossier)}`,
+      notes: [dossier.dataAsOf && `Data as of ${dossier.dataAsOf}`, dossier.description]
         .filter(Boolean)
         .join(" — "),
     })),
@@ -179,6 +194,16 @@ export const buildLlmsDocument = async (): Promise<LlmsDocument> => {
             url: `${SITE}/blog`,
             notes: "Notes on systems, tooling, and the trade-offs behind them.",
           },
+          ...(dossiers.length > 0
+            ? [
+                {
+                  name: "Dossiers",
+                  url: `${SITE}/dossiers`,
+                  notes:
+                    "In-depth, data-led pieces with charts and maps, each a dated snapshot with its sources.",
+                },
+              ]
+            : []),
           {
             name: "Newsletter",
             url: `${SITE}/newsletter`,
@@ -193,6 +218,7 @@ export const buildLlmsDocument = async (): Promise<LlmsDocument> => {
         ],
       },
       writing,
+      ...(dossiers.length > 0 ? [dossierLinks] : []),
       { title: "Newsletter editions", links: editions },
       ...catalogue,
     ],
