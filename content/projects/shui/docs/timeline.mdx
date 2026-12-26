@@ -31,7 +31,7 @@ A state is always a glyph **and** a word, never colour alone.
 | `running`    | spinner + word | spinner + word | happening now, drawn in a terminal only       |
 | `done`       | `✓ done`       | `+ done`       | finished                                      |
 | `stopped`    | `✗ stopped`    | `x stopped`    | failed or interrupted                         |
-| `skipped`    | `- not run`    | `- not run`    | never started, because of what came before it |
+| `skipped`    | `- not run`    | `- not run`    | never started, either skipped mid-run or after an earlier stop |
 | `asking`     | `◆ your turn`  | `* your turn`  | a question waiting for an answer              |
 | `answered`   | `◇ answered`   | `o answered`   | a question, then its answer: `yes` or `no`    |
 | `unanswered` | `- no answer`  | `- no answer`  | a question nobody answered, then why          |
@@ -47,9 +47,10 @@ Without UTF-8 the rail is `/` and `|` instead of `┌` and `│`, and `·` becom
 
 ## 🧱 Lines
 
-- **One empty rail line between any two entries**: the title, steps, notes, questions, another program's output, the ending. Never two in a row. The one exception is steps that never ran, which follow each other without a gap, so a long list of them does not push the failure off the screen.
+- **One empty rail line between any two entries**: the title, steps, notes, questions, another program's output, the ending. Never two in a row. The one exception is consecutive `skipped` (`not run`) entries, which follow each other without a gap, so a long list of them does not push the failure off the screen.
 - **A finished step leaves one entry**: its label, then `·` and a short detail if it has one. A step too small to matter can leave none.
 - **A failed step gives its reason** in the same place. Every announced step that never started follows as `not run`.
+- **A mid-run `skipped` entry** (`shui timeline skip`) marks an individual step as `not run` while the timeline continues, with an optional `·` reason, and removes any matching `id` or label from the pending plan. Consecutive `skipped` entries pack without a blank rail line between them.
 - **A note** is text with no state, such as a file list or a proposed message. It stays right of the rail, in the same column as the text of the steps. Below 54 columns that leaves it less than 40, so it starts two spaces after the rail instead. Empty lines at its start and end are dropped.
 - **The ending** is the last glyph on the rail, drawn like a step, with its text in bold and never dimmed, `not run` included. The rail starts at `┌` and stops there. It says what changed, or that nothing did. The caller writes that sentence, and it is drawn once. Announced steps that never ran are listed before it, whatever the ending.
 
