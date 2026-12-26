@@ -10,8 +10,10 @@ const ENDS_WORD = /^(?:$|[\s\u00a0\u202f»)\]"”’'….,!?])/u
 /** Use non-breaking spaces in French prose without changing times, URLs and other tokens. */
 export const frenchTypography = (text: string): string =>
   text
-    .replace(/«[ \t\u00a0\u202f]*/gu, `«${NARROW}`)
-    .replace(/[ \t\u00a0\u202f]*»/gu, `${NARROW}»`)
+    // Guillemets take a full space, the marks ; ! ? a narrow one: at text size
+    // the narrow space leaves « and » touching the word they enclose.
+    .replace(/«[ \t\u00a0\u202f]*/gu, `«${NBSP}`)
+    .replace(/[ \t\u00a0\u202f]*»/gu, `${NBSP}»`)
     .replace(
       /([^\s\u00a0\u202f:;!?])[ \t\u00a0\u202f]*([:;!?])/gu,
       (match, before: string, mark: string, position: number, input: string) => {

@@ -3,9 +3,15 @@ import test from "node:test"
 import { frenchTypography, typographFrenchTree, type TypographyNode } from "./french-typography.ts"
 
 test("French guillemets and punctuation use non-breaking spaces", () => {
-  assert.equal(frenchTypography("« Bonjour » : pourquoi ?"), "«\u202fBonjour\u202f»\u00a0: pourquoi\u202f?")
+  assert.equal(frenchTypography("« Bonjour » : pourquoi ?"), "«\u00a0Bonjour\u00a0»\u00a0: pourquoi\u202f?")
   assert.equal(frenchTypography("C'est important! Vraiment ; oui."), "C'est important\u202f! Vraiment\u202f; oui.")
   assert.equal(frenchTypography("Bonjour?!"), "Bonjour\u202f?!")
+})
+
+test("guillemets take a full non-breaking space, however they were typed", () => {
+  assert.equal(frenchTypography("«Oui»"), "«\u00a0Oui\u00a0»")
+  assert.equal(frenchTypography("«\u202fOui\u202f»"), "«\u00a0Oui\u00a0»")
+  assert.equal(frenchTypography("Il dit « non ! » ; elle rit."), "Il dit «\u00a0non\u202f!\u00a0»\u202f; elle rit.")
 })
 
 test("times and raw URL protocols are not re-spaced", () => {
@@ -20,12 +26,12 @@ test("a mark inside a token is left alone", () => {
 })
 
 test("a mark before a closing mark or more punctuation is still spaced", () => {
-  assert.equal(frenchTypography("(vraiment?) « Ah! », dit-il"), "(vraiment\u202f?) «\u202fAh\u202f!\u202f», dit-il")
+  assert.equal(frenchTypography("(vraiment?) « Ah! », dit-il"), "(vraiment\u202f?) «\u00a0Ah\u202f!\u00a0», dit-il")
   assert.equal(frenchTypography("Quoi?..."), "Quoi\u202f?...")
 })
 
 test("the transform is idempotent", () => {
-  const original = "«\u202fBonjour\u202f»\u00a0: pourquoi\u202f?"
+  const original = "«\u00a0Bonjour\u00a0»\u00a0: pourquoi\u202f?"
   assert.equal(frenchTypography(frenchTypography(original)), original)
 })
 
@@ -43,7 +49,7 @@ test("prose is transformed, while links and code keep their text", () => {
   }
   typographFrenchTree(tree)
   const children = tree.children![0].children!
-  assert.equal(children[0].value, "«\u202fOui\u202f»\u00a0: ")
+  assert.equal(children[0].value, "«\u00a0Oui\u00a0»\u00a0: ")
   assert.equal(children[1].children![0].value, "x:y")
   assert.equal(children[2].value, " et après\u202f?")
   assert.equal(children[3].children![0].value, "https://example.org/a:b")
