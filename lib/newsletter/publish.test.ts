@@ -1,5 +1,6 @@
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import {
   choosePublishedAt,
   datesToPublish,
@@ -7,6 +8,8 @@ import {
   issueSummary,
   markDecision,
   markProperties,
+  pendingFilter,
+  RUN_FAILURE_PREFIX,
   notifyDecision,
   porcelainPaths,
   reportEntry,
@@ -105,5 +108,22 @@ describe("path guard", () => {
   })
   it("does not let a look-alike prefix through", () => {
     assert.deepEqual(strayPaths("", "?? content/newsletter-old/x.md\n"), ["content/newsletter-old/x.md"])
+  })
+})
+
+describe("pendingFilter", () => {
+  it("adds yesterday's and today's failed runs to the Ready editions", () => {
+    const [ready, failed] = pendingFilter(new Date("2026-12-26T01:56:00Z")).or
+    assert.deepEqual(ready, { property: "Status", select: { equals: "Ready" } })
+    assert.deepEqual(failed.and, [
+      { property: "Status", select: { equals: "Failed" } },
+      { property: "Error", rich_text: { starts_with: RUN_FAILURE_PREFIX } },
+      { property: "Date", date: { on_or_after: "2026-12-25" } },
+    ])
+  })
+
+  it("matches the words the workflow writes", () => {
+    const workflow = readFileSync(".github/workflows/newsletter.yml", "utf8")
+    assert.ok(workflow.includes(`--error=${RUN_FAILURE_PREFIX} `))
   })
 })
