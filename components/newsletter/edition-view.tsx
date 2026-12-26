@@ -26,6 +26,7 @@ import { Listen } from "@/components/newsletter/listen"
 import { EditionBar } from "@/components/newsletter/edition-bar"
 import { LangSwitch } from "@/components/newsletter/lang-switch"
 import { Prose } from "@/components/newsletter/prose"
+import { frenchTypography } from "@/lib/newsletter/french-typography"
 import {
   ItemSelect,
   SelectionProvider,
@@ -77,6 +78,8 @@ export const EditionView = ({
   dates: string[]
 }) => {
   const copy = COPY[lang]
+  const displayText = (text: string) =>
+    lang === "fr" ? frenchTypography(text) : text
   const page = { date: edition.date }
   const index = dates.indexOf(edition.date)
   const latest = index === 0
@@ -162,7 +165,9 @@ export const EditionView = ({
               below; repeat it here only if an edition ever has its own. */}
             {edition.lede[lang] &&
               edition.lede[lang] !== edition.narrative.overview[lang] && (
-                <p className={styles.lede}>{edition.lede[lang]}</p>
+                <p className={styles.lede}>
+                  {displayText(edition.lede[lang])}
+                </p>
               )}
             <p className={styles.meta} data-listen="skip">
               {minutes ? <strong>{minutes} min</strong> : null}
@@ -214,6 +219,7 @@ export const EditionView = ({
 
               {section.kind === "narrative" && (
                 <Prose
+                  lang={lang}
                   markdown={
                     edition.narrative[
                       section.key as "overview" | "analysis" | "closing"
@@ -233,7 +239,7 @@ export const EditionView = ({
                         {formatEditionDate(entry.date, lang, "short")}{" "}
                         {entry.date.slice(0, 4)}
                       </time>
-                      <Prose markdown={entry.text[lang]} inline />
+                      <Prose lang={lang} markdown={entry.text[lang]} inline />
                     </li>
                   ))}
                 </ol>
@@ -243,7 +249,7 @@ export const EditionView = ({
                 <ul className={styles.facts}>
                   {edition.inBrief.map((fact) => (
                     <li key={fact.text.en}>
-                      <Prose markdown={fact.text[lang]} inline />
+                      <Prose lang={lang} markdown={fact.text[lang]} inline />
                     </li>
                   ))}
                 </ul>
@@ -275,13 +281,13 @@ export const EditionView = ({
                         <span className={styles.visuallyHidden}> · </span>
                         {item.kicker?.[lang] && (
                           <span className={styles.kickerLabel}>
-                            {item.kicker[lang]}
+                            {displayText(item.kicker[lang])}
                             <span className={styles.visuallyHidden}> · </span>
                           </span>
                         )}
                         {item.kicker?.[lang] !== item.title[lang] && (
                           <span className={styles.itemTitleText}>
-                            {item.title[lang]}
+                            {displayText(item.title[lang])}
                           </span>
                         )}
                       </h3>
@@ -304,6 +310,7 @@ export const EditionView = ({
                         />
                       </div>
                       <Prose
+                        lang={lang}
                         markdown={
                           edition.bodies[lang][item.id] || item.summary[lang]
                         }
