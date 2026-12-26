@@ -2,7 +2,12 @@
 const NARROW = "\u202f"
 const NBSP = "\u00a0"
 
-/** Use non-breaking spaces in French prose without changing dates and URLs. */
+// What may follow a mark that ends a word: a space, a closing mark, another
+// ! or ?, or nothing. Anything else means the mark sits inside a token (18:30,
+// https://…, a?b=1, TL;DR, std::vector), which is left as written.
+const ENDS_WORD = /^(?:$|[\s\u00a0\u202f»)\]"”’'….,!?])/u
+
+/** Use non-breaking spaces in French prose without changing times, URLs and other tokens. */
 export const frenchTypography = (text: string): string =>
   text
     .replace(/«[ \t\u00a0\u202f]*/gu, `«${NARROW}`)
@@ -10,11 +15,7 @@ export const frenchTypography = (text: string): string =>
     .replace(
       /([^\s\u00a0\u202f:;!?])[ \t\u00a0\u202f]*([:;!?])/gu,
       (match, before: string, mark: string, position: number, input: string) => {
-        // 18:30 is a time, and https:// starts a protocol.
-        if (mark === ":" && /\d/u.test(before) && /^\d/u.test(input.slice(position + match.length)))
-          return match
-        if (mark === ":" && input.slice(position + match.length).startsWith("//"))
-          return match
+        if (!ENDS_WORD.test(input.slice(position + match.length))) return match
         return before + (mark === ":" ? NBSP : NARROW) + mark
       },
     )

@@ -13,6 +13,17 @@ test("times and raw URL protocols are not re-spaced", () => {
   assert.equal(frenchTypography("https://example.org/test"), "https://example.org/test")
 })
 
+test("a mark inside a token is left alone", () => {
+  assert.equal(frenchTypography("Voir https://example.org/a?b=1;c=2 !"), "Voir https://example.org/a?b=1;c=2\u202f!")
+  assert.equal(frenchTypography("TL;DR: std::vector"), "TL;DR\u00a0: std::vector")
+  assert.equal(frenchTypography("Du 16:9 au 4:3."), "Du 16:9 au 4:3.")
+})
+
+test("a mark before a closing mark or more punctuation is still spaced", () => {
+  assert.equal(frenchTypography("(vraiment?) « Ah! », dit-il"), "(vraiment\u202f?) «\u202fAh\u202f!\u202f», dit-il")
+  assert.equal(frenchTypography("Quoi?..."), "Quoi\u202f?...")
+})
+
 test("the transform is idempotent", () => {
   const original = "«\u202fBonjour\u202f»\u00a0: pourquoi\u202f?"
   assert.equal(frenchTypography(frenchTypography(original)), original)
