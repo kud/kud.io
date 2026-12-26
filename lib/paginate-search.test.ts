@@ -49,6 +49,19 @@ describe("readAllSearchPages", () => {
     assert.equal(await readAllSearchPages<number>(fetchPage, 100), null)
   })
 
+  it("returns null when GitHub marks the results incomplete", async () => {
+    const fetchPage = async () =>
+      Response.json({ items: [1], total_count: 1, incomplete_results: true })
+    assert.equal(await readAllSearchPages<number>(fetchPage, 100), null)
+  })
+
+  it("returns null when the answer holds no list", async () => {
+    for (const body of [null, {}, { items: "none" }, { message: "Not Found" }]) {
+      const fetchPage = async () => Response.json(body)
+      assert.equal(await readAllSearchPages<number>(fetchPage, 100), null)
+    }
+  })
+
   it("returns an empty list for an empty search", async () => {
     const { fetchPage } = catalogue(0, 100)
     assert.deepEqual(await readAllSearchPages<number>(fetchPage, 100), [])
