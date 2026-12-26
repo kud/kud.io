@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T20:33:00.000+00:00",
+  "publishedAt": "2026-12-26T20:34:39Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on mesure le temps qu’il faut à l’IA de pointe pour tenir sur un ordinateur portable : onze mois, selon un nouveau calcul. Dans l’actualité, la Serbie élit demain son président, le Tchad pleure 56 soldats, une commune italienne s’apprête à reconnaître des droits aux abeilles et des coopératives construisent leur propre IA. On vous explique ensuite l’assurance paramétrique, qui vient de payer pour des coraux, avant Freenet 1.0 et trois trouvailles, dont une police de caractères qui exécute du code.",
+    "en": "Tonight, we measure how long frontier AI takes to fit on a laptop: eleven months, by a new count. In the news, Serbia elects a president tomorrow, Chad mourns 56 soldiers, an Italian village prepares to give bees rights and cooperatives are building their own AI. Then we explain parametric insurance, which has just paid out for coral, before Freenet 1.0 and three finds, including a typeface that runs code."
+  },
+  "readingMinutes": {
+    "fr": 11,
+    "en": 10
+  },
+  "wordCount": {
+    "fr": 2123,
+    "en": 1940
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on mesure le temps qu’il faut à l’IA de pointe pour tenir sur un ordinateur portable : onze mois, selon un nouveau calcul. Dans l’actualité, la Serbie élit demain son président, le Tchad pleure 56 soldats, une commune italienne s’apprête à reconnaître des droits aux abeilles et des coopératives construisent leur propre IA. On vous explique ensuite l’assurance paramétrique, qui vient de payer pour des coraux, avant Freenet 1.0 et trois trouvailles, dont une police de caractères qui exécute du code.",
+      "en": "Tonight, we measure how long frontier AI takes to fit on a laptop: eleven months, by a new count. In the news, Serbia elects a president tomorrow, Chad mourns 56 soldiers, an Italian village prepares to give bees rights and cooperatives are building their own AI. Then we explain parametric insurance, which has just paid out for coral, before Freenet 1.0 and three finds, including a typeface that runs code."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "11"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "L’IA de pointe arrive sur un portable onze mois plus tard",
+        "en": "Frontier AI reaches the laptop eleven months later"
+      },
+      "summary": {
+        "fr": "Le meilleur modèle de langage que l’on peut faire tourner chez soi, sans connexion à un service en ligne, est à peu près aussi capable que les meilleurs modèles du marché… d’il y a onze mois. C’est la conclusion d’Epoch AI, un institut de recherche indépendant qui suit l’évolution des capacités de l’IA, dans une note publiée le 22 décembre. Elle dit beaucoup de la vitesse à laquelle une capacité rare devient ordinaire, et de qui en garde le contrôle.",
+        "en": "The best language model you can run at home, with no connection to an online service, is roughly as capable as the best models on the market… from eleven months ago. That is the finding of Epoch AI, an independent research institute that tracks AI capabilities, in a note published on 22 December. It says a lot about how fast a rare capability becomes ordinary, and about who gets to control it."
+      },
+      "sources": [
+        {
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "label": {
+            "fr": "Epoch AI",
+            "en": "Epoch AI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "SERBIE",
+        "en": "SERBIA"
+      },
+      "title": {
+        "fr": "Une présidentielle pour achever le changement",
+        "en": "A presidential vote to finish the job"
+      },
+      "summary": {
+        "fr": "Les Serbes élisent leur président dimanche 27 décembre, deux mois après une alternance historique. Aleksandar Vučić, qui dominait la vie politique depuis quatorze ans, avait écourté son second mandat présidentiel pour briguer le poste de Premier ministre ; il a été nettement battu aux législatives du 25 octobre par la Liste étudiante, issue du mouvement de protestation né en 2024, qui a remporté 140 des 250 sièges. Pour la présidence, le mouvement présente Radomir Saičić, 65 ans, professeur de chimie à l’université de Belgrade et membre de l’Académie serbe des sciences et des arts. Trois candidats sont en lice, selon le média serbe N1 ; Vučić, à qui la Constitution interdit un troisième mandat, avait laissé entendre que son Parti progressiste serbe (SNS) pourrait bouder le scrutin. La fonction est largement honorifique, mais le président propose le Premier ministre et commande les forces armées. Saičić appelle à une forte participation pour montrer que le soutien au mouvement ne s’essouffle pas, et promet de ne pas sortir de ses prérogatives constitutionnelles, « contrairement à [son] prédécesseur ».",
+        "en": "Serbians elect their president on Sunday 27 December, two months after a historic change of power. Aleksandar Vučić, who had dominated the country's politics for fourteen years, cut short his second presidential term to run for prime minister; he was soundly beaten in the 25 October parliamentary election by the Student List, born of the protest movement that emerged in 2024, which won 140 of the 250 seats. For the presidency, the movement is fielding Radomir Saičić, 65, a chemistry professor at the University of Belgrade and a member of the Serbian Academy of Sciences and Arts. Three candidates are standing, according to the Serbian broadcaster N1; Vučić, whom the constitution bars from a third term, had suggested his Serbian Progressive Party (SNS) might sit the vote out. The post is largely ceremonial, but the president nominates the prime minister and commands the armed forces. Saičić is urging a high turnout to show that support for the movement is not fading, and promises not to overstep his constitutional powers, \"unlike my predecessor\"."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/11/27/serbias-student-led-movement-nominates-chemistry-professor-for-presidency",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://n1info.rs/english/news/student-movement-presidential-candidate-two-candidates-will-lose-but-no-voters-should/",
+          "label": {
+            "fr": "N1",
+            "en": "N1"
+          }
+        },
+        {
+          "url": "https://n1info.rs/english/news/presidential-candidate-saicic-dont-downplay-presidential-vote-stay-vigilant/",
+          "label": {
+            "fr": "N1 · Pozarevac",
+            "en": "N1 · Pozarevac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "TCHAD",
+        "en": "CHAD"
+      },
+      "title": {
+        "fr": "56 soldats tués par Boko Haram près du lac Tchad",
+        "en": "Boko Haram kills 56 soldiers near Lake Chad"
+      },
+      "summary": {
+        "fr": "Le groupe djihadiste Boko Haram a tué 56 soldats tchadiens et en a blessé 145, dont trois grièvement, lors d’affrontements jeudi 24 décembre dans la région du lac Tchad, près de la frontière nigérienne, selon l’armée tchadienne. Son porte-parole, le général Chanane Issakha Acheikh, affirme que plus de 200 assaillants ont été tués, dont quatre chefs ; ces chiffres n’ont pas été vérifiés de manière indépendante. Les combats auraient duré cinq heures. Le lac Tchad, partagé entre le Nigeria, le Niger, le Tchad et le Cameroun, sert de refuge depuis 2009 à Boko Haram et à sa branche dissidente, l’État islamique en Afrique de l’Ouest (Iswap). La force multinationale créée en 2015 pour les combattre est affaiblie depuis le retrait du Niger, annoncé en mars 2025. Le président Mahamat Idriss Déby a promis de poursuivre les opérations ; Emmanuel Macron a condamné l’attaque, alors que les relations entre Paris et N’Djamena se réchauffent après la fin du partenariat militaire en 2024.",
+        "en": "The jihadist group Boko Haram killed 56 Chadian soldiers and wounded 145, three of them seriously, in fighting on Thursday 24 December in the Lake Chad region near the border with Niger, according to Chad's army. Its spokesman, General Chanane Issakha Acheikh, said more than 200 attackers were killed, including four commanders; those figures have not been independently verified. The fighting reportedly lasted five hours. Lake Chad, shared by Nigeria, Niger, Chad and Cameroon, has sheltered Boko Haram and its breakaway faction, Islamic State West Africa Province (Iswap), since 2009. The multinational force set up in 2015 to fight them has been weakened since Niger announced its withdrawal in March 2025. President Mahamat Idriss Déby has vowed to continue operations; Emmanuel Macron condemned the attack, as relations between Paris and N'Djamena warm after the end of their military partnership in 2024."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
+          "label": {
+            "fr": "BBC",
+            "en": "BBC"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/boko-haram-attack-kills-56-chadian-soldiers-army-says/a-80297108",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Des droits pour les abeilles, et pas seulement pour leur miel",
+        "en": "Rights for bees, and not just for their honey"
+      },
+      "summary": {
+        "fr": "Sant’Angelo Limosano, une commune de quelques centaines d’habitants du sud de l’Italie, doit voter le 29 décembre une délibération qui reconnaîtrait les abeilles comme des êtres sensibles dotés de droits, une première en Europe selon ses promoteurs. Le texte prévoit des mesures concrètes : corridors fleuris, gestion écologique des espaces verts, abris pour les abeilles sauvages, dont environ une espèce européenne sur dix est menacée d’extinction. L’idée vient du Pérou, où quatre municipalités ont accordé des droits aux abeilles sans dard d’Amazonie, premiers invertébrés à en recevoir. Quarante communes italiennes ont signé en novembre une déclaration d’intention. Le cœur de la démarche est philosophique : protéger les abeilles non plus parce qu’elles pollinisent nos cultures, mais pour leur valeur propre. « Leur droit d’exister ne devrait pas dépendre uniquement de leur utilité pour les humains », résume Alejandro Hernández, de l’association BuzzNature. Reste la question qui accompagne tout « droit de la nature » : qui le fera valoir au nom d’un être qui ne peut pas le réclamer ?",
+        "en": "Sant'Angelo Limosano, a village of a few hundred people in southern Italy, is due to vote on 29 December on a resolution recognising bees as sentient beings with rights, a first in Europe according to its backers. The text sets out practical measures: flowering corridors, ecological management of green spaces, shelters for wild bees, about one in ten European species of which is at risk of extinction. The idea comes from Peru, where four municipalities have granted rights to the Amazon's stingless bees, the first invertebrates to receive them anywhere. Forty Italian municipalities signed a declaration of intent in November. The heart of the move is philosophical: protecting bees no longer because they pollinate our crops, but for their own sake. \"Their right to exist should not depend solely on their usefulness to humans,\" says Alejandro Hernández of the campaign group BuzzNature. Which leaves the question that follows every \"right of nature\": who will assert it on behalf of a being that cannot claim it?"
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/environment/2026/dec/25/italy-town-votes-bees-rights-first-europe",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "IA & TRAVAIL",
+        "en": "AI & WORK"
+      },
+      "title": {
+        "fr": "Quand des coopératives construisent leur propre IA",
+        "en": "When cooperatives build their own AI"
+      },
+      "summary": {
+        "fr": "Au Brésil, le Mouvement des travailleurs sans terre a conçu avec des partenaires Iaraa, un agent conversationnel qui conseille les agriculteurs sur les sols et les ravageurs. En Argentine, des coopératives de la fédération FACTTIC ont bâti IA2, qui anonymise les décisions de justice avant publication. Une tribune publiée par Rest of World recense ces expériences et défend l’idée d’une « pile solidaire », proposée par le chercheur Trebor Scholz : traiter l’IA comme un empilement de couches (énergie, calcul, données, modèles, travail humain) à placer chacune sous gouvernance démocratique. Selon le texte, 1,2 million de travailleurs dans 53 pays y contribuent déjà. Les auteurs ne cachent pas les limites : ces projets restent dispersés, et Iaraa fait tourner deux de ses trois profils sur Claude, le modèle d’Anthropic. Leur argument central est que la propriété change les arbitrages : la coopérative RedJar, à Rosario, dit avoir gagné 30 % de capacité grâce à l’IA sans licencier, parce que ses membres décident où vont les gains.",
+        "en": "In Brazil, the Landless Workers' Movement and its partners built Iaraa, a chatbot that advises farmers on soil and pests. In Argentina, cooperatives in the FACTTIC federation built IA2, which anonymises court rulings before they are published. An essay in Rest of World gathers these experiments and argues for a \"solidarity stack\", an idea proposed by the researcher Trebor Scholz: treating AI as a stack of layers (energy, computing, data, models, human labour), each placed under democratic governance. According to the essay, 1.2 million workers in 53 countries already contribute to it. The authors are candid about the limits: these projects remain scattered, and Iaraa runs two of its three profiles on Anthropic's Claude. Their core argument is that ownership changes the trade-offs: the Rosario cooperative RedJar says AI raised its capacity by 30% without anyone being laid off, because its members decide where the gains go."
+      },
+      "sources": [
+        {
+          "url": "https://restofworld.org/2026/workers-cooperatives-ai-alternatives/",
+          "label": {
+            "fr": "Rest of World",
+            "en": "Rest of World"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "L’assurance paramétrique",
+        "en": "Parametric insurance"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. Pour la première fois, une police d’assurance couvrant des récifs coralliens a payé à Hawaï : 200 000 dollars après l’ouragan Lala, en août, puis 300 000 dollars après l’ouragan Lowell. Souscrite il y a quatre ans par The Nature Conservancy, une ONG environnementale, elle n’avait jamais servi.",
+        "en": "Why it's in the news. For the first time, an insurance policy covering coral reefs has paid out in Hawaii: $200,000 after Hurricane Lala in August, then $300,000 after Hurricane Lowell. Bought four years ago by The Nature Conservancy, an environmental charity, it had never been used."
+      },
+      "sources": [
+        {
+          "url": "https://insideclimatenews.org/news/24122026/hawaii-hurricanes-coral-reef-insurance-payouts/",
+          "label": {
+            "fr": "Inside Climate News",
+            "en": "Inside Climate News"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "OPEN SOURCE",
+        "en": "OPEN SOURCE"
+      },
+      "title": {
+        "fr": "Freenet 1.0, un web sans serveurs",
+        "en": "Freenet 1.0, a web without servers"
+      },
+      "summary": {
+        "fr": "Freenet a publié sa version 1.0 le 25 décembre. Le projet se présente comme un remplaçant décentralisé du web : il n’y a pas de serveur, chaque utilisateur qui fait tourner un nœud prête un peu de bande passante, de stockage et de calcul, et l’ensemble héberge les applications. Plus une application est utilisée, plus de pairs en détiennent les données. Plus de 180 applications existent déjà, des messageries de groupe aux forums en passant par un canevas de pixels collaboratif. Pour les développeurs, la 1.0 est surtout un engagement de rétrocompatibilité : les applications déployées continueront de fonctionner. L’équipe reconnaît que le réseau, en service depuis un an, reste « expérimental à bien des égards » et qu’il lui faut davantage d’utilisateurs pour découvrir ses défauts. On peut l’essayer depuis un navigateur via une passerelle hébergée par le projet, ou installer son propre nœud.",
+        "en": "Freenet released version 1.0 on 25 December. The project presents itself as a decentralised replacement for the web: there are no servers; every user running a node lends a little bandwidth, storage and processing power, and together they host the applications. The more an app is used, the more peers hold its data. More than 180 applications already exist, from group chat to forums to a collaborative pixel canvas. For developers, 1.0 is chiefly a promise of backwards compatibility: apps already deployed will keep working. The team acknowledges that the network, running for a year, is \"still experimental\" in many respects and needs more users to find its flaws. You can try it in a browser through a gateway the project hosts, or run your own node."
+      },
+      "sources": [
+        {
+          "url": "https://freenet.org/about/news/freenet-1-0/",
+          "label": {
+            "fr": "Freenet",
+            "en": "Freenet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une police de caractères qui fait de l’informatique",
+        "en": "A typeface that does computing"
+      },
+      "summary": {
+        "fr": "Moonotype est une police : tapez une ligne de Lua, un langage de programmation, et elle dessine le résultat juste en dessous. L’interpréteur est fait de règles de substitution de glyphes, celles qui transforment d’ordinaire « f » et « i » en ligature, et il s’exécute pendant que le navigateur met le texte en page. La page ne contient pas de JavaScript, et pourtant on y joue à un labyrinthe en vue subjective et à un snake. Un tour de force plus qu’un outil, et c’est très bien ainsi.",
+        "en": "Moonotype is a font: type a line of Lua, a programming language, and it draws the output underneath. The interpreter is built from glyph substitution rules, the kind that normally turn \"f\" and \"i\" into a ligature, and it runs while the browser lays out the text. The page has no JavaScript, yet it hosts a first-person maze and a game of snake. More a feat than a tool, and all the better for it."
+      },
+      "sources": [
+        {
+          "url": "https://moonotype.jross.dev/",
+          "label": {
+            "fr": "Moonotype",
+            "en": "Moonotype"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Où êtes-vous ? Demandez à la vitesse de la lumière",
+        "en": "Where are you? Ask the speed of light"
+      },
+      "summary": {
+        "fr": "Roughly Here devine approximativement où vous vous trouvez sans GPS ni recherche d’adresse IP : il chronomètre des serveurs publics répartis dans le monde et convertit ces délais en distances, en appliquant la vitesse de la lumière dans la fibre optique. Le globe en 3D affiche aussi les câbles sous-marins. Une démonstration élégante de ce que la seule latence révèle d’un internaute, et un rappel de la physique très concrète qui sous-tend le réseau. Il faut JavaScript et WebGL, et la précision reste, comme le nom l’indique, approximative.",
+        "en": "Roughly Here guesses roughly where you are with no GPS and no IP address lookup: it times public servers around the world and turns those delays into distances, using the speed of light in optical fibre. Its 3D globe also maps the undersea cables. An elegant demonstration of what latency alone gives away about you, and a reminder of the very physical plumbing beneath the network. It needs JavaScript and WebGL, and the precision is, as the name says, rough."
+      },
+      "sources": [
+        {
+          "url": "https://roughlyhere.com/",
+          "label": {
+            "fr": "Roughly Here",
+            "en": "Roughly Here"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des fleurs de galets là où Aristote enseignait",
+        "en": "Pebble flowers where Aristotle taught"
+      },
+      "summary": {
+        "fr": "À Mieza, dans le nord de la Grèce, des archéologues ont mis au jour une mosaïque de galets de 150 m², datée du milieu du IVe siècle avant notre ère, dans l’école royale où Aristote enseigna au jeune Alexandre. Lys, roses, crocus et iris rayonnent autour d’une grande fleur blanche, dans une bordure en méandre qui rappelle le bouclier de Philippe II. Elle ornait une salle de banquet de 24 lits. Selon la ministre grecque de la Culture, Lina Mendoni, c’est de loin le plus grand pavement de ce type connu pour l’époque classique.",
+        "en": "At Mieza in northern Greece, archaeologists have uncovered a 150-square-metre pebble mosaic from the mid-4th century BCE, in the royal school where Aristotle taught the young Alexander. Lilies, roses, crocuses and irises radiate from a large white flower, inside a meander border that echoes the shield of Philip II. It decorated a banqueting hall with 24 couches. According to Greece's culture minister, Lina Mendoni, it is by far the largest pavement of its kind known from the Classical era."
+      },
+      "sources": [
+        {
+          "url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/",
+          "label": {
+            "fr": "Archaeology Magazine",
+            "en": "Archaeology Magazine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "watch",
+      "kicker": {
+        "fr": "BANGLADESH",
+        "en": "BANGLADESH"
+      },
+      "title": {
+        "fr": "Le retour annoncé de Sheikh Hasina",
+        "en": "Sheikh Hasina's announced return"
+      },
+      "summary": {
+        "fr": "L’ancienne Première ministre, renversée en 2024 et condamnée à mort par contumace, dit vouloir rentrer d’Inde lundi 28 décembre par le poste-frontière de Benapole. Ses partisans de la Ligue Awami, parti interdit, bloquent déjà des routes coupant plus de 20 districts de la capitale : la sécurité de la frontière et la réaction du gouvernement seront à suivre.",
+        "en": "The former prime minister, ousted in 2024 and sentenced to death in absentia, says she will return from India on Monday 28 December through the Benapole border crossing. Supporters of her banned Awami League are already blocking roads, cutting more than 20 districts off from the capital: border security and the government's response are the things to watch."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno",
+          "label": {
+            "fr": "BBC",
+            "en": "BBC"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Au moins 27 sites de services d’eau liés à Suez sont inaccessibles en France après ce que l’entreprise présente comme une cyberattaque ; elle a fermé son portail « Tout sur mon eau » le 24 décembre ; les abonnés ne peuvent plus consulter ni régler leurs factures en ligne ([franceinfo](https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suez-vise-par-une-cyberattaque-plusieurs-sites-du-gestionnaire-d-eau-indisponibles-en-france_8345384.html)).",
+        "en": "At least 27 water-service websites linked to Suez are down in France after what the company calls a cyberattack; it closed its \"Tout sur mon eau\" customer portal on 24 December, and subscribers can no longer view or pay their bills online ([franceinfo](https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suez-vise-par-une-cyberattaque-plusieurs-sites-du-gestionnaire-d-eau-indisponibles-en-france_8345384.html))."
+      },
+      "urls": [
+        "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suez-vise-par-une-cyberattaque-plusieurs-sites-du-gestionnaire-d-eau-indisponibles-en-france_8345384.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "El Niño continue de frapper l’Amérique du Sud : au moins 17 morts dans des glissements de terrain en Équateur, un bilan porté à 73 morts au Pérou, et l’évacuation de la ville d’Alberdi, 7 500 habitants, face à la crue du fleuve Paraguay ([The Guardian](https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru), [Al Jazeera](https://www.aljazeera.com/news/2026/12/26/paraguay-announces-evacuation-of-town-before-anticipated-el-nino-flooding)).",
+        "en": "El Niño keeps battering South America: at least 17 dead in landslides in Ecuador, a death toll now at 73 in Peru, and the evacuation of Alberdi, a town of 7,500, as the Paraguay River rises ([The Guardian](https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru), [Al Jazeera](https://www.aljazeera.com/news/2026/12/26/paraguay-announces-evacuation-of-town-before-anticipated-el-nino-flooding))."
+      },
+      "urls": [
+        "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+        "https://www.aljazeera.com/news/2026/12/26/paraguay-announces-evacuation-of-town-before-anticipated-el-nino-flooding"
+      ]
+    },
+    {
+      "text": {
+        "fr": "L’épidémie d’Ebola en république démocratique du Congo, due à une souche sans vaccin ni traitement homologué, a fait 7 021 morts pour près de 14 000 cas, selon les chiffres officiels publiés samedi ([Deutsche Welle](https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7000/a-80297642)).",
+        "en": "The Ebola outbreak in the Democratic Republic of the Congo, caused by a strain with no approved vaccine or treatment, has killed 7,021 people out of nearly 14,000 cases, according to official figures published on Saturday ([Deutsche Welle](https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7000/a-80297642))."
+      },
+      "urls": [
+        "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7000/a-80297642"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Le Pakistan a interdit à Al Jazeera d’opérer sur son sol en invoquant des obligations administratives non remplies, après avoir dénoncé sa couverture d’une attaque au Baloutchistan ; la chaîne qatarie y voit une grave atteinte à la liberté de la presse ([BBC](https://www.bbc.co.uk/news/articles/cqz00rxr929lo)).",
+        "en": "Pakistan has banned Al Jazeera from operating in the country, citing unmet regulatory requirements after condemning its coverage of an attack in Balochistan; the Qatari network calls it a serious escalation against press freedom ([BBC](https://www.bbc.co.uk/news/articles/cqz00rxr929lo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cqz00rxr929lo"
+      ]
+    }
+  ]
+}
