@@ -12,3 +12,8 @@ editor, not here.
 structure of an edition in Notion, which the sync parses and the validator
 enforces. If it and the validator disagree, the validator is the truth and the
 document is the bug: fix both in the same change.
+
+Publication starts when an edition is Ready:
+`.github/workflows/newsletter-handoff.yml` waits for it from the afternoon and
+dispatches `newsletter.yml`, whose own evening schedules are only the fallback,
+because GitHub often starts them hours late.

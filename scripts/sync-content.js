@@ -3,8 +3,9 @@
 // becomes the multi-page docs site (/projects/<slug>/docs); the README is
 // rendered as the project's landing page (/projects/<slug>) — a nicer version of
 // the README, with the repo as the single source of truth. When a repo ships no
-// docs/index, its README also serves as the fallback docs page. Runs as part of
-// `npm run build` and never fails the build.
+// docs/index, its README also serves as the fallback docs page. Runs by hand
+// (`npm run sync`) and from the refresh-project-content workflow, never during
+// `npm run build`, and never fails on one repo's error.
 import {
   mkdir,
   readdir,
@@ -29,6 +30,13 @@ import {
   sortFacts,
   surfacePathsByRepo,
 } from "./lib/repo-facts.js"
+import {
+  isImplausiblyShort,
+  missingRepos,
+  parseSavedRepos,
+  reposToSave,
+  serialiseRepos,
+} from "../lib/tagged-repos.ts"
 
 const CONTENT_DIR = "content/projects"
 const README_DIR = "content/readmes"
@@ -55,6 +63,7 @@ const RAYCAST_SLUGS = [
 const RAYCAST_REPO = "raycast/extensions"
 const RAYCAST_FILE = "content/raycast.json"
 const FACTS_FILE = "content/projects/repo-facts.json"
+const REPOS_FILE = "content/projects/repos.json"
 
 const token = process.env.GITHUB_TOKEN
 const headers = {
@@ -496,6 +505,21 @@ const readJson = async (path) => {
   }
 }
 
+// Slugs whose content/projects/<slug>/app.json sets `listed: true`: live apps
+// with no public repo, authored here, which the prune must never remove.
+const readListedSlugs = async () => {
+  const entries = await readdir(CONTENT_DIR, { withFileTypes: true }).catch(
+    () => [],
+  )
+  const slugs = []
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+    const app = await readJson(join(CONTENT_DIR, entry.name, "app.json"))
+    if (app.listed === true) slugs.push(entry.name)
+  }
+  return slugs
+}
+
 // One Raycast extension: pull its store metadata, render the monorepo README at
 // the published commit as the landing, and return a compact record for
 // content/raycast.json (read at render time by lib/raycast.ts). Returns null if
@@ -634,12 +658,32 @@ const searchRepos = async () => {
     const result = await api(
       `https://api.github.com/search/repositories?q=user:${OWNER}+topic:${TOPIC}+archived:false&per_page=${perPage}&page=${page}`,
     )
-    const items = result.items ?? []
+    // GitHub answers 200 with what it had when its own search times out.
+    if (!Array.isArray(result.items) || result.incomplete_results)
+      throw new Error("incomplete search results")
+    const items = result.items
     repos.push(...items)
     if (items.length < perPage || repos.length >= (result.total_count ?? 0))
       break
   }
   return repos
+}
+
+// The tagged repos, saved as content/projects/repos.json for the build to fall
+// back on (lib/tagged-repos.ts). A list missing too many saved repos is refused
+// like a failed search: saving it would lose the last good list, and pruning on
+// it would delete the content of every repo it left out. When the removals are
+// real, run this by hand with --accept-removals and commit the result.
+const findRepos = async (acceptRemovals) => {
+  const found = await searchRepos()
+  const saved = parseSavedRepos(await readFile(REPOS_FILE, "utf8").catch(() => ""))
+  if (!acceptRemovals && isImplausiblyShort(found, saved))
+    throw new Error(
+      `${missingRepos(found, saved).length} of ${saved.length} saved repos are missing from it; if they are really gone, run again with --accept-removals`,
+    )
+  if (found.length > 0)
+    await writeFile(REPOS_FILE, serialiseRepos(reposToSave(found, saved)))
+  return found
 }
 
 const main = async () => {
@@ -658,7 +702,8 @@ const main = async () => {
       )
     : null
 
-  const found = await searchRepos().catch((error) => {
+  const acceptRemovals = process.argv.includes("--accept-removals")
+  const found = await findRepos(acceptRemovals).catch((error) => {
     spinner.warn(`github topic search failed: ${error.message}`)
     return []
   })
@@ -704,10 +749,10 @@ const main = async () => {
 
   // Drop content for slugs no longer live (e.g. a repo renamed away). Guarded on a non-empty
   // search so a transient GitHub outage (repos: []) can't prune every project at once.
-  // A listed app (content/apps.json) has no tagged repo, so no run produces its
-  // slug; its content/projects/<slug>/app.json is authored here and must stay.
-  const listed = await readJson("content/apps.json")
-  const listedSlugs = Array.isArray(listed) ? listed.map((app) => app.slug) : []
+  // A listed app (`listed: true` in its app.json) has no tagged repo, so no run
+  // produces its slug; its content/projects/<slug>/app.json is authored here and
+  // must stay.
+  const listedSlugs = await readListedSlugs()
   const pruned =
     !only && repos.length > 0
       ? await pruneOrphans({

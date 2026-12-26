@@ -26,11 +26,19 @@ jobs:
     if: ${{ inputs.test_comms }}
     runs-on: ubuntu-latest
     steps:
+      # The fixed text lives in files the action reads: a `with:` value or a run
+      # script would print it in the run log.
+      - name: Check out the test message
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/comms
+
       - name: Send writing Comms test
-        uses: kud/.github/comms-thread@54f1bfdaf851d49faabd11d8f42c2c23ee087651
+        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ChJXTykiPdReqTDrD3k3e
-          title: "✍️ Writing notifications: test only"
-          content: "Mochi can post to pub-writing. This is a test; no article was published."
+          title-file: .github/comms/writing-test-title.md
+          content-file: .github/comms/writing-test-content.md
           notify: quiet

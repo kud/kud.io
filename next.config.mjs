@@ -60,7 +60,6 @@ const config = {
       "./public/apps/**",
       "./public/projects/art/**",
     ],
-    "/og/docs/**": ["./lib/og/fonts/**", "./public/apps/**"],
   },
 
   // Post URLs nest by date, so a reader can truncate to /blog/2020/06/ or
