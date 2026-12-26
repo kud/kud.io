@@ -4,6 +4,7 @@ import { getRaycastProjects } from "@/lib/raycast"
 import { enrichWebextProjects } from "@/lib/webext"
 import { applyMonorepos } from "@/lib/monorepo"
 import { getApp } from "@/lib/app"
+import { isAppCategory } from "@/lib/categories"
 import { getListedRecords } from "@/lib/listed-apps"
 import { fetchWithRetry } from "@/lib/fetch-retry"
 import { createRepoSource, parseSavedRepos, type Repo } from "@/lib/tagged-repos"
@@ -153,13 +154,20 @@ const getTaggedRepos = createRepoSource({
   readSaved: readSavedRepos,
 })
 
+// An app whose record says `"draft": true` stays off the list until it is
+// filled in; every other category passes.
+const isFinishedApp = (project: Project): boolean =>
+  !isAppCategory(project.category) || !getApp(project.slug).draft
+
 export const getProjects = async (): Promise<Project[]> => {
   const repos = await getTaggedRepos()
   // Raycast extensions come from content/raycast.json: no GitHub repo to tag.
   const raycast = getRaycastProjects()
   // Firefox add-ons need a live AMO lookup (listing URL + user count) layered on
   // top of their GitHub metadata; every other category passes through untouched.
-  const items = await enrichWebextProjects(repos.map(toProject))
+  const items = await enrichWebextProjects(
+    repos.map(toProject).filter(isFinishedApp),
+  )
   // Expand monorepos into their per-surface cards + stamp shared ecosystems.
   // Runs last, so it can see both repo cards and synthesised Raycast cards.
   return applyMonorepos([...items, ...raycast])
