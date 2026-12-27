@@ -5,7 +5,8 @@
 //   POST /contacts                                  create, with `segments`
 //   POST /contacts/{id or email}/segments/{segment} add an existing contact
 //   PATCH /contacts/{id or email}                   clear `unsubscribed`
-//   POST /emails                                    transactional
+//   POST /emails                                    transactional, with an
+//                                                   Idempotency-Key header
 //   GET  /broadcasts?limit=100&after=…              list, items carry `name`
 //   POST /broadcasts {segment_id, …, send: true}    create and send at once
 //
@@ -38,34 +39,51 @@ export type ResendOptions = {
 export class ResendError extends Error {
   readonly status: number
   readonly operation: string
-  constructor(status: number, operation: string, detail: string) {
+  readonly code: string | undefined
+  constructor(status: number, operation: string, detail: string, code?: string) {
     // Resend's error bodies echo the request at most; redact() still runs so
     // an address or a key-shaped string never reaches a log or Notion.
     super(`resend ${operation}: ${status} ${redact(detail, 160)}`)
     this.status = status
     this.operation = operation
+    this.code = code
   }
 }
+
+// Both mean "this key already has its email". Every confirm link is dated, so
+// a second send never repeats the first one's body and gets the first code;
+// the other one is two sends at the same moment.
+const ALREADY_SENT = new Set(["invalid_idempotent_request", "concurrent_idempotent_requests"])
 
 export const createResendProvider = (options: ResendOptions): NewsletterProvider => {
   const doFetch = options.fetch ?? fetch
 
-  const call = async (operation: string, method: string, path: string, body?: unknown) => {
+  const call = async (
+    operation: string,
+    method: string,
+    path: string,
+    body?: unknown,
+    headers: Record<string, string> = {},
+  ) => {
     const response = await doFetch(`${API}${path}`, {
       method,
       headers: {
         Authorization: `Bearer ${options.apiKey}`,
         ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     const text = await response.text()
     if (!response.ok) {
       let detail = text
+      let code: string | undefined
       try {
-        detail = JSON.parse(text)?.message ?? text
+        const error = JSON.parse(text)
+        detail = error?.message ?? text
+        code = error?.name
       } catch {}
-      throw new ResendError(response.status, operation, String(detail))
+      throw new ResendError(response.status, operation, String(detail), code)
     }
     return text ? JSON.parse(text) : {}
   }
@@ -92,14 +110,20 @@ export const createResendProvider = (options: ResendOptions): NewsletterProvider
       await call("resubscribe", "PATCH", `/contacts/${contact}`, { unsubscribed: false })
     },
 
-    async sendTransactional(to, message) {
-      await call("send email", "POST", "/emails", {
+    async sendTransactional(to, message, idempotencyKey) {
+      const body = {
         from: options.from,
         to: [to],
         subject: message.subject,
         html: message.html,
         text: message.text,
-      })
+      }
+      try {
+        await call("send email", "POST", "/emails", body, { "Idempotency-Key": idempotencyKey })
+      } catch (error) {
+        if (error instanceof ResendError && ALREADY_SENT.has(error.code ?? "")) return
+        throw error
+      }
     },
 
     async hasCampaign(name) {

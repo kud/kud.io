@@ -9,6 +9,8 @@ import { createResendProvider } from "./resend.ts"
 export * from "./config.ts"
 export * from "./token.ts"
 export * from "./teaser.ts"
+export * from "./limit.ts"
+export * from "./subscribe.ts"
 export type { Message, NewsletterProvider } from "./provider.ts"
 
 // The configured provider, or null when email is off.
