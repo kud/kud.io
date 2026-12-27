@@ -109,10 +109,15 @@ const config = {
       destination: "https://github.com/kud/mcp-trakt",
       permanent: true,
     },
-    // models-dev-cli is archived too.
+    // models-dev-cli and sim-crafter-cli are archived too.
     {
       source: "/projects/models-dev-cli/:path*",
       destination: "https://github.com/kud/models-dev-cli",
+      permanent: true,
+    },
+    {
+      source: "/projects/sim-crafter-cli/:path*",
+      destination: "https://github.com/kud/sim-crafter-cli",
       permanent: true,
     },
     {
