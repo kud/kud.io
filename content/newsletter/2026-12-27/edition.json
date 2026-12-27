@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T18:40:00.000+00:00",
+  "publishedAt": "2026-12-27T18:40:58Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre le bras de fer qui oppose l’État libanais au Hezbollah, au lendemain de l’assassinat de son chef d’état-major par Israël. Dans l’actualité, Washington masse des avions près de Cuba, l’Ukraine frappe la Russie avec ses propres missiles balistiques, Keynes revient poser la question du temps libre et New York ouvre ses cimetières au compostage humain. On vous explique ensuite pourquoi une nouvelle attaque contre SHA-512 ne le casse pas, avant une intrusion chez Mistral AI, les machines de gravure que les puces de Nvidia accaparent et deux trouvailles.",
+    "en": "Tonight, we take time to understand the standoff between the Lebanese state and Hezbollah, the day after Israel killed the group's chief of staff. In the news, Washington masses aircraft near Cuba, Ukraine strikes Russia with its own ballistic missiles, Keynes returns to ask what we will do with free time and New York opens its cemeteries to human composting. Then we explain why a new attack on SHA-512 does not break it, before an intrusion at Mistral AI, the chipmaking machines Nvidia's AI chips are absorbing, and two finds."
+  },
+  "readingMinutes": {
+    "fr": 12,
+    "en": 12
+  },
+  "wordCount": {
+    "fr": 2498,
+    "en": 2361
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre le bras de fer qui oppose l’État libanais au Hezbollah, au lendemain de l’assassinat de son chef d’état-major par Israël. Dans l’actualité, Washington masse des avions près de Cuba, l’Ukraine frappe la Russie avec ses propres missiles balistiques, Keynes revient poser la question du temps libre et New York ouvre ses cimetières au compostage humain. On vous explique ensuite pourquoi une nouvelle attaque contre SHA-512 ne le casse pas, avant une intrusion chez Mistral AI, les machines de gravure que les puces de Nvidia accaparent et deux trouvailles.",
+      "en": "Tonight, we take time to understand the standoff between the Lebanese state and Hezbollah, the day after Israel killed the group's chief of staff. In the news, Washington masses aircraft near Cuba, Ukraine strikes Russia with its own ballistic missiles, Keynes returns to ask what we will do with free time and New York opens its cemeteries to human composting. Then we explain why a new attack on SHA-512 does not break it, before an intrusion at Mistral AI, the chipmaking machines Nvidia's AI chips are absorbing, and two finds."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain.",
+      "en": "Have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "09",
+        "10"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "11",
+        "12"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "LIBAN",
+        "en": "LEBANON"
+      },
+      "title": {
+        "fr": "Désarmer le Hezbollah, l’épreuve qui divise le Liban",
+        "en": "Disarming Hezbollah, the test dividing Lebanon"
+      },
+      "summary": {
+        "fr": "Dans la nuit du samedi 26 décembre, une frappe israélienne sur un immeuble de Dawhat al-Hoss, juste au sud de Beyrouth, a tué Mohammad Ali Sharaf, dit Hajj Abu Issa, chef d’état-major du Hezbollah, le mouvement chiite armé soutenu par l’Iran, qui a confirmé sa mort dimanche. C’est la première frappe de ce rang depuis l’arrivée au pouvoir de Gadi Eisenkot, ancien chef de l’armée israélienne devenu Premier ministre le 10 décembre à la tête d’un gouvernement minoritaire, et la plus proche de la capitale depuis le cessez-le-feu de juin, selon la Deutsche Welle. Elle tombe au moment où l’État libanais affronte le Hezbollah sur la question qui fonde toute souveraineté : qui a le droit de porter les armes.",
+        "en": "On the night of Saturday 26 December, an Israeli strike on a building in Dawhat al-Hoss, just south of Beirut, killed Mohammad Ali Sharaf, known as Hajj Abu Issa, chief of staff of Hezbollah, the Iran-backed Shia armed movement, which confirmed his death on Sunday. It was the first strike of its kind since Gadi Eisenkot, a former head of the Israeli army, became prime minister on 10 December at the head of a minority government, and the closest to the capital since the June ceasefire, according to Deutsche Welle. It comes as the Lebanese state confronts Hezbollah over the question on which all sovereignty rests: who has the right to bear arms."
+      },
+      "sources": [
+        {
+          "url": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
+          "label": {
+            "fr": "BBC",
+            "en": "BBC"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/features/2026/12/27/hezbollah-commanders-killing-thrusts-lebanon-into-new-round-of-uncertainty",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "CUBA",
+        "en": "CUBA"
+      },
+      "title": {
+        "fr": "Washington masse des avions, le Congrès freine",
+        "en": "Washington masses aircraft as Congress pushes back"
+      },
+      "summary": {
+        "fr": "Au moins 22 avions ravitailleurs de l’armée américaine ont été déplacés vers la Floride en vingt-quatre heures, selon un relevé des données de vol par l’AFP publié samedi ; Cuba n’est qu’à 145 km de ses côtes. Donald Trump a déclaré jeudi qu’il déciderait « dans les semaines qui viennent » si une opération militaire contre l’île est nécessaire, et plusieurs médias américains rapportent que la Maison-Blanche et le Pentagone en préparent les plans. Le navire de guerre Hershel « Woody » Williams a été repéré au large de l’île pendant Noël, après des manœuvres près de la base américaine de Guantánamo. Le président cubain, Miguel Díaz-Canel, promet qu’il n’y aura « ni reddition ni surprise ». L’administration présente La Havane comme une menace pour la sécurité nationale, mais n’a fait « aucun effort » pour le démontrer, objecte le sénateur républicain Bill Cassidy. Démocrates et quelques républicains, dont Rand Paul, rappellent qu’une attaque sans l’aval du Congrès pourrait être inconstitutionnelle ; le démocrate Gregory Meeks, futur président de la commission des Affaires étrangères de la Chambre, annonce un texte dès le 3 janvier pour interdire tout financement d’une telle guerre. L’île vit déjà, selon le coordinateur de l’ONU sur place, son « année la plus difficile » depuis des décennies, après le durcissement de l’embargo en janvier : coupures d’électricité prolongées et pénurie de 76 % des médicaments essentiels.",
+        "en": "At least 22 US military refuelling aircraft were moved to Florida within twenty-four hours, according to an AFP review of flight data published on Saturday; Cuba lies just 145 kilometres (90 miles) off its coast. Donald Trump said on Thursday that he would decide \"in the coming weeks\" whether a military operation against the island is necessary, and several US outlets report that the White House and the Pentagon are drawing up plans. The warship Hershel \"Woody\" Williams was spotted off the island over Christmas, after drills near the US naval base at Guantánamo Bay. Cuba's president, Miguel Díaz-Canel, promises \"no surrender and no surprises\". The administration calls Havana a national security threat but has made \"zero effort\" to make that case, objects the Republican senator Bill Cassidy. Democrats and some Republicans, including Rand Paul, warn that an attack without Congress's approval could be unconstitutional; the Democrat Gregory Meeks, incoming chair of the House Foreign Affairs Committee, plans legislation from 3 January to bar any funding for such a war. The island is already living through its \"most difficult year\" in decades, according to the UN's resident coordinator there, after the embargo was tightened in January: prolonged blackouts and shortages of 76% of essential medicines."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/27/why-have-us-lawmakers-warned-trump-over-attacking-cuba",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/cuba-s-president-vows-no-surrender-as-us-tensions-rise/a-80299523",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "UKRAINE",
+        "en": "UKRAINE"
+      },
+      "title": {
+        "fr": "Kiev frappe la Russie avec ses propres missiles balistiques",
+        "en": "Kyiv strikes Russia with its own ballistic missiles"
+      },
+      "summary": {
+        "fr": "Volodymyr Zelensky a annoncé dimanche 27 décembre que l’Ukraine avait frappé pour la première fois le territoire russe en n’utilisant que des missiles de fabrication nationale : des FP-5, Neptune, Sapsan et FP-7 auraient touché l’usine Elektrodetal de Karatchev, dans la région de Briansk, qui produit selon lui des composants des missiles russes Iskander et Kinjal. Le gouverneur de la région, Egor Kovaltchouk, a confirmé une frappe et fait état de trois morts ; les armes employées n’ont pas été vérifiées de manière indépendante. Le FP-7, missile balistique de courte portée (200 à 300 km selon les estimations), est conçu par Fire Point, l’entreprise du missile de croisière Flamingo, et présenté comme une alternative moins coûteuse à l’ATACMS américain. Kiev en avait déjà revendiqué un tir quelques jours plus tôt contre une cible en territoire ukrainien occupé. L’enjeu est double. Un missile balistique est bien plus difficile à abattre que les drones et les missiles de croisière sur lesquels Kiev comptait jusqu’ici pour frapper en profondeur. Et les missiles occidentaux, comme le Storm Shadow britannique ou l’ATACMS, sont rares et dépendent des livraisons des alliés. « C’était notre objectif pour 2026 », a dit Volodymyr Zelensky ; la capacité balistique ukrainienne reste très inférieure à celle de la Russie.",
+        "en": "Volodymyr Zelensky announced on Sunday 27 December that Ukraine had, for the first time, struck Russian territory using only domestically built missiles: FP-5, Neptune, Sapsan and FP-7 missiles reportedly hit the Elektrodetal factory in Karachev, in the Bryansk region, which he says makes components for Russia's Iskander and Kinzhal missiles. The regional governor, Egor Kovalchuk, confirmed a strike and reported three deaths; the weapons used have not been independently verified. The FP-7, a short-range ballistic missile (with an estimated range of 200 to 300 kilometres), is built by Fire Point, the company behind the Flamingo cruise missile, and pitched as a cheaper alternative to the US ATACMS. Kyiv had already claimed a strike with it a few days earlier against a target in occupied Ukrainian territory. Two things are at stake. A ballistic missile is much harder to shoot down than the drones and cruise missiles Kyiv has relied on so far for deep strikes. And Western missiles, such as the British Storm Shadow or the ATACMS, are scarce and depend on allies' deliveries. \"This was our task for 2026,\" Zelensky said; Ukraine's ballistic capability remains far inferior to Russia's."
+      },
+      "sources": [
+        {
+          "url": "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Quand le travail manquera, que ferons-nous de nos journées ?",
+        "en": "When work runs out, what will we do all day?"
+      },
+      "summary": {
+        "fr": "En 1930, en pleine crise, l’économiste britannique John Maynard Keynes publiait « Perspectives économiques pour nos petits-enfants », un court essai qui pariait que le niveau de vie des pays « progressistes » serait, cent ans plus tard, quatre à huit fois plus élevé. Il y nommait une « nouvelle maladie » dont on entendrait beaucoup parler : le « chômage technologique », quand nos moyens d’économiser le travail progressent plus vite que notre capacité à lui trouver de nouveaux usages. Mais sa vraie question était ailleurs. Une fois le problème économique résolu, l’humanité affronterait son « problème permanent » : comment employer sa liberté, occuper ses loisirs, « vivre sagement, agréablement et bien ». Keynes imaginait des journées de trois heures, ou une semaine de quinze heures, pour partager le travail restant, et doutait que nous y soyons prêts : la vie ne serait supportable que pour ceux qui savent « chanter », et combien peu d’entre nous le savent. À l’approche de 2030, l’IA rouvre le débat ; The Economist en fait l’un de ses articles de Noël, sous le titre « Si l’IA prend tous les emplois, que feront les gens de leurs journées ? ». Reste la question que l’essai effleure à peine : qui décidera de l’usage des gains de productivité, et donc du temps libéré ?",
+        "en": "In 1930, in the depths of the slump, the British economist John Maynard Keynes published \"Economic Possibilities for our Grandchildren\", a short essay wagering that living standards in \"progressive countries\" would be four to eight times higher a century later. In it he named a \"new disease\" we would hear a great deal about: \"technological unemployment\", when our means of economising on labour outrun our ability to find new uses for it. But his real question lay elsewhere. Once the economic problem was solved, humanity would face its \"permanent problem\": how to use its freedom and occupy its leisure, \"to live wisely and agreeably and well\". Keynes imagined three-hour shifts or a fifteen-hour week to share out the work that remained, and doubted we were ready: life would be tolerable only for those who can \"sing\", and how few of us can. As 2030 approaches, AI has reopened the debate; The Economist makes it one of its Christmas pieces, under the headline \"If AI takes all the jobs, what will people do all day?\". Which leaves the question the essay barely touches: who will decide how the gains from productivity, and so the time they free up, are used?"
+      },
+      "sources": [
+        {
+          "url": "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm",
+          "label": {
+            "fr": "J. M. Keynes · Economic Possibilities for our Grandchildren (1930)",
+            "en": "J. M. Keynes · Economic Possibilities for our Grandchildren (1930)"
+          }
+        },
+        {
+          "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+          "label": {
+            "fr": "The Economist (abonnés)",
+            "en": "The Economist (subscribers)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "ÉCOLOGIE",
+        "en": "ECOLOGY"
+      },
+      "title": {
+        "fr": "À New York, on peut désormais choisir d’être composté",
+        "en": "New Yorkers can now choose to be composted"
+      },
+      "summary": {
+        "fr": "Le cimetière de Green-Wood, à Brooklyn, 193 hectares et 580 000 défunts inhumés depuis 1838, a lancé ce mois-ci la « réduction organique naturelle », autrement dit le compostage humain, rapporte le Guardian ; les premiers défunts pourraient en bénéficier au printemps. La pratique est légale dans l’État de New York depuis quatre ans, mais elle était surtout proposée jusqu’ici sur la côte ouest des États-Unis. Le corps est placé dans un cocon scellé, entouré de paille, de foin et de luzerne, puis doucement balancé pendant trois mois dans un bâtiment où l’air et l’humidité sont contrôlés ; la terre obtenue est ensuite déposée dans le paysage du cimetière, avec la possibilité d’un mémorial au bord d’un lac. L’intérêt est concret dans une ville où meurent environ 150 personnes par jour, 55 000 par an, où la place pour les inhumations manque et où la crémation pollue. Le projet, porté par Meera Joshi, ancienne adjointe au maire de New York, s’inscrit dans une ambition plus large : rendre à Green-Wood, inspiré du Père-Lachaise, son rôle de parc du XIXe siècle, avec une résidence d’artiste, de l’observation d’oiseaux et des concerts.",
+        "en": "Green-Wood Cemetery in Brooklyn, 193 hectares and 580,000 burials since 1838, launched \"natural organic reduction\", better known as human composting, this month, the Guardian reports; the first could take place in the spring. The practice has been legal in New York State for four years but until now was offered mostly on the US west coast. The body is placed in a sealed cocoon surrounded by straw, hay and alfalfa, then gently rocked for three months in a building where air and moisture are controlled; the resulting soil is then laid into the cemetery's landscape, with the option of a memorial by a lake. The appeal is practical in a city where about 150 people die each day, 55,000 a year, where burial space is short and cremation pollutes. The project, championed by Meera Joshi, a former New York City deputy mayor, is part of a wider ambition: to restore Green-Wood, modelled on Paris's Père Lachaise, to its 19th-century role as a park, with an artist's residency, birdwatching and concerts."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/us-news/2026/dec/28/green-wood-composting-death-new-york",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "La marge de sécurité d’une fonction de hachage",
+        "en": "A hash function's safety margin"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. Des cryptographes ont publié dans l’archive de prépublications de l’IACR, l’association internationale de recherche en cryptologie, les premières « collisions » pratiques sur SHA-512 réduit à 37 et 38 étapes. Le titre peut inquiéter : SHA-512 sert à vérifier des signatures, des mises à jour logicielles ou l’intégrité de fichiers. Il n’y a pourtant pas lieu de s’alarmer, et la raison est instructive.",
+        "en": "Why it's in the news. Cryptographers have published, on the preprint archive of the IACR, the International Association for Cryptologic Research, the first practical \"collisions\" on SHA-512 cut down to 37 and 38 steps. The headline can sound alarming: SHA-512 is used to check signatures, software updates and file integrity. There is no cause for alarm, though, and the reason is instructive."
+      },
+      "sources": [
+        {
+          "url": "https://eprint.iacr.org/2026/3595",
+          "label": {
+            "fr": "Cryptology ePrint Archive",
+            "en": "Cryptology ePrint Archive"
+          }
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+          "label": {
+            "fr": "NIST · FIPS 180-4",
+            "en": "NIST · FIPS 180-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Mistral AI reconnaît une intrusion dans des environnements de Vibe",
+        "en": "Mistral AI admits an intrusion into Vibe environments"
+      },
+      "summary": {
+        "fr": "Mistral AI, la start-up française de modèles de langage, a confirmé dimanche 27 décembre à l’Agence Radio France avoir subi une cyberattaque en novembre. Selon l’entreprise, seuls des « bacs à sable », des environnements isolés où s’exécute du code, créés les 3 et 4 novembre et actifs pendant l’attaque ont été touchés ; ils servaient à ses produits Vibe Code et Vibe Work et ne représentent qu’« une part très mineure » de son infrastructure. Mistral affirme avoir contenu l’accès « en quelques heures », révoqué les identifiants système volés, mis hors ligne les environnements concernés et prévenu par courriel les clients touchés, à qui elle conseille de révoquer et de remplacer tout identifiant stocké dans ces environnements. Une enquête indépendante a été menée avec les autorités compétentes, ajoute-t-elle. Le volume de données potentiellement compromises, le nombre de victimes et l’origine de l’intrusion restent inconnus. L’épisode rappelle une évidence que les outils d’agents rendent pressante : les clés confiées à un environnement d’exécution sont exposées comme lui.",
+        "en": "Mistral AI, the French language-model start-up, confirmed to Agence Radio France on Sunday 27 December that it had suffered a cyberattack in November. According to the company, only \"sandboxes\", isolated environments where code runs, created on 3 and 4 November and active during the attack were affected; they served its Vibe Code and Vibe Work products and represent \"a very minor part\" of its infrastructure. Mistral says it contained the access \"within a few hours\", revoked the stolen system credentials, took the affected environments offline and notified affected customers by email, advising them to revoke and replace any credentials stored in those environments. An independent investigation was carried out with the relevant authorities, it adds. The volume of potentially compromised data, the number of victims and the origin of the intrusion remain unknown. The episode underlines a point agent tools make more pressing: keys handed to an execution environment are as exposed as the environment itself."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "PUCES",
+        "en": "CHIPS"
+      },
+      "title": {
+        "fr": "Les puces d’IA de Nvidia accaparent les machines de gravure EUV",
+        "en": "Nvidia's AI chips are absorbing the world's EUV machines"
+      },
+      "summary": {
+        "fr": "Pour graver à grande échelle les motifs les plus fins des puces avancées, il faut des machines de lithographie à ultraviolet extrême (EUV), que seule l’entreprise néerlandaise ASML fabrique. Selon une estimation d’Epoch AI publiée le 22 décembre, la fabrication des puces d’IA de Nvidia a mobilisé 6 à 9 % de la capacité EUV mondiale en 2026, contre environ 1 % en 2023. L’institut compte en « expositions », chaque passage d’une plaquette de silicium dans la machine pour y imprimer une couche de circuits : environ 0,7 million en 2023, 13 millions en 2026. Près de 60 % de cette hausse vient de la mémoire à large bande passante (HBM), placée au plus près du processeur, parce que les puces récentes en embarquent davantage et qu’elle est de plus en plus gravée en EUV. La capacité mondiale, elle, a à peu près doublé. La consommation de Nvidia croît moins vite qu’avant (×1,7 en 2026, contre plus de ×4 en 2024), mais toujours plus vite que la capacité (×1,25 en 2026). Si la tendance tient, la production de puces d’IA dépendra de plus en plus du rythme auquel ASML livre ses machines. Ce sont des estimations, en partie fondées sur des prévisions de ventes.",
+        "en": "Printing the finest features of advanced chips at scale requires extreme ultraviolet (EUV) lithography machines, which only the Dutch company ASML makes. According to an Epoch AI estimate published on 22 December, making Nvidia's AI chips took up 6–9% of the world's EUV capacity in 2026, up from about 1% in 2023. The institute counts in \"exposures\", each pass of a silicon wafer through the machine to print one layer of circuitry: about 0.7 million in 2023, 13 million in 2026. Around 60% of that increase comes from high-bandwidth memory (HBM), placed right next to the processor, because newer chips carry more of it and it is increasingly made with EUV. World capacity, meanwhile, has roughly doubled. Nvidia's consumption is growing more slowly than before (1.7× in 2026, against more than 4× in 2024) but still faster than capacity (1.25× in 2026). If the trend holds, AI chip production will depend more and more on how fast ASML can deliver its machines. These are estimates, partly based on sales forecasts."
+      },
+      "sources": [
+        {
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+          "label": {
+            "fr": "Epoch AI",
+            "en": "Epoch AI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des fleurs qui remplissent n’importe quelle forme",
+        "en": "Flowers that fill any shape"
+      },
+      "summary": {
+        "fr": "Lingdong Huang, du MIT Media Lab, a écrit un programme qui remplit une forme quelconque, une lettre par exemple, de motifs floraux qui s’emboîtent sans se chevaucher, à la manière des ornements des manuscrits médiévaux ou des céramiques chinoises. L’algorithme sème d’abord des points répartis de façon régulière, par un échantillonnage dit « de Poisson », qui servent d’ancres aux fleurs et aux feuilles, puis remplit l’espace sans trous ni recouvrements. La page détaille la démarche pas à pas, avec des applications à la typographie. Un joli pont entre l’art décoratif et la génération procédurale.",
+        "en": "Lingdong Huang, of the MIT Media Lab, has written a program that fills any shape, a letter for instance, with interlocking floral patterns that never overlap, in the manner of medieval manuscript ornament or Chinese ceramics. The algorithm first scatters evenly spread points, using what is called Poisson disc sampling, as anchors for flowers and leaves, then fills the space with no gaps or overlaps. The page walks through the method step by step, with applications to typography. A lovely bridge between decorative art and procedural generation."
+      },
+      "sources": [
+        {
+          "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+          "label": {
+            "fr": "MIT Media Lab",
+            "en": "MIT Media Lab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des logiciels qui tiennent sur une disquette",
+        "en": "Software that fits on a floppy"
+      },
+      "summary": {
+        "fr": "Tinyapps est un catalogue de petits logiciels bien faits, surtout pour Windows, avec aussi des rubriques macOS et Palm OS. La règle d’admission est simple : ne pas dépasser 1,44 Mo, la capacité d’une disquette, ne pas écrire dans le registre, ne rien créer hors de son propre dossier et ne pas contenir de publicité. Un bon antidote à l’embonpoint logiciel. Le site se décrit lui-même comme « vieillissant » et sert surtout aujourd’hui de blog technique irrégulier : mieux vaut vérifier qu’un outil est encore maintenu avant de l’installer.",
+        "en": "Tinyapps is a catalogue of small, well-made software, mostly for Windows, with macOS and Palm OS sections too. The entry rules are simple: no more than 1.44MB, the capacity of a floppy disk, no writing to the registry, no files created outside its own folder, and no adware. A fine antidote to software bloat. The site calls itself \"aging\" and now serves mainly as an irregular tech blog, so check that a tool is still maintained before installing it."
+      },
+      "sources": [
+        {
+          "url": "https://tinyapps.org/",
+          "label": {
+            "fr": "Tinyapps",
+            "en": "Tinyapps"
+          }
+        },
+        {
+          "url": "https://tinyapps.org/faq.html",
+          "label": {
+            "fr": "Tinyapps · FAQ",
+            "en": "Tinyapps · FAQ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "watch",
+      "kicker": {
+        "fr": "SERBIE",
+        "en": "SERBIA"
+      },
+      "title": {
+        "fr": "Le verdict de la présidentielle",
+        "en": "The presidential verdict"
+      },
+      "summary": {
+        "fr": "Les Serbes votaient dimanche pour élire leur président. Radomir Saičić, figure du mouvement étudiant, part favori face à Ivica Dačić, ministre de l’Intérieur sortant et chef du Parti socialiste, et à l’homme d’affaires Bogoljub Karić : le résultat dira si le mouvement confirme sa victoire législative d’octobre.",
+        "en": "Serbians voted on Sunday for their president. Radomir Saičić, a leading figure in the student movement, is the frontrunner against Ivica Dačić, the outgoing interior minister and Socialist Party leader, and the businessman Bogoljub Karić: the result will show whether the movement can build on its parliamentary victory in October."
+      },
+      "sources": [
+        {
+          "url": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723",
+          "label": {
+            "fr": "Deutsche Welle",
+            "en": "Deutsche Welle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "watch",
+      "kicker": {
+        "fr": "HAMBOURG",
+        "en": "HAMBURG"
+      },
+      "title": {
+        "fr": "Le 40e Chaos Communication Congress",
+        "en": "The 40th Chaos Communication Congress"
+      },
+      "summary": {
+        "fr": "Le grand rassemblement annuel du Chaos Computer Club, association allemande de hackers, se tient du 27 au 30 décembre à Hambourg ; son programme de conférences est public.",
+        "en": "The annual gathering of the Chaos Computer Club, the German hacker association, runs from 27 to 30 December in Hamburg; its programme of talks is public."
+      },
+      "sources": [
+        {
+          "url": "https://events.ccc.de/congress/2026/infos/startpage.html",
+          "label": {
+            "fr": "Chaos Computer Club · 40C3",
+            "en": "Chaos Computer Club · 40C3"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Au moins 21 personnes sont mortes et 31 ont été blessées samedi soir dans une bousculade au stade militaire de Yaoundé, au Cameroun, où des milliers de fans tentaient de franchir de petites entrées avant un concert du rappeur franco-congolais Tiakola ([The Guardian](https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon)).",
+        "en": "At least 21 people were killed and 31 injured on Saturday night in a crush at a military stadium in Yaoundé, Cameroon, as thousands of fans tried to pass through small entrances before a concert by the French-Congolese rapper Tiakola ([The Guardian](https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon))."
+      },
+      "urls": [
+        "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Le BHV Marais, grand magasin parisien ouvert en 1856, ferme définitivement ce dimanche, comme sa succursale de Parly 2, aucune offre de reprise n’ayant rempli les conditions après son placement en procédure de restructuration en novembre ([BBC](https://www.bbc.co.uk/news/articles/c60rrq5gnxpro)).",
+        "en": "BHV Marais, the Paris department store that opened in 1856, closes for good this Sunday, as does its Parly 2 branch, after no takeover bid met the conditions following its placement in restructuring proceedings in November ([BBC](https://www.bbc.co.uk/news/articles/c60rrq5gnxpro))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro"
+      ]
+    }
+  ]
+}
