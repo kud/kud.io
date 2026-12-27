@@ -102,6 +102,18 @@ const config = {
       destination: "https://referrals.kud.io",
       permanent: true,
     },
+    // mcp-trakt is archived: its landing and docs go to the repo, which stays
+    // readable, and its plugin page to the plugins' docs.
+    {
+      source: "/projects/mcp-trakt/:path*",
+      destination: "https://github.com/kud/mcp-trakt",
+      permanent: true,
+    },
+    {
+      source: "/projects/claude-plugins/docs/trakt",
+      destination: "/projects/claude-plugins/docs",
+      permanent: true,
+    },
     ...readBlogRedirects().map((redirect) => ({
       ...redirect,
       permanent: true,
