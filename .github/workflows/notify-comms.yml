@@ -40,7 +40,7 @@ jobs:
 
       - name: Test Comms notifier
         if: github.workflow == 'Notify Comms'
-        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        uses: kud/.github/comms-thread@3917f0bf173c217f5b0d21a504de3773759fc7a2
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ${{ env.WARNINGS_CHANNEL }}
@@ -272,7 +272,7 @@ jobs:
         id: alert_open
         if: ${{ !cancelled() && steps.comms_prev.outcome == 'success' && steps.report.outputs.alert == 'open' }}
         continue-on-error: true
-        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        uses: kud/.github/comms-thread@3917f0bf173c217f5b0d21a504de3773759fc7a2
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ${{ env.ALERTS_CHANNEL }}
@@ -283,7 +283,7 @@ jobs:
         id: alert_close
         if: ${{ !cancelled() && steps.comms_prev.outputs.alert != '' && (steps.report.outputs.alert == 'close' || steps.alert_open.outcome == 'success') }}
         continue-on-error: true
-        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        uses: kud/.github/comms-thread@3917f0bf173c217f5b0d21a504de3773759fc7a2
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           mode: close
@@ -294,7 +294,7 @@ jobs:
         id: warning_open
         if: ${{ !cancelled() && steps.comms_prev.outcome == 'success' && steps.report.outputs.warning == 'open' }}
         continue-on-error: true
-        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        uses: kud/.github/comms-thread@3917f0bf173c217f5b0d21a504de3773759fc7a2
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           channel-id: ${{ env.WARNINGS_CHANNEL }}
@@ -305,7 +305,7 @@ jobs:
         id: warning_close
         if: ${{ !cancelled() && steps.comms_prev.outputs.warning != '' && (steps.report.outputs.warning == 'close' || steps.warning_open.outcome == 'success') }}
         continue-on-error: true
-        uses: kud/.github/comms-thread@793719503d2f0397de99795879f8a99a23f4b0a1
+        uses: kud/.github/comms-thread@3917f0bf173c217f5b0d21a504de3773759fc7a2
         with:
           token: ${{ secrets.TODOIST_MOCHI_BOT_TOKEN }}
           mode: close
