@@ -66,3 +66,18 @@ test("a colon following a formatted label receives an unbreakable space", () => 
   typographFrenchTree(tree)
   assert.equal(tree.children![1].value, "\u00a0: pourquoi\u202f?")
 })
+
+test("a percent sign or a unit stays on the line of its number", () => {
+  assert.equal(frenchTypography("un intervalle à 90 % : 9,8 à 12,2 mois"), "un intervalle à 90\u00a0%\u00a0: 9,8 à 12,2 mois")
+  assert.equal(frenchTypography("48 Go de mémoire, 450 kg, 12 km/h, 30 °C"), "48\u00a0Go de mémoire, 450\u00a0kg, 12\u00a0km/h, 30\u00a0°C")
+  assert.equal(frenchTypography("à 11 h 18, pour 20 €."), "à 11\u00a0h\u00a018, pour 20\u00a0€.")
+  assert.equal(frenchTypography("150 m², 3 m³, 5 h 1000"), "150\u00a0m², 3\u00a0m³, 5\u00a0h 1000")
+  assert.equal(frenchTypography("90\u202f% des cas"), "90\u202f% des cas")
+  assert.equal(frenchTypography("100% local, 3 M€, 2 min"), "100% local, 3\u00a0M€, 2\u00a0min")
+})
+
+test("a word that only starts like a unit is not bound to the number", () => {
+  assert.equal(frenchTypography("les 3 mois, 2 semaines, 5 hommes"), "les 3 mois, 2 semaines, 5 hommes")
+  assert.equal(frenchTypography("les 2 l’ont vu, les 3 m'ont dit"), "les 2 l’ont vu, les 3 m'ont dit")
+  assert.equal(frenchTypography("3 minutes, 2 hectares, 4 Golf"), "3 minutes, 2 hectares, 4 Golf")
+})
