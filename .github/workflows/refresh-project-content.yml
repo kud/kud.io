@@ -5,13 +5,15 @@ on:
   repository_dispatch:
     types: [project-content-updated]
   schedule:
-    - cron: "17 * * * *"
+    # Nightly full sweep safety net: event-driven refreshes come from the
+    # kud-automations Cloudflare Worker via repository_dispatch (kud/plans#167).
+    - cron: "17 3 * * *"
   # The narrower refresh-*.yml workflows call this one with a scope, so they all
   # share one set of build, commit and deploy steps.
   workflow_call:
     inputs:
       scope:
-        description: website (everything), docs or writing
+        description: website (everything), docs, writing or scoped (both)
         type: string
         default: website
       projects:
@@ -70,14 +72,21 @@ jobs:
               else
                 node scripts/sync-notion.js
               fi ;;
+            scoped)
+              if [ -n "$PROJECTS" ]; then
+                node scripts/sync-content.js "--only=$PROJECTS"
+              fi
+              if [ -n "$ARTICLES" ]; then
+                node scripts/sync-notion.js "--slug=$ARTICLES"
+              fi ;;
             *)
               npm run sync ;;
           esac
         env:
-          SCOPE: ${{ inputs.scope }}
-          PROJECTS: ${{ inputs.projects }}
-          ARTICLES: ${{ inputs.articles }}
-          LATEST: ${{ inputs.latest_articles }}
+          SCOPE: ${{ inputs.scope || github.event.client_payload.scope || 'website' }}
+          PROJECTS: ${{ inputs.projects || github.event.client_payload.projects || '' }}
+          ARTICLES: ${{ inputs.articles || github.event.client_payload.articles || '' }}
+          LATEST: ${{ inputs.latest_articles || github.event.client_payload.latest_articles || '0' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_BLOG_DATABASE_ID: ${{ vars.NOTION_BLOG_DATABASE_ID }}
