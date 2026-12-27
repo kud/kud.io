@@ -29,7 +29,7 @@ const readListed = () => {
   }
   return slugs
     .map((slug) => ({ slug, app: getApp(slug) }))
-    .filter(({ app }) => app.listed)
+    .filter(({ app }) => app.listed === true)
 }
 
 export const getListedApps = (): ListedProject[] =>

@@ -39,6 +39,9 @@
     }
   ],
   "flowNote": "Offline without build-tool coupling: a native manifest and a hand-written service worker cache the app shell.",
+  "screenshots": [
+    "/apps/smart-tv-for-browser-shot.png"
+  ],
   "stack": [
     "Next.js",
     "React",

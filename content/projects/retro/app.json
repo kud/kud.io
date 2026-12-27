@@ -1,25 +1,38 @@
 {
   "listed": true,
   "icon": "/apps/retro.png",
+  "accent": "#a0c547",
   "beansontoast": "retro",
   "summary": "An anonymous team retrospective in a shared link, no account.",
   "what": "A retrospective board for a team looking back on its last few weeks. Everyone writes cards on their own screen, then the host reveals them all at once, unsigned and shuffled. The room groups them into stacks, votes, and talks through the stacks with the most votes, agreeing actions as it goes. The whole retro exports as Markdown, CSV or JSON.",
   "who": "A team running its retro round a table or on a call, where people say more when nobody can tell who wrote what.",
   "facts": [
-    { "label": "Runs in", "value": "Any browser" },
-    { "label": "Account", "value": "None: a shared link or a six-letter code" },
+    {
+      "label": "Runs in",
+      "value": "Any browser"
+    },
+    {
+      "label": "Account",
+      "value": "None: a shared link or a six-letter code"
+    },
     {
       "label": "Data",
       "value": "Room state on Cloudflare, wiped 24 hours after last use"
     },
-    { "label": "Phases", "value": "Write, group, vote, discuss" },
+    {
+      "label": "Phases",
+      "value": "Write, group, vote, discuss"
+    },
     {
       "label": "Columns",
       "value": "Glad / Sad / Mad, Start / Stop / Continue, Good / Bad / Try, or your own"
     }
   ],
   "flow": [
-    { "label": "Every browser, host included", "note": "one WebSocket each" },
+    {
+      "label": "Every browser, host included",
+      "note": "one WebSocket each"
+    },
     {
       "label": "Room server",
       "note": "a PartyServer Durable Object on Cloudflare Workers, with SQLite storage"
@@ -30,7 +43,9 @@
     }
   ],
   "flowNote": "Anonymity is enforced on the server rather than hidden in the browser: drafts and votes never reach anyone else's screen, the host's included, and a card's author is deleted at the reveal.",
-  "screenshots": [],
+  "screenshots": [
+    "/apps/retro-shot.png"
+  ],
   "stack": [
     "Next.js",
     "React",
