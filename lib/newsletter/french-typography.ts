@@ -10,7 +10,10 @@ const ENDS_WORD = /^(?:$|[\s\u00a0\u202f»)\]"”’'….,!?])/u
 // A closed list: a number followed by any short word is far too often prose
 // (3 mois, 5 hommes). The look-ahead keeps elisions apart (les 3 m'ont dit).
 const UNIT =
-  /(\d)[ \t]+((?:%|‰|[kM]?[€$£]|Md[€$]|°[CF]?|[kMGT]o|[kMG]?Hz|[kMGT]?Wh?|[mck]?m|[mk]?g|[mc]?[lL]|m?s|min|h|px|ppm)(?:\/[a-z]+)?)(?![\p{L}\p{N}'’])/gu
+  /(\d)[ \t]+((?:%|‰|[kM]?[€$£]|Md[€$]|°[CF]?|[kMGT]o|[kMG]?Hz|[kMGT]?Wh?|[mck]?m[²³]?|[mk]?g|[mc]?[lL]|m?s|min|h|px|ppm)(?:\/[a-z]+)?)(?![\p{L}\p{N}'’])/gu
+
+// The minutes of a time: 11 h 18.
+const MINUTES = /(\d[ \t\u00a0\u202f]h)[ \t]+(\d{2})(?!\d)/gu
 
 /** Use non-breaking spaces in French prose without changing times, URLs and other tokens. */
 export const frenchTypography = (text: string): string =>
@@ -28,6 +31,7 @@ export const frenchTypography = (text: string): string =>
     )
     // 90 % and 48 Go stay whole: a line never starts with the unit.
     .replace(UNIT, `$1${NBSP}$2`)
+    .replace(MINUTES, `$1${NBSP}$2`)
 
 // A tiny structural HAST walk, without touching code blocks or link targets.
 export type TypographyNode = {
