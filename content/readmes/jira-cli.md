@@ -9,7 +9,7 @@ hasDocs: true
 - **Attachments as text** — list what is attached, with the comment it came from, and print text files straight to stdout or download the rest
 - **Plain and pipeable** — black and white output, `--json` on every read, stable exit codes
 - **Full issue workflow** — create, edit, transition (with a resolution), comment, link, watch, rank and log work
-- **Projects, boards and sprints** — browse projects, boards, sprints, epics and the backlog, and list a board's issues through one of its quick filters
+- **Projects, boards and sprints** — browse projects, boards, sprints, epics and the backlog, read a board's settings, and list a board's issues through one of its quick filters
 - **Saved filters** — view, create, edit, share and delete filters, with the owner named when a change is refused
 - **Automation rules** — list, export, import and switch Jira Automation rules, with secrets redacted on request
 - **Workflows** — read statuses, transitions and conditions, and find the workflow an issue type uses; `whoami --permissions` says what the account may administer
@@ -45,6 +45,8 @@ $ jira issue worklog edit ACME-1234 456 --time 3h --started 2026-10-27T09:00:00.
 $ jira issue comment delete ACME-1234 12345
 $ jira user search ada --project ACME
 $ jira project view ACME
+$ jira board settings 42
+$ jira board colours strategy 42 priority --private-api   # dry run until --yes
 $ jira sprint view 1234
 $ jira issue list --board 42 --quickfilter 'Only bugs'
 $ jira filter share 10200 --project ACME

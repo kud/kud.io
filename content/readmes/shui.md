@@ -9,6 +9,7 @@ hasDocs: true
 - **Unified message API** — `shui message <type> <text>` covers success, error, warning, info, and muted in one consistent command
 - **Token-based theme engine** — swap colours, icons, and styles via environment variables without touching component code; ships with `default`, `minimal`, and `plain` themes
 - **Inline components** — `badge` and `pill` write to stdout without a newline, composing naturally inside `$(...)` expressions
+- **Summary blocks** — `kv` aligns facts, `list` puts one item per line under a counted state header, `tally` sums a run in one line; every state is shown by shape and word, never colour alone
 - **Interactive prompts** — `confirm`, `select`, `radio`, `multiselect`, and `input` with keyboard navigation and sensible defaults; `multiselect` can also draw aligned columns, a detail pane that follows the cursor and a live footer, or a grouped full-screen picker with collapsible groups, custom keys and a pinned detail pane (`zsh examples/picker.zsh`)
 - **Progress & spinners** — `progress`, `spinner`, and `loader` with optional native iTerm2 dock-badge integration
 - **Timeline** — one rail from title to ending for a command that runs top to bottom: steps that keep their exit code, notes, a question, and a clean stop on Ctrl-C

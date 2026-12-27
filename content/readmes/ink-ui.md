@@ -13,6 +13,7 @@ hasDocs: true
   - **Status & feedback** — `Spinner`, `ProgressBar`, `Meter`, `SkeletonBar`, `SkeletonRows`, `StatusMessage`, `Alert`, `Badge`, `Toast`
   - **Layout & chrome** — `Banner`, `Header`, `Panel` (bordered pane, optional focus state), `Card` (six-line status card), `Columns`, `FooterHints`, `KeyValue`, `LoadingScreen`, `ScrollView`, `Divider`, `Link`
   - **Focus & layers** — `FocusScope`, `FocusRing`, `LayerHost`, `Layer` (modal, overlay, popover), `KeyHelp` (footer and `?` legend)
+- **One `--help` shape** — `renderHelp()` prints a command's help as a string, byte for byte what `shui usage` prints for zsh, and `helpFromCommander()` maps a commander program onto it
 - **Behaviour hooks** — `useTabs`, `useListCursor` and `useTable` own the keyboard state that every consumer used to hand-roll, so Tab/Shift+Tab and arrow/vim navigation behave the same everywhere
 - **Full [@inkjs/ui](https://github.com/vadimdemedes/ink-ui) parity** — every upstream component has an equivalent, plus a dozen more the design system adds on top
 - **Colourblind-safe by design** — state is signalled by shape, case, and glyph, never colour alone

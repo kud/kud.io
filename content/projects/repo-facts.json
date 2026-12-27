@@ -275,10 +275,10 @@
       }
     },
     "tag": {
-      "name": "v0.5.2",
-      "version": "0.5.2",
-      "sha": "5ed1453cea7d83db37ac953d5c63b62a7bc658ba",
-      "date": "2026-12-23T17:10:44Z"
+      "name": "v0.8.0",
+      "version": "0.8.0",
+      "sha": "1a47f3f5ec0b53411927d307ee37dcd56a12160b",
+      "date": "2026-12-27T13:12:57Z"
     }
   },
   "cli-shot": {
@@ -798,6 +798,7 @@
         "bin": null,
         "node": ">=22",
         "peers": [
+          "commander",
           "ink",
           "react"
         ],
@@ -810,10 +811,10 @@
       }
     },
     "tag": {
-      "name": "v0.50.1",
-      "version": "0.50.1",
-      "sha": "76fafd79d9739ea43d835b1df91db97c0b65b865",
-      "date": "2026-12-20T07:52:08Z"
+      "name": "v0.51.0",
+      "version": "0.51.0",
+      "sha": "1fd522110ab97b3786da2ece1cc69705776402ae",
+      "date": "2026-12-27T14:10:06Z"
     }
   },
   "inkblot": {
@@ -1693,10 +1694,10 @@
       "": null
     },
     "tag": {
-      "name": "v1.20.0",
-      "version": "1.20.0",
-      "sha": "59dc284c6ef64fb7b072b392e5e1603d20c2f878",
-      "date": "2026-12-26T16:15:26Z"
+      "name": "v1.21.0",
+      "version": "1.21.0",
+      "sha": "e8d8b82b1da85f4b3b5851c82d8c887fc94aabd4",
+      "date": "2026-12-27T14:09:12Z"
     }
   },
   "sim-crafter-cli": {

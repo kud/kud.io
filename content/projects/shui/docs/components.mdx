@@ -1,6 +1,6 @@
 ---
 title: 🧩 Components
-description: Messages, text, layout, badges, pills, boxes, tables, rows, banners, and links.
+description: Messages, text, layout, badges, pills, boxes, tables, rows, banners, links, key/value blocks, lists and tallies.
 ---
 
 ## 💬 Messages
@@ -34,6 +34,11 @@ shui message warning "API key expires in 3 days"
 `error` and `warning` print to **stderr**, `success`, `info` and `muted` to
 stdout, so `result=$(cmd)` or `cmd | jq` never captures a diagnostic as data.
 An explicit `>&2` from the caller still works.
+
+On a terminal, a message too long for its width breaks at a word, and the lines
+it wraps to hang under its first word: past the icon, or at the margin a `muted`
+line was given. A pipe is never wrapped, and a message that carries a backslash
+or a newline of its own is left as written.
 
 The top-level shorthands `shui success`, `shui error`, `shui warning`, and
 `shui info` remain available for quick one-liners.
@@ -241,7 +246,7 @@ One streaming status line: a tag, a name, a detail. Use it when a command
 decides one item at a time and should say so as it goes.
 
 ```zsh
-shui row <variant> <tag> <name> [detail]
+shui row [--fix=<text>]… <variant> <tag> <name> [detail]
 ```
 
 `shui table` has to measure every column before it draws, so it must hold all
@@ -264,6 +269,16 @@ returns 1. Two options set the column widths, which pad but never truncate:
 | `--tag-width=N`  | `9`     | Width of the tag column  |
 | `--name-width=N` | `28`    | Width of the name column |
 
+`--fix=<text>` adds the next step on a line of its own under the row, behind an
+arrow, and may be given more than once. A fix that starts with `run: ` is a
+command: the arrow and the verb are muted and the command stays bright, so it
+is the part you read and copy, and it is never broken across lines: a fix in
+words wraps, a command does not. `--width=N` names the terminal's width instead
+of asking it. `--detail=variant` paints the detail in the variant's colour
+instead of muted: for a row whose detail is the news (`missing`, `3 of 9 not
+backed up`) rather than its context. The glyph or word in the tag still carries
+the state; the colour only repeats it.
+
 ```zsh
 for key in API_TOKEN DB_HOST CACHE_URL SMTP_KEY; do
   case $key in
@@ -284,6 +299,26 @@ done
 
 The name is the column you scan down, so it stays bright while the tag carries
 the colour and the detail is muted.
+
+**Wrapping and the narrow form.** A detail that does not fit breaks at a word
+and hangs under itself, never at the terminal's edge in the middle of one:
+
+```console
+  added     API_TOKEN                    stored in the vault, where it has
+                                         always been
+```
+
+Under 60 columns (`$SHUI_NARROW_COLUMNS`) a row draws its narrow form. The fix moves under the name,
+where a command has room to stay on one line, and a detail column left with
+fewer than 16 columns gives up its place, the detail going under the name too:
+
+```console
+  ! Git identity   missing
+    → run: acme identity
+```
+
+A pipe has no width, so nothing sent down one is ever wrapped: one row is one
+line, as it always was.
 
 **Plain output.** The tag word carries the meaning (`added` against `differs`),
 and colour only reinforces it. With `NO_COLOR`, the `plain` theme or a pipe, the
@@ -547,3 +582,61 @@ Help goes to stdout, so `tmp --help | less` works; a caller printing it after a
 usage error redirects it: `shui usage … >&2`. A missing `--name`, an argument
 `shui usage` does not know, or a `--row` before any `--group` is an error on
 stderr with exit 1.
+
+## 🔑 Key/value
+
+An aligned block of facts: keys muted, values bright, every value aligned to the
+longest key. No colon: the alignment says which is which, with or without colour.
+
+```zsh
+shui kv Profile default-release Version 128.0 "Sync folder" "~/pCloud/Firefox"
+```
+
+```console
+  Profile      default-release
+  Version      128.0
+  Sync folder  ~/pCloud/Firefox
+```
+
+`--indent=N` (default 2) and `--key-width=N` (default: the longest key). An odd
+number of arguments exits 1.
+
+## 📋 List
+
+One item per line. `--label` adds a header carrying the state's shape, the word
+and the count, so the meaning survives without colour.
+
+```zsh
+shui list --state=error --label="casks failed" firefox zoom
+shui list node bun
+```
+
+```console
+  ✗ casks failed (2)
+    › firefox
+    › zoom
+  › node
+  › bun
+```
+
+States: `success` `error` `warning` `info` `muted`. Without `--label`, each item
+carries the state's shape instead; give a label whenever the state means
+something the items do not say themselves. An empty list prints nothing, header
+included, so callers need no guard.
+
+## 🧮 Tally
+
+A one-line summary of counts. Each segment is `<state>:<count>:<word>` and renders
+as shape, count and word; the word carries the meaning.
+
+```zsh
+shui tally success:3:new success:2:updated warning:1:"left as-is" error:0:failed
+```
+
+```console
+✓ 3 new · ✓ 2 updated · ⚠ 1 left as-is
+```
+
+Zero segments are dropped (`--zero` keeps them). When every count is zero the line
+reads `--empty` (default `nothing to do`). shui does not pluralise: choose words
+that need no plural. Under the `ascii` icon set segments are joined by a comma.
