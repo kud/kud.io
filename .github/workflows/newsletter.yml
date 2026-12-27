@@ -3,7 +3,7 @@ name: Publish newsletter
 # Notion holds the edition; this workflow only carries a Ready one to the live
 # site. It syncs and validates (scripts/sync-newsletter.js), commits the
 # derived files, deploys, waits until the edition is really served, then marks
-# it Published in Notion and mails the teaser. It never writes or edits prose.
+# it Published in Notion. It never writes or edits prose.
 #
 # The editor writes from 18:30 London and sets the edition Ready. The schedules
 # look for it at 18:52, 19:52, 20:52 and 21:52 UTC, so at least two of them land
@@ -227,24 +227,8 @@ jobs:
         if: steps.comms_newsletter.outcome == 'failure' || steps.comms_announce.outcome == 'failure'
         run: echo "::warning title=Comms announcement failed::The newsletter was published but its pub-newsletter thread was not posted. Check TODOIST_MOCHI_BOT_TOKEN and the step log."
 
-      # After Published, never before: the script refuses any other status and
-      # skips a language already sent, so a re-run never mails twice. Without
-      # the email secrets it says so and succeeds.
-      - name: Send the teaser
-        if: steps.plan.outputs.publish != ''
-        run: |
-          for date in ${{ steps.plan.outputs.publish }}; do
-            node scripts/sync-newsletter.js --notify "--date=$date"
-          done
-        env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESEND_SEGMENT_FR: ${{ vars.RESEND_SEGMENT_FR }}
-          RESEND_SEGMENT_EN: ${{ vars.RESEND_SEGMENT_EN }}
-          NEWSLETTER_FROM: ${{ vars.NEWSLETTER_FROM }}
-          NEWSLETTER_SIGNING_SECRET: ${{ secrets.NEWSLETTER_SIGNING_SECRET }}
-
       # Any failure before Published lands on the edition in Notion. The mark
-      # refuses to touch an edition already Published, so a failed email
+      # refuses to touch an edition already Published, so a later failure
       # leaves a live edition alone.
       - name: Record the failure in Notion
         if: failure() && steps.plan.outputs.publish != ''

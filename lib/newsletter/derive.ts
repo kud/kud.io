@@ -1,6 +1,6 @@
 // A parsed edition → the files the site renders from: one Markdown file per
-// language and edition.json, the machine contract the pages, the archive, the
-// research prompt and the email teaser all read.
+// language and edition.json, the machine contract the pages, the archive and
+// the research prompt all read.
 //
 // Derived, never authored: Notion is canonical and these are its committed cache.
 // Nothing here carries a Notion id, a Notion URL or an account id, so the files

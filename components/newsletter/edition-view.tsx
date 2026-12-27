@@ -36,8 +36,6 @@ import {
   READER_SCRIPT,
   ReaderPreferences,
 } from "@/components/newsletter/reader-preferences"
-import { Signup } from "@/components/newsletter/signup"
-import { isEmailAdvertised } from "@/lib/newsletter/notify/config"
 import styles from "@/app/newsletter/newsletter.module.css"
 
 export const EDITION_ROOT_ID = "newsletter-edition"
@@ -48,10 +46,6 @@ export const EDITION_ROOT_ID = "newsletter-edition"
 export const EDITION_ARTICLE_ID = "newsletter-edition-text"
 
 const SITE = "https://kud.io"
-
-// The signup only exists once the email side is advertised: the pipeline's
-// public build flag, read in one place (notify/config) with the server check.
-const emailConfigured = isEmailAdvertised
 
 const capitalise = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1)
@@ -386,7 +380,6 @@ export const EditionView = ({
             </Link>
             <a href={`/newsletter/${lang}.xml`}>{copy.feed}</a>
           </p>
-          {emailConfigured() && <Signup lang={lang} styles={styles} />}
         </footer>
       </div>
     </SelectionProvider>
@@ -521,7 +514,6 @@ export const EditionsView = ({
         <p className={styles.footLinks}>
           <a href={`/newsletter/${lang}.xml`}>{copy.feed}</a>
         </p>
-        {emailConfigured() && <Signup lang={lang} styles={styles} />}
       </footer>
     </div>
   )

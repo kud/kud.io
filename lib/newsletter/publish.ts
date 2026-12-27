@@ -4,7 +4,6 @@
 // scripts/sync-newsletter.js does the I/O around them.
 
 import type { Issue } from "./parse.ts"
-import type { Lang } from "./sections.ts"
 
 export type NotionStatus = "Draft" | "Ready" | "Published" | "Failed"
 
@@ -97,9 +96,8 @@ export const pendingFilter = (now: Date) => {
 
 export type MarkTarget = "published" | "failed"
 
-// Published is final. A failure after publication (the email, say) must not
-// make a live edition look unpublished, and re-running for a published date
-// must not knock it back.
+// Published is final. A failure after publication must not make a live edition
+// look unpublished, and re-running for a published date must not knock it back.
 export const markDecision = (current: NotionStatus | null, target: MarkTarget) => {
   if (current === null) return { apply: false, reason: "no edition for that date" }
   if (target === "failed" && current === "Published")
@@ -124,21 +122,6 @@ export const markProperties = (
         Status: { select: { name: "Failed" } },
         Error: richText(mark.error),
       }
-
-// --- Email ------------------------------------------------------------------
-
-export const notifyDecision = (input: {
-  status: NotionStatus | null
-  configured: boolean
-  alreadySent: boolean
-  lang: Lang
-}): { send: boolean; reason: string } => {
-  if (!input.configured) return { send: false, reason: "email not configured" }
-  if (input.status !== "Published")
-    return { send: false, reason: `edition is ${input.status ?? "missing"}, not Published` }
-  if (input.alreadySent) return { send: false, reason: `${input.lang} already sent` }
-  return { send: true, reason: "" }
-}
 
 // --- Path guard -------------------------------------------------------------
 

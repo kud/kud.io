@@ -12,7 +12,6 @@
 //   node scripts/sync-newsletter.js --mark=published --date=…
 //   node scripts/sync-newsletter.js --mark=failed --date=… --error="…"
 //   node scripts/sync-newsletter.js --mark=failed --date=… --from-report=<file>
-//   node scripts/sync-newsletter.js --notify --date=…    mail the teaser, once
 //
 // Imports TypeScript straight from lib/: Node 22.18+ strips the types itself.
 
@@ -32,22 +31,14 @@ import {
   issueSummary,
   markDecision,
   markProperties,
-  notifyDecision,
   pendingFilter,
   reportEntry,
   strayPaths,
 } from "../lib/newsletter/publish.ts"
-import {
-  buildTeaser,
-  campaignName,
-  isEmailConfigured,
-  providerFromEnv,
-} from "../lib/newsletter/notify/index.ts"
 
 const token = process.env.NOTION_TOKEN
 const databaseId = process.env.NOTION_NEWSLETTER_DATABASE_ID
 const { Client } = notionClient
-const LANGS = ["fr", "en"]
 
 // --- Arguments --------------------------------------------------------------
 
@@ -65,7 +56,6 @@ const args = {
   mark: arg("mark"),
   error: arg("error"),
   fromReport: arg("from-report"),
-  notify: arg("notify") === true,
 }
 
 const fail = (message) => {
@@ -75,8 +65,8 @@ const fail = (message) => {
 
 if (args.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(args.date)))
   fail("--date takes YYYY-MM-DD")
-if ((args.validateOnly || args.mark || args.notify) && !args.date)
-  fail("--validate-only, --mark and --notify need --date")
+if ((args.validateOnly || args.mark) && !args.date)
+  fail("--validate-only and --mark need --date")
 if (args.mark && !["published", "failed"].includes(args.mark))
   fail("--mark is published or failed")
 
@@ -279,36 +269,8 @@ const mark = async () => {
   console.log(`newsletter ${args.date}: marked ${args.mark}`)
 }
 
-const notify = async () => {
-  if (!isEmailConfigured()) {
-    console.log("newsletter: email not configured; nothing sent")
-    return
-  }
-  const client = notion()
-  const page = await pageForDate(client, args.date)
-  const status = page ? props(page).status : null
-  const edition = readJson(join(dirFor(args.date), "edition.json"))
-  if (!edition) fail(`no edition.json for ${args.date}`)
-  const provider = providerFromEnv()
-  for (const lang of LANGS) {
-    const name = campaignName(args.date, lang)
-    // Only ask the provider once the cheap checks pass.
-    const pre = notifyDecision({ status, configured: true, alreadySent: false, lang })
-    const decision = pre.send
-      ? notifyDecision({ status, configured: true, alreadySent: await provider.hasCampaign(name), lang })
-      : pre
-    if (!decision.send) {
-      console.log(`newsletter ${args.date} ${lang}: not sent (${decision.reason})`)
-      continue
-    }
-    await provider.sendCampaign(name, lang, buildTeaser(edition, lang, provider.unsubscribePlaceholder))
-    console.log(`newsletter ${args.date} ${lang}: sent as ${name}`)
-  }
-}
-
 const main = async () => {
   if (args.mark) return mark()
-  if (args.notify) return notify()
   return sync()
 }
 

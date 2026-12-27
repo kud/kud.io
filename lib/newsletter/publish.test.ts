@@ -10,7 +10,6 @@ import {
   markProperties,
   pendingFilter,
   RUN_FAILURE_PREFIX,
-  notifyDecision,
   porcelainPaths,
   reportEntry,
   strayPaths,
@@ -72,21 +71,6 @@ describe("status changes", () => {
       Status: { select: { name: "Failed" } },
       Error: { rich_text: [{ text: { content: "went wrong" } }] },
     })
-  })
-})
-
-describe("notify", () => {
-  const base = { status: "Published" as const, configured: true, alreadySent: false, lang: "fr" as const }
-  it("sends a published edition once", () => {
-    assert.equal(notifyDecision(base).send, true)
-    assert.equal(notifyDecision({ ...base, alreadySent: true }).send, false)
-  })
-  it("never sends an edition that is not Published", () => {
-    for (const status of ["Draft", "Ready", "Failed", null] as const)
-      assert.equal(notifyDecision({ ...base, status }).send, false)
-  })
-  it("skips cleanly without email", () => {
-    assert.deepEqual(notifyDecision({ ...base, configured: false }), { send: false, reason: "email not configured" })
   })
 })
 
