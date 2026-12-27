@@ -20,4 +20,10 @@ export const ART: Partial<Record<string, string>> = {
   foxhop: "/projects/art/foxhop-cli.webp",
   "foxhop-cli": "/projects/art/foxhop-cli.webp",
   "raycast-foxhop": "/projects/art/foxhop-cli.webp",
+  ambre: "/projects/art/ambre.webp",
+  "cli-safe": "/projects/art/cli-safe.webp",
+  "jira-cli": "/projects/art/jira-cli.webp",
+  "jenkins-cli": "/projects/art/jenkins-cli.webp",
+  "pcloud-cli": "/projects/art/pcloud-cli.webp",
+  "gandi-cli": "/projects/art/gandi-cli.webp",
 }
