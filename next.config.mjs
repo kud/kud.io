@@ -109,6 +109,12 @@ const config = {
       destination: "https://github.com/kud/mcp-trakt",
       permanent: true,
     },
+    // models-dev-cli is archived too.
+    {
+      source: "/projects/models-dev-cli/:path*",
+      destination: "https://github.com/kud/models-dev-cli",
+      permanent: true,
+    },
     {
       source: "/projects/claude-plugins/docs/trakt",
       destination: "/projects/claude-plugins/docs",
