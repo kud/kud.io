@@ -124,7 +124,8 @@ Node's own type stripping.
 Email is optional and off until configured. Sign-up is double opt-in: the
 subscribe route mails a signed link that expires after three days, and the
 reader is added only when they click it. Each edition is mailed once per
-language, with an unsubscribe link.
+language, with an unsubscribe link. Confirmation emails are limited per address,
+per visitor and overall (`lib/newsletter/notify/limit.ts`).
 
 | Name                            | Kind            | Where                       | Purpose                                                      |
 | ------------------------------- | --------------- | --------------------------- | ------------------------------------------------------------ |
