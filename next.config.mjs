@@ -125,6 +125,17 @@ const config = {
       destination: "/projects/claude-plugins/docs",
       permanent: true,
     },
+    // mcp-getstream-feeds is archived, and its plugin removed.
+    {
+      source: "/projects/mcp-getstream-feeds/:path*",
+      destination: "https://github.com/kud/mcp-getstream-feeds",
+      permanent: true,
+    },
+    {
+      source: "/projects/claude-plugins/docs/getstream-feeds",
+      destination: "/projects/claude-plugins/docs",
+      permanent: true,
+    },
     ...readBlogRedirects().map((redirect) => ({
       ...redirect,
       permanent: true,
