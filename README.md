@@ -97,9 +97,8 @@ pipeline has three parts, each with one job:
   `/newsletter/<year>/<month>/<day>` (`?lang=fr` or `?lang=en`), the folder's
   date with slashes.
 - **`.github/workflows/newsletter.yml`** publishes: sync, build, commit,
-  deploy, wait until the page is live, mark the edition Published in Notion,
-  then mail the teaser once. It runs when dispatched and as a safety net at
-  19:30 London time.
+  deploy, wait until the page is live, then mark the edition Published in
+  Notion. It runs when dispatched and as a safety net at 19:30 London time.
 
 Statuses in Notion: **Draft** (being written, never published), **Ready**
 (publish it), **Published** (live; set by the workflow, with *Published at*),
@@ -121,21 +120,10 @@ node scripts/sync-newsletter.js --date=2026-11-14 --report=report.json
 The script needs Node 22.18 or later: it imports `lib/newsletter/*.ts` through
 Node's own type stripping.
 
-Email is optional and off until configured. Sign-up is double opt-in: the
-subscribe route mails a signed link that expires after three days, and the
-reader is added only when they click it. Each edition is mailed once per
-language, with an unsubscribe link. Confirmation emails are limited per address,
-per visitor and overall (`lib/newsletter/notify/limit.ts`).
-
 | Name                            | Kind            | Where                       | Purpose                                                      |
 | ------------------------------- | --------------- | --------------------------- | ------------------------------------------------------------ |
 | `NOTION_TOKEN`                  | secret          | Actions                     | Read editions, set their status                              |
 | `NOTION_NEWSLETTER_DATABASE_ID` | variable        | Actions                     | The newsletter database                                      |
-| `RESEND_API_KEY`                | secret          | Actions, Vercel             | Email provider                                               |
-| `NEWSLETTER_SIGNING_SECRET`     | secret          | Actions, Vercel             | Signs confirm links (any long random string)                 |
-| `RESEND_SEGMENT_FR`, `_EN`      | variable        | Actions, Vercel             | One Resend segment per language                              |
-| `NEWSLETTER_FROM`               | variable        | Actions, Vercel             | Sender, e.g. `kud.io <newsletter@your-domain>`               |
-| `NEXT_PUBLIC_NEWSLETTER_EMAIL`  | variable (`1`)  | Vercel                      | Shows the sign-up form; set it once the values above exist   |
 
 ## 🤝 Contributing
 
