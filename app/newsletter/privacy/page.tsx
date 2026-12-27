@@ -52,6 +52,11 @@ const Page = () => (
       open that link. If you never do, you are not subscribed and nothing
       more is sent.
     </p>
+    <p>
+      The form sends a limited number of these emails. To keep count, it turns
+      your IP address into a code that cannot be read back, and forgets that
+      code within the hour. The form does not keep the IP address itself.
+    </p>
 
     <h2>Leaving</h2>
     <p>

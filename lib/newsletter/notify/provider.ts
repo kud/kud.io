@@ -10,8 +10,9 @@ export interface NewsletterProvider {
   // A confirmed reader joins their language's list. Re-confirming is not an
   // error: the reader ends up subscribed, once, in that list.
   addSubscriber(email: string, lang: Lang): Promise<void>
-  // One transactional message: the "please confirm" mail.
-  sendTransactional(to: string, message: Message): Promise<void>
+  // One transactional message: the "please confirm" mail. A key already used
+  // in the last 24 hours sends nothing, and that is not an error.
+  sendTransactional(to: string, message: Message, idempotencyKey: string): Promise<void>
   // Has a campaign with this exact name already been created? The workflow's
   // guard against mailing the same edition twice.
   hasCampaign(name: string): Promise<boolean>
