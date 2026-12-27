@@ -42,6 +42,7 @@
     }
   ],
   "flowNote": "The build is pinned to webpack: Serwist only generates its service worker there, and the default Turbopack build would quietly ship without offline support.",
+  "screenshots": ["/apps/brit-ready-shot.png"],
   "stack": ["Next.js", "React", "Tailwind CSS", "Zustand", "PWA", "TypeScript"],
   "decisions": [
     "An installable PWA with all learning and progress state on the client in Zustand, so it works offline once installed.",

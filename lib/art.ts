@@ -14,4 +14,10 @@ export const ART: Partial<Record<string, string>> = {
   retro: "/projects/art/retro.webp",
   "your-move": "/projects/art/your-move.webp",
   tutti: "/projects/art/tutti.webp",
+  "ink-ui": "/projects/art/ink-ui.webp",
+  shui: "/projects/art/shui.webp",
+  "cli-design-system": "/projects/art/cli-design-system.webp",
+  foxhop: "/projects/art/foxhop-cli.webp",
+  "foxhop-cli": "/projects/art/foxhop-cli.webp",
+  "raycast-foxhop": "/projects/art/foxhop-cli.webp",
 }
