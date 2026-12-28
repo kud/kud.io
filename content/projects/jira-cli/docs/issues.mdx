@@ -51,10 +51,27 @@ jira issue delete ABC-123
 
 `create` requires `-p, --project`, `-t, --type` and `-s, --summary`. Optional: `-b, --body`, `-a, --assignee`, `-l, --label <label...>`, `--priority`, `--parent`, `--link <type:key>` (repeatable), `--status` and `--json`.
 
-- Bodies are Markdown, converted to Atlassian Document Format. A body of `-` reads stdin.
+- Bodies are [Markdown](#writing-markdown), converted to Atlassian Document Format. A body of `-` reads stdin.
 - `--link` types are checked against your instance before anything is created, so a typo costs nothing. If creation works but a link or the `--status` move fails, the new key and the failure are reported and the exit is non-zero.
 - `edit` takes `-s`, `-b`, `-l` (replaces labels), `--priority`, `--parent` (`none` clears it) and `-a`. `--prepend-description` and `--append-description` splice Markdown around the existing description and can be combined, but not with `--body`.
 - People are resolved for you. Names and emails search the project's assignable users first, then everyone. `me` is you, `none` unassigns, and a raw account id passes through. An ambiguous name assigns nothing: matches are printed on stderr and the exit is non-zero.
+
+## Writing Markdown
+
+Issue bodies (`issue create`, `issue edit`, `--prepend-description`, `--append-description`), comments (`issue comment add`, `issue comment edit`, the comment box in the [interactive view](/projects/jira-cli/docs/interactive)) and worklog notes are Markdown, turned into real Jira formatting: headings, lists, task lists, tables, fenced code, bold, code spans, links and bare URLs, `owner/repo#N` references, and issue keys linked to your site.
+
+Mentions notify the person, written in brackets:
+
+```sh
+jira issue comment add ABC-123 'Over to you, @[Ada Lovelace]'
+jira issue comment add ABC-123 'cc @[5b10ac8d82e05b22cc7d4ef5]'
+```
+
+- `@[Display Name]` (or `@[email]`) is looked up in Jira. It must match exactly one active person; otherwise the command fails before sending anything and lists any candidates with their `@[accountId]`, ready to paste.
+- `@[accountId]` is used as is, with no lookup.
+- Only the bracketed form counts. A bare `@word`, an email like `ada@acme.example` or a package like `@kud/jira` stays text, and so does anything in a code span or a fence. Brackets also make names with spaces unambiguous, with no quoting.
+
+`jira issue view` and `jira issue comment list` show mentions as the `@Display Name` Jira stored, for reading; `--json` keeps the raw document with each account id.
 
 ## Transitions
 
@@ -75,6 +92,21 @@ jira issue comment delete ABC-123 12345
 ```
 
 `--last [n]` shows the n most recent comments (default 1), oldest first.
+
+### Replying to a comment
+
+```sh
+jira issue comment list ABC-123          # find the comment id
+jira issue comment add ABC-123 --reply-to 3117635 'Done, @[Ada Lovelace]'
+```
+
+`--reply-to` takes the numeric id of a comment on the same issue and posts a threaded reply, mentions included. A non-numeric id is refused before anything is sent; a reply Jira rejects (for example, a parent that is not on that issue) fails with Jira's own message.
+
+> Atlassian does not document this. It sends `"parentId"` with the comment, a field absent from the Jira Cloud REST v3 `Comment` schema; it was checked on a live Jira Cloud site, where the reply nested under its parent. Treat it as behaviour that may change, not a stable contract.
+
+`comment list` and `issue view --comments` add a `↳ reply to <id>` line under a reply when Jira returns its parent. The returned comment is not documented to carry one either, so expect the line to be missing even on replies; the CLI shows only what Jira sends.
+
+The interactive view has no reply action yet: its comment box posts to the issue, and its comment view has no per-comment selection to reply from.
 
 ## Links, watchers and remote links
 

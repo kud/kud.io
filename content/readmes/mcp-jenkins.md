@@ -6,25 +6,29 @@ hasDocs: true
 
 ## Features
 
-- **39 tools** — covers ~95% of the Jenkins API: jobs, builds, nodes, views, queue, plugins, and system operations
-- **Bearer token auth** — supports both classic API token and modern bearer token authentication
-- **Multiple instances** — connect to several Jenkins servers simultaneously using comma-separated env vars
-- **Pipeline awareness** — retrieve stage-by-stage pipeline status, console logs, test results, and build artefacts
-- **Failure diagnosis** — `jenkins_diagnose_build` reads a failed build in one screen: failing stages, the error lines from their logs, report links and failed tests
-- **Node management** — list agents, toggle nodes online/offline, and inspect system info without leaving your AI client
-- **Zero-install usage** — run directly via `npx --yes @kud/mcp-jenkins@latest` with no local setup required
+- **Failure diagnosis** — the failing stage, its error lines, the failed tests and the report links of a build, in one call
+- **Builds and pipelines** — trigger, stop and replay builds, follow each stage, read logs, test results and artefacts
+- **Jobs, queue and nodes** — search jobs in nested folders and multibranch pipelines, edit them, cancel queued builds, take agents offline
+- **Several Jenkins servers** — connect to more than one from a single config
+- **Your choice of tools** — expose only the ones you want, out of 40
+- **Every sign-in** — API token, bearer token or anonymous
+- **No MCP plugin on the server** — it runs on your machine and talks to the Jenkins REST API
 
 ## Install
 
+You need Node.js 22 or later, and a [Jenkins API token](https://kud.io/projects/mcp-jenkins/docs/authentication).
+
+With Claude Code:
+
 ```sh
-npm install -g @kud/mcp-jenkins
+claude mcp add --transport stdio --scope user jenkins \
+  --env MCP_JENKINS_URL=https://jenkins.example.com \
+  --env MCP_JENKINS_USER=your_username \
+  --env MCP_JENKINS_API_TOKEN=your_api_token \
+  -- npx --yes @kud/mcp-jenkins@latest
 ```
 
-Or use without installing via `npx` (see Usage below).
-
-## Usage
-
-Add the server to your MCP client config. The recommended approach uses environment variables:
+With any other client, add this to its MCP config:
 
 ```json
 {
@@ -33,7 +37,7 @@ Add the server to your MCP client config. The recommended approach uses environm
       "command": "npx",
       "args": ["--yes", "@kud/mcp-jenkins@latest"],
       "env": {
-        "MCP_JENKINS_URL": "https://pipeline.yourcompany.com",
+        "MCP_JENKINS_URL": "https://jenkins.example.com",
         "MCP_JENKINS_USER": "your_username",
         "MCP_JENKINS_API_TOKEN": "your_api_token"
       }
@@ -42,11 +46,13 @@ Add the server to your MCP client config. The recommended approach uses environm
 }
 ```
 
-For bearer token authentication, replace the env block with:
+The [installation guide](https://kud.io/projects/mcp-jenkins/docs/installation) covers Claude Desktop, Cursor, VS Code, Windsurf, GitHub Copilot and JetBrains.
 
-```json
-"env": {
-  "MCP_JENKINS_URL": "https://pipeline.yourcompany.com",
-  "MCP_JENKINS_BEARER_TOKEN": "your_bearer_token"
-}
-```
+## Usage
+
+Ask in plain words:
+
+- "Why did this build fail? https://jenkins.example.com/job/app/3/"
+- "Which stage is the `deploy` build on?"
+- "Trigger `deploy` with ENV set to dev."
+- "What is waiting in the queue?"

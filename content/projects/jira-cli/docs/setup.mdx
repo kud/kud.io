@@ -77,12 +77,12 @@ jira fields points
 
 ## Exit codes
 
-| Code | Means                                   |
-| ---- | --------------------------------------- |
-| `0`  | success                                 |
-| `1`  | Jira rejected the request, or bad usage |
-| `2`  | the environment is not set up           |
-| `3`  | `--json` result may be truncated        |
-| `4`  | not authenticated                       |
+| Code | Means                                                                     |
+| ---- | ------------------------------------------------------------------------- |
+| `0`  | success                                                                   |
+| `1`  | Jira rejected the request, or bad usage                                   |
+| `2`  | the environment is not set up, or a command refused an option or argument |
+| `3`  | `--json` result may be truncated                                          |
+| `4`  | not authenticated, or Jira refused permission                             |
 
 `jira issue list` and `jira search` stop at `--limit` (50 by default). Jira no longer reports a total, so a full page is the only sign rows were left behind. When that happens both commands warn on stderr, and with `--json` they exit `3`. Stdout is untouched, so the JSON still parses. Raise `--limit` to be sure you have everything.

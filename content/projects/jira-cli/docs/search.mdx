@@ -65,7 +65,7 @@ build-body | jira api /rest/api/3/issue/ABC-123 -X PUT --input -
 
 ## Scripting
 
-Every read command takes `--json`, and colour is off when stdout is not a TTY or `NO_COLOR` is set:
+Most read commands take `--json` (`count`, `user search` and `issue watch list` do not; `meta permissions` and `meta server` always print JSON), and colour is off when stdout is not a TTY or `NO_COLOR` is set:
 
 ```sh
 jira issue list --mine --json | jq -r '.[].key'

@@ -18,7 +18,6 @@ juggling config files, no separate skill installs.
 | [github-copilot](/projects/claude-plugins/docs/github-copilot) | Query GitHub Copilot models via the official SDK           |
 | [jenkins](/projects/claude-plugins/docs/jenkins)               | Inspect builds, stream logs, and diagnose CI failures      |
 | [harness-fme](/projects/claude-plugins/docs/harness-fme)       | Inspect and control Harness FME feature flags              |
-| [trakt](/projects/claude-plugins/docs/trakt)                   | Track what you're watching — check in, watchlist, history  |
 | [raindrop-io](/projects/claude-plugins/docs/raindrop-io)       | Search and save Raindrop.io bookmarks                      |
 | [google-keep](/projects/claude-plugins/docs/google-keep)       | Capture notes and manage Google Keep checklists            |
 | [lastfm](/projects/claude-plugins/docs/lastfm)                 | Discover artists/albums/tracks and browse scrobble history |
@@ -50,7 +49,7 @@ Each plugin page lists its own install command and any credentials it needs.
 
 ### 3. Set up credentials
 
-Plugins that talk to authenticated services (Jenkins, Harness FME, Trakt,
+Plugins that talk to authenticated services (Jenkins, Harness FME,
 Raindrop.io, Google Keep) need environment variables or a one-time setup
 command. Each plugin page documents exactly what's required.
 
@@ -61,7 +60,6 @@ Once installed, the plugin's slash commands are available immediately:
 ```
 /ask-opencode explain this function
 /ci-diagnose my-service
-/trakt-whats-on
 ```
 
 ## ⚙️ How it works

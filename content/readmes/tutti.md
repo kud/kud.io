@@ -11,19 +11,20 @@ It speaks Sony's and Google TV's own local protocols, so it **won't work with ot
 Setup, room calibration and speaker placement stay in BRAVIA Connect, and tutti opens it when you need it.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kud/tutti/HEAD/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="270" alt="The remote: scenes, the pad with the volume rail, and the dock">
-  <img src="https://raw.githubusercontent.com/kud/tutti/HEAD/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="270" alt="The soundbar's sound sheet: input, effects, DRC and IMAX">
+  <img src="https://raw.githubusercontent.com/kud/tutti/HEAD/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="250" alt="The remote in dark mode: scenes, now showing, D-pad with volume rail, and the dock">
+  <img src="https://raw.githubusercontent.com/kud/tutti/HEAD/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="250" alt="The soundbar's sound sheet in dark mode: bar input, calm effect tiles, DRC and IMAX">
+  <img src="https://raw.githubusercontent.com/kud/tutti/HEAD/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="250" alt="Live TV keyboard in dark mode with quick D-pad, Paste, Dictate and Undo">
 </p>
 
 Screenshots are rendered from invented fixtures, never captured from a phone: `TUTTI_SHOWCASE=<dir> ./gradlew --offline :app:testGithubDebugUnitTest --tests '*Showcase*'` (see `ShowcaseRenders`).
 
 ## 🌟 Features
 
-- 🕹️ **Google TV–grade remote** — touchpad or D-pad, with a strip under the pad to switch between them
-- ⌨️ **Live keyboard** — type into the TV's text fields from the phone, mirrored as you go
+- 🕹️ **Google TV–grade remote** — touchpad or D-pad with a corner mode switch, handedness support, and a two-column landscape layout
+- ⌨️ **Live keyboard** — type into the TV's text fields from the phone with live mirroring, Undo, and a D-pad right underneath
 - 🎙️ **Voice** — hold the mic to talk to the TV's Assistant
-- 🔊 **Soundbar controls** — volume, sound field, night mode, bass and rear level on the Theatre Bar, over its IP control
-- 🎬 **Scenes and shortcuts** — one tap sets the TV input or app, the picture mode and a volume cap; pinned keys and apps on the remote
+- 🔊 **Soundbar controls** — volume rail with mute morph, bar input, sound field, night mode, DRC, IMAX, bass and rear level on the Theatre Bar over IP control
+- 🎬 **Scenes, apps and automations** — one tap sets the TV input or app, picture mode and soundbar; smart rules that follow the active TV app, plus quick TV Play Store search
 - 📱 **Widget, Quick Settings tile and media notification** — the essentials without opening the app
 - 🔄 **Settings sync** — your layout, scenes and settings in one file, in a folder you choose on your own Drive (or any storage app), so every phone shares them (*Settings › Sync*)
 - 🔒 **Local and private** — LAN only, devices pinned on first use, pairing material encrypted with an Android Keystore key

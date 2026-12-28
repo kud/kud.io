@@ -842,10 +842,10 @@
       }
     },
     "tag": {
-      "name": "v2.11.0",
-      "version": "2.11.0",
-      "sha": "c4bfaba7c6c5e7acab1895802182600ea4b2f778",
-      "date": "2026-12-17T12:11:00Z"
+      "name": "v2.12.0",
+      "version": "2.12.0",
+      "sha": "92fb9ec94ada8f0f5b494a8b37a08103cf72609e",
+      "date": "2026-12-27T23:55:14Z"
     }
   },
   "jenkins-cli": {
@@ -1157,10 +1157,10 @@
       }
     },
     "tag": {
-      "name": "v4.1.0",
-      "version": "4.1.0",
-      "sha": "fd11b8889ac3ffe00fad57d50a3dcf5c1ba01618",
-      "date": "2026-12-17T12:17:12Z"
+      "name": "v4.2.0",
+      "version": "4.2.0",
+      "sha": "b03987475cf3677905c3397085ec214cee7e518c",
+      "date": "2026-12-28T00:05:45Z"
     }
   },
   "mcp-lastfm": {
@@ -1277,29 +1277,6 @@
       "date": "2026-10-30T10:46:45Z"
     }
   },
-  "mcp-trakt": {
-    "packages": {
-      "": {
-        "name": "@kud/mcp-trakt",
-        "private": false,
-        "bin": {
-          "mcp-trakt": "dist/index.js"
-        },
-        "node": ">=20.0.0",
-        "peers": [],
-        "dependencies": [
-          "@modelcontextprotocol/sdk",
-          "zod"
-        ]
-      }
-    },
-    "tag": {
-      "name": "v1.5.3",
-      "version": "1.5.3",
-      "sha": "1a3b1b003d13009f0723b8112b768dbbb0898f30",
-      "date": "2026-06-23T15:01:33Z"
-    }
-  },
   "mcp-unsplash": {
     "packages": {
       "": {
@@ -1345,36 +1322,6 @@
       "version": "0.2.0",
       "sha": "2a1b3002b0cb065f527d650cbb4e444614c253f7",
       "date": "2026-07-11T23:38:40Z"
-    }
-  },
-  "models-dev-cli": {
-    "packages": {
-      "": {
-        "name": "@kud/models-dev-cli",
-        "private": false,
-        "bin": {
-          "models-dev": "./index.js",
-          "mdl": "./index.js"
-        },
-        "node": ">=22.22.2",
-        "peers": [],
-        "dependencies": [
-          "blessed",
-          "chalk",
-          "cli-table3",
-          "clipboardy",
-          "commander",
-          "fuse.js",
-          "inquirer",
-          "node-fetch"
-        ]
-      }
-    },
-    "tag": {
-      "name": "v0.3.3",
-      "version": "0.3.3",
-      "sha": "085313ce8edf413a637a6672ecbaa29d917dbe4a",
-      "date": "2025-09-06T20:16:01Z"
     }
   },
   "modern-cobalt2-vscode": {
@@ -1698,33 +1645,6 @@
       "version": "1.21.0",
       "sha": "e8d8b82b1da85f4b3b5851c82d8c887fc94aabd4",
       "date": "2026-12-27T14:09:12Z"
-    }
-  },
-  "sim-crafter-cli": {
-    "packages": {
-      "": {
-        "name": "@kud/sim-crafter-cli",
-        "private": false,
-        "bin": {
-          "sim-crafter": "./index.js"
-        },
-        "node": null,
-        "peers": [],
-        "dependencies": [
-          "@inquirer/select",
-          "chalk",
-          "cli-table3",
-          "inquirer",
-          "yargs",
-          "zx"
-        ]
-      }
-    },
-    "tag": {
-      "name": "v1.0.3",
-      "version": "1.0.3",
-      "sha": "1cbc2a8af64bd24288b2e176a1a8b3da618f06b6",
-      "date": "2024-08-23T14:04:53Z"
     }
   },
   "smart-tv-for-browser": {

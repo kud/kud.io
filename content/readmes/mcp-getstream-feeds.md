@@ -4,6 +4,9 @@ description: "🔔 Debug GetStream push delivery from Claude — inspect follows
 hasDocs: true
 ---
 
+> [!WARNING]
+> **This project is no longer maintained.** I've stopped using it, so it is archived and won't receive fixes. GetStream now has [its own MCP server](https://getstream.io/cli/docs/mcp/), which covers feeds too.
+
 ## Features
 
 - **Feed subscription inspection** — list everything a feed follows and everything that follows it, paginated.

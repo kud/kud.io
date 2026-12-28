@@ -30,7 +30,9 @@ await client.triggerBuildWithParameters("acme/api-gateway", {
 })
 ```
 
-Both return `{ queued: true, location }`, where `location` is the queue item URL from Jenkins' `Location` header, or `null` if none was sent. Parameter values are strings; `getJobParameters(job)` tells you the names, types, choices and defaults. A refusal throws, for example `Trigger failed: 403 Forbidden`, and so does a redirect to a login page.
+For a parameter that takes several values, such as an Extended Choice checkbox, pass a list: `PLATFORM: ["web", "admin"]`. Each value is sent as its own field. Other parameter types refuse a repeated field.
+
+Both return `{ queued: true, location }`, where `location` is the queue item URL from Jenkins' `Location` header, or `null` if none was sent. Parameter values are strings, or lists of strings; `getJobParameters(job)` tells you the names, types, choices and defaults. A refusal throws, for example `Trigger failed: 403 Forbidden`, and so does a redirect to a login page.
 
 ## Stopping a build
 
