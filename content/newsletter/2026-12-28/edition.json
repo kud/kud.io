@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T19:00:00.000+00:00",
+  "publishedAt": "2026-12-28T19:00:51Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre les frappes américaines sur La Havane : ce qui a été visé, ce que dit le droit et ce que Washington cherche. Dans l’actualité, la guerre du Soudan déborde vers l’Éthiopie, Bogotá redessine ses rues à la peinture et le philosophe Paul Virilio nous aide à penser les accidents de l’IA. Côté technique, le registre d’Ansible est hors ligne après une intrusion, OpenSSH corrige à un rythme inédit et une application d’Anthropic relevait la configuration de certains ordinateurs. Et trois trouvailles : une bibliothèque dans un cinéma, de la pâte à modeler en code et une lettre de Rilke.",
+    "en": "Tonight we take the time to understand the US strikes on Havana: what was hit, what the law says and what Washington is after. In the news, Sudan’s war is spilling towards Ethiopia, Bogotá is redrawing its streets with paint, and the philosopher Paul Virilio helps us think about AI’s accidents. On the technical side, Ansible’s registry is offline after a break-in, OpenSSH is fixing bugs at an unprecedented pace, and an Anthropic app was recording how some computers were set up. Then three finds: a library in a cinema, modelling clay made of code, and a letter from Rilke."
+  },
+  "readingMinutes": {
+    "fr": 12,
+    "en": 11
+  },
+  "wordCount": {
+    "fr": 2347,
+    "en": 2261
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre les frappes américaines sur La Havane : ce qui a été visé, ce que dit le droit et ce que Washington cherche. Dans l’actualité, la guerre du Soudan déborde vers l’Éthiopie, Bogotá redessine ses rues à la peinture et le philosophe Paul Virilio nous aide à penser les accidents de l’IA. Côté technique, le registre d’Ansible est hors ligne après une intrusion, OpenSSH corrige à un rythme inédit et une application d’Anthropic relevait la configuration de certains ordinateurs. Et trois trouvailles : une bibliothèque dans un cinéma, de la pâte à modeler en code et une lettre de Rilke.",
+      "en": "Tonight we take the time to understand the US strikes on Havana: what was hit, what the law says and what Washington is after. In the news, Sudan’s war is spilling towards Ethiopia, Bogotá is redrawing its streets with paint, and the philosopher Paul Virilio helps us think about AI’s accidents. On the technical side, Ansible’s registry is offline after a break-in, OpenSSH is fixing bugs at an unprecedented pace, and an Anthropic app was recording how some computers were set up. Then three finds: a library in a cinema, modelling clay made of code, and a letter from Rilke."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Merci de nous avoir lus, bonne soirée et à demain.",
+      "en": "Thank you for reading, have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "08",
+        "09",
+        "10"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "11",
+        "12"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "CUBA",
+        "en": "CUBA"
+      },
+      "title": {
+        "fr": "Des bombes sur La Havane, et une menace qui reste à prouver",
+        "en": "Bombs on Havana, and a threat still to be proven"
+      },
+      "summary": {
+        "fr": "Dans la nuit de dimanche à lundi 28 décembre, l’armée américaine a bombardé un chantier naval et une installation militaire du port de La Havane. Selon le Guardian, quatre avions F-35 ont mené l’opération ; Donald Trump parle de 32 bombes et d’un programme cubain de drones et de missiles « offensifs » entièrement détruit. Cuba fait état d’un blessé, dément posséder des armes destinées à frapper les États-Unis et a rompu ses relations diplomatiques avec Washington. C’est l’affrontement le plus direct entre les deux voisins depuis le débarquement raté de la baie des Cochons, en 1961.",
+        "en": "In the early hours of Monday 28 December, the US military bombed a naval shipyard and a military facility in the port of Havana. Four F-35 jets carried out the operation, according to the Guardian; Donald Trump speaks of 32 bombs and of an “offensive” Cuban drone and missile programme entirely destroyed. Cuba reports one person injured, denies having weapons meant to strike the United States, and has cut diplomatic ties with Washington. It is the most direct clash between the two neighbours since the failed Bay of Pigs invasion of 1961."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
+          "label": {
+            "fr": "The Guardian · Pourquoi cette attaque",
+            "en": "The Guardian · Why the attack"
+          }
+        },
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+          "label": {
+            "fr": "The Guardian · Les réactions",
+            "en": "The Guardian · Reactions"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us",
+          "label": {
+            "fr": "Al Jazeera · La menace en question",
+            "en": "Al Jazeera · Testing the threat"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba",
+          "label": {
+            "fr": "Al Jazeera · Le Congrès",
+            "en": "Al Jazeera · Congress"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103",
+          "label": {
+            "fr": "Deutsche Welle · La frappe",
+            "en": "Deutsche Welle · The strike"
+          }
+        },
+        {
+          "url": "https://www.dw.com/en/why-cuba-s-economy-is-collapsing/a-80303624",
+          "label": {
+            "fr": "Deutsche Welle · L’économie cubaine",
+            "en": "Deutsche Welle · Cuba’s economy"
+          }
+        },
+        {
+          "url": "https://theconversation.com/why-has-the-us-attacked-cuba-and-what-could-happen-next-299638",
+          "label": {
+            "fr": "The Conversation",
+            "en": "The Conversation"
+          }
+        },
+        {
+          "url": "https://www.un.org/en/about-us/un-charter/chapter-7",
+          "label": {
+            "fr": "Charte des Nations unies, chapitre VII",
+            "en": "United Nations Charter, Chapter VII"
+          }
+        },
+        {
+          "url": "https://www.law.cornell.edu/uscode/text/50/1543",
+          "label": {
+            "fr": "Code des États-Unis · rapport au Congrès",
+            "en": "US Code · Report to Congress"
+          }
+        },
+        {
+          "url": "https://www.law.cornell.edu/uscode/text/50/1544",
+          "label": {
+            "fr": "Code des États-Unis · délai de 60 jours",
+            "en": "US Code · The 60-day limit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "SOUDAN",
+        "en": "SUDAN"
+      },
+      "title": {
+        "fr": "La guerre civile atteint la frontière éthiopienne",
+        "en": "The civil war reaches the Ethiopian border"
+      },
+      "summary": {
+        "fr": "Le Soudan a déclaré dimanche l’Éthiopie « État agresseur ». Khartoum accuse son voisin d’avoir laissé les Forces de soutien rapide (FSR), les paramilitaires en guerre contre l’armée soudanaise, attaquer depuis son territoire la ville frontalière de Gallabat, dans l’État de Gedaref, vendredi 25 décembre. L’armée dit avoir repoussé l’assaut ; les FSR affirment tenir la ville. Addis-Abeba dément : Getachew Reda, conseiller du Premier ministre Abiy Ahmed, assure que l’attaque n’est pas partie d’Éthiopie, tout en reconnaissant une présence passée des FSR, qu’il attribue à des frontières poreuses. Sur place, 4 975 personnes ont fui Gallabat dans la seule journée de vendredi, selon l’Organisation internationale pour les migrations, une agence de l’ONU. António Guterres a réclamé lundi la « cessation immédiate » des attaques transfrontalières et met en garde contre une régionalisation du conflit dans toute la Corne de l’Afrique. L’enjeu est là : une guerre civile peut devenir une guerre entre États sans que personne l’ait formellement déclarée. La veille de l’assaut, les deux pays s’étaient engagés à apaiser leurs tensions.",
+        "en": "Sudan on Sunday declared Ethiopia an “aggressor state”. Khartoum accuses its neighbour of letting the Rapid Support Forces (RSF), the paramilitaries at war with Sudan’s army, attack the border town of Gallabat, in Gadarif state, from Ethiopian soil on Friday 25 December. The army says it repelled the assault; the RSF says it holds the town. Addis Ababa denies it: Getachew Reda, an adviser to the prime minister, Abiy Ahmed, insists the attack did not start in Ethiopia, while acknowledging that the RSF had been present there in the past, which he puts down to porous borders. On the ground, 4,975 people fled Gallabat on Friday alone, according to the International Organization for Migration, a UN agency. António Guterres on Monday demanded the “immediate cessation” of cross-border attacks and warned against the conflict spreading through the Horn of Africa. That is what is at stake: a civil war can become a war between states without anyone formally declaring it. The day before the assault, the two countries had pledged to ease tensions."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.franceinfo.fr/monde/afrique/soudan/le-chef-de-l-onu-demande-la-cessation-immediate-des-attaques-transfrontalieres-au-soudan_8347526.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "VILLES",
+        "en": "CITIES"
+      },
+      "title": {
+        "fr": "Bogotá teste ses rues à la peinture avant de couler le béton",
+        "en": "Bogotá tries its streets in paint before pouring concrete"
+      },
+      "summary": {
+        "fr": "« L’étranger dans le quartier, c’est la voiture », résume Diana Carolina Durán, responsable de la marche et du vélo à la mairie de Bogotá. Dans le quartier d’artistes de San Felipe, la ville a commencé par de la peinture, des bacs à plantes et du mobilier urbain : de quoi détourner le trafic de transit et essayer un plan de circulation avant d’engager des travaux durables. Ouvert en 2022, ce premier « Barrio Vital » (quartier vital) offre 1 745 m² réservés aux piétons et 30 carrefours redessinés, après une concertation avec 765 personnes. Les résultats invitent à la prudence. Selon un rapport de la Banque mondiale, la vitesse moyenne dans les rues intérieures est passée de 17,3 à 14,3 km/h entre 2021 et 2022, et les accidents ont reculé d’environ 47 % entre 2019 et 2023. Mais les accidents graves sont montés de 27 à 37 entre 2021 et 2022, et les émissions des véhicules ont augmenté de 40 % en un an, en partie à cause de la reprise d’après-pandémie. « Très loin d’être concluants », admet Daniel Cano Gómez, qui a participé à l’évaluation et signale aussi un risque d’embourgeoisement. C’est l’intérêt de la méthode : on peut mesurer, corriger, puis étendre. La ville vise 33 quartiers de ce type d’ici à 2035.",
+        "en": "“The stranger in the neighbourhood is the car,” says Diana Carolina Durán, who is in charge of walking and cycling at Bogotá’s city hall. In the arts district of San Felipe, the city began with paint, planters and street furniture: enough to divert through-traffic and try out a new layout before committing to permanent works. Opened in 2022, this first “Barrio Vital” (vital neighbourhood) has 1,745 square metres reserved for pedestrians and 30 redesigned junctions, after consultation with 765 people. The results call for caution. According to a World Bank report, average speeds on the inner streets fell from 17.3 to 14.3 km/h between 2021 and 2022, and road accidents were down by about 47% between 2019 and 2023. But serious accidents rose from 27 to 37 between 2021 and 2022, and vehicle emissions went up by 40% in a year, partly because of the post-pandemic recovery. “Very far from conclusive,” admits Daniel Cano Gómez, who helped evaluate the scheme and also warns of a risk of gentrification. That is the point of the method: you can measure, correct, then expand. The city is aiming for 33 such neighbourhoods by 2035."
+      },
+      "sources": [
+        {
+          "url": "https://reasonstobecheerful.world/bogota-barrios-vitales/",
+          "label": {
+            "fr": "Reasons to be Cheerful",
+            "en": "Reasons to be Cheerful"
+          }
+        },
+        {
+          "url": "https://documents1.worldbank.org/curated/en/099060123135042769/pdf/P1778510058dd905808852025216be0f230.pdf",
+          "label": {
+            "fr": "Banque mondiale · rapport sur les Barrios Vitales (PDF)",
+            "en": "World Bank · report on the Barrios Vitales (PDF)"
+          }
+        },
+        {
+          "url": "https://es.wri.org/publicaciones/aire-limpio-en-barrios-vitales",
+          "label": {
+            "fr": "World Resources Institute (en espagnol)",
+            "en": "World Resources Institute (in Spanish)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Inventer le navire, c’est inventer le naufrage",
+        "en": "To invent the ship is to invent the shipwreck"
+      },
+      "summary": {
+        "fr": "L’accident est-il un raté de la technique, ou l’une de ses productions ? Le philosophe français Paul Virilio (1932-2018) défendait la seconde réponse : « Inventer le voilier ou le bateau à vapeur, c’est inventer le naufrage. » Chaque invention crée un type d’échec qui n’existait pas avant elle, et que ses inventeurs voient rarement venir. Dans The Conversation, la chercheuse Shahnaz Bashir relit à cette lumière la course à l’intelligence artificielle, avec deux autres idées de Virilio. La « dromologie », du grec dromos, la course : quand tout s’accélère, ce qui ne suit pas, comme le droit ou la délibération, sort du tableau. Et l’« accident intégral » : une technologie présente partout peut défaillir partout à la fois. Elle en tire trois exigences : des archives des accidents tenues par des tiers indépendants, un pouvoir réel de faire une pause, et des savoir-faire humains entretenus. On peut objecter que cette pensée, si attentive au naufrage, dit peu de ce que le navire a permis, ni de qui devrait arbitrer entre les deux. Mais elle déplace utilement la question : non plus « est-ce sûr ? », mais « quel accident sommes-nous en train d’inventer ? ».",
+        "en": "Is an accident a failure of technology, or one of its products? The French philosopher Paul Virilio (1932–2018) argued for the second: “To invent the sailing ship or steamer is to invent the shipwreck.” Every invention creates a kind of failure that did not exist before it, and that its inventors rarely see coming. In The Conversation, the researcher Shahnaz Bashir rereads the race for artificial intelligence in that light, along with two more of Virilio’s ideas. “Dromology”, from the Greek dromos, a racecourse: when everything speeds up, whatever cannot keep pace, such as law or deliberation, drops out of the picture. And the “integral accident”: a technology that is everywhere can fail everywhere at once. She draws three demands from this: accident records kept by independent parties, a real power to pause, and human skills kept in practice. One could object that a philosophy so attentive to the wreck says little about what the ship made possible, or about who should weigh one against the other. But it usefully shifts the question, from “is it safe?” to “which accident are we inventing?”"
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/trois-idees-du-philosophe-paul-virilio-sur-la-vitesse-le-pouvoir-et-les-technologies-eclairent-la-course-a-lia-299031",
+          "label": {
+            "fr": "The Conversation France",
+            "en": "The Conversation France (in French)"
+          }
+        },
+        {
+          "url": "https://theconversation.com/how-a-french-philosophers-warnings-about-speed-and-power-describe-todays-ai-race-295532",
+          "label": {
+            "fr": "The Conversation (version originale en anglais)",
+            "en": "The Conversation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "techsci",
+      "kicker": {
+        "fr": "SÉCURITÉ",
+        "en": "SECURITY"
+      },
+      "title": {
+        "fr": "Le registre d’Ansible hors ligne après une intrusion",
+        "en": "Ansible’s registry goes offline after a break-in"
+      },
+      "summary": {
+        "fr": "Ansible est un outil libre qui configure des serveurs en série ; Galaxy est le registre public où l’on télécharge ses « collections », des modules d’automatisation prêts à l’emploi. Le site est hors ligne depuis le 26 décembre, et la communauté Ansible confirme un incident de sécurité en cours d’investigation. L’entreprise de sécurité Lava, qui dit l’avoir découvert, va plus loin : un attaquant aurait exploité le 7 décembre une faille jusque-là inconnue pour compromettre l’infrastructure de production. Elle est la seule à avancer cette date et cette faille, et ne publiera les détails techniques qu’après s’être coordonnée avec Red Hat, l’éditeur d’Ansible. Rien n’indique publiquement, à ce stade, que des collections aient été modifiées. Le risque tient à la place de l’outil : une collection piégée s’exécuterait avec les droits de l’automatisation, parfois sur des milliers de machines. Lava conseille de recenser tout ce qui a été téléchargé depuis le 7 décembre, y compris par les chaînes d’intégration continue et les miroirs, puis de comparer les empreintes SHA-256 avec celles d’archives approuvées. Figer un numéro de version ne suffit pas, si le registre lui-même a pu servir un autre contenu.",
+        "en": "Ansible is an open-source tool for configuring servers in bulk; Galaxy is the public registry where people download its “collections”, ready-made automation modules. The site has been offline since 26 December, and the Ansible community confirms a security incident under investigation. The security firm Lava, which says it discovered the breach, goes further: it says an attacker exploited a previously unknown flaw on 7 December to compromise the production infrastructure. That date and that flaw come from Lava alone, and it is withholding technical details while it coordinates with Red Hat, the company behind Ansible. Nothing public so far shows that any collection was altered. The risk lies in where the tool sits: a booby-trapped collection would run with the automation’s own privileges, sometimes across thousands of machines. Lava advises listing everything downloaded since 7 December, including by continuous-integration pipelines and mirrors, then comparing SHA-256 checksums with those of approved archives. Pinning a version number is not enough if the registry itself could have served different content."
+      },
+      "sources": [
+        {
+          "url": "https://lava.security/blog/ansible-galaxy-compromise",
+          "label": {
+            "fr": "Lava",
+            "en": "Lava"
+          }
+        },
+        {
+          "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+          "label": {
+            "fr": "Forum de la communauté Ansible",
+            "en": "Ansible community forum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "OPEN SOURCE",
+        "en": "OPEN SOURCE"
+      },
+      "title": {
+        "fr": "OpenSSH 10.7, ou la maintenance à l’heure des failles trouvées par l’IA",
+        "en": "OpenSSH 10.7, or maintenance in the age of AI-found bugs"
+      },
+      "summary": {
+        "fr": "OpenSSH, le logiciel qui sécurise l’accès à distance à une grande partie des serveurs, a publié lundi sa version 10.7. En deux mois et demi, ses développeurs ont intégré plus de modifications que pendant toute l’année 2025. Ils l’attribuent à un afflux de signalements, dont beaucoup viennent de modèles d’IA, notamment de l’outil d’analyse d’Anthropic. Beaucoup de ces rapports se révèlent sans portée réelle, précisent-ils, mais ils les accueillent volontiers. Un constat les pousse à publier plus souvent : des failles repérées par l’IA sont ensuite retrouvées par d’autres chercheurs, donc sans doute aussi à la portée d’attaquants qui, eux, ne préviennent personne. La plupart des bogues corrigés ont un effet limité. Le premier de la liste mérite l’attention : une erreur mémoire exploitable à distance côté client, mais seulement avec le mode de multiplexage « -O proxy », qui n’est pas activé par défaut, et face à un serveur hostile auquel on fait confiance. L’équipe prépare aussi l’après : elle accélère l’abandon des échanges de clés classiques au profit d’algorithmes conçus pour résister aux ordinateurs quantiques, et désactivera à terme la compression côté serveur.",
+        "en": "OpenSSH, the software that secures remote access to a large share of the world’s servers, released version 10.7 on Monday. In two and a half months its developers committed more changes than in the whole of 2025. They put it down to a flood of reports, many of them from AI models, including Anthropic’s scanning tool. Many of those reports turn out to have no real security impact, they note, but they welcome them. One observation is pushing them to release more often: flaws spotted by AI are then found again by other researchers, so they are probably also within reach of attackers who tell no one. Most of the bugs fixed have limited impact. The first on the list deserves attention: a memory error exploitable remotely on the client side, but only with the “-O proxy” multiplexing mode, which is not on by default, and against a trusted but hostile server. The team is also preparing for what comes next: it is speeding up the retirement of classical key exchange in favour of algorithms designed to withstand quantum computers, and will eventually switch off compression on the server by default."
+      },
+      "sources": [
+        {
+          "url": "https://www.openssh.org/releasenotes.html",
+          "label": {
+            "fr": "OpenSSH · notes de version",
+            "en": "OpenSSH · release notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "VIE PRIVÉE",
+        "en": "PRIVACY"
+      },
+      "title": {
+        "fr": "Claude Desktop inspectait certains ordinateurs",
+        "en": "Claude Desktop was inspecting some computers"
+      },
+      "summary": {
+        "fr": "Anthropic a retiré de Claude Desktop, son application pour ordinateur, un module qui relevait les caractéristiques de la machine, rapporte le média français Next. Un développeur chinois connu sous le pseudonyme WJZ-P l’a découvert en décortiquant les versions Windows et macOS. Selon son analyse, le module chargeait un programme chiffré qui produisait, sous Windows, un rapport de 136 champs : matériel, ports ouverts, noms d’utilisateur, indices de proxy ou d’outils d’analyse. Addy Osmani, développeur chez Anthropic, a évoqué sur X un test mené sur certains comptes pour repérer les « fermes de comptes » et la revente d’accès ; la fonction, dit-il, ne lisait pas les conversations et a été désactivée. WJZ-P confirme sa disparition dans la dernière version, sans exclure un retour. Lutter contre la fraude est un motif courant pour ce genre d’empreinte. Le problème est qu’il ait fallu un travail de rétro-ingénierie pour l’apprendre ; des utilisateurs appellent à saisir les autorités de protection des données.",
+        "en": "Anthropic has removed from Claude Desktop, its computer app, a module that recorded the characteristics of the machine it ran on, the French outlet Next reports. A Chinese developer known as WJZ-P found it by taking apart the Windows and macOS versions. By that analysis, the module loaded an encrypted program that produced, on Windows, a report with 136 fields: hardware, open ports, usernames, signs of proxies or analysis tools. Addy Osmani, a developer at Anthropic, described it on X as a test on some accounts to spot “account farms” and the resale of access; the feature, he said, did not read conversations and has been switched off. WJZ-P confirms it is gone from the latest version, without ruling out a return. Fighting fraud is a common reason for this kind of fingerprinting. The trouble is that it took reverse engineering to find out; some users are calling for data protection authorities to be alerted."
+      },
+      "sources": [
+        {
+          "url": "https://next.ink/275768/anthropic-collectait-des-donnees-de-configuration-de-certains-ordinateurs-via-claude/",
+          "label": {
+            "fr": "Next",
+            "en": "Next (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Au cinéma, ce soir : des livres",
+        "en": "Now showing: books"
+      },
+      "summary": {
+        "fr": "À Singapour, la bibliothèque d’Ang Mo Kio a rouvert le 20 novembre au niveau 4 d’un centre commercial, dans un ancien cinéma. L’agence Scott Brownrigg a profité de la double hauteur du lieu pour y dresser une tour de livres en spirale, dont le cœur cache un écran courbe à 360 degrés. Les étagères servent aussi d’architecture : elles forment des portes, des alcôves et des coins de lecture. L’idée n’est pas de remplacer les livres par des écrans, mais d’installer la bibliothèque là où les gens passent déjà. Une contrainte demeure, et l’architecte ne la cache pas : il n’y a ni lumière du jour ni vue sur l’extérieur.",
+        "en": "In Singapore, the Ang Mo Kio library reopened on 20 November on the fourth level of a shopping mall, in a former cinema. The architects Scott Brownrigg made use of the double-height space for a spiralling tower of books, with a curved 360-degree screen hidden at its core. The shelves double as architecture, forming doorways, alcoves and reading nooks. The idea is not to replace books with screens, but to put the library where people already go. One constraint remains, and the architect does not hide it: there is no daylight and no view outside."
+      },
+      "sources": [
+        {
+          "url": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
+          "label": {
+            "fr": "Dezeen",
+            "en": "Dezeen"
+          }
+        },
+        {
+          "url": "https://www.nlb.gov.sg/main/-/media/NLBMedia/Documents/Visit-Us/Libraries/AMKPL/Ang-Mo-Kio-Library-Fact-Sheet.pdf",
+          "label": {
+            "fr": "National Library Board · fiche de la bibliothèque (PDF)",
+            "en": "National Library Board · library fact sheet (PDF)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "De la pâte à modeler, sans se salir les doigts",
+        "en": "Modelling clay, clean hands"
+      },
+      "summary": {
+        "fr": "Un dessin, et le voilà en pâte à modeler, animé image par image dans le navigateur : c’est la démonstration de claymation, un projet libre sous licence MIT. Tout est sculpté par du code avec la bibliothèque 3D Three.js, sans modèle téléchargé ni vidéo générée par IA. On peut aussi décrire une scène à un agent de programmation, qui écrit le code et en tire une vidéo ; comptez de 3 à 21 minutes par scène, selon l’auteur, avec Node et ffmpeg installés. La page propose même un petit jeu où une grenouille saute de nénuphar en nénuphar.",
+        "en": "Draw something and it turns to clay, animated frame by frame in your browser: that is the demo for claymation, an open-source project under the MIT licence. Everything is sculpted in code with the 3D library Three.js, with no downloaded models and no AI-generated video. You can also describe a scene to a coding agent, which writes the code and renders a film from it; allow 3 to 21 minutes a scene, says the author, with Node and ffmpeg installed. The page even has a small game in which a frog hops from lily pad to lily pad."
+      },
+      "sources": [
+        {
+          "url": "https://fournarin.github.io/claymation/",
+          "label": {
+            "fr": "claymation",
+            "en": "claymation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une lettre pour ceux qui n’ont pas la réponse",
+        "en": "A letter for anyone without the answer"
+      },
+      "summary": {
+        "fr": "Rainer Maria Rilke est mort le 29 décembre 1926 : cela fera cent ans demain. Une belle façon d’y penser est de relire la lettre qu’il adresse le 16 juillet 1903, depuis Worpswede, près de Brême, à Franz Kappus, un jeune homme qui lui avait confié ses poèmes et ses doutes. Rilke, qui n’a que 27 ans, refuse de lui donner des solutions. Il lui conseille d’aimer les questions elles-mêmes, comme des chambres fermées à clé ou des livres écrits dans une langue étrangère, et de les vivre : la réponse viendra peut-être un jour, sans qu’on s’en aperçoive. Les dix lettres se lisent en une soirée, ici dans une traduction anglaise en accès libre.",
+        "en": "Rainer Maria Rilke died on 29 December 1926: a hundred years ago tomorrow. A good way to mark it is to reread the letter he sent on 16 July 1903, from Worpswede, near Bremen, to Franz Kappus, a young man who had confided his poems and his doubts. Rilke, only 27 himself, declines to hand him solutions. He advises him to love the questions themselves, like locked rooms or books written in a foreign language, and to live them: the answer may come one day, without his noticing. The ten letters can be read in an evening, here in a freely available English translation."
+      },
+      "sources": [
+        {
+          "url": "https://www.poetryintranslation.com/PITBR/German/RilkeLetters.php",
+          "label": {
+            "fr": "Poetry in Translation · Lettres à un jeune poète (en anglais)",
+            "en": "Poetry in Translation · Letters to a Young Poet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "watch",
+      "kicker": {
+        "fr": "CUBA",
+        "en": "CUBA"
+      },
+      "title": {
+        "fr": "Le Congrès, à partir du 3 janvier",
+        "en": "Congress, from 3 January"
+      },
+      "summary": {
+        "fr": "La loi donne 48 heures à la Maison-Blanche pour remettre son rapport sur les frappes. Le 3 janvier, les démocrates prendront le contrôle des deux chambres ; le sénateur Tim Kaine promet des votes rapides pour encadrer l’usage de la force et bloquer les crédits d’opérations non autorisées.",
+        "en": "The law gives the White House 48 hours to submit its report on the strikes. On 3 January the Democrats take control of both chambers; Senator Tim Kaine promises swift votes to rein in the use of force and block money for unauthorised operations."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.law.cornell.edu/uscode/text/50/1543",
+          "label": {
+            "fr": "Code des États-Unis · rapport au Congrès",
+            "en": "US Code · Report to Congress"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "watch",
+      "kicker": {
+        "fr": "UKRAINE",
+        "en": "UKRAINE"
+      },
+      "title": {
+        "fr": "Une trêve du Nouvel An sous tension",
+        "en": "A New Year truce under strain"
+      },
+      "summary": {
+        "fr": "Une nouvelle pause des combats est prévue du 31 décembre au 2 janvier. D’ici là, Volodymyr Zelensky dit s’attendre, sur la foi de renseignements, à une frappe massive russe.",
+        "en": "Another pause in the fighting is planned from 31 December to 2 January. Before then, Volodymyr Zelensky says he expects a massive Russian strike, citing intelligence reports."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Vladimir Poutine a reconnu lundi qu’un missile de croisière russe était entré en Finlande la semaine dernière, à cause selon lui d’une « défaillance technique » ; le président finlandais, Alexander Stubb, exige un compte rendu complet ([Al Jazeera](https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland)).",
+        "en": "Vladimir Putin acknowledged on Monday that a Russian cruise missile entered Finland last week, because of what he called a “technical malfunction”; the Finnish president, Alexander Stubb, is demanding a full account ([Al Jazeera](https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Donald Trump ne signera pas la loi qui durcit les contrôles sur les équipements de fabrication de puces destinés à la Chine, votée à l’unanimité par le Congrès, mais il la laissera entrer en vigueur ([BBC](https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo)).",
+        "en": "Donald Trump will not sign the bill tightening controls on chipmaking equipment bound for China, which Congress passed unanimously, but he will let it take effect ([BBC](https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "En Serbie, le professeur de chimie Radomir Saičić, candidat du mouvement étudiant, remporte la présidentielle avec plus de 80 % des voix selon des résultats préliminaires, pour une participation de 33,2 % ([BBC](https://www.bbc.co.uk/news/articles/cw2447qzr0vro)).",
+        "en": "In Serbia, the chemistry professor Radomir Saičić, the student movement’s candidate, has won the presidential election with more than 80% of the vote according to preliminary results, on a turnout of 33.2% ([BBC](https://www.bbc.co.uk/news/articles/cw2447qzr0vro))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw2447qzr0vro"
+      ]
+    },
+    {
+      "text": {
+        "fr": "La Cour suprême thaïlandaise a suspendu 25 sénateurs, soupçonnés d’entente pour truquer le scrutin sénatorial de 2024, jusqu’à son verdict ([Al Jazeera](https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case)).",
+        "en": "Thailand’s Supreme Court has suspended 25 senators suspected of colluding to rig the 2024 Senate election, until it reaches a verdict ([Al Jazeera](https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case"
+      ]
+    }
+  ]
+}
