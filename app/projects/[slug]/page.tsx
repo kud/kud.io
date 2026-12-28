@@ -709,6 +709,7 @@ const ProjectLanding = async ({
     showAppLanding || showRecord
       ? null
       : ((await getIcons())[slug] ?? project.icon ?? null)
+  const cover = coverOf(project)
   const family = await getFamily(project)
   const posts = await postsAboutProject(slug)
 
@@ -729,7 +730,10 @@ const ProjectLanding = async ({
       ) : authored ? (
         <MDXRemote
           source={authored}
-          components={landingComponentsFor({ icon })}
+          components={landingComponentsFor({
+            icon,
+            cover: cover ? { slug, src: cover } : null,
+          })}
           options={{ parseFrontmatter: true }}
         />
       ) : (

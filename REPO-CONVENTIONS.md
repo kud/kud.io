@@ -145,7 +145,7 @@ so anything past that shape only weighs down the README on GitHub.
 
 A `landing.mdx` at the repo root overrides the README landing and uses kud.io's
 component kit: `<Hero>`, `<Stats>`, `<Stat>`, `<Section>`, `<Install>`,
-`<Terminal>`, `<Features>`, `<Feature>`, `<CTA>`. Use it for flagship projects —
+`<Terminal>`, `<Compare>`, `<Readout>`, `<Features>`, `<Feature>`, `<CTA>`. Use it for flagship projects —
 fake terminals showing CLI output, screenshot galleries, a bespoke pitch (see
 `shui`). The README stays the source of truth on GitHub; `landing.mdx` is purely
 the prettier web face.

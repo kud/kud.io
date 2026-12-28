@@ -1,0 +1,184 @@
+---
+title: mcp-jenkins
+---
+
+<Hero
+  art
+  badge="MCP server · MIT"
+  title="mcp-jenkins"
+  tagline="Ask why your Jenkins build failed, and get the answer in one screen."
+>
+  <Action href="/projects/mcp-jenkins/docs" primary>
+    Documentation →
+  </Action>
+  <Action href="https://github.com/kud/mcp-jenkins">GitHub ↗</Action>
+</Hero>
+
+<Section
+  eyebrow="You ask"
+  title="“Why did the last build fail?”"
+  sub="Your assistant reads one screen instead of the whole log: the failing stage, its error lines and the failed tests."
+>
+  <Compare note="The log is an example. The diagnosis is the tool’s own output, word for word.">
+    <Readout label="app #3 · console log" clipped>
+
+```text
+Started by user Ada
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on agent-1 in /home/jenkins/workspace/app
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Cloning the remote Git repository
+Cloning repository https://git.example.com/app.git
+ > git init /home/jenkins/workspace/app # timeout=10
+Fetching upstream changes from https://git.example.com/app.git
+ > git --version # timeout=10
+ > git fetch --tags --force --progress -- https://git.example.com/app.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://git.example.com/app.git # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision abc123 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f abc123 # timeout=10
+Commit message: "fix auth"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ npm ci
+added 612 packages in 14s
+[Pipeline] sh
++ npm test
+> app@1.0.0 test
+running 3 tests
+PASS auth logs in
+Error: expected 401, got 200
+    at auth.test.ts:12
+Report Link: https://reports.example.com/app/3
+2 failed
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to earlier failure(s)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
+```
+
+    </Readout>
+    <Readout label="app #3 · diagnosis">
+
+```text
+app #3 · failed at Test
+https://jenkins.example.com/job/app/3/
+
+failed   Test, in npm test
+         running 3 tests
+         PASS auth logs in
+         Error: expected 401, got 200
+             at auth.test.ts:12
+         Report Link: https://reports.example.com/app/3
+         2 failed
+
+         line 2 of 8 · https://reports.example.com/app/3
+
+not run  Deploy
+
+Tests · 2 of 3 failed
+
+failed   app.Auth.rejects bad token
+         expected 401, got 200
+failed   app.Cart.totals
+         expected 30, got 29
+
+The last lines of the log are hidden (tail: true to show).
+```
+
+    </Readout>
+
+  </Compare>
+</Section>
+
+<Section
+  eyebrow="Beyond the failure"
+  title="Then ask for the rest"
+  sub="40 tools, used in plain words. “Trigger deploy with ENV set to dev.” “What is waiting in the queue?”"
+>
+  <Features>
+    <Feature title="Builds and pipelines">
+      Trigger, stop and replay builds, follow each stage, read logs and test
+      results.
+    </Feature>
+    <Feature title="Jobs, queue and nodes">
+      Search jobs in nested folders, edit them, cancel queued builds, take
+      agents offline.
+    </Feature>
+    <Feature title="Several Jenkins servers">
+      Connect to more than one from a single config, and name each of them.
+    </Feature>
+    <Feature title="Only the tools you want">
+      Allow or block each tool by name. Your assistant sees the ones you keep.
+    </Feature>
+    <Feature title="Your way of signing in">
+      An API token, a bearer token, or neither if your Jenkins allows anonymous
+      access.
+    </Feature>
+    <Feature title="No plugin on the server">
+      It runs on your machine and talks to the Jenkins REST API. There is no MCP
+      plugin to ask an admin for.
+    </Feature>
+  </Features>
+</Section>
+
+<Section
+  eyebrow="Install"
+  title="Add it to your client"
+  sub="You need Node.js 22 or later and a way to sign in to your Jenkins."
+>
+  <Install label="Claude Code">
+
+```sh
+claude mcp add --transport stdio --scope user jenkins \
+  --env MCP_JENKINS_URL=https://jenkins.example.com \
+  --env MCP_JENKINS_USER=your_username \
+  --env MCP_JENKINS_API_TOKEN=your_api_token \
+  -- npx --yes @kud/mcp-jenkins@latest
+```
+
+  </Install>
+
+  <Install label="any other MCP client">
+
+```json
+{
+  "mcpServers": {
+    "jenkins": {
+      "command": "npx",
+      "args": ["--yes", "@kud/mcp-jenkins@latest"],
+      "env": {
+        "MCP_JENKINS_URL": "https://jenkins.example.com",
+        "MCP_JENKINS_USER": "your_username",
+        "MCP_JENKINS_API_TOKEN": "your_api_token"
+      }
+    }
+  }
+}
+```
+
+  </Install>
+</Section>
+
+<CTA
+  href="/projects/mcp-jenkins/docs/installation"
+  title="Using another client?"
+  sub="Claude Desktop, Cursor, VS Code, Windsurf, GitHub Copilot and JetBrains each have their steps."
+  label="Installation guide →"
+/>

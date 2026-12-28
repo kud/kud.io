@@ -9,9 +9,12 @@ import styles from "./landing-kit.module.css"
 export const Terminal = ({
   children,
   label = "terminal",
+  copyable = true,
 }: {
   children: ReactNode
   label?: string
+  // Off for sample output, which nobody has a use for on their clipboard.
+  copyable?: boolean
 }) => {
   const ref = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
@@ -34,9 +37,11 @@ export const Terminal = ({
         <span className={styles.tdot} />
         <span className={styles.tdot} />
         <span className={styles.terminalLabel}>{label}</span>
-        <button type="button" onClick={copy} className={styles.copy}>
-          {copied ? "Copied ✓" : "Copy"}
-        </button>
+        {copyable ? (
+          <button type="button" onClick={copy} className={styles.copy}>
+            {copied ? "Copied ✓" : "Copy"}
+          </button>
+        ) : null}
       </div>
       <div ref={ref} className={styles.terminalBody}>
         {children}
