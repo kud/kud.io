@@ -6,7 +6,6 @@ export const ART: Partial<Record<string, string>> = {
   duux: "/projects/art/duux.webp",
   "smart-tv-for-browser": "/projects/art/smart-tv-for-browser.webp",
   globetrotter: "/projects/art/globetrotter.webp",
-  "mcp-jenkins": "/projects/art/mcp-jenkins.webp",
   "soap-cli": "/projects/art/soap-cli.webp",
   "brit-ready": "/projects/art/brit-ready.webp",
   "qobuz-cli": "/projects/art/qobuz-cli.webp",
@@ -22,7 +21,11 @@ export const ART: Partial<Record<string, string>> = {
   ambre: "/projects/art/ambre.webp",
   "cli-safe": "/projects/art/cli-safe.webp",
   "jira-cli": "/projects/art/jira-cli.webp",
+  // One drawing for the whole Jenkins family.
+  jenkins: "/projects/art/jenkins-cli.webp",
   "jenkins-cli": "/projects/art/jenkins-cli.webp",
+  "jenkins-ink": "/projects/art/jenkins-cli.webp",
+  "mcp-jenkins": "/projects/art/jenkins-cli.webp",
   "pcloud-cli": "/projects/art/pcloud-cli.webp",
   "gandi-cli": "/projects/art/gandi-cli.webp",
 }
