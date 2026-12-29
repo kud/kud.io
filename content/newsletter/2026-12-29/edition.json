@@ -1,0 +1,593 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T18:39:00.000+00:00",
+  "publishedAt": "2026-12-29T18:40:25Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on prend le temps de comprendre une négociation dont on parle peu : le traité de l’ONU qui pourrait changer la façon de taxer les multinationales. Dans l’actualité, des paris suspects avant les frappes sur Cuba, les mots de Donald Trump sur Taïwan, des passages piétons plus visibles en France et une question : que serait une ville qui écoute les enfants ? Côté technique, un vol de code chez Google, un pilier de la documentation de Linux à l’arrêt et des neurones qui comptent le temps. Et trois trouvailles : un ver informatique de 1988, une voix de 254 Ko et des œuvres bientôt libres.",
+    "en": "Tonight, we take the time to understand a negotiation that gets little attention: the UN treaty that could change how multinationals are taxed. In the news, suspicious bets placed before the strikes on Cuba, Donald Trump's words on Taiwan, clearer sightlines at French crossings, and a question: what would a city that listened to children look like? On the technical side, stolen code at Google, a pillar of Linux documentation on hold, and neurons that keep time. And three finds: a computer worm from 1988, a voice that fits in 254 KB, and works about to be set free."
+  },
+  "readingMinutes": {
+    "fr": 13,
+    "en": 12
+  },
+  "wordCount": {
+    "fr": 2623,
+    "en": 2500
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on prend le temps de comprendre une négociation dont on parle peu : le traité de l’ONU qui pourrait changer la façon de taxer les multinationales. Dans l’actualité, des paris suspects avant les frappes sur Cuba, les mots de Donald Trump sur Taïwan, des passages piétons plus visibles en France et une question : que serait une ville qui écoute les enfants ? Côté technique, un vol de code chez Google, un pilier de la documentation de Linux à l’arrêt et des neurones qui comptent le temps. Et trois trouvailles : un ver informatique de 1988, une voix de 254 Ko et des œuvres bientôt libres.",
+      "en": "Tonight, we take the time to understand a negotiation that gets little attention: the UN treaty that could change how multinationals are taxed. In the news, suspicious bets placed before the strikes on Cuba, Donald Trump's words on Taiwan, clearer sightlines at French crossings, and a question: what would a city that listened to children look like? On the technical side, stolen code at Google, a pillar of Linux documentation on hold, and neurons that keep time. And three finds: a computer worm from 1988, a voice that fits in 254 KB, and works about to be set free."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Merci de nous avoir lus, bonne soirée et à demain.",
+      "en": "Thank you for reading, have a good evening, and see you tomorrow."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "explainer",
+      "kind": "items",
+      "title": {
+        "fr": "C’est quoi ?",
+        "en": "Explainer"
+      },
+      "items": [
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "FISCALITÉ",
+        "en": "TAX"
+      },
+      "title": {
+        "fr": "Qui a le droit de taxer une multinationale ? L’ONU rouvre la question",
+        "en": "Who gets to tax a multinational? The UN reopens the question"
+      },
+      "summary": {
+        "fr": "Une entreprise vend dans cent pays, emploie dans vingt et déclare une bonne part de ses bénéfices dans deux ou trois. Où doit-elle payer l’impôt ? Les règles actuelles ont surtout été écrites par les pays riches. Depuis 2025, les États membres de l’ONU négocient une convention-cadre pour les revoir, dans une enceinte où chaque pays dispose d’une voix. La sixième session s’est achevée le 10 décembre à Nairobi, au Kenya, sans texte définitif ; la suivante s’ouvre le 18 janvier à New York.",
+        "en": "A company sells in a hundred countries, employs people in twenty and declares much of its profit in two or three. Where should it pay tax? Today's rules were largely written by rich countries. Since 2025, UN member states have been negotiating a framework convention to revise them, in a forum where every country has one vote. The sixth session ended in Nairobi, Kenya, on 10 December without a final text; the next opens in New York on 18 January."
+      },
+      "sources": [
+        {
+          "url": "https://financing.desa.un.org/inc",
+          "label": {
+            "fr": "ONU · négociations et calendrier",
+            "en": "United Nations · negotiations and calendar"
+          }
+        },
+        {
+          "url": "https://www.cesr.org/after-nairobi-what-inc6-tells-us-about-a-un-tax-convention-for-human-rights/",
+          "label": {
+            "fr": "Center for Economic and Social Rights · bilan de Nairobi",
+            "en": "Center for Economic and Social Rights · after Nairobi"
+          }
+        },
+        {
+          "url": "https://taxjustice.net/press/un-tax-convention-advances-as-eu-and-uk-seek-to-constrain-its-powers/",
+          "label": {
+            "fr": "Tax Justice Network · bilan de Nairobi",
+            "en": "Tax Justice Network · after Nairobi"
+          }
+        },
+        {
+          "url": "https://theconversation.com/lonu-prepare-une-convention-historique-pour-une-fiscalite-mondiale-plus-juste-298177",
+          "label": {
+            "fr": "The Conversation France",
+            "en": "The Conversation France (in French)"
+          }
+        },
+        {
+          "url": "https://globaltaxjustice.org/news/where-does-nairobi-take-us/",
+          "label": {
+            "fr": "Alliance mondiale pour la justice fiscale",
+            "en": "Global Alliance for Tax Justice"
+          }
+        },
+        {
+          "url": "https://www.icij.org/inside-icij/2025/02/trump-pulled-the-u-s-out-of-global-tax-agreements-and-negotiations-it-may-backfire/",
+          "label": {
+            "fr": "ICIJ · le retrait américain",
+            "en": "ICIJ · the US withdrawal"
+          }
+        },
+        {
+          "url": "https://www.hrw.org/news/2025/08/20/progress-on-the-road-to-a-un-tax-treaty",
+          "label": {
+            "fr": "Human Rights Watch",
+            "en": "Human Rights Watch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "PARIS EN LIGNE",
+        "en": "ONLINE BETS"
+      },
+      "title": {
+        "fr": "Avant les frappes sur Cuba, 61 nouveaux comptes avaient misé dessus",
+        "en": "Before the strikes on Cuba, 61 new accounts had bet on them"
+      },
+      "summary": {
+        "fr": "Sur Polymarket, on achète des parts d’un événement futur : si l’événement se produit, elles paient. La société d’analyse BetInt y a repéré 61 comptes tout juste créés qui avaient misé environ 17 000 dollars au total sur une frappe américaine contre Cuba, pour un gain potentiel de quelque 143 000 dollars. L’un d’eux a placé 1 127 dollars 70 minutes avant l’annonce de Donald Trump. BetInt juge ces mises compatibles avec l’exploitation de secrets de sécurité nationale. Un pari bien placé ne prouve pourtant pas un délit d’initié. La plateforme, le ministère de la Justice et le régulateur américain, la CFTC, n’ont pas voulu dire à la radio NPR si une enquête était ouverte. Le précédent est récent : en décembre, un soldat des forces spéciales, qui avait gagné plus de 400 000 dollars en pariant sur la capture de Nicolás Maduro, à laquelle il participait, a été reconnu coupable de fraude, mais acquitté de quatre autres chefs. Le Congrès a adopté une loi interdisant aux plateformes enregistrées auprès de la CFTC les contrats sur la guerre ou la mort ; elle attend la signature du président. Or c’est sur la plateforme internationale de Polymarket, non régulée aux États-Unis, que ces mises ont été placées, selon Reuters.",
+        "en": "On Polymarket, you buy shares in a future event: if it happens, they pay out. The analytics firm BetInt found 61 newly created accounts there that had staked about $17,000 in total on a US strike against Cuba, for a potential return of some $143,000. One of them placed $1,127 just 70 minutes before Donald Trump's announcement. BetInt considers the bets consistent with trading on national security secrets. A well-timed bet does not prove insider trading, however. The platform, the Justice Department and the US regulator, the CFTC, declined to tell the broadcaster NPR whether an investigation was open. There is a recent precedent: in December, a special forces soldier who had won more than $400,000 by betting on the capture of Nicolás Maduro, in which he took part, was found guilty of wire fraud but acquitted of four other charges. Congress has passed a law barring platforms registered with the CFTC from offering contracts on war or death; it awaits the president's signature. Yet these bets were placed on Polymarket's international platform, which is not regulated in the United States, according to Reuters."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        },
+        {
+          "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
+          "label": {
+            "fr": "NPR",
+            "en": "NPR"
+          }
+        },
+        {
+          "url": "https://www.yahoo.com/news/politics/articles/polymarket-bets-placed-us-strikes-211253919.html",
+          "label": {
+            "fr": "Reuters, via Yahoo",
+            "en": "Reuters, via Yahoo"
+          }
+        },
+        {
+          "url": "https://www.schiff.senate.gov/news/press-releases/news-house-unanimously-passes-sens-schiff-curtis-legislation-to-explicitly-ban-death-and-war-prediction-contracts-sending-to-the-presidents-desk-to-become-law/",
+          "label": {
+            "fr": "Sénat américain · Adam Schiff, coauteur de la loi",
+            "en": "US Senate · Adam Schiff, co-author of the law"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "TAÏWAN",
+        "en": "TAIWAN"
+      },
+      "title": {
+        "fr": "Une parenthèse de Donald Trump bouscule une ambiguïté vieille de cinquante ans",
+        "en": "A Trump aside jolts an ambiguity fifty years in the making"
+      },
+      "summary": {
+        "fr": "« Presque toutes les puces sont fabriquées en Chine (Taïwan !) », a écrit dimanche Donald Trump, en expliquant pourquoi il ne signerait pas la loi qui durcit les contrôles sur les exportations de puces vers la Chine. Il la laisse toutefois entrer en vigueur. La parenthèse a fait réagir Taipei : « Taïwan est Taïwan », a répondu son ministère des Affaires étrangères. Pékin, qui revendique l’île, a rappelé sa position. Pourquoi un mot compte-t-il autant ? Depuis les années 1970, Washington « prend acte » de la position chinoise selon laquelle Taïwan fait partie de la Chine, sans la faire sienne, tout en restant le principal fournisseur d’armes de l’île. Ce flou volontaire doit dissuader Pékin d’attaquer et Taipei de proclamer l’indépendance. Ce n’est pas la première entorse : le 18 décembre déjà, le président américain avait dit ces puces « fabriquées en Chine ». Il a aussi gelé cette année une vente d’armes de 14 milliards de dollars à Taïwan. Rien n’établit un changement de doctrine, et l’administration a répété cette année que sa politique restait la même. Mais une ambiguïté ne protège que si chacun croit encore qu’elle est calculée.",
+        "en": "\"Almost all Chips are made in China (Taiwan!),\" Donald Trump wrote on Sunday, explaining why he would not sign the law tightening controls on chip exports to China. He is nonetheless letting it take effect. The aside drew a response from Taipei: \"Taiwan is Taiwan,\" said its foreign ministry. Beijing, which claims the island, restated its position. Why does one word matter so much? Since the 1970s, Washington has \"acknowledged\" China's position that Taiwan is part of China without endorsing it, while remaining the island's main arms supplier. That deliberate vagueness is meant to deter Beijing from attacking and Taipei from declaring independence. This is not the first departure: on 18 December, the US president had already called these chips \"made in China\". He has also frozen a $14 billion arms sale to Taiwan this year. Nothing establishes a change of doctrine, and the administration has repeated this year that its policy remains the same. But an ambiguity protects only as long as everyone still believes it is deliberate."
+      },
+      "sources": [
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        },
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo",
+          "label": {
+            "fr": "BBC",
+            "en": "BBC"
+          }
+        },
+        {
+          "url": "https://www.npr.org/2026/12/21/g-s1-160660/trump-calls-taiwan-chips-made-in-china-raising-u-s-policy-questions",
+          "label": {
+            "fr": "AP, via NPR",
+            "en": "AP, via NPR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "RUES",
+        "en": "STREETS"
+      },
+      "title": {
+        "fr": "En France, cinq mètres à libérer avant chaque passage piéton",
+        "en": "France has five metres to clear before every crossing"
+      },
+      "summary": {
+        "fr": "Une voiture garée juste avant un passage piéton cache l’enfant qui s’apprête à traverser. La loi d’orientation des mobilités de 2019 en a tiré une règle simple : aucune place de stationnement motorisé dans les cinq mètres en amont, c’est-à-dire du côté d’où arrivent les véhicules. Les communes avaient sept ans pour s’y conformer ; le délai expire jeudi 31 décembre. Le ministère des Transports l’a confirmé en 2025 : la règle vaut pour tous les passages, pas seulement pour les rues refaites. Seuls les vélos et les engins comme les trottinettes peuvent encore y stationner. D’où la solution la moins chère, selon le Cerema, l’organisme public d’expertise sur l’aménagement, cité par Maire-info : installer des arceaux à vélos sur la dernière place. Laisser le vide ne suffit pas, car un scooter garé là masque tout autant. En janvier, Maire-info signalait que de très nombreuses communes n’étaient pas prêtes. L’Association des maires de France juge la mesure « de bon sens », mais regrette une échéance brutale et l’absence d’aide financière. C’est l’intérêt de ce changement modeste : il ne demande pas aux piétons d’être plus prudents, il corrige la rue.",
+        "en": "A car parked just before a pedestrian crossing hides the child about to step out. France's 2019 mobility law drew a simple rule from that: no motor vehicle parking spaces in the five metres upstream, meaning the side from which vehicles approach. Local councils had seven years to comply; the deadline is Thursday 31 December. The transport ministry confirmed in 2025 that the rule covers every crossing, not only streets being rebuilt. Only bicycles and devices such as e-scooters may still park there. Hence the cheapest solution, according to Cerema, the public planning and infrastructure agency, quoted by the local government daily Maire-info: put bike racks on the last space. Leaving it empty is not enough, because a moped parked there blocks the view just as well. In January, Maire-info reported that a great many councils were not ready. The French mayors' association calls the measure \"common sense\" but regrets an abrupt deadline and the lack of funding. That is what makes this modest change interesting: it does not ask pedestrians to be more careful, it fixes the street."
+      },
+      "sources": [
+        {
+          "url": "https://questions.assemblee-nationale.fr/q17/17-9402QE.htm",
+          "label": {
+            "fr": "Assemblée nationale · réponse du ministère des Transports",
+            "en": "French National Assembly · reply from the transport ministry (in French)"
+          }
+        },
+        {
+          "url": "https://www.maire-info.com/am%C3%A9nagement/securisation-des-passages-pietons-la-date-butoir-approche-dangereusement-article-30404",
+          "label": {
+            "fr": "Maire-info",
+            "en": "Maire-info (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Les enfants sont-ils une minorité que la ville n’écoute pas ?",
+        "en": "Are children a minority the city does not hear?"
+      },
+      "summary": {
+        "fr": "On protège les enfants, on les éduque, on aménage des aires de jeux pour eux. Leur demande-t-on leur avis ? Dans la revue Métropolitiques, la politiste Marion Lang relit les politiques de « ville à hauteur d’enfants » à partir d’un concept forgé par des féministes dès les années 1970 : la domination adulte. L’idée est que la vulnérabilité des enfants ne tient pas seulement à leur âge ; elle est aussi fabriquée par des lois, des lieux et des habitudes qui les tiennent à l’écart des décisions. Elle a enquêté à Lyon, où la mairie piétonnise les abords des écoles, végétalise les cours et forme ses agents à recueillir la parole des plus jeunes. Dans une école, des élèves ont ainsi obtenu une partie du budget de la bibliothèque pour choisir eux-mêmes des livres. L’objection vient vite : un enfant de six ans dépend réellement des adultes, et le protéger impose parfois de décider à sa place. L’argument ne nie pas cette dépendance, il demande où elle s’arrête. L’autrice pointe elle-même un autre risque : que la parole des enfants serve surtout à combler les faiblesses de la participation des adultes. La question reste utile bien au-delà de l’enfance : à partir de quand protéger quelqu’un revient-il à le faire taire ?",
+        "en": "We protect children, educate them, build playgrounds for them. Do we ask what they think? In the French journal Métropolitiques, the political scientist Marion Lang looks again at \"child-friendly city\" policies through a concept shaped by feminists from the 1970s onwards: adult domination. The idea is that children's vulnerability does not come from their age alone; it is also produced by laws, places and habits that keep them out of decisions. She did her fieldwork in Lyon, where the council is closing streets around schools to traffic, planting greenery in school yards and training staff to listen to the youngest. In one school, pupils won part of the library budget to choose some of the books themselves. The objection comes quickly: a six-year-old really does depend on adults, and protecting a child sometimes means deciding for them. The argument does not deny that dependence; it asks where it ends. The author herself points to another risk: that children's voices mostly serve to make up for the weaknesses of adult participation. The question is useful well beyond childhood: at what point does protecting someone amount to silencing them?"
+      },
+      "sources": [
+        {
+          "url": "https://metropolitiques.eu/Ce-que-les-villes-a-hauteur-d-enfants-disent-de-la-domination-adulte.html",
+          "label": {
+            "fr": "Métropolitiques",
+            "en": "Métropolitiques (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "explainer",
+      "kicker": null,
+      "title": {
+        "fr": "Un embargo à trous : le gaz liquéfié russe",
+        "en": "An embargo with holes: Russian liquefied gas"
+      },
+      "summary": {
+        "fr": "Pourquoi on en parle. Le 1er janvier, l’Union européenne étend aux contrats de longue durée son interdiction du gaz naturel liquéfié (GNL) russe, déjà en vigueur depuis avril pour les contrats courts. Jusqu’au bout, elle en a beaucoup acheté : de janvier à novembre, ses ports ont reçu environ 80 % des livraisons de Yamal, le grand site russe de l’Arctique, selon l’ONG Urgewald. La France était la première destination dans l’Union.",
+        "en": "Why it's in the news. On 1 January, the European Union extends its ban on Russian liquefied natural gas (LNG) to long-term contracts; short-term ones have been covered since April. It bought heavily to the end: from January to November, its ports took around 80% of deliveries from Yamal, Russia's big Arctic site, according to the NGO Urgewald. France was the largest destination in the bloc."
+      },
+      "sources": [
+        {
+          "url": "https://finance.ec.europa.eu/document/download/866a5445-c9b5-4aa7-91db-5465fa250826_en?filename=faqs-sanctions-russia-lng-import-ban_en.pdf",
+          "label": {
+            "fr": "Commission européenne · questions-réponses (PDF)",
+            "en": "European Commission · questions and answers (PDF)"
+          }
+        },
+        {
+          "url": "https://en.highnorthnews.com/politics/eu-softens-russian-lng-sanctions-allowing-shipping-and-trading-to-continue-beyond-2027/1115356",
+          "label": {
+            "fr": "High North News",
+            "en": "High North News"
+          }
+        },
+        {
+          "url": "https://www.urgewald.org/en/media/uk-sanctioned-tanker-brings-russian-gas-belgium-eu-receives-200th-yamal-arctic-lng-cargo-year",
+          "label": {
+            "fr": "Urgewald",
+            "en": "Urgewald"
+          }
+        },
+        {
+          "url": "https://gasalpha.com/eu-storage",
+          "label": {
+            "fr": "GasAlpha · stocks européens, données GIE",
+            "en": "GasAlpha · European storage, GIE data"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Google s’est fait voler du code de Gemini, et ne dit pas tout",
+        "en": "Google had Gemini code stolen, and is not saying everything"
+      },
+      "summary": {
+        "fr": "Google a révélé mardi une intrusion survenue les 24 et 25 décembre dans un environnement de test isolé, hébergé dans son cloud. L’attaquant a exploité « une vulnérabilité impliquant l’identifiant d’un employé » et copié du code lié à deux modèles déjà commercialisés, Gemini 4 Hydrogen et Gemini 4 Carbon. L’entreprise dit ne voir aucun signe d’accès aux données de ses clients, aux données d’entraînement ou à ses modèles à venir ; elle travaille avec la police. Sa maison mère, Alphabet, a déclaré l’incident au gendarme boursier américain, la SEC, dans la rubrique réservée aux cyberattaques importantes pour les investisseurs. Une question reste ouverte : les poids ont-ils été pris ? Le code décrit comment un modèle est construit ; les poids sont les nombres appris pendant l’entraînement, ceux qui permettent de le faire tourner. Avec eux et assez de puissance de calcul, on peut exploiter une copie, et en retirer la plupart des garde-fous, comme l’écrivait Google DeepMind en 2025. Google parle de « copies de code » et ne mentionne pas les poids, ni pour confirmer leur vol, ni pour l’exclure.",
+        "en": "Google disclosed on Tuesday that an intruder had entered a standalone test environment, hosted in its cloud, on 24 and 25 December. The attacker exploited \"a vulnerability involving an employee credential\" and copied code from versions of two models already on sale, Gemini 4 Hydrogen and Gemini 4 Carbon. The company says it sees no sign of access to customer data, training data or its forthcoming models; it is working with law enforcement. Its parent, Alphabet, reported the incident to the US markets regulator, the SEC, under the heading reserved for cyberattacks that matter to investors. One question remains open: were the weights taken? Code describes how a model is built; weights are the numbers learned in training, the ones that let you run it. With them and enough computing power, someone could operate a copy and strip out most of its safeguards, as Google DeepMind wrote in 2025. Google speaks of \"copies of code\" and does not mention the weights, either to confirm their theft or to rule it out."
+      },
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "label": {
+            "fr": "Google",
+            "en": "Google"
+          }
+        },
+        {
+          "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+          "label": {
+            "fr": "The Next Web",
+            "en": "The Next Web"
+          }
+        },
+        {
+          "url": "https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/",
+          "label": {
+            "fr": "ITdaily",
+            "en": "ITdaily"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "LOGICIEL LIBRE",
+        "en": "FREE SOFTWARE"
+      },
+      "title": {
+        "fr": "Le mode d’emploi de Linux n’a plus de mainteneur",
+        "en": "Linux's instruction manual has lost its maintainer"
+      },
+      "summary": {
+        "fr": "Tapez « man 2 open » sur une machine Linux : la page qui s’affiche explique comment un programme demande au système d’ouvrir un fichier. Alejandro Colomar entretenait ces pages, une référence pour qui programme sous Linux. La veille de Noël, il a annoncé qu’il arrêtait, « temporairement et indéfiniment », faute de pouvoir en vivre. Son financement, négocié il y a deux ans, n’a jamais été augmenté ; le nombre d’entreprises qui y contribuaient est passé de cinq à trois, et chaque renouvellement prenait des mois. Il suspend aussi son travail sur shadow, les outils qui gèrent les comptes d’utilisateurs. Il remercie ses soutiens, y compris ceux qui sont partis, et reste ouvert à une offre. Les pages existantes ne disparaissent pas. Mais le noyau, lui, continue d’évoluer, et une documentation qui ne suit plus devient trompeuse sans prévenir. L’affaire rappelle une faiblesse connue du logiciel libre : tout le monde peut utiliser le travail, et chacun peut croire qu’un autre le paie.",
+        "en": "Type \"man 2 open\" on a Linux machine and the page that appears explains how a program asks the system to open a file. Alejandro Colomar looked after these pages, a reference for anyone programming on Linux. On Christmas Eve he announced that he was stopping, \"temporarily and indefinitely\", because he could no longer make a living from it. His funding, agreed two years ago, was never increased; the number of companies contributing fell from five to three, and each renewal took months. He is also suspending his work on shadow, the tools that manage user accounts. He thanks his backers, including those who left, and remains open to an offer. The existing pages are not going anywhere. But the kernel keeps changing, and documentation that no longer keeps up becomes misleading without warning. The episode is a reminder of a familiar weakness in free software: everyone can use the work, and each can assume that someone else is paying for it."
+      },
+      "sources": [
+        {
+          "url": "https://lkml.iu.edu/2612.3/01083.html",
+          "label": {
+            "fr": "Alejandro Colomar · message à la liste du noyau Linux",
+            "en": "Alejandro Colomar · message to the Linux kernel mailing list"
+          }
+        },
+        {
+          "url": "https://lwn.net/Articles/1116771/",
+          "label": {
+            "fr": "LWN",
+            "en": "LWN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "techsci",
+      "kicker": {
+        "fr": "CERVEAU",
+        "en": "BRAIN"
+      },
+      "title": {
+        "fr": "Ces neurones n’attendaient pas l’avenir, ils mesuraient le passé",
+        "en": "These neurons were not awaiting the future, they were timing the past"
+      },
+      "summary": {
+        "fr": "Avant un événement attendu, l’activité de certains neurones monte peu à peu. On y voyait volontiers un signe d’anticipation. L’équipe de Farzaneh Najafi, à l’université Georgia Tech, a voulu le vérifier chez des souris qui regardaient des motifs rayés accompagnés de sons, tantôt réguliers, tantôt imprévisibles. Résultat : la même montée dans les deux cas, et même chez des souris qui n’avaient jamais vu ces images. Pour les chercheurs, ces neurones ne se préparent pas à la suite ; ils reviennent lentement à leur état normal après l’événement précédent. Comme chacun le fait à sa propre vitesse, l’activité de milliers d’entre eux indique, ensemble, le temps écoulé. Il n’y aurait donc pas besoin, pour cela, d’une horloge centrale. L’étude, parue cet été dans Science Advances, porte sur deux régions du cerveau de souris passives ; elle ne prouve pas que le cerveau ne prédit rien. Elle montre plutôt qu’un signal conforme à une belle théorie peut raconter autre chose.",
+        "en": "Before an expected event, activity in some neurons gradually climbs. This was readily taken as a sign of anticipation. Farzaneh Najafi's team at Georgia Tech set out to check, in mice watching striped patterns paired with sounds, sometimes regular, sometimes unpredictable. The result: the same climb in both cases, and even in mice that had never seen the images. For the researchers, these neurons are not getting ready for what comes next; they are slowly returning to normal after the previous event. Because each does so at its own speed, the activity of thousands of them together indicates how much time has passed. No central clock would be needed for that. The study, published this summer in Science Advances, covers two brain regions in passive mice; it does not prove that the brain predicts nothing. What it shows is that a signal that fits an elegant theory may be telling another story."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/notre-cerveau-ne-mesure-pas-le-temps-avec-une-seule-horloge-interne-mais-grace-a-lactivite-collective-de-milliers-de-neurones-298810",
+          "label": {
+            "fr": "The Conversation France · par Farzaneh Najafi",
+            "en": "The Conversation France · by Farzaneh Najafi (in French)"
+          }
+        },
+        {
+          "url": "https://www.newswise.com/articles/a-neuroscientist-went-looking-for-prediction-she-found-time-instead",
+          "label": {
+            "fr": "Georgia Tech, via Newswise",
+            "en": "Georgia Tech, via Newswise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le mot de passe était « simple »",
+        "en": "The password was \"simple\""
+      },
+      "summary": {
+        "fr": "En novembre 1988, un programme écrit par un étudiant, Robert Morris, paralysait une partie du jeune Internet. On n’en connaissait depuis que des versions reconstituées à partir du code compilé. Après une longue enquête, le chercheur Sebastian Garcia a retrouvé les sauvegardes de l’auteur : environ 300 fichiers et six versions successives du ver, tirés des pièces conservées après le procès. Les fichiers étaient chiffrés, avec un mot de passe que l’on trouve dans tout dictionnaire anglais : « simple ». Son récit se lit comme un roman policier, et il propose une relecture de la panne : dans sa simulation, le réseau s’effondre même sans l’erreur que l’on a toujours tenue pour responsable.",
+        "en": "In November 1988, a program written by a student, Robert Morris, paralysed part of the young internet. Since then, it had been known only through versions reconstructed from the compiled code. After a long hunt, the researcher Sebastian Garcia has found the author's own backups: around 300 files and six successive versions of the worm, from material kept after the trial. The files were encrypted, with a password found in any English dictionary: \"simple\". His account reads like a detective story, and it offers a new reading of the outage: in his simulation, the network collapses even without the mistake that has always been blamed."
+      },
+      "sources": [
+        {
+          "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+          "label": {
+            "fr": "Stratosphere Laboratory",
+            "en": "Stratosphere Laboratory"
+          }
+        },
+        {
+          "url": "https://archive.org/details/morris_worm_source_code_release",
+          "label": {
+            "fr": "Internet Archive · les fichiers",
+            "en": "Internet Archive · the files"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Une voix qui tient dans 254 kilo-octets",
+        "en": "A voice that fits in 254 kilobytes"
+      },
+      "summary": {
+        "fr": "Kanti Tiny est une voix de synthèse en anglais, moteur compris, plus légère que bien des photos de téléphone. Elle est conçue pour des microcontrôleurs, ces puces minuscules qui équipent les objets connectés, et son code est ouvert sous licence Apache 2.0. Sur la page, on tape une phrase et le navigateur la prononce, sans rien envoyer à un serveur. Les auteurs ne cachent pas les limites : sur une puce ESP32-C3, il faut environ six secondes de calcul par seconde de parole, et leur test d’écoute à l’aveugle reste à faire.",
+        "en": "Kanti Tiny is a synthetic English voice, engine included, that takes up less space than many a phone photo. It is designed for microcontrollers, the tiny chips inside connected objects, and its code is open under the Apache 2.0 licence. On the page, you type a sentence and your browser speaks it, sending nothing to a server. The authors are open about the limits: on an ESP32-C3 chip, it takes about six seconds of computing for each second of speech, and their blind listening test has yet to be run."
+      },
+      "sources": [
+        {
+          "url": "https://kantiai.com/",
+          "label": {
+            "fr": "Kanti AI",
+            "en": "Kanti AI"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Vendredi, Winnie perd un gardien",
+        "en": "On Friday, Winnie-the-Pooh loses a keeper"
+      },
+      "summary": {
+        "fr": "Le 1er janvier, de nouvelles œuvres entrent dans le domaine public : chacun pourra les copier, les adapter ou les jouer librement. La Public Domain Review en a choisi trente et une, une par jour de décembre. Là où la protection dure soixante-dix ans après la mort, comme au Royaume-Uni et dans la majeure partie de l’Union européenne, c’est le tour des auteurs disparus en 1956, dont A. A. Milne, le père de Winnie l’ourson, et Bertolt Brecht. Aux États-Unis, ce sont des œuvres de 1931 : Les Lumières de la ville de Chaplin, M le maudit de Fritz Lang, Les Vagues de Virginia Woolf. Les règles changent d’un pays à l’autre ; mieux vaut vérifier avant de publier votre suite.",
+        "en": "On 1 January, new works enter the public domain: anyone will be free to copy, adapt or perform them. The Public Domain Review has picked thirty-one, one for each day of December. Where protection lasts seventy years after death, as in the UK and most of the European Union, it is the turn of authors who died in 1956, among them A. A. Milne, who created Winnie-the-Pooh, and Bertolt Brecht. In the United States, it is works from 1931: Chaplin's City Lights, Fritz Lang's M, Virginia Woolf's The Waves. The rules change from one country to the next, so check before you publish your sequel."
+      },
+      "sources": [
+        {
+          "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+          "label": {
+            "fr": "The Public Domain Review",
+            "en": "The Public Domain Review"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Réuni en urgence mardi, le Conseil de sécurité de l’ONU a entendu Cuba dénoncer une « agression militaire » et l’ambassadeur américain, Mike Waltz, répondre que Donald Trump avait « fait son devoir » ([CBS News](https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)).",
+        "en": "Meeting in emergency session on Tuesday, the UN Security Council heard Cuba denounce a \"military aggression\" and the US ambassador, Mike Waltz, reply that Donald Trump \"did his duty\" ([CBS News](https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/))."
+      },
+      "urls": [
+        "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+      ]
+    },
+    {
+      "text": {
+        "fr": "L’Ukraine et la Russie doivent échanger 1 400 prisonniers, 700 de chaque côté, les 30 et 31 décembre en Biélorussie, a annoncé Donald Trump ([Interfax-Ukraine](https://en.interfax.com.ua/news/general/1259411.html)).",
+        "en": "Ukraine and Russia are due to exchange 1,400 prisoners, 700 from each side, in Belarus on 30 and 31 December, Donald Trump announced ([Interfax-Ukraine](https://en.interfax.com.ua/news/general/1259411.html))."
+      },
+      "urls": [
+        "https://en.interfax.com.ua/news/general/1259411.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Au moins 5 735 personnes sont mortes entre le 1er janvier et le 15 décembre en tentant de rejoindre l’Espagne depuis l’Afrique, plus de 3 000 de plus qu’en 2025, selon l’ONG Caminando Fronteras ([franceinfo](https://www.franceinfo.fr/monde/europe/migrants/plus-de-5-700-migrants-sont-morts-en-2026-en-tentant-de-rejoindre-l-espagne_8348633.html)).",
+        "en": "At least 5,735 people died between 1 January and 15 December trying to reach Spain from Africa, over 3,000 more than in 2025, according to the NGO Caminando Fronteras ([franceinfo](https://www.franceinfo.fr/monde/europe/migrants/plus-de-5-700-migrants-sont-morts-en-2026-en-tentant-de-rejoindre-l-espagne_8348633.html))."
+      },
+      "urls": [
+        "https://www.franceinfo.fr/monde/europe/migrants/plus-de-5-700-migrants-sont-morts-en-2026-en-tentant-de-rejoindre-l-espagne_8348633.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Les sites de l’éditeur scientifique Springer Nature, dont ceux des revues Nature, inaccessibles depuis le 24 décembre à cause d’un incident de cybersécurité, étaient toujours hors ligne lundi, sans date de retour annoncée ([Ars Technica](https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/)).",
+        "en": "The websites of the scientific publisher Springer Nature, including those of the Nature journals, inaccessible since 24 December because of a cybersecurity incident, were still offline on Monday, with no return date announced ([Ars Technica](https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/))."
+      },
+      "urls": [
+        "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+      ]
+    }
+  ]
+}
