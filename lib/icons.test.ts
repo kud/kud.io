@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs"
+import { join } from "node:path"
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
-import { isTiledIcon, svgHasTile } from "./icons.ts"
+import { isTiledIcon, SHARED_ICONS, svgHasTile } from "./icons.ts"
 
 const svg = (inner: string, root = 'viewBox="0 0 512 512"') =>
   `<svg xmlns="http://www.w3.org/2000/svg" ${root}>${inner}</svg>`
@@ -53,6 +55,16 @@ describe("isTiledIcon", () => {
   })
 
   it("reads a local SVG from public", async () => {
-    assert.equal(await isTiledIcon("/icons/foxhop-cli.svg"), true)
+    assert.equal(await isTiledIcon("/beansontoast-mark.svg"), false)
+    assert.equal(await isTiledIcon("/icons/foxhop.png"), true)
+  })
+})
+
+describe("SHARED_ICONS", () => {
+  it("points every family member at an existing local PNG", () => {
+    for (const [slug, target] of Object.entries(SHARED_ICONS)) {
+      assert.match(target, /^\/icons\/.+\.png$/, slug)
+      assert.equal(existsSync(join(process.cwd(), "public", target)), true, `${slug} -> ${target}`)
+    }
   })
 })

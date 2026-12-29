@@ -36,6 +36,43 @@ export const localIcons = (files: string[]): Record<string, string> => {
   return icons
 }
 
+// Shared family icons: projects in the same family reuse one local PNG rather
+// than storing duplicate copies. Wins over synced repo SVGs alongside local files.
+export const SHARED_ICONS: Record<string, string> = {
+  "amo-cli": "/icons/amo.png",
+  "androidtv-remote": "/icons/gtv.png",
+  "bsky-cli": "/icons/bsky.png",
+  "claude-dash-cli": "/icons/claude.png",
+  "claude-plugins": "/icons/claude.png",
+  "claude-sessions-cli": "/icons/claude.png",
+  "duux-cli": "/icons/duux.png",
+  "foxhop-cli": "/icons/foxhop.png",
+  "gandi-cli": "/icons/gandi.png",
+  "gandi-ink": "/icons/gandi.png",
+  "gtv-cli": "/icons/gtv.png",
+  "harness-fme-cli": "/icons/harness-fme.png",
+  "jira-cli": "/icons/jira.png",
+  "jira-ink": "/icons/jira.png",
+  "macos-media-keys-cli": "/icons/macos-media-keys.png",
+  "mcp-bsky": "/icons/bsky.png",
+  "mcp-gtv": "/icons/gtv.png",
+  "mcp-harness-fme": "/icons/harness-fme.png",
+  "mcp-opencode": "/icons/opencode.png",
+  "mcp-pcloud": "/icons/pcloud.png",
+  "mcp-qobuz": "/icons/qobuz.png",
+  "mcp-sonarqube": "/icons/sonarqube.png",
+  "opencode-plugins": "/icons/opencode.png",
+  "opencode-sessions-cli": "/icons/opencode.png",
+  "pcloud-cli": "/icons/pcloud.png",
+  "pcloud-ink": "/icons/pcloud.png",
+  "qobuz-bridge": "/icons/qobuz.png",
+  "qobuz-cli": "/icons/qobuz.png",
+  "revu-cli": "/icons/revu.png",
+  "revu-vscode": "/icons/revu.png",
+  "sonarqube-cli": "/icons/sonarqube.png",
+  "webext-ui": "/icons/webext.png",
+}
+
 const readLocal = async (): Promise<Record<string, string>> => {
   try {
     return localIcons(await readdir(join(process.cwd(), LOCAL_DIR)))
@@ -47,7 +84,7 @@ const readLocal = async (): Promise<Record<string, string>> => {
 export const getIcons = async (): Promise<Record<string, string>> => {
   if (cache) return cache
   const [synced, local] = await Promise.all([readSynced(), readLocal()])
-  cache = { ...synced, ...local }
+  cache = { ...synced, ...SHARED_ICONS, ...local }
   return cache
 }
 
