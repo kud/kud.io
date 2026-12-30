@@ -151,7 +151,7 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
       category: app.category,
       ecosystem: null,
       description: app.description,
-      icon: app.icon ?? null,
+      icon: app.icon ?? icons[app.slug] ?? null,
       art: ART[app.slug] ?? null,
       pinned: false,
       hasDocs: false,

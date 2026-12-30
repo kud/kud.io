@@ -47,20 +47,15 @@ landing-page tagline. Make it a benefit-led one-liner under ~110 characters.
 Emoji welcome. (The README keeps all its own styling — it's never used as the
 description.)
 
-## 3. Logo — `assets/icon.svg`
+## 3. Logo — `assets/icon.svg` & catalogue mark
 
-Commit **`assets/icon.svg`** (preferred) or **`assets/icon.png`**; VS Code
-extensions/themes may use their packaging icon at **`images/icon.png`**. No icon
-→ a category-coloured letter monogram (a fine default).
-
-- **Square** (1:1), at least **256×256** (or an SVG).
-- **Transparent background**, **the mark only** (no product-name text baked in).
-- Designed to read on a **dark** surface.
-
-A card with no repo of its own to carry the file (a synthesised monorepo surface
-such as `foxhop-cli`) keeps its icon on the website side instead:
-**`public/icons/<slug>.svg`** and/or **`.png`**, same rules, SVG preferred. A
-local icon wins over a synced one, so only add one where no repo can hold it.
+- **Apps & products** keep their own app icon in **`public/apps/<slug>.png`** everywhere (on `/projects`, in the launcher, and on dedicated pages).
+- **Tools, libraries, CLIs, MCPs, VS Code & Raycast extensions** have two icon layers:
+  1. **Real logo** (GitHub, stores, `/projects/<slug>`, `/docs`, OpenGraph share cards): commit **`assets/icon.svg`** (preferred) or **`assets/icon.png`** in the project repo; VS Code extensions/themes may use **`images/icon.png`**. No repo logo → falls back to the catalogue mark, then a letter monogram.
+     - **Square** (1:1), at least **256×256** (or an SVG).
+     - **Transparent background** (or full-bleed tile), **the mark only** (no product-name text baked in).
+     - Designed to read on a **dark** surface.
+  2. **Catalogue mark** (`/projects` index & site launcher): every non-app project wears the same flat-SVG house theme in **`public/icons/<slug>.svg`** (with multi-repo families aliased via `SHARED_ICONS` in `lib/icons.ts`). See **[`design/project-icons.md`](design/project-icons.md)** for the full visual specification and how to add a new mark.
 
 ## 4. The landing is a pitch distilled from your README
 

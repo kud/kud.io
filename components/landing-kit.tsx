@@ -15,6 +15,7 @@ type HeroProps = {
   // The project's catalogue icon (lib/icons.ts), set by the route rather than
   // the MDX, so a landing shows the same icon as its card and family tile.
   icon?: string | null
+  iconTiled?: boolean
   // Shows the project's drawing beside the copy, laid out as the README
   // landing's hero (app/warm.css .warm-hero). The route supplies the drawing.
   art?: boolean
@@ -27,6 +28,7 @@ export const Hero = ({
   badge,
   children,
   icon,
+  iconTiled = false,
   art,
   cover,
 }: HeroProps) => {
@@ -52,7 +54,7 @@ export const Hero = ({
         <div className={styles.titleRow}>
           {icon ? (
             <span
-              className={`${styles.titleIcon} ${icon.endsWith(".svg") ? styles.titleGlyph : ""}`}
+              className={`${styles.titleIcon} ${!iconTiled && icon.endsWith(".svg") ? styles.titleGlyph : ""}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={icon} alt="" />
@@ -254,9 +256,12 @@ export const CTA = ({
 // name them.
 export const landingComponentsFor = ({
   icon,
+  iconTiled,
   cover,
-}: Pick<HeroProps, "icon" | "cover">) => ({
-  Hero: (props: HeroProps) => <Hero {...props} icon={icon} cover={cover} />,
+}: Pick<HeroProps, "icon" | "iconTiled" | "cover">) => ({
+  Hero: (props: HeroProps) => (
+    <Hero {...props} icon={icon} iconTiled={iconTiled} cover={cover} />
+  ),
   Action,
   Stats,
   Stat,
