@@ -16,7 +16,7 @@ I did not want another trip planner. Notion was already where I wanted to plan t
 
 So I built a small private PWA around the trip. There is a public version with completely invented data at [trip-demo.kud.io](https://trip-demo.kud.io/).
 
-![The main screen: the route, the toy car mid-leg, and the sheet showing Right now and Tonight](/blog/a-road-trip-that-fits-in-one-tab/5e14b11ab9e4.png)
+![The main screen: the route, the toy car mid-leg, and the sheet showing Right now and Tonight](/blog/a-road-trip-that-fits-in-one-tab/5e14b11ab9e4.webp)
 
 ## Notion stays the editor
 
@@ -64,7 +64,7 @@ It has two modes.
 
 The timeline is still one list, but it is easy to move through it. Day arrows jump to the previous or next day. Search and filters work across the whole trip. A calendar view compresses the trip into one card per day: date, towns, kilometres and weather. Pick a day there and the app jumps to it while the map frames the same day.
 
-![The calendar: one card per day, with its towns and kilometres](/blog/a-road-trip-that-fits-in-one-tab/98a904059428.png)
+![The calendar: one card per day, with its towns and kilometres](/blog/a-road-trip-that-fits-in-one-tab/98a904059428.webp)
 
 That coupling between list and map became important. The itinerary is not just an agenda beside a map; it is another way of moving the map through time.
 
@@ -88,7 +88,7 @@ That distinction is small in the database and large in the interface. The app no
 
 Stopovers got their own version of the same idea. "Spend the afternoon in town" can be one flexible step with a few ideas folded underneath it: the old centre, a viewpoint, somewhere to eat. Those are **and/or** possibilities. They do not become three appointments and they do not move the rest of the day if one takes longer.
 
-![A flexible afternoon stop with its ideas folded underneath](/blog/a-road-trip-that-fits-in-one-tab/542016fcb03d.png)
+![A flexible afternoon stop with its ideas folded underneath](/blog/a-road-trip-that-fits-in-one-tab/542016fcb03d.webp)
 
 Plan B is different. Two restaurants that substitute for each other are **either/or**. A Plan B can have its own notes, contact details, weather and directions, and can be opened on the map, but it remains an alternative to the original step.
 
@@ -100,17 +100,17 @@ That became the main product rule: **be strict about the constraints that can ru
 
 Opening a step shows the practical information beside the step rather than in a separate bookings screen.
 
-![A hotel stay opened, with its booking card](/blog/a-road-trip-that-fits-in-one-tab/5ea74da25bcb.png)
+![A hotel stay opened, with its booking card](/blog/a-road-trip-that-fits-in-one-tab/5ea74da25bcb.webp)
 
 A hotel can expose its booking number, address, phone number, check-in, check-out and access instructions. A car rental can put the desk's number and return deadline next to the route there. A flight can carry its reference, travellers and seats, with a tiny seat map showing where those seats are in the row.
 
 The seat map is comically specific. It was also useful.
 
-![A flight's booking card, with the seats marked in their row](/blog/a-road-trip-that-fits-in-one-tab/67ae0bdb9286.png)
+![A flight's booking card, with the seats marked in their row](/blog/a-road-trip-that-fits-in-one-tab/67ae0bdb9286.webp)
 
 The same principle applies to people. A step can belong to one traveller, several, or everyone. The viewer can switch who they are looking at, so the app can represent one shared trip without pretending everybody has exactly the same journey.
 
-![Settings: whose trip to show, appearance, car or van, weather effects, vibration, sound and language](/blog/a-road-trip-that-fits-in-one-tab/10e07c13fbc4.png)
+![Settings: whose trip to show, appearance, car or van, weather effects, vibration, sound and language](/blog/a-road-trip-that-fits-in-one-tab/10e07c13fbc4.webp)
 
 A step can also be shared. The share text includes what, when and where, plus a link that opens the same step in the app. It deliberately leaves out the booking card: no access code, reservation number or phone number gets copied into the message by accident. The link still goes through the app's gate for somebody who is not signed in.
 
@@ -120,7 +120,7 @@ A travel companion is unusually bad if it works everywhere except where you are 
 
 The PWA caches its shell and, after authentication, the trip data. Map tiles are cached as they are seen, and the area around the trip can be fetched ahead of time into a separate pinned cache so ordinary cache trimming does not throw it away.
 
-![At night the map goes dark, and Now points at tomorrow's first deadline](/blog/a-road-trip-that-fits-in-one-tab/ed9cd1ded19e.png)
+![At night the map goes dark, and Now points at tomorrow's first deadline](/blog/a-road-trip-that-fits-in-one-tab/ed9cd1ded19e.webp)
 
 For pages and trip data, the app gives the network four seconds. If the connection is merely terrible and a cached copy exists, it uses that copy instead of leaving the screen hanging. The network request can still finish afterwards and refresh the cache for next time.
 
@@ -154,7 +154,7 @@ The build-time model also needed an escape hatch for edits. From the app I can a
 
 It started as a thin interface over a Notion itinerary. By the end, most of the interesting code was not really about maps or bookings. It was about time: what is happening, what can move, what must not be missed, and what the interface should stop pretending to know.
 
-![On a larger screen, the trip becomes a sidebar beside the map](/blog/a-road-trip-that-fits-in-one-tab/a317e7f1c72e.png)
+![On a larger screen, the trip becomes a sidebar beside the map](/blog/a-road-trip-that-fits-in-one-tab/a317e7f1c72e.webp)
 
 Some of this is more engineering than a week-long road trip strictly requires. Using it made the useful boundary clearer.
 

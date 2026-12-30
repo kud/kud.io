@@ -61,7 +61,7 @@ As you can read, we create a temporary branch, we delete \`master\`, we recreate
 
 This is what we've got:
 
-![](/blog/git-contrib/54d07f69d1ed.png)
+![](/blog/git-contrib/54d07f69d1ed.webp)
 
 Now if anyone goes to your fork project, they know it is not an extended one, just your base to contribute.
 

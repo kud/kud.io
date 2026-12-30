@@ -57,23 +57,23 @@ Statuses appear as small pills with the word inside, such as `major`, `minor`, `
 
 There are two views. The board opens by default, with a filter column down the left that doubles as the tally: each status, its count and a small bar. The arrow keys move across the cards in both directions. Press `v` for the list instead, every service worst first with a preview of the one you're on.
 
-![$ incidents | The board, the default view: a card for each service in trouble. Fictional demo data.](/blog/is-it-me-or-is-it-them/1992b7b9971c.png)
+![$ incidents | The board, the default view: a card for each service in trouble. Fictional demo data.](/blog/is-it-me-or-is-it-them/1992b7b9971c.webp)
 
-![$ incidents | The list view, worst first, with a preview of the selected service. Fictional demo data.](/blog/is-it-me-or-is-it-them/3c627b775ebe.png)
+![$ incidents | The list view, worst first, with a preview of the selected service. Fictional demo data.](/blog/is-it-me-or-is-it-them/3c627b775ebe.webp)
 
 You can sort by severity or name, `tab` into the filter column to narrow the view, search, or fold the healthy services out of the way.
 
 Some services matter more than others. Press `p` on one and it's pinned: it moves to a Pinned group at the top of the board and stays a card even when it's healthy, so the two or three you actually depend on, say GitHub and Claude, are never folded away. Pins are remembered between runs, or you can set `pinned: true` in the config.
 
-![$ incidents | A healthy service pinned above the ones in trouble. Fictional demo data.](/blog/is-it-me-or-is-it-them/80ea3eba2802.png)
+![$ incidents | A healthy service pinned above the ones in trouble. Fictional demo data.](/blog/is-it-me-or-is-it-them/80ea3eba2802.webp)
 
 Open a service and its page splits into what's happening now and what happened before.
 
-![$ incidents harbour-ci | A service's detail page: what's happening now on the left, its incident history by month on the right, scrollable. Fictional demo data.](/blog/is-it-me-or-is-it-them/1c81a63b6d5e.png)
+![$ incidents harbour-ci | A service's detail page: what's happening now on the left, its incident history by month on the right, scrollable. Fictional demo data.](/blog/is-it-me-or-is-it-them/1c81a63b6d5e.webp)
 
 Some status pages list dozens of components. Rather than a wall of them, incidents groups the affected ones by status, worst first, and says how many more there are. History comes from the vendor's incidents API rather than its RSS feed, which on a page that schedules a lot of maintenance fills up with future windows and pushes real incidents out. Upcoming maintenance is counted on its own, and if that count can't be read, it's left unknown rather than shown as zero.
 
-![$ incidents example-cdn | A page with 42 components: the affected one shown, the other 41 counted. Fictional demo data.](/blog/is-it-me-or-is-it-them/fadf917206a1.png)
+![$ incidents example-cdn | A page with 42 components: the affected one shown, the other 41 counted. Fictional demo data.](/blog/is-it-me-or-is-it-them/fadf917206a1.webp)
 
 For scripts, there's a simpler interface:
 
@@ -95,7 +95,7 @@ The same rules apply whether a person or a program is reading the result.
 
 There's also `incidents watch`, for when you'd rather not look at all. It says where everything stands when it starts, then checks every few minutes and prints a line only when something changes, and with `--exec` it runs a command of your choice on each change: a desktop notification, a sound, or a voice telling you GitHub is down again.
 
-![$ incidents watch | Where everything stands, then one line per change. Fictional demo data.](/blog/is-it-me-or-is-it-them/75f86aa8664d.png)
+![$ incidents watch | Where everything stands, then one line per change. Fictional demo data.](/blog/is-it-me-or-is-it-them/75f86aa8664d.webp)
 
 And since Claude Code can run terminal commands while investigating software problems, I thought it should be able to ask that first question too.
 

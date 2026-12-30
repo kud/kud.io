@@ -18,7 +18,7 @@ But I didn't want simplicity to mean giving up control. I wanted room for shortc
 
 That's why I started building [tutti](https://tutti.beansontoast.app/).
 
-![The main tutti remote, with scenes, the pad, volume rail and dock](/blog/tutti-one-remote-for-the-living-room/c4d5e717f8cf.png)
+![The main tutti remote, with scenes, the pad, volume rail and dock](/blog/tutti-one-remote-for-the-living-room/c4d5e717f8cf.webp)
 
 ## Simple on the surface, flexible underneath
 
@@ -26,11 +26,11 @@ The main screen is deliberately straightforward: a touchpad that can switch to a
 
 But the dock is editable, and that's important. Different people use different apps and commands. I want the controls I reach for to reflect my own living room, rather than somebody else's idea of a universal remote.
 
-![The soundbar controls in tutti](/blog/tutti-one-remote-for-the-living-room/359979d84506.png)
+![The soundbar controls in tutti](/blog/tutti-one-remote-for-the-living-room/359979d84506.webp)
 
 Theatre Bar controls, including input, effects and DRC.
 
-![Typing into the TV from the phone](/blog/tutti-one-remote-for-the-living-room/c366a35a1dc9.png)
+![Typing into the TV from the phone](/blog/tutti-one-remote-for-the-living-room/c366a35a1dc9.webp)
 
 Typing on the phone instead of navigating an on-screen keyboard.
 
@@ -42,7 +42,7 @@ Scenes take that idea further. I can group an input or app, a picture mode and a
 
 I'd like to push that further over time, with more freedom to customise keys and reach advanced TV functions without crowding the everyday remote. That's the direction, not a claim that every possible command is already supported.
 
-![Scenes in tutti](/blog/tutti-one-remote-for-the-living-room/f6663c43bcaf.png)
+![Scenes in tutti](/blog/tutti-one-remote-for-the-living-room/f6663c43bcaf.webp)
 
 ## Direct control, without the clutter
 
@@ -85,7 +85,7 @@ Search is available from playback controls, either within the current TV app or 
 
 The GitHub build lets me choose final releases or test builds. After an update, a quiet notification provides a way back to the remote. There are also fixes for keys disappearing after the phone sleeps and for a crash when opening playback controls over Nuvio.
 
-![Settings sync in tutti](/blog/tutti-one-remote-for-the-living-room/b14af46ad7e5.png)
+![Settings sync in tutti](/blog/tutti-one-remote-for-the-living-room/b14af46ad7e5.webp)
 
 Sync stores the layout, scenes and settings in one file in a folder I choose, using Drive or another storage provider. A second phone can use the same configuration without creating a tutti account.
 

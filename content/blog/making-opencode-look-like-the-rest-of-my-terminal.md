@@ -95,7 +95,7 @@ export default { segments: { branch } } satisfies CustomModule
 
 Mine redraws the Claude Code line part for part: the path with its parent folders in pink and the last folder in blue, the branch, the provider, the model. Same glyphs, same colours, so the two panes read alike. On the right edge sits the session's title, behind an orange `✦`.
 
-![The opencode statusline: path, branch, provider and model on the left, the session title on the right](/blog/making-opencode-look-like-the-rest-of-my-terminal/5e91329d226a.png)
+![The opencode statusline: path, branch, provider and model on the left, the session title on the right](/blog/making-opencode-look-like-the-rest-of-my-terminal/5e91329d226a.webp)
 
 Cockpit has no right alignment. What it does give a segment is `ctx.width`, so my module draws the whole row as one segment: the left parts, then enough spaces to push the title to the edge. The catch is that it then has to decide itself what to drop on a narrow pane: the title shortens first, then provider, model and branch go, and the path always stays.
 

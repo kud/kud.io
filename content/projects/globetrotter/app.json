@@ -16,7 +16,7 @@
     { "label": "Two renderers over the same data", "note": "a D3 SVG Mercator map and a WebGL globe (react-globe.gl, Three.js)" },
     { "label": "Live layers", "note": "US and Canadian travel advisories, and a live aircraft from adsb.lol, through the app's own API routes" }
   ],
-  "screenshots": ["/apps/globetrotter-shot.png"],
+  "screenshots": ["/apps/globetrotter-shot.webp"],
   "stack": ["Next.js", "React", "Three.js", "D3", "Zustand", "TypeScript"],
   "decisions": [
     "Two renderers over one dataset: a D3 SVG Mercator map and a WebGL globe through react-globe.gl and Three.js, switching views without converting data.",
