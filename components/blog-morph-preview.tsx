@@ -1,39 +1,23 @@
 "use client"
 
 import { useEffect, useState, useSyncExternalStore } from "react"
+import {
+  GLIDE_KEY as KEY,
+  GLIDE_VALUES as VALUES,
+  readStoredGlide as readStored,
+  type Glide,
+} from "./blog-morph-glide"
 import styles from "./blog-morph-preview.module.css"
 
 // Preview-only switchboard for the index → post glide candidates. Nothing
 // renders unless ?glide= is in the URL or a choice from an earlier visit is
 // stored; a reader on the real site gets the default. The choice lives in
 // localStorage because the glide happens on a click, after the URL has
-// changed: PostMorphLink reads it at that moment (readGlide below).
+// changed: PostMorphLink reads it via blog-morph-glide.ts.
 
-const KEY = "kud.blog-morph-preview"
 const SLOW_KEY = "kud.blog-morph-preview-slow"
 
-// now: today's plain cross-fade. glide: what is on both pages only moves
-// (the cover, the title) or stays still (header, picker, footer).
-const VALUES = ["now", "glide"] as const
-type Glide = (typeof VALUES)[number]
-
-const isGlide = (value: string | null): value is Glide =>
-  (VALUES as readonly string[]).includes(value ?? "")
-
-const readStored = (): Glide | null => {
-  const query = new URLSearchParams(window.location.search).get("glide")
-  if (isGlide(query)) return query
-  try {
-    const stored = window.localStorage.getItem(KEY)
-    return isGlide(stored) ? stored : null
-  } catch {
-    return null
-  }
-}
-
-// "none" when the banner says now (no glide), otherwise undefined.
-export const readGlide = (): "none" | undefined =>
-  typeof window !== "undefined" && readStored() === "now" ? "none" : undefined
+export { readGlide } from "./blog-morph-glide"
 
 let snapshot: string | undefined
 const listeners = new Set<() => void>()

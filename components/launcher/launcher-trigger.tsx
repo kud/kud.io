@@ -5,7 +5,7 @@ import { createPortal } from "react-dom"
 import { usePathname } from "next/navigation"
 import { Search } from "lucide-react"
 import { useSearchContext } from "fumadocs-ui/contexts/search"
-import { preloadLauncherIndex } from "./launcher"
+import { preloadLauncherIndex } from "./index-cache"
 import styles from "./launcher.module.css"
 
 const noop = () => () => {}

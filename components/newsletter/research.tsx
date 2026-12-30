@@ -11,9 +11,11 @@ import {
   type ReactNode,
 } from "react"
 import { X } from "lucide-react"
-import type { Edition } from "@/lib/newsletter/content"
 import { COPY, type Lang } from "@/lib/newsletter/language"
-import { buildResearchPrompt } from "@/lib/newsletter/prompt"
+import {
+  buildResearchPrompt,
+  type ResearchEdition,
+} from "@/lib/newsletter/prompt"
 
 // Selection is page state and nothing else: it is not stored, not sent, and
 // gone on reload. The prompt is assembled locally by buildResearchPrompt and
@@ -24,8 +26,6 @@ type Selection = {
   toggle: (id: string, on: boolean) => void
   clear: () => void
 }
-
-type ResearchEdition = Pick<Edition, "date" | "items" | "narrative">
 
 const SelectionContext = createContext<Selection | null>(null)
 

@@ -13,7 +13,7 @@ import {
 } from "@react-pdf/renderer"
 import { experience, yearsOfExperience } from "@/lib/experience"
 import { focus, coreTech } from "@/lib/focus"
-import { fetchImage } from "@/lib/remote-image"
+import { loadImage } from "@/lib/og/card"
 
 // Rendered once at build time (force-static) and served as a cached static asset
 // from /cv.pdf. Reads the same experience + focus data as the site, so the CV can
@@ -26,8 +26,7 @@ export const dynamic = "force-static"
 // across lines, which reads as a typo.
 Font.registerHyphenationCallback((word) => [word])
 
-const AVATAR_URL =
-  "https://www.gravatar.com/avatar/e6eaeaa6da69e804c27c2d4cd55107e0?s=256"
+const AVATAR_SRC = "/avatar/erwann-mest-312.webp"
 
 const BG = "#fdfbf8"
 const ACCENT = "#c2703d"
@@ -439,12 +438,7 @@ const Cv = ({ avatar }: { avatar: string | null }) => (
   </Document>
 )
 
-const loadAvatar = async (): Promise<string | null> => {
-  const avatar = await fetchImage(AVATAR_URL)
-  return avatar
-    ? `data:${avatar.type};base64,${avatar.bytes.toString("base64")}`
-    : null
-}
+const loadAvatar = (): Promise<string | null> => loadImage(AVATAR_SRC)
 
 export const GET = async () => {
   const avatar = await loadAvatar()

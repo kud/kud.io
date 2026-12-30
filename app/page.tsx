@@ -14,7 +14,7 @@ import { PromptMascot } from "@/components/prompt-mascot"
 import { ScrollHint } from "@/components/scroll-hint"
 import { yearsOfExperience } from "@/lib/experience"
 import { ThemeScopeScript } from "@/components/scoped-theme"
-import { BlueskySocial } from "@/components/bluesky-card"
+import { BlueskyFeedRoot, BlueskySocial } from "@/components/bluesky-card"
 import { ContactLink } from "@/components/contact-link"
 import { JsonLd } from "@/components/json-ld"
 import { person, website } from "@/lib/json-ld"
@@ -289,9 +289,11 @@ const Home = () => (
     <JsonLd
       data={{ "@context": "https://schema.org", "@graph": [website, person] }}
     />
-    <HeroDesktop />
-    <AboutDesktop />
-    <HeroMobile />
+    <BlueskyFeedRoot>
+      <HeroDesktop />
+      <AboutDesktop />
+      <HeroMobile />
+    </BlueskyFeedRoot>
     <ExperienceTimeline />
     {/* A snap point at the timeline's end, so strict snap can always reach
         the bottom of the page when nothing follows it. */}

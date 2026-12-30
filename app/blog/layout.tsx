@@ -1,11 +1,22 @@
 import type { ReactNode } from "react"
+import dynamic from "next/dynamic"
 import { InkLink as Link } from "@/components/ink-link"
 import { BLOG_ROOT_ID, ThemeScopeScript } from "@/components/scoped-theme"
-import { BlogMorphPreview } from "@/components/blog-morph-preview"
 import { BlogIndexLink } from "@/components/post-morph-link"
 import { SiteFooter } from "@/components/site-footer"
 import { ThemePicker } from "@/components/theme-picker"
 import styles from "./blog.module.css"
+
+// Loaded only outside production so the preview switchboard and its CSS module
+// are completely excluded from production blog bundles.
+const BlogMorphPreview =
+  process.env.NODE_ENV !== "production"
+    ? dynamic(() =>
+        import("@/components/blog-morph-preview").then(
+          (mod) => mod.BlogMorphPreview,
+        ),
+      )
+    : null
 
 // The wrapper lives in the layout, not in either page, because it is the thing
 // the theme is stamped on: two copies would be two ids, and the mermaid and
@@ -34,7 +45,7 @@ const BlogLayout = ({ children }: { children: ReactNode }) => (
     </div>
     {/* Outside .wrap: the footer restates the column itself (blog.module.css). */}
     <SiteFooter className={styles.footer} />
-    <BlogMorphPreview />
+    {BlogMorphPreview && <BlogMorphPreview />}
   </div>
 )
 
