@@ -425,10 +425,12 @@ const ProductRecord = async ({ project }: { project: Project }) => {
 const ReadmeLanding = async ({
   project,
   icon,
+  iconTiled = false,
   release,
 }: {
   project: Project
   icon: string | null
+  iconTiled?: boolean
   release: Release | null
 }) => {
   const [facts, projects] = await Promise.all([
@@ -492,7 +494,7 @@ const ReadmeLanding = async ({
           <div className={styles.recordTitleRow}>
             {icon ? (
               <span
-                className={`${styles.recordTitleIcon} ${icon.endsWith(".svg") ? styles.recordTitleGlyph : ""}`}
+                className={`${styles.recordTitleIcon} ${!iconTiled && icon.endsWith(".svg") ? styles.recordTitleGlyph : ""}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={icon} alt="" />
@@ -709,6 +711,7 @@ const ProjectLanding = async ({
     showAppLanding || showRecord
       ? null
       : ((await getIcons())[slug] ?? project.icon ?? null)
+  const iconTiled = await isTiledIcon(icon)
   const cover = coverOf(project)
   const family = await getFamily(project)
   const posts = await postsAboutProject(slug)
@@ -732,6 +735,7 @@ const ProjectLanding = async ({
           source={authored}
           components={landingComponentsFor({
             icon,
+            iconTiled,
             cover: cover ? { slug, src: cover } : null,
           })}
           options={{ parseFrontmatter: true }}
@@ -740,6 +744,7 @@ const ProjectLanding = async ({
         <ReadmeLanding
           project={project}
           icon={icon}
+          iconTiled={iconTiled}
           release={await getRelease(project.slug)}
         />
       )}

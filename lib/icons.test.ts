@@ -56,15 +56,16 @@ describe("isTiledIcon", () => {
 
   it("reads a local SVG from public", async () => {
     assert.equal(await isTiledIcon("/beansontoast-mark.svg"), false)
-    assert.equal(await isTiledIcon("/icons/foxhop.png"), true)
+    assert.equal(await isTiledIcon("/icons/foxhop.svg"), true)
   })
 })
 
 describe("SHARED_ICONS", () => {
-  it("points every family member at an existing local PNG", () => {
+  it("points every family member at an existing local tiled SVG", async () => {
     for (const [slug, target] of Object.entries(SHARED_ICONS)) {
-      assert.match(target, /^\/icons\/.+\.png$/, slug)
+      assert.match(target, /^\/icons\/.+\.svg$/, slug)
       assert.equal(existsSync(join(process.cwd(), "public", target)), true, `${slug} -> ${target}`)
+      assert.equal(await isTiledIcon(target), true, `${slug} -> ${target} should be tiled`)
     }
   })
 })

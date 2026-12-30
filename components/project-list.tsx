@@ -471,7 +471,8 @@ export const ProjectList = ({
                     alt=""
                     loading="lazy"
                     data-bleed={Boolean(
-                      project.icon && !project.icon.endsWith(".svg"),
+                      project.iconTiled ??
+                        (project.icon && !project.icon.endsWith(".svg")),
                     )}
                   />
                 ) : (

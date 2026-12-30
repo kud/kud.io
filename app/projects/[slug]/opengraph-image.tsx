@@ -1,6 +1,6 @@
 import { getProject, getProjects } from "@/lib/projects"
 import { getListedRecords } from "@/lib/listed-apps"
-import { getIcons } from "@/lib/icons"
+import { getIcons, isTiledIcon } from "@/lib/icons"
 import { ART } from "@/lib/art"
 import { projectShare } from "@/lib/project-share"
 import { CARD_SIZE, kindInk, loadImage, renderCard } from "@/lib/og/card"
@@ -26,8 +26,9 @@ const Image = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const share = project ? projectShare(project) : null
   const iconSrc =
     share?.appIcon ?? (await getIcons())[slug] ?? project?.icon ?? null
-  const [icon, art] = await Promise.all([
+  const [icon, iconBleed, art] = await Promise.all([
     loadImage(iconSrc),
+    isTiledIcon(iconSrc),
     loadImage(ART[slug], { width: 1084 }),
   ])
 
@@ -37,7 +38,7 @@ const Image = async ({ params }: { params: Promise<{ slug: string }> }) => {
     name: share?.name ?? slug,
     description: share?.summary,
     icon,
-    iconBleed: Boolean(iconSrc && !iconSrc.endsWith(".svg")),
+    iconBleed,
     art,
     path: `/projects/${slug}`,
   })
