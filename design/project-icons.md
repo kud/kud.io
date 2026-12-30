@@ -2,11 +2,11 @@
 
 This document defines the unified flat-SVG icon grammar used across the `kud.io` catalogue (`/projects` and the launcher) so new projects can be generated in the exact same style.
 
-## Two-layer rule: catalogue vs real logo
+## Two-layer rule: kud.io vs external repos & stores
 
-1. **Apps & products (`public/apps/<slug>.png`)** keep their own distinct app icon everywhere (on `/projects`, in the launcher, on dedicated pages, and in stores).
-2. **Developer tools, libraries, CLIs, MCPs, VS Code & Raycast extensions — catalogue surfaces (`/projects` and the site launcher)** use `kud.io`'s unified flat-SVG marks (`public/icons/<slug>.svg` + `SHARED_ICONS` in `lib/icons.ts`, resolved via `getIcons()`), so the tools catalogue reads as one calm, cohesive workshop collection.
-3. **Developer tools, libraries, CLIs, MCPs, VS Code & Raycast extensions — dedicated surfaces (`/projects/<slug>`, `/projects/<slug>/docs`, OpenGraph share cards, GitHub repositories, and extension stores)** keep each project's **real logo** (`assets/icon.*` / `images/icon.png` / Raycast store icon synced into `content/projects/icons.json`, resolved via `getRealIcons()`). Only projects with no repo logo of their own fall back to the catalogue SVG.
+1. **Apps & products (`public/apps/<slug>.png`)** keep their own distinct app icon everywhere (on `/projects`, `/projects/<slug>`, in the launcher, and in stores).
+2. **Tools, libraries, CLIs, MCPs, VS Code & Raycast extensions on `kud.io`** wear `kud.io`'s unified flat-SVG mark (`public/icons/<slug>.svg` + `SHARED_ICONS` in `lib/icons.ts`, resolved via `getIcons()`) across **every** site surface — `/projects`, `/projects/<slug>` hero title & family cards, `/docs`, OpenGraph share cards, and the site launcher — so `/projects` → `/projects/<slug>` transitions stay seamless and the site reads as one cohesive workshop.
+3. **Outside `kud.io` (GitHub repositories, READMEs, VS Code Marketplace, Raycast Store)** each project keeps its own official logo (`assets/icon.*`, `images/icon.png`, store icon) untouched.
 
 ## Visual grammar ("Tutti / Atelier")
 

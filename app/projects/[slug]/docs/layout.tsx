@@ -3,7 +3,7 @@ import { DocsMotion } from "@/components/docs-motion"
 import { SiteFooter } from "@/components/site-footer"
 import { DocsLayout } from "fumadocs-ui/layouts/docs"
 import { getProjectDocsTree } from "@/lib/source"
-import { getRealIcons } from "@/lib/icons"
+import { getIcons } from "@/lib/icons"
 import { baseOptions } from "@/lib/layout.shared"
 import { ThemePicker } from "@/components/theme-picker"
 import { ThemeScopeScript } from "@/components/scoped-theme"
@@ -17,7 +17,7 @@ const Layout = async ({
 }) => {
   const { slug } = await params
   const base = baseOptions()
-  const icon = (await getRealIcons())[slug]
+  const icon = (await getIcons())[slug]
 
   const title = icon ? (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
