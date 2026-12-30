@@ -97,9 +97,8 @@ const ProjectsIndex = async () => {
     }
     console.log("releases-unavailable: no release could be read from GitHub, rendered without them")
   }
-  // /projects uses kud.io's unified flat SVG catalogue icons across every
-  // section (apps included); each dedicated /projects/<slug> page shows the
-  // project's real logo.
+  // Apps keep their own real app icon (public/apps/*.png); every other project
+  // on /projects uses kud.io's unified flat SVG catalogue mark.
   const overlaid = projects.map((project) => {
     if (isAppCategory(project.category)) {
       const app = getApp(project.slug)
@@ -111,7 +110,7 @@ const ProjectsIndex = async () => {
         category: product ? "product" : project.category,
         description: (product ? app.summary : null) ?? project.description,
         name: appDisplayName(project.slug, app),
-        icon: icons[project.slug] ?? app.icon ?? null,
+        icon: app.icon ?? icons[project.slug] ?? null,
         accent: app.accent ?? null,
       }
     }
@@ -129,7 +128,7 @@ const ProjectsIndex = async () => {
     getListedApps()
       .filter((app) => !withIcons.some((project) => project.slug === app.slug))
       .map(async (app) => {
-        const icon = icons[app.slug] ?? app.icon
+        const icon = app.icon ?? icons[app.slug] ?? null
         return { ...app, icon, iconTiled: await isTiledIcon(icon) }
       }),
   )

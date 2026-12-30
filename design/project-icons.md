@@ -4,8 +4,9 @@ This document defines the unified flat-SVG icon grammar used across the `kud.io`
 
 ## Two-layer rule: catalogue vs real logo
 
-1. **Catalogue surfaces (`/projects` and the site launcher)** use `kud.io`'s unified flat-SVG marks (`public/icons/<slug>.svg` + `SHARED_ICONS` in `lib/icons.ts`, resolved via `getIcons()`). Every single project listed on `/projects` — apps, CLIs, MCPs, extensions, themes, and libraries — wears this theme so the catalogue reads as one calm, cohesive workshop collection.
-2. **Dedicated surfaces (`/projects/<slug>`, `/projects/<slug>/docs`, OpenGraph share cards, GitHub repositories, and app stores)** keep each project's **real logo** (`public/apps/<slug>.png` for apps via `app.json`, and `assets/icon.*` / `images/icon.png` synced into `content/projects/icons.json`, resolved via `getRealIcons()`). Only projects with no repo logo of their own fall back to the catalogue SVG.
+1. **Apps & products (`public/apps/<slug>.png`)** keep their own distinct app icon everywhere (on `/projects`, in the launcher, on dedicated pages, and in stores).
+2. **Developer tools, libraries, CLIs, MCPs, VS Code & Raycast extensions — catalogue surfaces (`/projects` and the site launcher)** use `kud.io`'s unified flat-SVG marks (`public/icons/<slug>.svg` + `SHARED_ICONS` in `lib/icons.ts`, resolved via `getIcons()`), so the tools catalogue reads as one calm, cohesive workshop collection.
+3. **Developer tools, libraries, CLIs, MCPs, VS Code & Raycast extensions — dedicated surfaces (`/projects/<slug>`, `/projects/<slug>/docs`, OpenGraph share cards, GitHub repositories, and extension stores)** keep each project's **real logo** (`assets/icon.*` / `images/icon.png` / Raycast store icon synced into `content/projects/icons.json`, resolved via `getRealIcons()`). Only projects with no repo logo of their own fall back to the catalogue SVG.
 
 ## Visual grammar ("Tutti / Atelier")
 

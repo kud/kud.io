@@ -122,7 +122,7 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
           ? { key: project.ecosystem, name: ecosystemName(project.ecosystem) }
           : null,
         description: project.description,
-        icon: (icons[project.slug] ?? app?.icon ?? project.icon) || null,
+        icon: (app?.icon ?? icons[project.slug] ?? project.icon) || null,
         art: ART[project.slug] ?? null,
         pinned: PINNED.includes(project.slug),
         hasDocs: !project.readmeLanding && projectHasDocs(project.slug),
@@ -151,7 +151,7 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
       category: app.category,
       ecosystem: null,
       description: app.description,
-      icon: icons[app.slug] ?? app.icon ?? null,
+      icon: app.icon ?? icons[app.slug] ?? null,
       art: ART[app.slug] ?? null,
       pinned: false,
       hasDocs: false,
