@@ -33,7 +33,7 @@ import { getProjectReadme, projectDocsHref } from "@/lib/source"
 import { demoPath } from "@/lib/demos.mjs"
 // Bundled rather than read from disk, so a revalidating function still has it.
 import demos from "@/content/projects/demos.json"
-import { getRealIcons, isTiledIcon } from "@/lib/icons"
+import { getIcons, isTiledIcon } from "@/lib/icons"
 import { postsAboutProject } from "@/lib/post-project-links"
 import { ProjectPosts } from "@/components/project-posts"
 import { landingComponentsFor } from "@/components/landing-kit"
@@ -654,7 +654,7 @@ const getFamily = async (
   project: Project,
 ): Promise<{ name: string; members: FamilyMember[] } | null> => {
   if (!project.ecosystem) return null
-  const [projects, icons] = await Promise.all([getProjects(), getRealIcons()])
+  const [projects, icons] = await Promise.all([getProjects(), getIcons()])
   const members = await Promise.all(
     projects
       .filter(
@@ -710,7 +710,7 @@ const ProjectLanding = async ({
   const icon =
     showAppLanding || showRecord
       ? null
-      : ((await getRealIcons())[slug] ?? project.icon ?? null)
+      : ((await getIcons())[slug] ?? project.icon ?? null)
   const iconTiled = await isTiledIcon(icon)
   const cover = coverOf(project)
   const family = await getFamily(project)

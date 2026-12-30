@@ -7,7 +7,6 @@ import { fetchImage } from "./remote-image.ts"
 // synthesised monorepo surface such as foxhop-cli) keeps it in this repo instead,
 // as public/icons/<slug>.svg and/or .png; a local icon wins over a synced one.
 let cache: Record<string, string> | null = null
-let realCache: Record<string, string> | null = null
 
 const LOCAL_DIR = "public/icons"
 const LOCAL_ICON = /^(.+)\.(svg|png)$/i
@@ -89,23 +88,15 @@ const readLocal = async (): Promise<Record<string, string>> => {
   }
 }
 
-// Unified flat catalogue icons for /projects and the site launcher: local
-// public/icons/*.svg marks win over synced repo logos.
+// Unified flat SVG icons across kud.io (/projects, /projects/<slug> hero &
+// family cards, /docs, OpenGraph and launcher): local public/icons/*.svg marks
+// win over synced repo logos so site navigation and view transitions stay
+// cohesive while GitHub repos keep their own official logos.
 export const getIcons = async (): Promise<Record<string, string>> => {
   if (cache) return cache
   const [synced, local] = await Promise.all([readSynced(), readLocal()])
   cache = { ...synced, ...SHARED_ICONS, ...local }
   return cache
-}
-
-// Real project logos for dedicated /projects/<slug> pages, docs and share
-// cards: synced repo/store logos win, falling back to the flat catalogue SVG
-// only when a project has no repo logo of its own.
-export const getRealIcons = async (): Promise<Record<string, string>> => {
-  if (realCache) return realCache
-  const [synced, local] = await Promise.all([readSynced(), readLocal()])
-  realCache = { ...SHARED_ICONS, ...local, ...synced }
-  return realCache
 }
 
 // Whether an icon carries its own tile: a ground that fills the whole canvas,
