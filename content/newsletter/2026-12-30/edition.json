@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T18:36:00.000+00:00",
+  "publishedAt": "2026-12-30T18:36:57Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, on s’arrête sur une page qui se tourne en Corée du Sud : pour la première fois en plus de soixante-dix ans, le pays devrait finir l’année sans avoir envoyé un seul enfant à l’adoption à l’étranger. Dans l’actualité, une communauté sommée de quitter le Niger avant demain soir et un État français prêt à couper ses propres services pour les protéger ; puis un domaine de l’Oise devenu bien commun, et un poète chinois qui écrivait à son chat. Côté technique, des IA moins douées que les bébés, une vieille faille de Linux et des pigeons qui se surveillent du coin de l’œil. Et trois trouvailles : un compilateur minuscule, Beyrouth en jeu vidéo et des mots pour presque tout.",
+    "en": "Tonight, we pause on a page being turned in South Korea: for the first time in more than seventy years, the country is set to end the year without having sent a single child abroad for adoption. In the news, a community told to leave Niger by tomorrow night, and a French state ready to switch off its own services to protect them; then a country estate that became a commons, and a Chinese poet who wrote to his cat. On the technical side, AIs that learn less well than babies, an old Linux flaw, and pigeons keeping an eye on one another. And three finds: a minuscule compiler, Beirut as a video game, and words for almost everything."
+  },
+  "readingMinutes": {
+    "fr": 13,
+    "en": 13
+  },
+  "wordCount": {
+    "fr": 2585,
+    "en": 2580
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, on s’arrête sur une page qui se tourne en Corée du Sud : pour la première fois en plus de soixante-dix ans, le pays devrait finir l’année sans avoir envoyé un seul enfant à l’adoption à l’étranger. Dans l’actualité, une communauté sommée de quitter le Niger avant demain soir et un État français prêt à couper ses propres services pour les protéger ; puis un domaine de l’Oise devenu bien commun, et un poète chinois qui écrivait à son chat. Côté technique, des IA moins douées que les bébés, une vieille faille de Linux et des pigeons qui se surveillent du coin de l’œil. Et trois trouvailles : un compilateur minuscule, Beyrouth en jeu vidéo et des mots pour presque tout.",
+      "en": "Tonight, we pause on a page being turned in South Korea: for the first time in more than seventy years, the country is set to end the year without having sent a single child abroad for adoption. In the news, a community told to leave Niger by tomorrow night, and a French state ready to switch off its own services to protect them; then a country estate that became a commons, and a Chinese poet who wrote to his cat. On the technical side, AIs that learn less well than babies, an old Linux flaw, and pigeons keeping an eye on one another. And three finds: a minuscule compiler, Beirut as a video game, and words for almost everything."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Bonne soirée, et à demain pour la dernière de l’année.",
+      "en": "Have a good evening, and see you tomorrow for the last one of the year."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "12"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "CORÉE DU SUD",
+        "en": "SOUTH KOREA"
+      },
+      "title": {
+        "fr": "Zéro enfant envoyé à l’étranger, et des dossiers toujours falsifiés",
+        "en": "No children sent abroad, and files that still lie"
+      },
+      "summary": {
+        "fr": "La Corée du Sud a longtemps été surnommée le premier « exportateur de bébés » du monde. En 2026, elle n’a approuvé aucune adoption internationale, a indiqué un responsable du ministère de la Santé à la BBC. Les chiffres officiels ne seront publiés qu’en 2027, et un dossier est encore à l’étude : celui d’un enfant que sa tante, installée aux États-Unis, souhaite adopter. Mais la fin des départs ne règle pas la question que posent des milliers d’adultes : qui suis-je, si mon dossier ment ?",
+        "en": "South Korea was long known as the world's largest \"baby exporter\". In 2026 it has not approved a single overseas adoption, a health ministry official told the BBC. Official figures will not be published until 2027, and one case is still being processed: a child whose aunt, living in the United States, hopes to adopt them. But an end to the departures does not settle the question thousands of adults are asking: who am I, if my file is a lie?"
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+          "label": {
+            "fr": "BBC",
+            "en": "BBC"
+          }
+        },
+        {
+          "url": "https://www.pbs.org/newshour/world/south-korea-plans-to-end-foreign-adoptions-as-un-urges-seoul-to-address-past-abuses",
+          "label": {
+            "fr": "AP, via PBS · la fin des adoptions à l’étranger",
+            "en": "AP, via PBS · the end of foreign adoptions"
+          }
+        },
+        {
+          "url": "https://www.nbcnews.com/world/asia/south-korea-relaunches-truth-commission-focus-adoption-fraud-rcna260774",
+          "label": {
+            "fr": "AP, via NBC News · la nouvelle commission",
+            "en": "AP, via NBC News · the new commission"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/features/2026/7/16/south-koreas-international-adoptees-seek-justice-not-homecoming",
+          "label": {
+            "fr": "Al Jazeera · les adoptés",
+            "en": "Al Jazeera · the adoptees"
+          }
+        },
+        {
+          "url": "https://www.khan.co.kr/en/article/202610160926037",
+          "label": {
+            "fr": "Kyunghyang Shinmun · l’indemnisation",
+            "en": "Kyunghyang Shinmun · compensation"
+          }
+        },
+        {
+          "url": "https://www.dawn.com/news/1946271",
+          "label": {
+            "fr": "AFP, via Dawn · les excuses",
+            "en": "AFP, via Dawn · the apology"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "NIGER",
+        "en": "NIGER"
+      },
+      "title": {
+        "fr": "Toute une communauté sommée de partir avant le 31 décembre",
+        "en": "An entire community told to leave by 31 December"
+      },
+      "summary": {
+        "fr": "Les Arabes mahamid, des éleveurs dont beaucoup vivent dans le sud-est du Niger depuis des générations, ont jusqu’à demain pour quitter le pays. L’ordre a été transmis à leurs représentants à la mi-novembre. Les autorités militaires, au pouvoir depuis le coup d’État de 2023, invoquent la sécurité nationale : trafic d’armes, liens avec des groupes djihadistes, papiers obtenus par fraude. Les Mahamid rejettent ces accusations, et le gouverneur de Diffa assure que seuls des individus sont visés. Human Rights Watch décrit autre chose, à partir de quarante entretiens : des écoles et des points d’eau fermés, des soins publics refusés, jusqu’à 2 000 cartes d’identité confisquées, y compris à des personnes qui se disent nigériennes. Au 17 décembre, au moins 14 759 personnes avaient fui vers le Nigeria et le Tchad, selon un décompte provisoire de l’agence de l’ONU pour les réfugiés, qui craint de voir des milliers de gens devenir apatrides, c’est-à-dire sans aucune nationalité reconnue. Or la Charte africaine des droits de l’homme, ratifiée par le Niger, interdit les expulsions collectives. En 2006, un projet semblable avait été suspendu après l’intervention de pays voisins. Cette fois, la Commission africaine des droits de l’homme a demandé un examen au cas par cas ; rien n’indique qu’elle ait été entendue.",
+        "en": "The Mahamid Arabs, herders many of whom have lived in south-eastern Niger for generations, have until tomorrow to leave the country. The order was passed to their representatives in mid-November. The military authorities, in power since the 2023 coup, cite national security: arms trafficking, links with jihadist groups, papers obtained by fraud. The Mahamid reject these accusations, and the governor of Diffa insists that only individuals are being targeted. Human Rights Watch, drawing on forty interviews, describes something else: schools and water points closed, state health care refused, up to 2,000 identity cards confiscated, including from people who say they are Nigerien. By 17 December, at least 14,759 people had fled to Nigeria and Chad, according to a preliminary count by the UN refugee agency, which fears that thousands could become stateless, meaning that no country recognises them as its nationals. Yet the African Charter on Human and Peoples' Rights, which Niger has ratified, prohibits mass expulsions. In 2006, a similar plan was suspended after neighbouring countries intervened. This time, the African Commission on Human and Peoples' Rights has asked for cases to be examined one by one; there is no sign that it has been heeded."
+      },
+      "sources": [
+        {
+          "url": "https://www.hrw.org/news/2026/12/22/niger-arab-community-faces-mass-expulsion",
+          "label": {
+            "fr": "Human Rights Watch",
+            "en": "Human Rights Watch"
+          }
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria",
+          "label": {
+            "fr": "Al Jazeera",
+            "en": "Al Jazeera"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "CYBERSÉCURITÉ",
+        "en": "CYBERSECURITY"
+      },
+      "title": {
+        "fr": "Pour se protéger, l’État français prévient qu’il coupera des services",
+        "en": "To protect itself, the French state warns it will switch services off"
+      },
+      "summary": {
+        "fr": "Dans la nuit de mardi à mercredi, la page d’accueil de l’Assemblée nationale a été remplacée par le message d’un pirate, puis le site a été mis en maintenance. Ce type d’attaque, un « défaçage », tient souvent du graffiti : il change la vitrine sans forcément atteindre l’arrière-boutique. Le pirate affirme aussi avoir volé des données ; selon Baptiste Robert, spécialiste en cybersécurité, la plupart semblaient déjà publiques. Une enquête est ouverte. La réponse politique va plus loin que l’incident. Le Premier ministre, Sébastien Lecornu, demande aux Français d’« accepter » des interruptions temporaires : quand une attaque est détectée, on débranche, on corrige, puis on rouvre. Il veut que la sécurisation de l’existant passe avant les nouveaux services numériques. La France n’est pas seule : une liste tenue par Adrian Krebs recensait mercredi soir 138 organisations, dans 18 pays, ayant fermé ou limité des services en ligne pendant les fêtes, par précaution ou après un incident. Couper est une défense raisonnable. Encore faut-il qu’il reste un guichet, un téléphone ou un délai supplémentaire pour ceux dont une démarche tombe ce jour-là.",
+        "en": "Overnight from Tuesday to Wednesday, the home page of France's National Assembly was replaced by a hacker's message, and the site was then taken down for maintenance. This kind of attack, a \"defacement\", is often closer to graffiti: it changes the shop window without necessarily reaching the back office. The hacker also claims to have stolen data; according to Baptiste Robert, a cybersecurity specialist, most of it appeared to be public already. An investigation is under way. The political response goes further than the incident. The prime minister, Sébastien Lecornu, is asking the French to \"accept\" temporary interruptions: when an attack is detected, unplug, fix, then reopen. He wants securing existing systems to come before new digital services. France is not alone: on Wednesday evening a list kept by Adrian Krebs counted 138 organisations in 18 countries that had shut or restricted online services over the holidays, as a precaution or after an incident. Switching off is a reasonable defence. But there still needs to be a counter, a phone line or extra time for anyone whose paperwork falls due that day."
+      },
+      "sources": [
+        {
+          "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-cyberattaque-generalement-anodine-mais-qui-peut-en-cacher-d-autres-qu-est-ce-qu-un-defacage-le-piratage-qui-a-touche-le-site-de-l-assemblee-nationale_8349947.html",
+          "label": {
+            "fr": "franceinfo",
+            "en": "franceinfo (in French)"
+          }
+        },
+        {
+          "url": "https://www.liberation.fr/economie/economie-numerique/cyberattaques-lecornu-previent-quil-va-falloir-accepter-des-interruptions-temporaires-de-services-de-letat-20261230_EMFJOWPNRJBW7FERBW25ARW2UE/",
+          "label": {
+            "fr": "Libération",
+            "en": "Libération (in French)"
+          }
+        },
+        {
+          "url": "https://adriankrebs.ch/blog/holiday-shutdowns/",
+          "label": {
+            "fr": "Adrian Krebs · la liste des fermetures",
+            "en": "Adrian Krebs · the list of shutdowns"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "COMMUNS",
+        "en": "COMMONS"
+      },
+      "title": {
+        "fr": "Que faire d’un domaine laissé sans projet ? Le posséder à plusieurs",
+        "en": "What to do with an estate left without a purpose? Own it together"
+      },
+      "summary": {
+        "fr": "À Autrêches, dans l’Oise, l’Hermitage compte une trentaine d’hectares et près de 3 000 m² de bâtiments. Des malades de la lèpre y avaient créé leur propre maison médicale en 1954 ; elle a fermé en 2016. Plutôt qu’un hôtel, le lieu est devenu un « tiers-lieu » : une microferme, un café associatif, des paniers de légumes, des formations et des séminaires. Jean Karinthi, qui a contribué à le lancer, en dresse un bilan sans fard dans la revue Métropolitiques. L’idée centrale est de séparer les rôles. Une coopérative détient les murs et les terres, une association porte la vie sociale, des entreprises font rentrer l’argent. Aucune logique ne doit avaler les autres. Dix ans après, l’ensemble génère environ 1,2 million d’euros de chiffre d’affaires et emploie une vingtaine de personnes, mais il reste fragile, avec des bâtiments encore mal rénovés. L’auteur pose lui-même la question difficile : comment financer un bien commun par le commerce sans en faire une entreprise comme les autres ? Il n’a pas de réponse définitive. Son récit est celui d’un acteur du projet, pas d’un évaluateur, mais il montre qu’un commun tient moins à l’enthousiasme qu’à des règles claires.",
+        "en": "At Autrêches, a village north-east of Paris, the Hermitage has some thirty hectares of land and nearly 3,000 m² of buildings. People with leprosy set up their own medical home there in 1954; it closed in 2016. Rather than a hotel, the place became a \"tiers-lieu\", a shared community space: a micro-farm, a volunteer-run café, vegetable boxes, training courses and seminars. Jean Karinthi, who helped to launch it, takes candid stock of it in the French journal Métropolitiques. The central idea is to separate the roles. A co-operative holds the buildings and land, a non-profit association runs the social life, and businesses bring in the money. None of these should swallow the others. Ten years on, the whole generates about €1.2 million in turnover and employs around twenty people, but it remains fragile, with buildings still in need of renovation. The author asks the hard question himself: how do you fund a commons through trade without turning it into a business like any other? He has no definitive answer. This is an account by someone involved, not by an evaluator, but it shows that a commons depends less on enthusiasm than on clear rules."
+      },
+      "sources": [
+        {
+          "url": "https://metropolitiques.eu/L-Hermitage-fabriquer-un-commun-foncier-en-territoire-rural.html",
+          "label": {
+            "fr": "Métropolitiques",
+            "en": "Métropolitiques (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Ce que le chat d’un poète du XIIe siècle nous apprend sur l’égard",
+        "en": "What a twelfth-century poet's cat can teach us about care"
+      },
+      "summary": {
+        "fr": "Dans la Chine de Lu You, d’autres auteurs voyaient surtout dans le chat un chasseur de souris, à remplacer quand il n’en attrapait plus. Lui continuait de le nourrir. Ce poète a même dédié trois poèmes à ses chats, un geste réservé d’ordinaire aux échanges entre lettrés. Dans le dernier, écrit l’année de sa mort, il regarde l’animal dormir et se demande : « Alors pourquoi vais-je et viens-je sans cesse ? » Dans The Conversation, l’auteur de l’analyse y voit une expérience de pensée : s’imaginer vu par un autre être, et découvrir sa propre agitation. Une question philosophique en découle : faut-il être utile, ou nous ressembler, pour mériter des égards ? La philosophe Lori Gruen parle d’« empathie enchevêtrée » pour attirer l’attention sur les relations complexes qui nous lient déjà aux autres animaux. L’objection est sérieuse. Prêter à un chat nos doutes, c’est peut-être ne parler que de nous, et l’affection pour un compagnon ne dit rien de ce que l’on doit aux animaux que l’on ne voit jamais. Mais Lu You ne prétend pas savoir ce que pense son chat. Il continue de le nourrir, à l’heure habituelle, sans rien attendre en retour.",
+        "en": "In Lu You's China, other writers mostly saw a cat as a mouse-catcher, to be replaced once it no longer caught any. He went on feeding his. This poet even dedicated three poems to his cats, a gesture usually reserved for exchanges between men of letters. In the last, written in the year he died, he watches the animal sleep and wonders why he himself is forever coming and going. In The Conversation, the author of the analysis sees a thought experiment here: imagine yourself seen by another being, and discover your own restlessness. A philosophical question follows: must a creature be useful, or resemble us, to deserve consideration? The philosopher Lori Gruen speaks of \"entangled empathy\" to draw attention to the complex relationships that already bind us to other animals. The objection is a serious one. To lend a cat our doubts may be to talk only about ourselves, and affection for a companion says nothing about what we owe the animals we never see. But Lu You does not claim to know what his cat is thinking. He goes on feeding it, at the usual time, expecting nothing in return."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/lu-you-le-lettre-chinois-du-xiie-siecle-qui-interrogeait-la-vie-interieure-de-son-chat-297921",
+          "label": {
+            "fr": "The Conversation France",
+            "en": "The Conversation France (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "techsci",
+      "kicker": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Pour apprendre à parler, mieux vaut encore être un bébé",
+        "en": "If you want to learn to talk, it still helps to be a baby"
+      },
+      "summary": {
+        "fr": "Chaque année, le défi BabyLM demande à des équipes de recherche d’entraîner un modèle de langage avec environ 100 millions de mots, ce qu’un enfant a pu rencontrer avant dix ans. La quatrième édition s’est tenue cette année à Budapest, avec 44 équipes. Verdict du psychologue Joshua Hartshorne : les scores de grammaire stagnent au niveau de 2023, ceux de compréhension sont plus bas. Le bond spectaculaire de 2024 était en partie un trompe-l’œil, car le modèle gagnant avait relu ses données 200 fois ; limité à dix passages, le niveau est retombé. Autre surprise : les astuces inspirées des enfants, comme commencer par du « langage bébé » ou ajouter des images, n’ont rien apporté, ou ont dégradé les résultats. Selon ses propres estimations, un modèle ordinaire a besoin de 50 000 fois plus de mots qu’un bébé. Cela ne prouve pas que les réseaux de neurones soient une impasse, prévient-il : on l’a déjà cru à tort plusieurs fois. Mais cela invite à distinguer deux choses : produire du langage comme nous, et l’apprendre comme nous.",
+        "en": "Each year, the BabyLM challenge asks research teams to train a language model on about 100 million words, roughly what a child may have come across by the age of ten. The fourth edition was held in Budapest this year, with 44 teams. The verdict of the psychologist Joshua Hartshorne: scores on grammar are stuck at their 2023 level, and those on meaning are lower. The spectacular leap of 2024 was partly an illusion, because the winning model had gone over its data 200 times; once limited to ten passes, performance fell back. Another surprise: tricks inspired by children, such as starting with \"baby talk\" or adding images, brought no benefit or made results worse. By his own estimates, an ordinary model needs 50,000 times more words than a baby. That does not prove neural networks are a dead end, he cautions: people have wrongly believed so several times before. But it does suggest keeping two things apart: producing language as we do, and learning it as we do."
+      },
+      "sources": [
+        {
+          "url": "https://theconversation.com/les-bebes-humains-apprennent-toujours-mieux-le-langage-que-les-modeles-dia-298906",
+          "label": {
+            "fr": "The Conversation France · par Joshua Hartshorne",
+            "en": "The Conversation France · by Joshua Hartshorne (in French)"
+          }
+        },
+        {
+          "url": "https://www.sydney.edu.au/news-opinion/news/2026/12/07/human-babies-are-better-than-ai-at-learning-language.html",
+          "label": {
+            "fr": "Université de Sydney (en anglais)",
+            "en": "University of Sydney"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "LINUX",
+        "en": "LINUX"
+      },
+      "title": {
+        "fr": "Un message d’erreur en allemand, et l’on devient administrateur",
+        "en": "One error message in German, and you are the administrator"
+      },
+      "summary": {
+        "fr": "Il suffisait de demander à « su », la commande qui change d’utilisateur, d’afficher ses erreurs en allemand et dans un vieil encodage, l’UTF-7. La glibc, la bibliothèque sur laquelle s’appuient la plupart des programmes Linux, produisait alors un texte sans marque de fin ; le programme lisait la suite en mémoire, et un attaquant pouvait y avoir placé ses instructions. Résultat : les pleins pouvoirs, avant même qu’un mot de passe soit demandé. L’erreur d’origine remonte à 1999 : la variable OUTPUT_CHARSET n’était pas filtrée pour les programmes privilégiés. Une modification de 2020 l’a rendue exploitable avec la technique décrite. L’entreprise de sécurité Wakefield, dont les agents d’IA ont trouvé la faille, publie le détail de l’enquête. Deux précisions utiles. L’attaquant doit déjà disposer d’un accès à la machine : ce n’est pas une porte ouverte sur Internet. Et le correctif existe depuis le 8 décembre, sous la référence CVE-2026-136270 ; Debian, par exemple, l’a livré pour ses versions 12 et 13. Si vous administrez une machine partagée, c’est le bon soir pour vérifier que la glibc est à jour.",
+        "en": "All it took was to ask \"su\", the command that switches users, to print its errors in German and in an old encoding, UTF-7. The glibc, the library most Linux programs rely on, then produced text with no end marker; the program read on into memory, where an attacker could have planted instructions. The result: full powers, before a password was even requested. The original mistake dates from 1999: the OUTPUT_CHARSET variable was not filtered for privileged programs. A change made in 2020 made it exploitable with the technique described. The security firm Wakefield, whose AI agents found the flaw, has published the story of the investigation. Two useful clarifications. The attacker must already have access to the machine: this is not a door open to the internet. And a fix has existed since 8 December, under the reference CVE-2026-136270; Debian, for one, has shipped it for versions 12 and 13. If you look after a shared machine, tonight is a good night to check that glibc is up to date."
+      },
+      "sources": [
+        {
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "label": {
+            "fr": "Wakefield",
+            "en": "Wakefield"
+          }
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/08/8",
+          "label": {
+            "fr": "oss-security · avis de la glibc",
+            "en": "oss-security · glibc advisory"
+          }
+        },
+        {
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+          "label": {
+            "fr": "Debian",
+            "en": "Debian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "ANIMAUX",
+        "en": "ANIMALS"
+      },
+      "title": {
+        "fr": "Comment les pigeons se passent le mot sans rien dire",
+        "en": "How pigeons pass the word without a sound"
+      },
+      "summary": {
+        "fr": "Des pigeons équipés de petits marqueurs, comme des acteurs de cinéma en capture de mouvement, picorent dans une grande salle. L’ombre d’un rapace apparaît sur un écran. Qui l’a vue, et grâce à qui ? L’œil d’un pigeon bouge à peine dans son orbite : suivre sa tête suffit donc pour savoir où il regarde. En réanalysant 24 attaques simulées, une équipe menée par Fumihiro Kano montre, dans la revue PLOS Biology, que les oiseaux suivent le regard de leurs voisins avant même que l’un d’eux s’envole. Dans 28 % des cas où un pigeon a repéré le prédateur, l’information lui venait des autres. L’intérêt est économique : une fausse alerte coûte un repas et de l’énergie, un coup d’œil presque rien. Certains ont aussi suivi un regard vers l’écran vide, sans s’enfuir pour autant : chacun vérifie avant de réagir. L’étude porte sur vingt oiseaux, en laboratoire ; il reste à la confirmer dehors.",
+        "en": "Pigeons wearing small markers, like film actors in motion capture, peck at grain in a large room. A raptor's shadow appears on a screen. Who saw it, and thanks to whom? A pigeon's eye barely moves in its socket, so tracking its head is enough to know where it is looking. Re-analysing 24 simulated attacks, a team led by Fumihiro Kano shows in the journal PLOS Biology that the birds follow their neighbours' gaze before any of them takes flight. In 28% of the cases where a pigeon spotted the predator, the information came from others. The benefit is one of economy: a false alarm costs a meal and energy, a glance almost nothing. Some also followed a gaze towards the blank screen, but did not flee: each bird checks before it reacts. The study covers twenty birds in a laboratory; it has yet to be confirmed outdoors."
+      },
+      "sources": [
+        {
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3004106",
+          "label": {
+            "fr": "PLOS Biology",
+            "en": "PLOS Biology"
+          }
+        },
+        {
+          "url": "https://arstechnica.com/science/2026/12/pigeons-in-mo-cap-gear-show-how-attention-spreads-predator-alerts/",
+          "label": {
+            "fr": "Ars Technica",
+            "en": "Ars Technica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Un compilateur plus court que cet article",
+        "en": "A compiler shorter than this article"
+      },
+      "summary": {
+        "fr": "SectorC est un compilateur C qui tient dans 512 octets, soit le tout premier secteur qu’un vieux PC lit au démarrage. L’auteur pensait échouer : rien que découper le code source en mots semblait demander plus de place. Son astuce consiste à inventer un C où chaque élément est séparé par une espace, puis à traiter presque tout comme un nombre. Il reste de quoi dessiner une onde animée ou jouer une comptine. La gestion des erreurs, elle, a été jugée superflue, avec beaucoup d’humour. À lire même sans connaître l’assembleur, pour le plaisir de voir une contrainte devenir une idée.",
+        "en": "SectorC is a C compiler that fits in 512 bytes, the very first sector an old PC reads when it starts up. The author expected to fail: just splitting the source code into words seemed to need more room than that. The trick is to invent a C in which every element is separated by a space, then to treat almost everything as a number. That leaves enough to draw an animated wave or play a nursery rhyme. Error handling, on the other hand, was deemed superfluous, with a good deal of humour. Worth reading even if you know no assembly, for the pleasure of watching a constraint turn into an idea."
+      },
+      "sources": [
+        {
+          "url": "https://xorvoid.com/sectorc.html",
+          "label": {
+            "fr": "xorvoid",
+            "en": "xorvoid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Beyrouth, niveau cauchemar",
+        "en": "Beirut, nightmare level"
+      },
+      "summary": {
+        "fr": "Dans Happily Never After, un ancien scientifique traverse un Beyrouth brumeux et pixelisé, hommage aux jeux d’horreur de la première PlayStation. Mohammed Sabra, 21 ans, photographie trottoirs et façades pour les reconstruire en 3D avec Jihad Khawaja. Dans Al-Zaim, Karim Fares, architecte, préfère la satire : on y passe de petite frappe à chef politique. Et Lebamap reproduit le pays entier, y compris des villes du Sud détruites depuis. The Guardian raconte cette petite scène indépendante, où même le choix d’un quartier devient politique. Les deux premiers jeux sont encore en chantier ; l’article ne donne pas de date de sortie.",
+        "en": "In Happily Never After, a former scientist crosses a foggy, pixelated Beirut, in homage to the horror games of the first PlayStation. Mohammed Sabra, 21, photographs pavements and façades to rebuild them in 3D with Jihad Khawaja. In Al-Zaim, Karim Fares, an architect, prefers satire: you rise from street tough to political boss. And Lebamap reproduces the entire country, including southern towns that have since been destroyed. The Guardian tells the story of this small independent scene, where even the choice of a neighbourhood becomes political. The first two games are still in the works; the article gives no release date."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2026/dec/30/lebanon-video-game-developers-quest-remake-happily-never-after-al-zaim",
+          "label": {
+            "fr": "The Guardian",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Le mot juste, du curling au monde quantique",
+        "en": "The right word, from curling to the quantum world"
+      },
+      "summary": {
+        "fr": "L’Office québécois de la langue française, l’organisme public chargé du français au Québec, met en ligne des dizaines de lexiques thématiques : le vin, les figures de style, la fabrication additive, les métiers du jeu vidéo, la santé mentale. Ceux de 2026 portent notamment sur l’intelligence artificielle et les protéines de substitution. C’est précieux pour traduire, rédiger une interface ou nommer enfin cette chose que tout le monde dit en anglais. Deux réserves : certains documents ont plus de quinze ans, et l’usage québécois n’est pas toujours celui de Paris ou de Bruxelles. C’est aussi ce qui rend la promenade agréable.",
+        "en": "The Office québécois de la langue française, the public body in charge of French in Quebec, has put dozens of themed glossaries online: wine, figures of speech, 3D printing, video game jobs, mental health. Those from 2026 include artificial intelligence and alternative proteins. They are a treasure if you translate into French, write interfaces or want to know what French speakers could say instead of the English word. Two caveats: some documents are more than fifteen years old, and Quebec usage is not always that of Paris or Brussels. That is also what makes browsing them a pleasure."
+      },
+      "sources": [
+        {
+          "url": "https://www.oqlf.gouv.qc.ca/ressources/bibliotheque/dictionnaires/index_lexvoc.html",
+          "label": {
+            "fr": "Office québécois de la langue française",
+            "en": "Office québécois de la langue française (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "watch",
+      "kicker": {
+        "fr": "ESPACE",
+        "en": "SPACE"
+      },
+      "title": {
+        "fr": "À qui les ondes de la Lune ?",
+        "en": "Who gets the Moon's airwaves?"
+      },
+      "summary": {
+        "fr": "En octobre et novembre 2027, quelque 160 pays se réuniront à Shanghai pour la conférence mondiale qui répartit les fréquences radio. Pour la première fois, elle doit envisager des bandes réservées aux communications sur la Lune et autour d’elle, avant que les missions publiques et privées ne s’y multiplient. L’heure lunaire officielle, elle, attendra.",
+        "en": "In October and November 2027, some 160 countries will meet in Shanghai for the world conference that shares out radio frequencies. For the first time, it is expected to consider bands reserved for communications on and around the Moon, before public and private missions multiply there. An official lunar time will have to wait."
+      },
+      "sources": [
+        {
+          "url": "https://spectrum.ieee.org/moon-radio-spectrum",
+          "label": {
+            "fr": "IEEE Spectrum",
+            "en": "IEEE Spectrum"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Le Conseil constitutionnel a validé mercredi l’essentiel des budgets 2027 de l’État et de la Sécurité sociale, adoptés sans vote grâce à l’article 49.3, mais en a censuré onze mesures ([Le Monde (abonnés)](https://www.lemonde.fr/politique/article/2026/12/30/le-conseil-constitutionnel-valide-l-essentiel-des-budgets-de-l-etat-et-de-la-securite-sociale-onze-mesures-censurees_6826634_823448.html)).",
+        "en": "France's Constitutional Council on Wednesday upheld most of the 2027 state and social security budgets, passed without a vote under article 49.3 of the constitution, but struck down eleven measures ([Le Monde (in French, subscribers)](https://www.lemonde.fr/politique/article/2026/12/30/le-conseil-constitutionnel-valide-l-essentiel-des-budgets-de-l-etat-et-de-la-securite-sociale-onze-mesures-censurees_6826634_823448.html))."
+      },
+      "urls": [
+        "https://www.lemonde.fr/politique/article/2026/12/30/le-conseil-constitutionnel-valide-l-essentiel-des-budgets-de-l-etat-et-de-la-securite-sociale-onze-mesures-censurees_6826634_823448.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Quelques heures avant une trêve de 48 heures prévue mercredi soir, une frappe ukrainienne a tué 15 personnes à Lgov, selon les autorités russes, et une attaque russe en a tué une à Kiev ([BBC](https://www.bbc.co.uk/news/articles/cm4gg0113lwwo)).",
+        "en": "Hours before a 48-hour truce due on Wednesday evening, a Ukrainian strike killed 15 people in Lgov, according to Russian authorities, and a Russian attack killed one in Kyiv ([BBC](https://www.bbc.co.uk/news/articles/cm4gg0113lwwo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Après la France et le Royaume-Uni, l’Allemagne critique à son tour les frappes américaines sur Cuba, qu’elle ne juge pas conformes au droit international au vu des éléments présentés ; la Suisse propose sa médiation ([Al Jazeera](https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows)).",
+        "en": "After France and the UK, Germany has in turn criticised the US strikes on Cuba, which it does not consider in line with international law on the evidence presented; Switzerland is offering to mediate ([Al Jazeera](https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows"
+      ]
+    },
+    {
+      "text": {
+        "fr": "En Espagne, le roi a désigné le conservateur Alberto Núñez Feijóo comme candidat à la tête du gouvernement ; le parti d’extrême droite Vox a promis de voter pour lui, lors d’un scrutin que le candidat souhaite à la mi-janvier ([Al Jazeera](https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote)).",
+        "en": "In Spain, the king has nominated the conservative Alberto Núñez Feijóo as candidate for prime minister; the far-right party Vox has promised to vote for him, in a ballot the candidate wants held in mid-January ([Al Jazeera](https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote))."
+      },
+      "urls": [
+        "https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Pendant la période de Noël, les inondations et glissements de terrain liés à El Niño, le réchauffement périodique du Pacifique, ont tué au moins 108 personnes en Équateur, 73 au Pérou et 19 en Bolivie ([The Guardian](https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific)).",
+        "en": "Over the Christmas period, floods and landslides linked to El Niño, the periodic warming of the Pacific, killed at least 108 people in Ecuador, 73 in Peru and 19 in Bolivia ([The Guardian](https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific))."
+      },
+      "urls": [
+        "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Snap, la maison mère de Snapchat, versera jusqu’à 500 millions de dollars à des États américains qui l’accusaient d’avoir rendu son application addictive pour les jeunes, et limitera leur temps d’écran ; un juge doit encore approuver l’accord ([BBC](https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo)).",
+        "en": "Snap, Snapchat's parent company, will pay up to $500 million to US states that accused it of making its app addictive for young people, and will limit their screen time; a court has yet to approve the deal ([BBC](https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Ladybird, le navigateur au moteur écrit de zéro, est désormais disponible en version alpha pour Windows, sans aucune garantie de sécurité à ce stade ([Ladybird](https://ladybird.org/posts/windows-alpha/)).",
+        "en": "Ladybird, the browser with an engine written from scratch, is now available as an alpha for Windows, with no promises about security at this stage ([Ladybird](https://ladybird.org/posts/windows-alpha/))."
+      },
+      "urls": [
+        "https://ladybird.org/posts/windows-alpha/"
+      ]
+    }
+  ]
+}
