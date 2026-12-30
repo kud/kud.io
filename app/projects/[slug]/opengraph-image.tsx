@@ -1,6 +1,6 @@
 import { getProject, getProjects } from "@/lib/projects"
 import { getListedRecords } from "@/lib/listed-apps"
-import { getIcons, isTiledIcon } from "@/lib/icons"
+import { getRealIcons, isTiledIcon } from "@/lib/icons"
 import { ART } from "@/lib/art"
 import { projectShare } from "@/lib/project-share"
 import { CARD_SIZE, kindInk, loadImage, renderCard } from "@/lib/og/card"
@@ -25,7 +25,7 @@ const Image = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const project = await getProject(slug)
   const share = project ? projectShare(project) : null
   const iconSrc =
-    share?.appIcon ?? (await getIcons())[slug] ?? project?.icon ?? null
+    share?.appIcon ?? (await getRealIcons())[slug] ?? project?.icon ?? null
   const [icon, iconBleed, art] = await Promise.all([
     loadImage(iconSrc),
     isTiledIcon(iconSrc),

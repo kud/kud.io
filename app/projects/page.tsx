@@ -97,8 +97,9 @@ const ProjectsIndex = async () => {
     }
     console.log("releases-unavailable: no release could be read from GitHub, rendered without them")
   }
-  // Apps overlay a curated icon + accent from app.json (their PWA icons live
-  // outside the sync detector's reach); every other project keeps the synced icon.
+  // /projects uses kud.io's unified flat SVG catalogue icons across every
+  // section (apps included); each dedicated /projects/<slug> page shows the
+  // project's real logo.
   const overlaid = projects.map((project) => {
     if (isAppCategory(project.category)) {
       const app = getApp(project.slug)
@@ -110,7 +111,7 @@ const ProjectsIndex = async () => {
         category: product ? "product" : project.category,
         description: (product ? app.summary : null) ?? project.description,
         name: appDisplayName(project.slug, app),
-        icon: app.icon ?? icons[project.slug] ?? null,
+        icon: icons[project.slug] ?? app.icon ?? null,
         accent: app.accent ?? null,
       }
     }
@@ -124,8 +125,13 @@ const ProjectsIndex = async () => {
   )
   // Live apps with no public source join their section here: no release lookup,
   // no pin, and a page only when they carry a record (lib/listed-apps.ts).
-  const listed = getListedApps().filter(
-    (app) => !withIcons.some((project) => project.slug === app.slug),
+  const listed = await Promise.all(
+    getListedApps()
+      .filter((app) => !withIcons.some((project) => project.slug === app.slug))
+      .map(async (app) => {
+        const icon = icons[app.slug] ?? app.icon
+        return { ...app, icon, iconTiled: await isTiledIcon(icon) }
+      }),
   )
   const groups = groupByCategory([...withIcons, ...listed])
   // Ecosystems are an orthogonal facet: families spanning several categories

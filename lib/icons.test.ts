@@ -1,8 +1,8 @@
-import { existsSync } from "node:fs"
+import { existsSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { describe, it } from "node:test"
 import assert from "node:assert/strict"
-import { isTiledIcon, SHARED_ICONS, svgHasTile } from "./icons.ts"
+import { getIcons, getRealIcons, isTiledIcon, SHARED_ICONS, svgHasTile } from "./icons.ts"
 
 const svg = (inner: string, root = 'viewBox="0 0 512 512"') =>
   `<svg xmlns="http://www.w3.org/2000/svg" ${root}>${inner}</svg>`
@@ -67,5 +67,35 @@ describe("SHARED_ICONS", () => {
       assert.equal(existsSync(join(process.cwd(), "public", target)), true, `${slug} -> ${target}`)
       assert.equal(await isTiledIcon(target), true, `${slug} -> ${target} should be tiled`)
     }
+  })
+})
+
+describe("catalogue vs real icons", () => {
+  it("keeps every file in public/icons as a tiled SVG", async () => {
+    const files = readdirSync(join(process.cwd(), "public/icons")).filter(
+      (f) => !f.startsWith("."),
+    )
+    assert.ok(files.length > 0, "expected local icons")
+    for (const file of files) {
+      assert.match(file, /\.svg$/, `expected SVG in public/icons, got ${file}`)
+      assert.equal(
+        await isTiledIcon(`/icons/${file}`),
+        true,
+        `/icons/${file} should carry a full-canvas tile`,
+      )
+    }
+  })
+
+  it("prefers unified flat SVGs in getIcons() and synced repo/store logos in getRealIcons()", async () => {
+    const [catalogue, real] = await Promise.all([getIcons(), getRealIcons()])
+    assert.equal(catalogue.shui, "/icons/shui.svg")
+    assert.match(real.shui ?? "", /^https:\/\/raw\.githubusercontent\.com\/kud\/shui\//)
+    assert.equal(catalogue.jenkins, "/icons/jenkins.svg")
+    assert.match(real.jenkins ?? "", /^https:\/\/raw\.githubusercontent\.com\/kud\/jenkins\//)
+    assert.equal(catalogue["raycast-vlc"], "/icons/raycast-vlc.svg")
+    assert.match(real["raycast-vlc"] ?? "", /^https:\/\/files\.raycast\.com\//)
+    // A project with no synced repo logo still falls back to its local flat SVG
+    assert.equal(catalogue["foxhop-cli"], "/icons/foxhop.svg")
+    assert.equal(real["foxhop-cli"], "/icons/foxhop.svg")
   })
 })

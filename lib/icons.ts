@@ -7,6 +7,7 @@ import { fetchImage } from "./remote-image.ts"
 // synthesised monorepo surface such as foxhop-cli) keeps it in this repo instead,
 // as public/icons/<slug>.svg and/or .png; a local icon wins over a synced one.
 let cache: Record<string, string> | null = null
+let realCache: Record<string, string> | null = null
 
 const LOCAL_DIR = "public/icons"
 const LOCAL_ICON = /^(.+)\.(svg|png)$/i
@@ -36,8 +37,8 @@ export const localIcons = (files: string[]): Record<string, string> => {
   return icons
 }
 
-// Shared family icons: projects in the same family reuse one local SVG rather
-// than storing duplicate copies. Wins over synced repo icons alongside local files.
+// Shared family icons: projects in the same family reuse one local flat SVG
+// (see design/project-icons.md) rather than storing duplicate copies.
 export const SHARED_ICONS: Record<string, string> = {
   "amo-cli": "/icons/amo.svg",
   "androidtv-remote": "/icons/gtv.svg",
@@ -51,22 +52,29 @@ export const SHARED_ICONS: Record<string, string> = {
   "gandi-ink": "/icons/gandi.svg",
   "gtv-cli": "/icons/gtv.svg",
   "harness-fme-cli": "/icons/harness-fme.svg",
+  "jenkins-cli": "/icons/jenkins.svg",
+  "jenkins-ink": "/icons/jenkins.svg",
   "jira-cli": "/icons/jira.svg",
   "jira-ink": "/icons/jira.svg",
   "macos-media-keys-cli": "/icons/macos-media-keys.svg",
   "mcp-bsky": "/icons/bsky.svg",
   "mcp-gtv": "/icons/gtv.svg",
   "mcp-harness-fme": "/icons/harness-fme.svg",
+  "mcp-jenkins": "/icons/jenkins.svg",
   "mcp-opencode": "/icons/opencode.svg",
   "mcp-pcloud": "/icons/pcloud.svg",
   "mcp-qobuz": "/icons/qobuz.svg",
   "mcp-sonarqube": "/icons/sonarqube.svg",
+  "november-opencode": "/icons/november.svg",
+  "november-vscode": "/icons/november.svg",
   "opencode-plugins": "/icons/opencode.svg",
   "opencode-sessions-cli": "/icons/opencode.svg",
   "pcloud-cli": "/icons/pcloud.svg",
   "pcloud-ink": "/icons/pcloud.svg",
   "qobuz-bridge": "/icons/qobuz.svg",
   "qobuz-cli": "/icons/qobuz.svg",
+  "raycast-foxhop": "/icons/foxhop.svg",
+  "raycast-gandi": "/icons/gandi.svg",
   "revu-cli": "/icons/revu.svg",
   "revu-vscode": "/icons/revu.svg",
   "sonarqube-cli": "/icons/sonarqube.svg",
@@ -81,11 +89,23 @@ const readLocal = async (): Promise<Record<string, string>> => {
   }
 }
 
+// Unified flat catalogue icons for /projects and the site launcher: local
+// public/icons/*.svg marks win over synced repo logos.
 export const getIcons = async (): Promise<Record<string, string>> => {
   if (cache) return cache
   const [synced, local] = await Promise.all([readSynced(), readLocal()])
   cache = { ...synced, ...SHARED_ICONS, ...local }
   return cache
+}
+
+// Real project logos for dedicated /projects/<slug> pages, docs and share
+// cards: synced repo/store logos win, falling back to the flat catalogue SVG
+// only when a project has no repo logo of its own.
+export const getRealIcons = async (): Promise<Record<string, string>> => {
+  if (realCache) return realCache
+  const [synced, local] = await Promise.all([readSynced(), readLocal()])
+  realCache = { ...SHARED_ICONS, ...local, ...synced }
+  return realCache
 }
 
 // Whether an icon carries its own tile: a ground that fills the whole canvas,
