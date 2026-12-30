@@ -47,3 +47,93 @@ itself.
 never deletes it, so history carries over from message to message. Start
 opencode as usual and whatever your assistant sends shows up live in the
 window showing that session, where you can pick the conversation up yourself.
+
+## 💬 Talking to a live opencode session
+
+opencode 2 runs one background service that every TUI window shares, and records where it listens (and its password) in its state directory. The MCP reads that registration, so any window you open with a plain `opencode` is reachable: no ports, no wrapper.
+
+**1. Open opencode and say something.** opencode only creates a session once you send the first message.
+
+**2. Ask your assistant to talk to it.** For example: _"list my opencode sessions and ask the one in my-project what it thinks of this plan"_. It calls `list_sessions` to find the session, `send` to talk to it, and `read` to catch up on its history. Messages appear live in the window, and you can reply there yourself.
+
+A window started with `opencode --standalone` runs a private server with a throwaway password, so the MCP cannot reach it. To use a server of your own instead of the background service, set `MCP_OPENCODE_URL` (and `MCP_OPENCODE_PASSWORD` if it has one); a TUI joins that server with `opencode --server <url>`.
+
+## 🏗️ Running headless jobs
+
+For work you want done in the background rather than in a window you are watching, ask your assistant to start an instance and hand it a task. For example: _"start an opencode instance in ~/Projects/my-app, have it add a health-check endpoint, and tell me what changed"_. It calls:
+
+1. `start_instance({ directory })` → `{ port, url }`: a private `opencode serve` on a free port behind a generated password, separate from the background service your windows use.
+2. `task({ port, prompt })` → `{ session_id, port, attach }`: returns at once while the job runs.
+3. `wait({ port, session_id })` → status, the last assistant text and the files changed. Call it again if it comes back `busy`.
+4. `stop_instance({ port })` when done. Idle instances are reaped after `MCP_OPENCODE_INSTANCE_TTL`, and the MCP stops its own instances when it exits.
+
+Jobs run under the [guard rails](/projects/mcp-opencode/docs/tools): no
+permission prompts, no `git push`, no `gh`, no credentials, nothing outside the
+directory. They can also run inside an OS sandbox. If a model stalls or fails, the
+job moves on to the next
+[fallback model](/projects/mcp-opencode/docs/model-filtering).
+
+### 🔑 GitHub seat (opt-in)
+
+Every instance starts with git credentials and GitHub tokens stripped, and shell patterns deny `git push` and `gh` in any position. Set `MCP_OPENCODE_GITHUB_PROVIDER` and `MCP_OPENCODE_GITHUB_ALLOW` to let one seat push and open pull requests through your own guarded commands instead of raw `git` and `gh`. The seat holds only when the instance’s pinned model belongs to that provider and `MCP_OPENCODE_MODEL_ALLOW` cannot reach any other provider, so no task, send or fallback runs another provider’s model with the token. The seat gets `gh auth token`’s token as `GH_TOKEN`, a gh credential helper for `github.com` over HTTPS (SSH remotes are rewritten; SSH itself stays off) and an empty gh config dir; if gh has no token the instance refuses to start. The allows are written as both permission rules and policies, between the base denies and the seat’s own denies, so raw `git push` and `gh`, force pushes and anything you list in `MCP_OPENCODE_GITHUB_DENY` stay denied. An allowed command still runs with the token in its environment: the patterns are a guard rail, not a sandbox, so allow only commands that do their own checks.
+
+### 🗃️ Instance registry
+
+Instances are recorded in `~/.local/state/mcp-opencode/instances.json` (or `$MCP_OPENCODE_STATE_DIR/instances.json`). Other tools may read it directly; this shape is a stable contract:
+
+```jsonc
+[
+  {
+    "runtime": "opencode", // always "opencode" for now
+    "sandbox": "srt", // "srt" when OS-sandboxed, else null
+    "port": 53817, // where the server listens, on 127.0.0.1
+    "pid": 41234, // the opencode serve process (or the srt wrapper, when sandboxed)
+    "mcpPid": 41200, // the mcp-opencode process that started it
+    "directory": "/Users/me/Projects/my-app",
+    "startedAt": "2026-10-02T12:04:34.453Z",
+    "password": "…", // basic-auth password (user "opencode") for the server
+    // one entry per task, appended when task starts it
+    "sessions": [
+      {
+        "id": "ses_…",
+        "title": "add health check",
+        "model": "github-copilot/gpt-4.1",
+        "startedAt": "2026-10-02T12:04:35.021Z",
+        // model switches so far, oldest first; empty until one happens
+        "fallbacks": [
+          {
+            "from": "github-copilot/gpt-4.1",
+            "to": "github-copilot/gpt-5",
+            "reason": "retry timeout after 90s (attempt 3: rate limited)",
+            "at": "2026-10-02T12:06:05.111Z",
+          },
+        ],
+      },
+    ],
+  },
+]
+```
+
+Live state (busy or idle, last activity) is deliberately not in the file: read it from the server at `http://127.0.0.1:<port>` with the row's password. The file is written owner-only (`0600`) because it holds those passwords; `list_instances` leaves them out. A sandboxed row also carries an internal `sandboxSettingsDir` with the generated srt settings file; it is cleaned up on stop and is not part of the contract.
+
+## 🔧 Environment variables
+
+| Variable                             | Default                       | Purpose                                                                                                                                                                                                                                                      |
+| ------------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MCP_OPENCODE_URL`                   | the background service        | Use this opencode server for everything instead of the background service and its discovery                                                                                                                                                                  |
+| `MCP_OPENCODE_PASSWORD`              | none                          | Password for `MCP_OPENCODE_URL`, when that server has one                                                                                                                                                                                                    |
+| `MCP_OPENCODE_SEND_TIMEOUT`          | `600`                         | Seconds `send` waits for a reply before handing back and letting you `read` it later                                                                                                                                                                         |
+| `MCP_OPENCODE_MODEL`                 | `github-copilot/gpt-4.1`      | Model `query` and headless jobs use when none is passed; every instance is pinned to it                                                                                                                                                                      |
+| `MCP_OPENCODE_MODEL_ALLOW`           | all                           | Comma-separated models or `provider/*` patterns that `query` and headless jobs may use                                                                                                                                                                       |
+| `MCP_OPENCODE_MODEL_BLOCK`           | none                          | Comma-separated models or patterns to block. Filters apply to `query`, `list_models`, headless jobs and a `model` passed to `send`; without one, `send` uses the session's own model                                                                         |
+| `MCP_OPENCODE_MODEL_FALLBACK`        | none                          | Ordered, comma-separated fallback models (`provider/model`) a headless job tries in order after its chosen model when that model stalls or fails. Filtered by the allow/block filters; disallowed entries are dropped                                        |
+| `MCP_OPENCODE_RETRY_TIMEOUT_SECONDS` | `90`                          | Seconds a job's session may stay continuously in `retry` before the watchdog switches it to the next fallback model                                                                                                                                          |
+| `MCP_OPENCODE_INSTANCE_TTL`          | `1800`                        | Seconds every session on an instance may sit idle before the reaper stops it                                                                                                                                                                                 |
+| `MCP_OPENCODE_STATE_DIR`             | `~/.local/state/mcp-opencode` | Where the instance registry (`instances.json`) and instance logs live                                                                                                                                                                                        |
+| `MCP_OPENCODE_SANDBOX`               | unset (off)                   | `srt` wraps headless instances in an OS sandbox via `srt` (`npm i -g @anthropic-ai/sandbox-runtime`); any other non-empty value fails `start_instance`                                                                                                       |
+| `MCP_OPENCODE_SANDBOX_SETTINGS`      | generated                     | Path to an srt settings file used as `--settings` verbatim instead of the generated one (must exist; implies `srt`)                                                                                                                                          |
+| `MCP_OPENCODE_SANDBOX_UNIX_SOCKETS`  | unset (none)                  | Comma-separated Unix socket paths (absolute or `~/`) the generated srt settings allow (`network.allowUnixSockets`), e.g. a local message bus an MCP server of the instance connects to. Relative paths are dropped; unset, srt blocks every Unix socket      |
+| `MCP_OPENCODE_TOOL_DENY`             | unset                         | Comma-separated tool permissions (opencode wildcards on the tool name, e.g. `bus_post,bus_wait` or `bus_*`) denied on every headless instance, as rules and policies. Use it for MCP tools your own config sets to `ask`: headless, an ask would hang        |
+| `MCP_OPENCODE_GITHUB_PROVIDER`       | unset (off)                   | Gives headless instances one GitHub seat: when the pinned model belongs to this provider and every `MCP_OPENCODE_MODEL_ALLOW` pattern does too, the commands in `MCP_OPENCODE_GITHUB_ALLOW` may run, with `gh auth token`’s token. Otherwise nothing changes |
+| `MCP_OPENCODE_GITHUB_ALLOW`          | unset                         | Comma-separated shell patterns the seat may run (opencode wildcards), e.g. `mytool push *,mytool pr create *`. Empty means no seat                                                                                                                           |
+| `MCP_OPENCODE_GITHUB_DENY`           | unset                         | Comma-separated shell patterns denied on the seat after its allows; force pushes (`--force`, `--force-with-lease`, `--force-if-includes`) are always denied                                                                                                  |

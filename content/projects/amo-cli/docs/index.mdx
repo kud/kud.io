@@ -5,9 +5,19 @@ description: Keep an add-on's listing, icon and screenshots in step with addons.
 
 amo-cli is the `amo` command. It treats your add-on's AMO listing as files in a repository: you edit them locally, run a dry run to see exactly what differs from the live page, then send only the differences.
 
+## Commands
+
+| Command                | Description                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `amo status <guid>`    | Show the listing and latest version review status (`--json` for JSON)          |
+| `amo listing pull`     | Download the live listing as a listing file (`--out <file>`, else stdout)      |
+| `amo listing push`     | Compare a listing file, icon and screenshots with AMO and send the differences |
+| `amo screenshots sync` | Make AMO's screenshots match a directory                                       |
+
 ## What's here
 
 - [⚙️ Configuration](/projects/amo-cli/docs/configuration): API credentials, environment fallbacks and the dry-run default.
 - [🚦 Status](/projects/amo-cli/docs/status): check the listing and latest version review state.
 - [📝 Listing](/projects/amo-cli/docs/listing): pull the live listing to a file, push edits back, and limit a push with `--only`.
 - [🖼️ Screenshots](/projects/amo-cli/docs/screenshots): make AMO's previews match a directory of images and captions.
+- [🤖 Continuous integration](/projects/amo-cli/docs/ci): push the listing from a GitHub Actions workflow.

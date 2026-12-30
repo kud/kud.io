@@ -6,14 +6,12 @@ hasDocs: true
 
 ## Features
 
-- **Zero API key** — routes prompts through a locally running opencode server, so no provider credentials are needed in your AI client.
-- **Multi-model support** — any model configured in opencode is available; query GPT-4.1, Claude, Gemini, or any other supported provider.
-- **Model filtering** — restrict or block models via `MCP_OPENCODE_MODEL_ALLOW` and `MCP_OPENCODE_MODEL_BLOCK` environment variables using glob-style patterns.
-- **Talk to a live session** — `list_sessions`, `send` and `read` let your assistant hold a conversation with a running opencode session, such as the one open in your TUI, and the exchange shows up there live.
-- **Headless jobs** — `start_instance`, `task`, `wait`, `list_instances` and `stop_instance` run work on a private opencode server per job, with guard rails (no git push, no credentials, no permission prompts) and a ready-made `opencode --server` command to watch it live.
-- **Auto-start** — if opencode's background service is not running, `query` and `list_models` start it the same way the TUI does.
-- **Session isolation** — each `query` call creates and destroys its own opencode session, so one-off questions leave nothing behind.
-- **Works everywhere** — compatible with Claude Desktop, Claude Code, Cursor, Windsurf, VSCode, and any MCP-capable client.
+- **No API key** — prompts go through your local opencode server, so your MCP client never holds a provider credential
+- **Any model you've configured** — GPT, Claude, Gemini or whatever else opencode knows about, with allow and block lists to keep the expensive ones out
+- **Live sessions** — `list_sessions`, `send` and `read` hold a conversation with a session open in your TUI, and the exchange shows up there as it happens
+- **Headless jobs** — `start_instance`, `task` and `wait` run work on a private opencode server, with guard rails (no `git push`, no credentials, no permission prompts), fallback models and an optional OS sandbox
+- **Starts by itself** — `query` and `list_models` start opencode's background service if it isn't running, the way the TUI does
+- **Leaves nothing behind** — each `query` creates its own opencode session and deletes it afterwards
 
 ## Install
 
@@ -21,36 +19,17 @@ hasDocs: true
 npm install -g @kud/mcp-opencode
 ```
 
-Requires [opencode](https://opencode.ai) 2.x (`npm i -g @opencode/cli`) with at least one provider configured, and Node.js ≥ 20. For opencode 1.x, stay on `@kud/mcp-opencode@1`.
+Requires Node.js 20 or later and [opencode](https://opencode.ai) 2.x (`npm i -g @opencode/cli`) with at least one provider configured. For opencode 1.x, stay on `@kud/mcp-opencode@1`.
 
 ## Usage
 
-Add the server to your MCP client configuration:
+Ask your assistant for a second opinion and it calls `query`:
 
-```json
-{
-  "mcpServers": {
-    "opencode": {
-      "command": "npx",
-      "args": ["-y", "@kud/mcp-opencode"]
-    }
-  }
-}
-```
+```console
+> Ask GPT-4.1 what could go wrong if I cache the basket total for an hour.
 
-To restrict which models are available, pass environment variables:
-
-```json
-{
-  "mcpServers": {
-    "opencode": {
-      "command": "npx",
-      "args": ["-y", "@kud/mcp-opencode"],
-      "env": {
-        "MCP_OPENCODE_MODEL_ALLOW": "github-copilot/*",
-        "MCP_OPENCODE_MODEL_BLOCK": "github-copilot/gpt-4o-mini"
-      }
-    }
-  }
-}
+query  model: github-copilot/gpt-4.1
+  Three things: a price change won't show until the hour is up, a voucher
+  added in another tab is ignored, and a cache key without the user ID
+  shows one shopper another shopper's total.
 ```

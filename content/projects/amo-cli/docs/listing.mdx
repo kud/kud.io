@@ -14,18 +14,32 @@ amo listing pull <guid> --out store/listing.json
 
 Downloads the live listing and writes it as JSON to stdout, or to `--out`. Credentials are optional: with them the add-on is read through the authenticated API, without them through the public one.
 
-AMO stores descriptions as rendered HTML, so `pull` converts the description back to Markdown. Fields that are empty on AMO are left out.
+AMO stores descriptions as rendered HTML, so `pull` converts the description back to Markdown on a best-effort basis: expect to tidy the result the first time. Text fields that are empty on AMO are left out.
+
+## Listing file
+
+A listing file holds localised text fields plus categories and tags. `listing pull` writes this shape for you.
+
+```json
+{
+  "name": { "en-US": "My Add-on" },
+  "summary": { "en-US": "One line about what it does." },
+  "description": { "en-US": "Longer **Markdown** description." },
+  "categories": ["tabs"],
+  "tags": ["productivity"]
+}
+```
 
 ## Push
 
 ```sh
-amo listing push --guid my-addon@example.com --listing store/listing.json
-amo listing push --apply
+amo listing push --guid my-addon@example.com --listing store/listing.json --only=listing
+amo listing push --guid my-addon@example.com --listing store/listing.json --only=listing --apply
 ```
 
 Compares the listing file, icon and screenshots with the live add-on and sends the differences. It is a [dry run](/projects/amo-cli/docs/configuration) unless you pass `--apply`.
 
-Descriptions in Markdown are compared as plain text against AMO's rendered HTML, so formatting alone never shows up as a difference. Only fields that really differ are included in the `PATCH` body.
+Descriptions are written in Markdown and AMO renders them to HTML. They are compared as plain text against AMO's rendered HTML, so formatting alone never shows up as a difference. Only fields that really differ are included in the `PATCH` body.
 
 | Option          | Description                               |
 | --------------- | ----------------------------------------- |
@@ -35,6 +49,7 @@ Descriptions in Markdown are compared as plain text against AMO's rendered HTML,
 | `--screenshots` | Screenshots directory (`AMO_SCREENSHOTS`) |
 | `--only`        | Restrict the push to some scopes          |
 | `--apply`       | Send the changes. Omit for a dry run      |
+| `--force`       | Replace every preview, even when in sync  |
 
 ## Limiting scope with `--only`
 
@@ -45,4 +60,10 @@ amo listing push --only=listing          # text fields only
 amo listing push --only=icon,previews    # images only
 ```
 
-The `icon` scope needs `--icon` (or `AMO_ICON`) and fails if the file does not exist. The `previews` scope is covered in [Screenshots](/projects/amo-cli/docs/screenshots).
+These two read the GUID and file paths from the [environment](/projects/amo-cli/docs/configuration).
+
+The `icon` scope needs `--icon` (or `AMO_ICON`) and fails if it is missing or the file does not exist. The `previews` scope is covered in [Screenshots](/projects/amo-cli/docs/screenshots).
+
+## Icon
+
+The icon is re-uploaded whenever `--icon` (or `AMO_ICON`) is passed, because AMO exposes no icon hash to compare against. When the icon has not changed, use `--only=listing,previews`.

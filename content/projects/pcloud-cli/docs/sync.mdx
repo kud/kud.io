@@ -181,4 +181,6 @@ pCloud Drive holds the database under an exclusive lock while it runs, so
 `pcloud sync` copies the database and its write-ahead log to a temporary
 directory and reads the copy. Your live database is only ever copied, never
 opened by SQLite — `prune --apply` is the sole exception, and it requires the
-daemon to be stopped.
+daemon to be stopped. The copy is removed when a command fails or is stopped by
+Ctrl-C, `SIGTERM` or a closed terminal; a `SIGKILL` or a power cut can leave a
+`pcloud-cli-*` folder behind in the system's temporary directory.

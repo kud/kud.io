@@ -32,6 +32,7 @@ anyone's public profile instead; it always overrides the default.
 ## Weekly charts
 
 `get_user_weekly_album_chart`, `get_user_weekly_artist_chart`, and
-`get_user_weekly_track_chart` each need a valid week range. Call
-`get_user_weekly_chart_list` first to get the date ranges Last.fm actually has
-data for, then pass one of those into the chart tool.
+`get_user_weekly_track_chart` take optional `from` and `to` Unix timestamps.
+Leave them out for the latest chart. For an earlier week, call
+`get_user_weekly_chart_list` to get the date ranges Last.fm has data for, then
+pass one of those into the chart tool.

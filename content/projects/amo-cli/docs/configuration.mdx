@@ -20,6 +20,8 @@ export WEB_EXT_API_SECRET="..."
 
 If a command needs the keys and either variable is missing, it stops with `this needs WEB_EXT_API_KEY and WEB_EXT_API_SECRET`.
 
+Dry runs read the live listing with a JWT when the keys are set, because anonymous reads can be served stale from AMO's cache. Without keys they fall back to an anonymous read. `listing pull` follows the same rule.
+
 ## Dry run by default
 
 `amo listing push` and `amo screenshots sync` never change anything unless you pass `--apply`. Without it they fetch the live listing, compare, print the planned requests (with the authorisation header redacted) and stop.
@@ -27,7 +29,7 @@ If a command needs the keys and either variable is missing, it stops with `this 
 ```console
 AMO listing for my-addon@example.com (dry run)
 listing: summary differs
-  live:  {"en-US":"Old summary"}
+  live:  "Old summary"
   local: {"en-US":"New summary"}
 planned requests:
   PATCH https://addons.mozilla.org/api/v5/addons/addon/my-addon@example.com/
@@ -48,7 +50,7 @@ Every push input can come from a flag or from the environment. The flag wins.
 | `--icon`        | `AMO_ICON`           | 128x128 icon PNG      |
 | `--screenshots` | `AMO_SCREENSHOTS`    | Screenshots directory |
 
-The GUID is always required. The listing file is required only when the `listing` scope is in play.
+The GUID is always required. The listing file is required only when the `listing` scope is in play, and the icon only when the `icon` scope is. Without `--only`, `amo listing push` has every scope in play.
 
 ```sh
 export AMO_GUID="my-addon@example.com"

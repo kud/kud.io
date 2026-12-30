@@ -107,7 +107,7 @@ are done (or reaped once idle).
 Spawns `opencode serve --port 0 --hostname 127.0.0.1` in `directory`, reads the
 port from its `server listening on …` line (10s timeout), registers it with
 the password it was started with, and returns `{ port, url }`. With `MCP_OPENCODE_SANDBOX=srt` the same command
-is wrapped as `srt --settings <generated file> opencode serve …` (or your
+is wrapped in `srt --settings <generated file>` (or your
 `MCP_OPENCODE_SANDBOX_SETTINGS` file verbatim), and the registry row records
 `"sandbox": "srt"` (else `null`). The server runs with a hardened environment:
 
@@ -180,11 +180,11 @@ Every `task` session gets a ruleset with **no `ask` anywhere**, because nobody
 is there to answer and a headless session would wait forever. opencode applies
 the **last matching rule**, so the shell denies come after the shell allow:
 
-| Action                                                                          | Effect |
-| ------------------------------------------------------------------------------- | ------ |
-| `read`, `edit`, `glob`, `grep`, `subagent`                                      | allow  |
-| `external_directory`, `question`, `webfetch`, `websearch`                       | deny   |
-| `shell` `*`                                                                     | allow  |
+| Action                                                                                            | Effect |
+| ------------------------------------------------------------------------------------------------- | ------ |
+| `read`, `edit`, `glob`, `grep`, `subagent`                                                        | allow  |
+| `external_directory`, `question`, `webfetch`, `websearch`                                         | deny   |
+| `shell` `*`                                                                                       | allow  |
 | `shell` `*git* push*`, `*git* remote*`, `*git* reset*--hard*`, `gh *`, `* gh *`, `*npm* publish*` | deny   |
 
 opencode 2 allows `external_directory` by default; the instance keeps it
@@ -200,21 +200,49 @@ Linux `bubblewrap`). Unset, everything behaves as before. Anything else fails
 `start_instance` with the supported values, and a missing `srt` fails the
 start rather than running unsandboxed — never silently.
 
+The settings file is generated per instance, in a `sandbox-*` folder under the
+state directory that goes on `stop_instance`, and always passed with
+`--settings`, so a stray `~/.srt-settings.json` never decides the policy. opencode's
+own dirs follow `XDG_*`, so provider auth keeps working. Write paths that don't
+exist are dropped, so a missing opencode dir can't break the wrap.
+
 The generated settings file allows writes only to the instance directory, its
 git dir(s) (common and per-worktree, so worktrees work), opencode's own
-data/config/cache/state dirs and the temp dir; denies reads of credential
+data/config/cache/state dirs, `$TMPDIR`, `/tmp` and a temp folder of the
+instance's own; denies reads of credential
 paths (`~/.ssh`, `~/.aws`, `~/.config/gh`, `~/.gnupg`, `~/.netrc`, `~/.npmrc`,
 `**/.env`, `**/.env.*`, `~/Library/Keychains`, `~/.config/gcloud`, `~/.kube`,
 `~/.docker/config.json`, and the background service's `service.json` files,
-which hold its password); and allows only the provider, github, npm and
-loopback domains plus local binding. `MCP_OPENCODE_SANDBOX_SETTINGS` points at
-your own settings file to use instead of the generated one. Sandboxed
-instances additionally deny `rm -rf*`, `sudo *` and piped `curl`/`wget` in
-their opencode permission config — `deny`, never `ask`, because a headless
-session would wait forever on a prompt.
+which hold its password); and allows only the destinations below, plus local
+binding for the server's own port.
 
-This is defence in depth, not a guarantee: see the README's Sandboxing
-section for the verified-vs-assumed allowlist and the limits.
+| Destination                                    | Why                                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------------------- |
+| `opencode.ai`, `*.opencode.ai`                 | opencode's API and model registry (found in the opencode 2.1.2 binary) |
+| `api.githubcopilot.com`                        | The `github-copilot/*` models (found in the opencode 2.1.2 binary)     |
+| `api.enterprise.githubcopilot.com`             | The same models for Copilot Enterprise seats                           |
+| `openrouter.ai`                                | The `openrouter/*` models                                              |
+| `models.dev`                                   | The 1.x model registry, kept for older lookups                         |
+| `github.com`, `*.github.com`, `api.github.com` | Assumed useful for public clones                                       |
+| `registry.npmjs.org`                           | Assumed useful for npm installs                                        |
+| `localhost`, `127.0.0.1`                       | The instance itself                                                    |
+
+`MCP_OPENCODE_SANDBOX_SETTINGS` points at your own settings file to use instead
+of the generated one. `MCP_OPENCODE_SANDBOX_UNIX_SOCKETS` adds Unix sockets to
+the generated one; unset, `srt` blocks them all.
+
+The instance's own temp folder has mode `0700` and goes on stop. `srt` overwrites
+`TMPDIR`, so an `env` wrapper inside the sandbox points `TMPDIR` and zsh's
+`TMPPREFIX` at that folder, which lets zsh create its here-doc files.
+
+Sandboxed instances additionally deny `rm -rf*`, `sudo *`, `curl *|*` and
+`wget *|*` in their opencode permission config — `deny`, never `ask`, because a
+headless session would wait forever on a prompt. These are glob matches, a second
+layer behind the OS sandbox.
+
+This is defence in depth, not a guarantee. It raises the cost of an escape and of
+credential or network misuse, but a determined job still has the instance
+directory, git, and whatever the allowlist permits. Review what jobs do.
 
 ### 🧹 Reaping
 

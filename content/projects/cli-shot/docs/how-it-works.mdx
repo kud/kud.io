@@ -7,6 +7,7 @@ description: The capture pipeline, why terminal emulation is the step that isn't
 
 ```
 node-pty  →  @xterm/headless  →  serialize  →  freeze  →  png
+    └──────────────  timed stream  ──────────────────→  cast  →  web page
 ```
 
 1. **node-pty** spawns the driven command inside a real pseudo-terminal and streams its raw output.
@@ -14,11 +15,13 @@ node-pty  →  @xterm/headless  →  serialize  →  freeze  →  png
 3. **serialize** (`@xterm/addon-serialize`) reads back the resolved character grid as ANSI.
 4. **freeze** turns that ANSI into a PNG.
 
+The timed stream is also kept when a recording is asked for: it becomes the `.cast` file and the web page that replays it, and `gif` and `mp4` are that page filmed. See [Recordings](/projects/cli-shot/docs/recordings).
+
 ## Why the emulation step exists
 
 This is the part that isn't obvious. A pty hands back **every redraw in order**, not a picture of the screen. Write that stream straight to a renderer and you get the whole animation concatenated — cursor moves, screen clears, repaints, and the alternate-screen escape sequence all laid on top of each other — which reads as noise, not a screenshot.
 
-So the stream is fed through a real terminal emulator first. It resolves cursor moves, clears, and repaints into the grid a user would actually be looking at at that moment. Only that final grid gets serialised and handed to `freeze`. This is also why cli-shot waits for the terminal to go quiet (`--settle`) before it decides a screen has finished drawing, rather than capturing on a fixed delay: silence alone can't distinguish "finished drawing" from "hasn't started yet" — a CLI booted through something like `tsx` can emit a few bytes, then go quiet for seconds while it compiles. cli-shot requires something visible on screen before it will treat silence as "done".
+So the stream is fed through a real terminal emulator first. It resolves cursor moves, clears, and repaints into the grid a user would actually be looking at at that moment. Only that final grid gets serialised and handed to `freeze`. This is also why cli-shot decides a screen has finished drawing by watching that grid hold still (`--settle`), rather than by waiting a fixed delay or for the stream to fall silent: a TUI can keep repainting long after it looks finished. An empty grid never counts as still — a CLI booted through something like `tsx` can emit a few bytes, then go quiet for seconds while it compiles — so cli-shot requires something visible on screen first.
 
 ## Limits
 

@@ -19,6 +19,8 @@ description: Writing asciicast v2 recordings with --format cast, a static replay
 cli-shot --out demo --format png,cast -- pcloud
 ```
 
+`.cast` files are asciicast v2, so `asciinema play demo/sync.cast` and any asciicast player read them.
+
 A recording is the raw pty stream, timed from the moment the command was spawned, up to the moment the screen settled. Nothing after that point is kept, so the last frame of the cast is the frame the PNG shows. `--keys` works as it does for screenshots: the keystrokes are not recorded, but what the command drew in answer to them is.
 
 ## The web player
@@ -26,6 +28,16 @@ A recording is the raw pty stream, timed from the moment the command was spawned
 ```sh
 cli-shot --out demo --format web --title pcloud -- pcloud
 vercel deploy demo
+```
+
+The casts and the page land in the same folder, which deploys as it stands, with no build step:
+
+```
+demo/
+├── index.html
+├── vercel.json
+├── <screen>.cast
+└── assets/   player.js · chrome.css · xterm.mjs · xterm.css · fonts/
 ```
 
 The page shows one window per screen and replays each recording into [xterm.js](https://xtermjs.org/) — the browser build of the emulator that resolved the capture. It is replay only: the terminal accepts no input and nothing runs.
@@ -38,7 +50,7 @@ The page shows one window per screen and replays each recording into [xterm.js](
 
 ### Theming
 
-Everything visual is in `assets/chrome.css`: the page, the macOS-style window (dark in both page themes), and the terminal palette as `--term-*` custom properties that `player.js` reads at start-up. A new look is a change to that one file.
+Everything visual is in `assets/chrome.css` (`player/chrome.css` in the repository): the page, the macOS-style window (dark in both page themes), and the terminal palette as `--term-*` custom properties that `player.js` reads at start-up. A new look is a change to that one file.
 
 ### Serving under another path
 
@@ -50,14 +62,14 @@ cli-shot --out demo --format web --base /projects/pcloud/demo/ -- pcloud
 
 ## GIF and MP4
 
-One recording feeds every output, and a moving image is no exception: `gif` and `mp4` are generated from the same cast, never recorded separately.
+Where a moving image has to travel on its own — a social post, a slide, a README — the same capture can be filmed. One recording feeds every output, and a moving image is no exception: `gif` and `mp4` are generated from the same cast, never recorded separately.
 
 ```sh
 cli-shot --out demo --format gif --title pcloud -- pcloud
 cli-shot --out demo --format gif,mp4 --speed 1.5 --max-duration 8 -- pcloud
 ```
 
-Each screen is filmed in the web player itself — the macOS window from `chrome.css`, the bundled Symbols Nerd Font, xterm.js — inside headless Chromium, then encoded with ffmpeg. The player has a capture mode (`?capture`) in which nothing plays on its own and the playback controls are hidden; cli-shot steps the recording to each frame's time, waits for xterm.js to paint, and screenshots the window with a little of the page around it for its shadow.
+Each screen is filmed in the web player itself — the macOS window from `chrome.css`, the bundled Symbols Nerd Font, xterm.js — inside headless Chromium, then encoded with ffmpeg. The player has a capture mode (`?capture`) in which nothing plays on its own and the playback controls are hidden; cli-shot steps the recording to each frame's time, waits for xterm.js to paint, and screenshots the window with a little of the page around it for its shadow. Because the recording is stepped on its own clock rather than played in real time, a slow machine films the same thing as a fast one.
 
 | flag                 | default | effect                                                                     |
 | -------------------- | ------- | -------------------------------------------------------------------------- |
@@ -82,11 +94,13 @@ The final frame holds for two seconds, so a looping GIF rests on the settled scr
 
 ### Requirements
 
-`ffmpeg` on `PATH`, and [Playwright](https://playwright.dev/) with Chromium. Playwright is an optional peer dependency, looked for only when `gif` or `mp4` is asked for:
+`ffmpeg` on `PATH`, and [Playwright](https://playwright.dev/) with Chromium. Playwright is an optional peer dependency; it and ffmpeg are looked for only when `gif` or `mp4` is asked for. A global cli-shot needs a global Playwright, since one installed in the current project is not found:
 
 ```sh
-npm install playwright && npx playwright install chromium
+npm install --global playwright && playwright install chromium
 ```
+
+Where cli-shot is a project dependency, install it alongside: `npm install playwright && npx playwright install chromium`.
 
 ## From the library
 

@@ -1,0 +1,44 @@
+---
+title: 🤖 Continuous integration
+description: Push the listing from a GitHub Actions workflow and keep the preview state in the repository.
+---
+
+Add the two secrets to your repository, then push the listing whenever it changes.
+
+```yaml
+name: Sync AMO listing
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - listing.json
+      - screenshots/**
+      - "!screenshots/.amo-previews.json"
+      - icon.png
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx @kud/amo-cli listing push --guid my-addon@example.com --listing listing.json --icon icon.png --screenshots screenshots --apply
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+      - name: Commit the preview state
+        run: |
+          git add screenshots/.amo-previews.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --message "chore: record AMO preview state"
+          git push
+```
+
+Drop `--apply` to run the same job as a dry run on pull requests. Keep the commit step: a state file written on a CI runner and then thrown away leaves the next run with nothing to compare against, so it uploads every screenshot again.
+
+The state file is described under [Screenshots](/projects/amo-cli/docs/screenshots).

@@ -5,7 +5,7 @@ description: Make AMO's preview images and captions match a local directory.
 
 ```sh
 amo screenshots sync --guid my-addon@example.com --screenshots store/screenshots
-amo screenshots sync --apply
+amo screenshots sync --guid my-addon@example.com --screenshots store/screenshots --apply
 ```
 
 `sync` is the `previews` scope of [`amo listing push`](/projects/amo-cli/docs/listing) on its own. It is a dry run unless you pass `--apply`, and it needs a screenshots directory (`--screenshots` or `AMO_SCREENSHOTS`).
@@ -25,7 +25,7 @@ store/screenshots/
 
 ## What it sends
 
-AMO's current previews are compared with the directory. Previews that no longer match are deleted (`DELETE .../previews/<id>/`) and missing ones uploaded (`POST .../previews/`, with the caption as `en-US` when present). If everything already matches, the output says `previews: in sync (<n>)`.
+AMO's current previews are compared with the directory through a state file. If anything differs, every live preview is deleted (`DELETE .../previews/<id>/`) and every local file uploaded (`POST .../previews/`), followed by a `PATCH` that sets the caption as `en-US` when there is one. If everything already matches, the output says `previews: in sync (<n>)`.
 
 An empty directory is skipped with a note rather than wiping the listing.
 
@@ -34,3 +34,26 @@ An empty directory is skipped with a note rather than wiping the listing.
 | `--guid`        | Add-on GUID (`AMO_GUID`)                  |
 | `--screenshots` | Screenshots directory (`AMO_SCREENSHOTS`) |
 | `--apply`       | Send the changes. Omit for a dry run      |
+| `--force`       | Replace every preview, even when in sync  |
+
+## The state file
+
+AMO cannot tell you which image sits behind a preview, so after a successful `--apply` the CLI writes `.amo-previews.json` into the screenshots directory. It records, for each preview it uploaded, the AMO preview id, the SHA-256 of the local file and its caption:
+
+```json
+{
+  "version": 1,
+  "previews": [
+    {
+      "id": 418930,
+      "file": "01-overview.png",
+      "sha256": "9f2c…",
+      "caption": "Overview"
+    }
+  ]
+}
+```
+
+Previews count as in sync only when AMO's preview ids, in display order, match the recorded ids, AMO's captions match the recorded ones, and every local file's hash and caption match its record. Anything else, including a missing or unreadable state file, replaces all previews: the live ones are deleted and the local files uploaded in file-name order, each with its `position` set so that order is the order shown on AMO. A dry run never writes the file. Pass `--force` to replace the previews regardless.
+
+Commit `.amo-previews.json` alongside the screenshots. It holds only ids, hashes and captions, and without it the next run cannot know the previews are current, so it uploads them all again.

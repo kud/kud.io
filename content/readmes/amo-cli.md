@@ -11,7 +11,7 @@ hasDocs: true
 - **Icon and screenshots** — upload the icon and make AMO's previews match a directory of images, with optional captions. A small state file of preview ids and image hashes means a replaced image is noticed even when its caption is unchanged.
 - **Markdown descriptions** — write descriptions in Markdown, which AMO renders to HTML. The diff compares them as plain text, so an unchanged description reports no difference.
 - **Review status** — see the listing status and whether the latest version has been approved, as text or JSON.
-- **CI friendly** — credentials come from environment variables, and every input has an environment fallback.
+- **CI friendly** — credentials come from environment variables, and the `push` inputs (GUID, listing, icon, screenshots) have environment fallbacks.
 
 ## Install
 
@@ -38,9 +38,8 @@ review:   approved (file public)
 $ amo listing pull my-addon@example.com --out listing.json
 wrote listing.json
 
-$ amo listing push --guid my-addon@example.com --listing listing.json
-$ amo listing push --guid my-addon@example.com --listing listing.json --apply
-
-$ amo listing push --listing listing.json --icon icon.png --screenshots screenshots --only=icon,previews
-$ amo screenshots sync --guid my-addon@example.com --screenshots screenshots --apply
+$ amo listing push --guid my-addon@example.com --listing listing.json --only=listing
+$ amo listing push --guid my-addon@example.com --listing listing.json --only=listing --apply
 ```
+
+`push` is a dry run until you pass `--apply`. Commands, options, the listing file, screenshots and a CI workflow are in the [documentation](https://kud.io/projects/amo-cli/docs).
