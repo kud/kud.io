@@ -1,6 +1,6 @@
 export { postPath } from "./blog-path"
 
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { readFile, readdir } from "node:fs/promises"
 import { join } from "node:path"
 import { Fragment, jsx, jsxs } from "react/jsx-runtime"
@@ -95,9 +95,16 @@ export type CoverImages = { hero: string; thumb: string; preview?: string }
 const derived = (cover: string, kind: string) =>
   cover.replace(/\.[^./]+$/, `.${kind}.webp`)
 
+const isProd = process.env.NODE_ENV === "production"
+const coverCache = new Map<string, CoverImages>()
+let allPostsPromise: Promise<Post[]> | null = null
+
+const publicFilePath = (url: string) =>
+  join(process.cwd(), "public", decodeURI(url))
+
 const readPublic = (url: string) => {
   try {
-    return readFileSync(join(process.cwd(), "public", decodeURI(url)))
+    return readFileSync(publicFilePath(url))
   } catch {
     return undefined
   }
@@ -106,19 +113,25 @@ const readPublic = (url: string) => {
 export const coverImages = (cover?: string): CoverImages | undefined => {
   if (!cover) return undefined
   if (!cover.startsWith("/")) return { hero: cover, thumb: cover }
+  if (isProd) {
+    const cached = coverCache.get(cover)
+    if (cached) return cached
+  }
   const sized = (kind: string) => {
     const url = derived(cover, kind)
-    return readPublic(url) ? url : cover
+    return existsSync(publicFilePath(url)) ? url : cover
   }
   const preview = readPublic(derived(cover, "preview"))
-  return {
+  const result: CoverImages = {
     hero: sized("hero"),
     thumb: sized("thumb"),
     preview: preview && `data:image/webp;base64,${preview.toString("base64")}`,
   }
+  if (isProd) coverCache.set(cover, result)
+  return result
 }
 
-export const getAllPosts = async (): Promise<Post[]> => {
+const loadAllPosts = async (): Promise<Post[]> => {
   const files = await readdir(CONTENT_DIR).catch(() => [] as string[])
   const posts = await Promise.all(
     files
@@ -133,7 +146,22 @@ export const getAllPosts = async (): Promise<Post[]> => {
   return posts.sort((a, b) => b.date.localeCompare(a.date))
 }
 
+export const getAllPosts = async (): Promise<Post[]> => {
+  if (!isProd) return loadAllPosts()
+  if (!allPostsPromise) {
+    allPostsPromise = loadAllPosts().catch((error) => {
+      allPostsPromise = null
+      throw error
+    })
+  }
+  return allPostsPromise
+}
+
 export const getPost = async (slug: string): Promise<Post | null> => {
+  if (isProd) {
+    const posts = await getAllPosts()
+    return posts.find((post) => post.slug === slug) ?? null
+  }
   const raw = await readFile(join(CONTENT_DIR, `${slug}.md`), "utf8").catch(
     () => null,
   )

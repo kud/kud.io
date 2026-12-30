@@ -3,7 +3,7 @@ import { getProjects, type Project } from "@/lib/projects"
 import { getApp, appDisplayName, productUrl } from "@/lib/app"
 import { groupByCategory, isAppCategory } from "@/lib/categories"
 import { source } from "@/lib/source"
-import { getEditions } from "@/lib/newsletter/content"
+import { getEditionsMeta } from "@/lib/newsletter/content"
 import { formatEditionDate, LANGS } from "@/lib/newsletter/language"
 import { markdownUrl } from "@/lib/newsletter/markdown"
 
@@ -109,7 +109,7 @@ const firstSentence = (text: string | null) =>
 // Markdown (lib/newsletter/markdown.ts), which opens with reading notes for
 // a model.
 const newsletterLinks = async (): Promise<LlmsLink[]> =>
-  (await getEditions()).flatMap((edition) =>
+  (await getEditionsMeta()).flatMap((edition) =>
     LANGS.map((lang) => ({
       name: `${formatEditionDate(edition.date, lang)} (${lang === "fr" ? "français" : "English"})`,
       url: markdownUrl(edition.date, lang),

@@ -5,9 +5,10 @@ import {
   newsletterMetadata,
 } from "@/components/newsletter/edition-view"
 import {
-  getEditions,
+  getEditionsMeta,
   listEditionDates,
   loadEdition,
+  loadEditionMeta,
 } from "@/lib/newsletter/content"
 import {
   editionDateOf,
@@ -30,7 +31,7 @@ export const editionsMetadata = (lang: Lang) =>
   newsletterMetadata({ edition: null, lang, page: { editions: true } })
 
 export const EditionsPage = async ({ lang }: { lang: Lang }) => (
-  <EditionsView editions={await getEditions()} lang={lang} />
+  <EditionsView editions={await getEditionsMeta()} lang={lang} />
 )
 
 // An edition's route is /newsletter/[year]/[month]/[day], the blog's shape;
@@ -41,7 +42,7 @@ export const dateParams = async () =>
 export const dateMetadata = async (segments: EditionSegments, lang: Lang) => {
   const date = editionDateOf(segments)
   return newsletterMetadata({
-    edition: date ? await loadEdition(date) : null,
+    edition: date ? await loadEditionMeta(date) : null,
     lang,
     page: date ? { date } : {},
   })

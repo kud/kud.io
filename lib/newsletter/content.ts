@@ -202,8 +202,12 @@ const readOptional = async (file: string) => {
   }
 }
 
-// Newest first. A missing directory is the honest empty state, not an error.
-export const listEditionDates = async (dir = contentDir()) => {
+const isProd = process.env.NODE_ENV === "production"
+const datesCache = new Map<string, Promise<string[]>>()
+const metaCache = new Map<string, Promise<Edition | null>>()
+const editionCache = new Map<string, Promise<LoadedEdition | null>>()
+
+const readEditionDates = async (dir: string): Promise<string[]> => {
   try {
     const entries = await readdir(dir, { withFileTypes: true })
     return entries
@@ -217,6 +221,20 @@ export const listEditionDates = async (dir = contentDir()) => {
   }
 }
 
+// Newest first. A missing directory is the honest empty state, not an error.
+export const listEditionDates = async (dir = contentDir()) => {
+  if (!isProd) return readEditionDates(dir)
+  let pending = datesCache.get(dir)
+  if (!pending) {
+    pending = readEditionDates(dir).catch((error) => {
+      datesCache.delete(dir)
+      throw error
+    })
+    datesCache.set(dir, pending)
+  }
+  return pending
+}
+
 // The closing line ends the Markdown with no heading of its own, so it reads
 // as the tail of the last story; edition.json carries it, and it is cut here.
 const bodiesOf = (markdown: string, closing: string | undefined) => {
@@ -227,14 +245,41 @@ const bodiesOf = (markdown: string, closing: string | undefined) => {
   return items
 }
 
-export const loadEdition = async (
+const readEditionMeta = async (
   date: string,
-  dir = contentDir(),
-): Promise<LoadedEdition | null> => {
+  dir: string,
+): Promise<Edition | null> => {
   if (!isEditionDate(date)) return null
   const json = await readOptional(path.join(dir, date, "edition.json"))
   if (json === null) return null
-  const edition = parseEdition(JSON.parse(json), date)
+  return parseEdition(JSON.parse(json), date)
+}
+
+// Reads only edition.json without touching fr.md or en.md — for indexes, feeds,
+// metadata, OG cards, llms.txt and the launcher index.
+export const loadEditionMeta = async (
+  date: string,
+  dir = contentDir(),
+): Promise<Edition | null> => {
+  if (!isProd) return readEditionMeta(date, dir)
+  const key = `${dir}\0${date}`
+  let pending = metaCache.get(key)
+  if (!pending) {
+    pending = readEditionMeta(date, dir).catch((error) => {
+      metaCache.delete(key)
+      throw error
+    })
+    metaCache.set(key, pending)
+  }
+  return pending
+}
+
+const readLoadedEdition = async (
+  date: string,
+  dir: string,
+): Promise<LoadedEdition | null> => {
+  const edition = await loadEditionMeta(date, dir)
+  if (!edition) return null
   const [fr, en] = await Promise.all(
     LANGS.map((lang) => readOptional(path.join(dir, date, `${lang}.md`))),
   )
@@ -247,6 +292,23 @@ export const loadEdition = async (
   }
 }
 
+export const loadEdition = async (
+  date: string,
+  dir = contentDir(),
+): Promise<LoadedEdition | null> => {
+  if (!isProd) return readLoadedEdition(date, dir)
+  const key = `${dir}\0${date}`
+  let pending = editionCache.get(key)
+  if (!pending) {
+    pending = readLoadedEdition(date, dir).catch((error) => {
+      editionCache.delete(key)
+      throw error
+    })
+    editionCache.set(key, pending)
+  }
+  return pending
+}
+
 // An edition's committed Markdown in one language, as written, for the .md
 // route; null when the edition or that language is missing.
 export const loadEditionMarkdown = async (
@@ -255,9 +317,17 @@ export const loadEditionMarkdown = async (
   dir = contentDir(),
 ): Promise<string | null> => {
   if (!isEditionDate(date)) return null
-  if ((await readOptional(path.join(dir, date, "edition.json"))) === null)
-    return null
+  if ((await loadEditionMeta(date, dir)) === null) return null
   return readOptional(path.join(dir, date, `${lang}.md`))
+}
+
+// Every edition's metadata (edition.json only), newest first.
+export const getEditionsMeta = async (dir = contentDir()) => {
+  const dates = await listEditionDates(dir)
+  const editions = await Promise.all(
+    dates.map((date) => loadEditionMeta(date, dir)),
+  )
+  return editions.filter((edition): edition is Edition => edition !== null)
 }
 
 // Every edition, newest first. A folder without edition.json is skipped: the

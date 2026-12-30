@@ -80,14 +80,22 @@ const EMPTY: AppMeta = {
   ctaSubtitle: null,
 }
 
+const isProd = process.env.NODE_ENV === "production"
+const appCache = new Map<string, AppMeta>()
+
 export const getApp = (slug: string): AppMeta => {
+  if (isProd) {
+    const cached = appCache.get(slug)
+    if (cached) return cached
+  }
+  let result: AppMeta
   try {
     const raw = readFileSync(
       join(process.cwd(), "content", "projects", slug, "app.json"),
       "utf8",
     )
     const data = JSON.parse(raw) as Partial<AppMeta>
-    return {
+    result = {
       name: data.name ?? null,
       listed: data.listed ?? null,
       icon: data.icon ?? null,
@@ -113,8 +121,10 @@ export const getApp = (slug: string): AppMeta => {
       ctaSubtitle: data.ctaSubtitle ?? null,
     }
   } catch {
-    return EMPTY
+    result = EMPTY
   }
+  if (isProd) appCache.set(slug, result)
+  return result
 }
 
 // Launcher tiles and app landings show a polished product name ("Planning Poker")

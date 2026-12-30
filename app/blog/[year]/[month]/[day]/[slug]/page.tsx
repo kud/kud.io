@@ -233,8 +233,10 @@ const BlogPostPage = async ({ params }: Params) => {
   // Chosen at build time, so readers and crawlers see the same three
   // (lib/blog-picks.ts).
   const picks = pickMore(posts, slug)
-  const projects = await projectsOfPost(post)
-  const body = await renderMarkdown(post.body, components)
+  const [projects, body] = await Promise.all([
+    projectsOfPost(post),
+    renderMarkdown(post.body, components),
+  ])
   const cover = coverImages(post.cover)
   const coverSize = cover ? imageDimensions(cover.hero) : null
   const url = `${SITE_URL}${postPath(post)}`

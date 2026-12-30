@@ -63,7 +63,10 @@ export const generateMetadata = async (
   const page = resolvePage(slug, path)
   if (!page) notFound()
 
-  const project = await getProject(slug)
+  const [project, resolvedParent] = await Promise.all([
+    getProject(slug),
+    parent,
+  ])
   const share = project ? projectShare(project) : null
   const name = share?.name ?? slug
   const own = docsPageTitle(page.data.title, name)
@@ -76,7 +79,7 @@ export const generateMetadata = async (
   // image. Carried over explicitly: this page's own openGraph replaces the
   // inherited one, images included. One card per docs page cost ~430 prerender
   // entries, each re-seeded and refilled through ISR on every deploy.
-  const images = (await parent).openGraph?.images ?? []
+  const images = resolvedParent.openGraph?.images ?? []
   // A project with no authored docs still renders a generated index that
   // re-shows its README (the sitemap leaves it out for that reason), so its
   // canonical is the project's own landing rather than a second copy.

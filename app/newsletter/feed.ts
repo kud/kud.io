@@ -1,4 +1,4 @@
-import { getEditions } from "@/lib/newsletter/content"
+import { getEditionsMeta } from "@/lib/newsletter/content"
 import {
   COPY,
   formatEditionDate,
@@ -21,7 +21,7 @@ const escapeXml = (value: string) =>
 const rfc822 = (iso: string) => new Date(iso).toUTCString()
 
 export const feed = async (lang: Lang) => {
-  const editions = await getEditions()
+  const editions = await getEditionsMeta()
   const copy = COPY[lang]
   const self = `${SITE}/newsletter/${lang}.xml`
   const items = editions.map((edition) => {

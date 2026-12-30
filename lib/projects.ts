@@ -159,7 +159,11 @@ const getTaggedRepos = createRepoSource({
 const isListedApp = (project: Project): boolean =>
   !isAppCategory(project.category) || getApp(project.slug).listed !== false
 
-export const getProjects = async (): Promise<Project[]> => {
+const isProd = process.env.NODE_ENV === "production"
+let projectsPromise: Promise<Project[]> | null = null
+let projectsBySlugPromise: Promise<Map<string, Project>> | null = null
+
+const loadProjects = async (): Promise<Project[]> => {
   const repos = await getTaggedRepos()
   // Raycast extensions come from content/raycast.json: no GitHub repo to tag.
   const raycast = getRaycastProjects()
@@ -173,9 +177,37 @@ export const getProjects = async (): Promise<Project[]> => {
   return applyMonorepos([...items, ...raycast])
 }
 
+export const getProjects = async (): Promise<Project[]> => {
+  if (!isProd) return loadProjects()
+  if (!projectsPromise) {
+    projectsPromise = loadProjects().catch((error) => {
+      projectsPromise = null
+      projectsBySlugPromise = null
+      throw error
+    })
+  }
+  return projectsPromise
+}
+
+const getProjectsBySlug = async (): Promise<Map<string, Project>> => {
+  if (!isProd) {
+    const list = await getProjects()
+    return new Map(list.map((project) => [project.slug, project]))
+  }
+  if (!projectsBySlugPromise) {
+    projectsBySlugPromise = getProjects()
+      .then((list) => new Map(list.map((project) => [project.slug, project])))
+      .catch((error) => {
+        projectsBySlugPromise = null
+        throw error
+      })
+  }
+  return projectsBySlugPromise
+}
+
 export const getProject = async (slug: string): Promise<Project | null> => {
-  // Reuse the cached topic search so 32 landings don't each hit the API.
-  const found = (await getProjects()).find((project) => project.slug === slug)
+  // Reuse the cached topic search so 100+ landings and docs pages don't each hit the API.
+  const found = (await getProjectsBySlug()).get(slug)
   if (found) return found
   // A listed app with a record has a page but no public repo to ask about.
   const listed = getListedRecords().find((project) => project.slug === slug)

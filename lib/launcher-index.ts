@@ -10,7 +10,7 @@ import { PINNED } from "@/lib/pinned"
 import { getListedApps } from "@/lib/listed-apps"
 import { ecosystemName } from "@/lib/ecosystems"
 import { getRelease } from "@/lib/release"
-import { listEditionDates, loadEdition } from "@/lib/newsletter/content"
+import { listEditionDates, loadEditionMeta } from "@/lib/newsletter/content"
 import { editionPath } from "@/lib/newsletter/language"
 
 // Everything the command launcher matches on without a round trip: the
@@ -83,7 +83,9 @@ const EDITIONS = 5
 
 const getLauncherEditions = async (): Promise<LauncherEdition[]> => {
   const dates = (await listEditionDates()).slice(0, EDITIONS)
-  const editions = await Promise.all(dates.map((date) => loadEdition(date)))
+  const editions = await Promise.all(
+    dates.map((date) => loadEditionMeta(date)),
+  )
   return editions
     .filter((edition) => edition !== null)
     .map((edition) => ({
@@ -105,45 +107,65 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
     getLauncherEditions(),
   ])
 
-  const launcherProjects = await Promise.all(
-    projects.map(async (project): Promise<LauncherProject> => {
-      const app = isAppCategory(project.category) ? getApp(project.slug) : null
-      const category = app && isProduct(app) ? "product" : project.category
-      const facts =
-        !project.isPrivate && NPM_CATEGORIES.has(project.category)
-          ? await getPackageFacts(project.slug)
+  const [launcherProjects, rawReleases] = await Promise.all([
+    Promise.all(
+      projects.map(async (project): Promise<LauncherProject> => {
+        const app = isAppCategory(project.category)
+          ? getApp(project.slug)
           : null
-      return {
-        slug: project.slug,
-        name: app ? appDisplayName(project.slug, app) : project.name,
-        type: typeFor(category),
-        category,
-        ecosystem: project.ecosystem
-          ? { key: project.ecosystem, name: ecosystemName(project.ecosystem) }
-          : null,
-        description: project.description,
-        icon: (app?.icon ?? icons[project.slug] ?? project.icon) || null,
-        art: ART[project.slug] ?? null,
-        pinned: PINNED.includes(project.slug),
-        hasDocs: !project.readmeLanding && projectHasDocs(project.slug),
-        repoUrl: project.isPrivate ? null : project.repoUrl,
-        homepage: project.homepage,
-        storeUrl: project.storeUrl ?? null,
-        npm: facts
-          ? {
-              name: facts.name,
-              install:
-                facts.commands.length > 0
-                  ? `npm install -g ${facts.name}`
-                  : `npm install ${facts.name}`,
-            }
-          : null,
-      }
-    }),
-  )
+        const category = app && isProduct(app) ? "product" : project.category
+        const facts =
+          !project.isPrivate && NPM_CATEGORIES.has(project.category)
+            ? await getPackageFacts(project.slug)
+            : null
+        return {
+          slug: project.slug,
+          name: app ? appDisplayName(project.slug, app) : project.name,
+          type: typeFor(category),
+          category,
+          ecosystem: project.ecosystem
+            ? { key: project.ecosystem, name: ecosystemName(project.ecosystem) }
+            : null,
+          description: project.description,
+          icon: (app?.icon ?? icons[project.slug] ?? project.icon) || null,
+          art: ART[project.slug] ?? null,
+          pinned: PINNED.includes(project.slug),
+          hasDocs: !project.readmeLanding && projectHasDocs(project.slug),
+          repoUrl: project.isPrivate ? null : project.repoUrl,
+          homepage: project.homepage,
+          storeUrl: project.storeUrl ?? null,
+          npm: facts
+            ? {
+                name: facts.name,
+                install:
+                  facts.commands.length > 0
+                    ? `npm install -g ${facts.name}`
+                    : `npm install ${facts.name}`,
+              }
+            : null,
+        }
+      }),
+    ),
+    // The same cached fetches /projects makes for its release pills.
+    Promise.all(
+      projects
+        .filter((project) => !project.isPrivate)
+        .map(async (project): Promise<LauncherRelease | null> => {
+          const release = await getRelease(project.slug)
+          return release?.publishedAt
+            ? {
+                slug: project.slug,
+                version: release.version,
+                publishedAt: release.publishedAt,
+              }
+            : null
+        }),
+    ),
+  ])
 
+  const projectSlugs = new Set(projects.map((project) => project.slug))
   const listed = getListedApps()
-    .filter((app) => !projects.some((project) => project.slug === app.slug))
+    .filter((app) => !projectSlugs.has(app.slug))
     .map((app): LauncherProject => ({
       slug: app.slug,
       name: app.name,
@@ -162,23 +184,7 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
       href: app.href,
     }))
 
-  // The same cached fetches /projects makes for its release pills.
-  const releases = (
-    await Promise.all(
-      projects
-        .filter((project) => !project.isPrivate)
-        .map(async (project): Promise<LauncherRelease | null> => {
-          const release = await getRelease(project.slug)
-          return release?.publishedAt
-            ? {
-                slug: project.slug,
-                version: release.version,
-                publishedAt: release.publishedAt,
-              }
-            : null
-        }),
-    )
-  )
+  const releases = rawReleases
     .filter((release) => release !== null)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, RELEASES)
@@ -190,15 +196,18 @@ export const getLauncherIndex = async (): Promise<LauncherIndex> => {
       (a, b) =>
         Number(b.pinned) - Number(a.pinned) || a.name.localeCompare(b.name),
     ),
-    posts: posts.map((post) => ({
-      title: post.title,
-      description: post.description,
-      date: post.date,
-      href: postPath(post),
-      thumb: coverImages(post.cover)?.thumb ?? null,
-      cover: coverImages(post.cover)?.hero ?? null,
-      minutes: readingMinutes(post.body),
-      tags: post.tags,
-    })),
+    posts: posts.map((post) => {
+      const cover = coverImages(post.cover)
+      return {
+        title: post.title,
+        description: post.description,
+        date: post.date,
+        href: postPath(post),
+        thumb: cover?.thumb ?? null,
+        cover: cover?.hero ?? null,
+        minutes: readingMinutes(post.body),
+        tags: post.tags,
+      }
+    }),
   }
 }

@@ -1,4 +1,4 @@
-import { listEditionDates, loadEdition } from "@/lib/newsletter/content"
+import { listEditionDates, loadEditionMeta } from "@/lib/newsletter/content"
 import {
   COPY,
   formatEditionDate,
@@ -32,7 +32,7 @@ export const GET = async (
 ) => {
   const { date, lang: raw } = await params
   const lang = parseLang(raw)
-  const edition = lang ? await loadEdition(date) : null
+  const edition = lang ? await loadEditionMeta(date) : null
   if (!lang || !edition) return new Response("Not found", { status: 404 })
 
   const [lead, ...rest] = edition.items

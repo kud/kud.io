@@ -9,27 +9,34 @@ export type ImageDimensions = { width: number; height: number }
 const isQuarterTurn = (orientation?: number) =>
   orientation !== undefined && orientation >= 5 && orientation <= 8
 
+const isProd = process.env.NODE_ENV === "production"
+const dimensionsCache = new Map<string, ImageDimensions | null>()
+
 // A body image is drawn at width: auto, so until it loads its box has no size
 // and nothing can be painted there. Reading the size from the file at render
 // time lets the frame reserve its box up front. Anything unreadable (a remote
 // URL, an unknown format) returns null and the image lays out as before.
 export const imageDimensions = (src: string): ImageDimensions | null => {
   if (!src.startsWith("/")) return null
-
-  let bytes: Buffer
-  try {
-    bytes = readFileSync(path.join(process.cwd(), "public", decodeURI(src)))
-  } catch {
-    return null
+  if (isProd && dimensionsCache.has(src)) {
+    return dimensionsCache.get(src) ?? null
   }
 
+  let result: ImageDimensions | null = null
   try {
+    const bytes = readFileSync(
+      path.join(process.cwd(), "public", decodeURI(src)),
+    )
     const { width, height, orientation } = imageSize(bytes)
-    if (!width || !height) return null
-    return isQuarterTurn(orientation)
-      ? { width: height, height: width }
-      : { width, height }
+    if (width && height) {
+      result = isQuarterTurn(orientation)
+        ? { width: height, height: width }
+        : { width, height }
+    }
   } catch {
-    return null
+    result = null
   }
+
+  if (isProd) dimensionsCache.set(src, result)
+  return result
 }
