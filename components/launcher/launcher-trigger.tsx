@@ -6,9 +6,15 @@ import { usePathname } from "next/navigation"
 import { Search } from "lucide-react"
 import { useSearchContext } from "fumadocs-ui/contexts/search"
 import { preloadLauncherIndex } from "./index-cache"
+import { preloadLauncherPanel } from "./lazy-launcher"
 import styles from "./launcher.module.css"
 
 const noop = () => () => {}
+
+const warm = () => {
+  void preloadLauncherIndex().catch(() => {})
+  void preloadLauncherPanel().catch(() => {})
+}
 const isApple = () => /Mac|iPhone|iPad/.test(navigator.platform)
 
 // The visible way in, bottom right where a thumb reaches it. It sits inside
@@ -21,10 +27,9 @@ export const LauncherTrigger = () => {
   const apple = useSyncExternalStore(noop, isApple, () => true)
   const [scope, setScope] = useState<Element | null>(null)
 
-  // Fetch the index once the page has gone quiet, so the first ⌘K usually
-  // opens on a warm cache and the skeletons are only a fallback.
+  // Fetch the index and the panel once the page has gone quiet, so the first
+  // ⌘K usually opens on a warm cache and the skeletons are only a fallback.
   useEffect(() => {
-    const warm = () => void preloadLauncherIndex().catch(() => {})
     if (typeof window.requestIdleCallback === "function") {
       const handle = window.requestIdleCallback(warm, { timeout: 4000 })
       return () => window.cancelIdleCallback(handle)
@@ -51,8 +56,8 @@ export const LauncherTrigger = () => {
       className={styles.trigger}
       aria-label="Search kud.io"
       aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}
-      onPointerEnter={() => void preloadLauncherIndex().catch(() => {})}
-      onFocus={() => void preloadLauncherIndex().catch(() => {})}
+      onPointerEnter={warm}
+      onFocus={warm}
       onClick={() => setOpenSearch(true)}
     >
       <Search className={styles.triggerIcon} aria-hidden />
