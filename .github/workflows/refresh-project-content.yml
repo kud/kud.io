@@ -111,6 +111,13 @@ jobs:
             nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
             nextjs-${{ runner.os }}-
 
+      # That cache also holds the answers of the last build's requests, and every
+      # lookup here (Bluesky, npm, GitHub, Raycast) is kept until the next build:
+      # left in, the site would show the same releases and posts for ever.
+      - name: Forget the last build's fetched data
+        if: steps.changes.outputs.changed == 'true'
+        run: rm -rf .next/cache/fetch-cache
+
       # Guards main against content that would break the deploy; the hourly
       # runs that changed nothing have nothing to guard.
       - name: Build website

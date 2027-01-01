@@ -78,6 +78,12 @@ jobs:
             nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
             nextjs-${{ runner.os }}-
 
+      # That cache also holds the answers of the last build's requests, and every
+      # lookup here (Bluesky, npm, GitHub, Raycast) is kept until the next build:
+      # left in, the site would show the same releases and posts for ever.
+      - name: Forget the last build's fetched data
+        run: rm -rf .next/cache/fetch-cache
+
       - name: Build
         run: npx --yes vercel@65.14.0 build --prod --token="$VERCEL_TOKEN"
         env:
