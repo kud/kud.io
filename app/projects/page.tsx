@@ -48,32 +48,69 @@ export const metadata: Metadata = {
 // Static, rebuilt daily by the deploy workflow; ISR used up the free tier's writes.
 export const revalidate = false
 
-const AVATAR =
-  "https://www.gravatar.com/avatar/e6eaeaa6da69e804c27c2d4cd55107e0?s=512"
+const AVATAR = "/avatar/erwann-mest-312.webp"
 
 const ProjectsIndex = async () => {
   const [projects, icons] = await Promise.all([getProjects(), getIcons()])
+  // Apps keep their own real app icon (public/apps/*.png); every other project
+  // on /projects uses kud.io's unified flat SVG catalogue mark.
+  const overlaid = projects.map((project) => {
+    if (isAppCategory(project.category)) {
+      const app = getApp(project.slug)
+      // A beansontoast product moves into its own section, whose tiles open
+      // its engineering record on kud.io rather than the app itself.
+      const product = isProduct(app)
+      return {
+        ...project,
+        category: product ? "product" : project.category,
+        description: (product ? app.summary : null) ?? project.description,
+        name: appDisplayName(project.slug, app),
+        icon: app.icon ?? icons[project.slug] ?? null,
+        accent: app.accent ?? null,
+      }
+    }
+    return { ...project, icon: icons[project.slug] ?? project.icon ?? null }
+  })
+  const projectSlugs = new Set(projects.map((project) => project.slug))
+
   // Fetched here, never in the client list: one map of slug to release, with
   // freshness decided on the server so the client never disagrees with it.
-  const releases: Record<string, ReleaseSummary> = Object.fromEntries(
-    (
-      await Promise.all(
-        projects.map(async (project) => {
-          const release = await getRelease(project.slug)
-          if (!release) return null
-          const age = releaseAge(release.publishedAt)
-          return [
-            project.slug,
-            {
-              version: release.version,
-              publishedAt: release.publishedAt,
-              fresh: age?.fresh ?? false,
-              age: age?.label ?? null,
-            },
-          ] as const
+  const [releaseEntries, withIcons, listed] = await Promise.all([
+    Promise.all(
+      projects.map(async (project) => {
+        const release = await getRelease(project.slug)
+        if (!release) return null
+        const age = releaseAge(release.publishedAt)
+        return [
+          project.slug,
+          {
+            version: release.version,
+            publishedAt: release.publishedAt,
+            fresh: age?.fresh ?? false,
+            age: age?.label ?? null,
+          },
+        ] as const
+      }),
+    ),
+    Promise.all(
+      overlaid.map(async (project) => ({
+        ...project,
+        iconTiled: await isTiledIcon(project.icon),
+      })),
+    ),
+    // Live apps with no public source join their section here: no release lookup,
+    // no pin, and a page only when they carry a record (lib/listed-apps.ts).
+    Promise.all(
+      getListedApps()
+        .filter((app) => !projectSlugs.has(app.slug))
+        .map(async (app) => {
+          const icon = app.icon ?? icons[app.slug] ?? null
+          return { ...app, icon, iconTiled: await isTiledIcon(icon) }
         }),
-      )
-    ).filter((entry) => entry !== null),
+    ),
+  ])
+  const releases: Record<string, ReleaseSummary> = Object.fromEntries(
+    releaseEntries.filter((entry) => entry !== null),
   )
   // Releases come from content/projects/repo-facts.json (written by the sync)
   // and the npm registry; only a repo the sync has not seen yet asks GitHub.
@@ -97,41 +134,6 @@ const ProjectsIndex = async () => {
     }
     console.log("releases-unavailable: no release could be read from GitHub, rendered without them")
   }
-  // Apps keep their own real app icon (public/apps/*.png); every other project
-  // on /projects uses kud.io's unified flat SVG catalogue mark.
-  const overlaid = projects.map((project) => {
-    if (isAppCategory(project.category)) {
-      const app = getApp(project.slug)
-      // A beansontoast product moves into its own section, whose tiles open
-      // its engineering record on kud.io rather than the app itself.
-      const product = isProduct(app)
-      return {
-        ...project,
-        category: product ? "product" : project.category,
-        description: (product ? app.summary : null) ?? project.description,
-        name: appDisplayName(project.slug, app),
-        icon: app.icon ?? icons[project.slug] ?? null,
-        accent: app.accent ?? null,
-      }
-    }
-    return { ...project, icon: icons[project.slug] ?? project.icon ?? null }
-  })
-  const withIcons = await Promise.all(
-    overlaid.map(async (project) => ({
-      ...project,
-      iconTiled: await isTiledIcon(project.icon),
-    })),
-  )
-  // Live apps with no public source join their section here: no release lookup,
-  // no pin, and a page only when they carry a record (lib/listed-apps.ts).
-  const listed = await Promise.all(
-    getListedApps()
-      .filter((app) => !withIcons.some((project) => project.slug === app.slug))
-      .map(async (app) => {
-        const icon = app.icon ?? icons[app.slug] ?? null
-        return { ...app, icon, iconTiled: await isTiledIcon(icon) }
-      }),
-  )
   const groups = groupByCategory([...withIcons, ...listed])
   // Ecosystems are an orthogonal facet: families spanning several categories
   // (qobuz lib + CLI + MCP). Derived from the same projects, surfaced as tiles

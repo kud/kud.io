@@ -162,6 +162,8 @@ const readIcon = async (src: string): Promise<string | null> => {
 }
 
 const RASTER = /\.(?:png|jpe?g|webp|avif)(?:$|[?#])/i
+const isProd = process.env.NODE_ENV === "production"
+const tiledCache = new Map<string, Promise<boolean>>()
 
 export const isTiledIcon = async (
   src: string | null | undefined,
@@ -169,6 +171,14 @@ export const isTiledIcon = async (
   if (!src) return false
   if (RASTER.test(src)) return true
   if (!/\.svg(?:$|[?#])/i.test(src)) return false
-  const svg = await readIcon(src)
-  return svg !== null && svgHasTile(svg)
+  if (!isProd) {
+    const svg = await readIcon(src)
+    return svg !== null && svgHasTile(svg)
+  }
+  let pending = tiledCache.get(src)
+  if (!pending) {
+    pending = readIcon(src).then((svg) => svg !== null && svgHasTile(svg))
+    tiledCache.set(src, pending)
+  }
+  return pending
 }

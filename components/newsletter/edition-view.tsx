@@ -18,7 +18,7 @@ import {
   otherLang,
   type Lang,
 } from "@/lib/newsletter/language"
-import { headline } from "@/lib/newsletter/prompt"
+import { headline, toResearchEdition } from "@/lib/newsletter/prompt"
 import { markdownHref } from "@/lib/newsletter/markdown"
 import { spokenHeading } from "@/lib/newsletter/speech"
 import { AskAi } from "@/components/newsletter/ask-ai"
@@ -87,11 +87,7 @@ export const EditionView = ({
 
   return (
     <SelectionProvider
-      edition={{
-        date: edition.date,
-        items: edition.items,
-        narrative: edition.narrative,
-      }}
+      edition={toResearchEdition(edition, lang)}
       lang={lang}
       styles={styles}
     >

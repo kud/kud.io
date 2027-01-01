@@ -63,6 +63,12 @@ import type { Detail } from "./detail-view"
 import { CONTACT_ADDRESS, MessageForm } from "./message-form"
 import type { MessageDraft } from "./message-form"
 import { ShortcutsSheet } from "./shortcuts-sheet"
+import {
+  clearPendingMessage,
+  getCachedLauncherIndex,
+  getPendingMessage,
+  preloadLauncherIndex,
+} from "./index-cache"
 import styles from "./launcher.module.css"
 
 type SectionKey =
@@ -230,32 +236,8 @@ type DocHit = {
   url: string
 }
 
-// The index is fetched once per page load and shared by every opening.
-let cachedIndex: LauncherIndex | null = null
-let pendingIndex: Promise<LauncherIndex> | null = null
-
-// A way in that skips the list (components/contact-link.tsx): the next panel
-// to open starts on the message form, with this topic picked.
-let pendingMessage: { topic: MessageDraft["topic"] } | null = null
-
-export const openOnMessage = (topic: MessageDraft["topic"] = null) => {
-  pendingMessage = { topic }
-}
-
-export const preloadLauncherIndex = (): Promise<LauncherIndex> => {
-  if (cachedIndex) return Promise.resolve(cachedIndex)
-  pendingIndex ??= fetch("/api/launcher")
-    .then((res) => {
-      if (!res.ok) throw new Error(`launcher index: ${res.status}`)
-      return res.json() as Promise<LauncherIndex>
-    })
-    .then((index) => (cachedIndex = index))
-    .catch((error: unknown) => {
-      pendingIndex = null
-      throw error
-    })
-  return pendingIndex
-}
+// Re-export cache helpers so any existing callers still work.
+export { openOnMessage, preloadLauncherIndex } from "./index-cache"
 
 // Docs hits arrive as "📦 <mark>Install</mark>ation" with markdown left in.
 // Split on the marks rather than injecting HTML: the text is the docs'.
@@ -621,7 +603,7 @@ type PanelProps = { onClose: () => void }
 
 // Mounted fresh for every opening, so the query, the selection and the docs
 // scope start clean without effects resetting them.
-const LauncherPanel = ({ onClose }: PanelProps) => {
+export const LauncherPanel = ({ onClose }: PanelProps) => {
   const pathname = usePathname()
   const router = useRouter()
   const { split, setSplit, section, tone, setTone, style, setStyle } =
@@ -640,7 +622,9 @@ const LauncherPanel = ({ onClose }: PanelProps) => {
   const projectSlug = pathname.match(/^\/projects\/([^/]+)/)?.[1] ?? null
   const onPost = /^\/blog\/\d{4}\/\d{2}\/\d{2}\//.test(pathname)
 
-  const [index, setIndex] = useState<LauncherIndex | null>(cachedIndex)
+  const [index, setIndex] = useState<LauncherIndex | null>(
+    getCachedLauncherIndex,
+  )
   const [failed, setFailed] = useState(false)
   const [query, setQuery] = useState("")
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -651,9 +635,9 @@ const LauncherPanel = ({ onClose }: PanelProps) => {
   // The message and detail views replace the list in the same panel; the list stays
   // mounted underneath, so the query and the selection survive a round trip,
   // and so does the draft.
-  const [opening] = useState(() => pendingMessage)
+  const [opening] = useState(getPendingMessage)
   useEffect(() => {
-    pendingMessage = null
+    clearPendingMessage()
   }, [])
   const [view, setView] = useState<"list" | "message" | "detail" | "keys">(
     opening ? "message" : "list",
@@ -809,7 +793,7 @@ const LauncherPanel = ({ onClose }: PanelProps) => {
   }, [])
 
   useEffect(() => {
-    if (cachedIndex) return
+    if (getCachedLauncherIndex()) return
     preloadLauncherIndex().then(setIndex, () => setFailed(true))
   }, [])
 

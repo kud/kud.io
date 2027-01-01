@@ -7,12 +7,21 @@
 // compiler would only add the stray-brace failure mode without buying anything.
 // Same reasoning as the READMEs in sync-content.js, one step further.
 import { createHash } from "node:crypto"
-import { mkdir, readdir, rm, unlink, writeFile } from "node:fs/promises"
-import { join } from "node:path"
+import {
+  access,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  unlink,
+  writeFile,
+} from "node:fs/promises"
+import { basename, join } from "node:path"
 import { Client } from "@notionhq/client"
 import ora from "ora"
-import { writeCoverImages } from "./cover-images.js"
-import { writeShareImages } from "./share-images.js"
+import sharp from "sharp"
+import { coverImageOf, writeCoverImages } from "./cover-images.js"
+import { shareImageOf, writeShareImages } from "./share-images.js"
 import { richText } from "./lib/notion-markdown.js"
 
 const CONTENT_DIR = "content/blog"
@@ -79,6 +88,12 @@ const extensionOf = (url, contentType, fallback) =>
   new URL(url).pathname.match(/\.([a-z0-9]{2,5})$/i)?.[1]?.toLowerCase() ??
   fallback
 
+const fileExists = (path) =>
+  access(path).then(
+    () => true,
+    () => false,
+  )
+
 // Notion serves files as signed S3 URLs carrying X-Amz-Expires=3600, and the
 // signature changes on every fetch. Naming the mirrored file from the URL would
 // therefore produce a new file on every run — an hourly commit and an hourly
@@ -87,14 +102,28 @@ const extensionOf = (url, contentType, fallback) =>
 // Writing the signed URL itself into the markdown is the same failure with a
 // second edge: the link is dead an hour after the sync that wrote it. Every
 // Notion-hosted file goes through here, whatever the block type.
-const mirrorFile = async (url, slug, fallbackExt) => {
+const mirrorFile = async (url, slug, fallbackExt, { compress = false } = {}) => {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`${res.status} fetching file`)
   const bytes = Buffer.from(await res.arrayBuffer())
   const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 12)
   const ext = extensionOf(url, res.headers.get("content-type"), fallbackExt)
-  await mkdir(join(IMAGE_DIR, slug), { recursive: true })
-  await writeFile(join(IMAGE_DIR, slug, `${hash}.${ext}`), bytes)
+  const dir = join(IMAGE_DIR, slug)
+  await mkdir(dir, { recursive: true })
+  if (compress && ext === "png") {
+    const webpPath = join(dir, `${hash}.webp`)
+    if (await fileExists(webpPath)) return `/blog/${slug}/${hash}.webp`
+    const webp = await sharp(bytes)
+      .rotate()
+      .webp({ quality: 88, effort: 6 })
+      .toBuffer()
+      .catch(() => null)
+    if (webp && webp.length < bytes.length) {
+      await writeFile(webpPath, webp)
+      return `/blog/${slug}/${hash}.webp`
+    }
+  }
+  await writeFile(join(dir, `${hash}.${ext}`), bytes)
   return `/blog/${slug}/${hash}.${ext}`
 }
 
@@ -230,7 +259,7 @@ const renderBlock = async (block, context) => {
       const url = fileUrl(block.image)
       if (!url) return ""
       const alt = richText(block.image.caption).replace(/[[\]]/g, "")
-      return `![${alt}](${await mirrorFile(url, slug, "png")})`
+      return `![${alt}](${await mirrorFile(url, slug, "png", { compress: true })})`
     }
     case "bookmark":
       return `[${block.bookmark.url}](${block.bookmark.url})`
@@ -372,33 +401,97 @@ const syncPost = async (page) => {
   return slug
 }
 
+// Collect every filename inside public/blog/<slug>/ that a post's markdown
+// references directly (cover, inline images, videos) or derives from its cover
+// (.hero.webp, .thumb.webp, .preview.webp, .share.jpg). Anything else in that
+// directory is a replaced or removed asset left behind by an earlier sync.
+export const referencedBlogFiles = (slug, markdown) => {
+  const live = new Set()
+  const prefix = `/blog/${slug}/`
+
+  const coverLine = markdown.match(/^cover: (.+)$/m)?.[1]
+  if (coverLine) {
+    try {
+      const cover = JSON.parse(coverLine)
+      if (typeof cover === "string" && cover.startsWith(prefix)) {
+        live.add(basename(decodeURI(cover)))
+        for (const kind of ["hero", "thumb", "preview"]) {
+          live.add(basename(decodeURI(coverImageOf(cover, kind))))
+        }
+        live.add(basename(decodeURI(shareImageOf(cover))))
+      }
+    } catch {
+      // Malformed frontmatter line: fall back to scanning raw paths below.
+    }
+  }
+
+  for (const match of markdown.matchAll(/\/blog\/([^\s)"'>]+)/g)) {
+    const decoded = decodeURI(`/${match[0].slice(1)}`)
+    if (!decoded.startsWith(prefix)) continue
+    const rel = decoded.slice(prefix.length)
+    if (rel && !rel.includes("/")) live.add(rel)
+  }
+
+  return live
+}
+
+// Removes stale/replaced image and video files inside each synced post's
+// mirror directory. Safe to run on partial (--latest / --slug) syncs too,
+// because it only inspects directories for slugs whose markdown was just written.
+export const prunePostMirrors = async (
+  kept,
+  { contentDir = CONTENT_DIR, imageDir = IMAGE_DIR } = {},
+) => {
+  let removed = 0
+  for (const slug of kept) {
+    const markdown = await readFile(join(contentDir, `${slug}.md`), "utf8").catch(
+      () => null,
+    )
+    if (markdown === null) continue
+    const live = referencedBlogFiles(slug, markdown)
+    const dir = join(imageDir, slug)
+    const entries = await readdir(dir, { withFileTypes: true }).catch(() => [])
+    for (const entry of entries) {
+      if (!entry.isFile() || live.has(entry.name)) continue
+      await unlink(join(dir, entry.name)).catch(() => {})
+      removed += 1
+    }
+  }
+  return removed
+}
+
 // Only prunes when at least one post synced successfully, so a transient Notion
 // failure can't empty the blog.
 //
-// Both halves of a post are pruned. A rename or an unpublish leaves a stale .md
-// AND a stale mirror directory, and nothing but this function ever looks at
-// public/blog — so pruning only the markdown orphans the images permanently, at
-// a few hundred KB a post.
-const pruneStale = async (kept) => {
+// Both halves of a post are pruned — and stale files inside kept post folders
+// too. A rename or an unpublish leaves a stale .md AND a stale mirror directory,
+// and replacing a cover or inline image leaves the old hashed bytes and its
+// derived sizes behind permanently.
+export const pruneStale = async (
+  kept,
+  { contentDir = CONTENT_DIR, imageDir = IMAGE_DIR } = {},
+) => {
   if (!kept.size) return 0
   let removed = 0
 
-  const files = await readdir(CONTENT_DIR).catch(() => [])
+  const files = await readdir(contentDir).catch(() => [])
   for (const file of files) {
     if (!file.endsWith(".md")) continue
     if (kept.has(file.replace(/\.md$/, ""))) continue
-    await unlink(join(CONTENT_DIR, file)).catch(() => {})
+    await unlink(join(contentDir, file)).catch(() => {})
     removed += 1
   }
 
-  const mirrors = await readdir(IMAGE_DIR, { withFileTypes: true }).catch(
+  const mirrors = await readdir(imageDir, { withFileTypes: true }).catch(
     () => [],
   )
   for (const entry of mirrors) {
     if (!entry.isDirectory() || kept.has(entry.name)) continue
-    await rm(join(IMAGE_DIR, entry.name), { recursive: true, force: true })
+    await rm(join(imageDir, entry.name), { recursive: true, force: true })
     removed += 1
   }
+
+  removed += await prunePostMirrors(kept, { contentDir, imageDir })
 
   return removed
 }
@@ -498,7 +591,9 @@ const main = async () => {
     }
   }
 
-  const removed = latestOnly ? 0 : await pruneStale(kept)
+  const removed = latestOnly
+    ? await prunePostMirrors(kept)
+    : await pruneStale(kept)
   const redirected = await writeRedirects(dataSourceId)
   const shared = await writeShareImages()
   const sized = await writeCoverImages()

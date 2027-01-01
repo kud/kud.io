@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import type { ComponentProps, MouseEvent } from "react"
 import { MorphLink, flagMorph } from "@/components/morph-link"
-import { readGlide } from "@/components/blog-morph-preview"
+import { readGlide } from "@/components/blog-morph-glide"
 import { InkLink } from "@/components/ink-link"
 
 // sessionStorage key naming the post a return glide started from, read by

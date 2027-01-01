@@ -9,12 +9,12 @@ export const alt =
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-const AVATAR =
-  "https://www.gravatar.com/avatar/e6eaeaa6da69e804c27c2d4cd55107e0?s=512"
+const AVATAR = "/avatar/erwann-mest-1024.webp"
 
-// Loaded here rather than by Satori, which embeds whatever the host answers.
+// Loaded from public/ and converted to JPEG via sharp for Satori, avoiding any
+// build-time external Gravatar fetch.
 const Image = async () => {
-  const avatar = await loadImage(AVATAR)
+  const avatar = await loadImage(AVATAR, { width: 400 })
   return new ImageResponse(
     <div
       style={{

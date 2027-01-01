@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from "react"
 import { useSearchContext } from "fumadocs-ui/contexts/search"
-import { openOnMessage } from "@/components/launcher/launcher"
+import { openOnMessage } from "@/components/launcher/index-cache"
 import type { MessageDraft } from "@/components/launcher/message-form"
 
 // A mailto link that opens the launcher straight on its message form, so

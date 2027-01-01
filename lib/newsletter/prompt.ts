@@ -66,6 +66,53 @@ const COPY = {
   }
 >
 
+export type ResearchSource = { label: string; url: string }
+
+export type ResearchItem = {
+  id: string
+  kicker?: string | null
+  title: string
+  summary: string
+  sources: ResearchSource[]
+}
+
+export type ResearchEdition = {
+  date: string
+  overview?: string | null
+  items: ResearchItem[]
+}
+
+type FullResearchEdition = Pick<Edition, "date" | "items"> & {
+  narrative?: Pick<Edition["narrative"], "overview">
+}
+
+// Slim an edition down to the single active locale and only the fields
+// buildResearchPrompt reads, keeping the other language and unused narrative
+// sections (analysis, closing) out of the client RSC payload.
+export const toResearchEdition = (
+  edition: FullResearchEdition,
+  lang: Lang,
+): ResearchEdition => ({
+  date: edition.date,
+  overview: edition.narrative?.overview?.[lang] ?? null,
+  items: edition.items.map((item) => ({
+    id: item.id,
+    kicker: item.kicker?.[lang] ?? null,
+    title: item.title[lang],
+    summary: item.summary[lang],
+    sources: item.sources.map((source) => ({
+      url: source.url,
+      label: source.label[lang],
+    })),
+  })),
+})
+
+const isSlimEdition = (
+  edition: ResearchEdition | FullResearchEdition,
+): edition is ResearchEdition =>
+  "overview" in edition ||
+  (edition.items.length > 0 && typeof edition.items[0].title === "string")
+
 // "KICKER · Title", or whichever of the two the story has.
 export const headline = (
   item: Pick<Edition["items"][number], "kicker" | "title">,
@@ -76,37 +123,40 @@ export const headline = (
   return kicker && kicker !== title ? `${kicker} · ${title}` : title
 }
 
+const slimHeadline = (item: Pick<ResearchItem, "kicker" | "title">) => {
+  const kicker = item.kicker?.trim()
+  const title = item.title.trim()
+  return kicker && kicker !== title ? `${kicker} · ${title}` : title
+}
+
 // Selected ids are taken in the edition's own order, whatever order they were
 // ticked in, and unknown ids are ignored. An empty selection is a caller bug:
 // the button that calls this only exists once something is ticked.
 export const buildResearchPrompt = (
-  edition: Pick<Edition, "date" | "items"> & {
-    narrative?: Pick<Edition["narrative"], "overview">
-  },
+  input: ResearchEdition | FullResearchEdition,
   ids: Iterable<string>,
   lang: Lang,
 ): string => {
+  const edition = isSlimEdition(input) ? input : toResearchEdition(input, lang)
   const wanted = new Set(ids)
   const items = edition.items.filter((item) => wanted.has(item.id))
   if (items.length === 0)
     throw new RangeError("buildResearchPrompt: no known item selected")
 
   const copy = COPY[lang]
-  const overview = edition.narrative?.overview?.[lang]?.trim() || null
+  const overview = edition.overview?.trim() || null
   const date = `${formatEditionDate(edition.date, lang)} (${edition.date})`
 
   const subjects = items.map((item) =>
     [
-      `### ${item.id} · ${headline(item, lang)}`,
+      `### ${item.id} · ${slimHeadline(item)}`,
       "",
-      item.summary[lang],
+      item.summary,
       ...(item.sources.length > 0
         ? [
             "",
             copy.starting,
-            ...item.sources.map(
-              (source) => `- ${source.label[lang]}: ${source.url}`,
-            ),
+            ...item.sources.map((source) => `- ${source.label}: ${source.url}`),
           ]
         : []),
     ].join("\n"),

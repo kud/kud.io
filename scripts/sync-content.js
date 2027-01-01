@@ -271,7 +271,9 @@ const writeDoc = async (slug, relPath, body) => {
   await writeFile(file, body)
 }
 
-// One recursive tree fetch per repo, reused for docs + icon detection.
+// One recursive tree fetch per repo, reused for docs, icon, and landing.mdx
+// detection. Returns null on API failure so callers can distinguish "not in
+// tree" from "tree lookup failed".
 const getTree = async (slug) => {
   try {
     const tree = await api(
@@ -279,7 +281,7 @@ const getTree = async (slug) => {
     )
     return tree.tree ?? []
   } catch {
-    return []
+    return null
   }
 }
 
@@ -298,7 +300,6 @@ const findIcon = (slug, tree) => {
 // are tracked separately because the landing's hasDocs answers either. A file
 // that cannot build is skipped and reported in `warnings`, never written.
 const syncRepoDocs = async (slug, tree, warnings) => {
-  let hasIndex = false
   const docFiles = tree.filter(
     (node) => node.type === "blob" && /^docs\/.+\.(mdx?|json)$/.test(node.path),
   )
@@ -311,22 +312,31 @@ const syncRepoDocs = async (slug, tree, warnings) => {
   const liveDocFiles = hasAuthoredMdx
     ? docFiles.filter((file) => !file.path.endsWith(".md"))
     : docFiles
-  for (const file of liveDocFiles) {
+  const results = await mapPool(liveDocFiles, 6, async (file) => {
     const rel = file.path.replace(/^docs\//, "")
     const raw = await rawFile(slug, file.path)
-    if (!raw) continue
+    if (!raw) return { hasIndex: false, warning: null }
     const doc = await prepareDoc(rel, raw)
     if (doc.skip) {
-      warnings.push(`${slug}/docs/${rel}: skipped, ${doc.skip}`)
-      continue
+      return {
+        hasIndex: false,
+        warning: `${slug}/docs/${rel}: skipped, ${doc.skip}`,
+      }
     }
-    if (doc.note) warnings.push(`${slug}/docs/${rel}: ${doc.note}`)
-    if (/^index\.mdx?$/i.test(rel)) hasIndex = true
     await writeDoc(
       slug,
       rel,
       rewriteLinks(doc.text, slug, `${dirname(file.path)}/`),
     )
+    return {
+      hasIndex: /^index\.mdx?$/i.test(rel),
+      warning: doc.note ? `${slug}/docs/${rel}: ${doc.note}` : null,
+    }
+  })
+  let hasIndex = false
+  for (const result of results) {
+    if (result.hasIndex) hasIndex = true
+    if (result.warning) warnings.push(result.warning)
   }
   return { hasIndex, hasMdx: hasAuthoredMdx }
 }
@@ -334,21 +344,26 @@ const syncRepoDocs = async (slug, tree, warnings) => {
 const syncRepo = async (repo, warnings) => {
   const slug = repo.name
 
-  const tree = await getTree(slug)
-  const { hasIndex: hasDocsIndex, hasMdx } = await syncRepoDocs(
-    slug,
-    tree,
-    warnings,
-  )
+  const rawTree = await getTree(slug)
+  const tree = rawTree ?? []
+  const hasLanding =
+    rawTree === null ||
+    tree.some((node) => node.type === "blob" && node.path === "landing.mdx")
+  const icon = findIcon(slug, tree)
+
+  const [{ hasIndex: hasDocsIndex, hasMdx }, readme, landing] =
+    await Promise.all([
+      syncRepoDocs(slug, tree, warnings),
+      rawFile(slug, "README.md"),
+      hasLanding ? rawFile(slug, "landing.mdx") : Promise.resolve(null),
+    ])
   // The one hasDocs value the landing filter and the page both read: true when
   // the repo ships its own docs index (docs/index.md counts — the .mdx-only
   // render-time test missed those, e.g. jira-cli) or any authored .mdx doc.
   // Stored in the landing's frontmatter so the page never recomputes it.
   const hasDocs = hasDocsIndex || hasMdx
   const isReadmeLanding = (repo.topics ?? []).includes(`${TOPIC}-readme`)
-  const icon = findIcon(slug, tree)
 
-  const readme = await rawFile(slug, "README.md")
   const cleaned = readme
     ? stripTrailingDocsLink(stripLeadingChrome(readme), slug)
     : null
@@ -394,7 +409,6 @@ const syncRepo = async (repo, warnings) => {
   // An authored landing.mdx in the repo overrides the README landing; it uses the
   // website's component kit (<Hero>, <Showcase>…) and evolves with the project on
   // its main branch.
-  const landing = await rawFile(slug, "landing.mdx")
   if (landing) {
     await mkdir(LANDINGS_DIR, { recursive: true })
     await writeFile(join(LANDINGS_DIR, `${slug}.mdx`), landing)

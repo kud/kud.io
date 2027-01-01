@@ -7,21 +7,28 @@ import { ART } from "@/lib/art"
 const LEADING_IMAGE = /^(?:<img\b[^>]*\/?>|!\[[^\]]*\]\([^)]*\))\s*(?:\n|$)/i
 const SRC = /<img\b[^>]*\bsrc=["']([^"']+)["']|!\[[^\]]*\]\(([^)\s]+)/i
 
+const isProd = process.env.NODE_ENV === "production"
+const heroCache = new Map<string, string | null>()
+
 export const readmeHero = (slug: string): string | null => {
-  let raw: string
+  if (isProd && heroCache.has(slug)) return heroCache.get(slug) ?? null
+  let result: string | null = null
   try {
-    raw = readFileSync(
+    const raw = readFileSync(
       join(process.cwd(), "content", "readmes", `${slug}.md`),
       "utf8",
     )
+    const body = raw.replace(/^---\n[\s\S]*?\n---\n/, "").replace(/^\s+/, "")
+    const lead = LEADING_IMAGE.exec(body)?.[0]
+    if (lead && !/\b(?:icon|logo)\b/i.test(lead)) {
+      const match = SRC.exec(lead)
+      result = match?.[1] ?? match?.[2] ?? null
+    }
   } catch {
-    return null
+    result = null
   }
-  const body = raw.replace(/^---\n[\s\S]*?\n---\n/, "").replace(/^\s+/, "")
-  const lead = LEADING_IMAGE.exec(body)?.[0]
-  if (!lead || /\b(?:icon|logo)\b/i.test(lead)) return null
-  const match = SRC.exec(lead)
-  return match?.[1] ?? match?.[2] ?? null
+  if (isProd) heroCache.set(slug, result)
+  return result
 }
 
 // A project's cover: its own drawing when it has one, else the hero image its

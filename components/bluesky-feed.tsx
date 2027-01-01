@@ -1,37 +1,102 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import type { ReactNode } from "react"
 import { BlueskyIcon } from "@/components/social-icons"
 import styles from "./bluesky-card.module.css"
 
-// The Bluesky icon in the hero socials (components/bluesky-card.tsx). A click,
-// a tap, Enter or Space opens the recent posts in a modal; closing it hands
-// focus back to the icon. Without JavaScript, or with a modifier held for a new
-// tab, it stays the link to the profile it always was.
-export const BlueskyFeedLink = ({
-  href,
-  label,
+type FeedContext = {
+  hasFeed: boolean
+  openFrom: (trigger: HTMLAnchorElement | null) => void
+}
+
+const BlueskyFeedContext = createContext<FeedContext | null>(null)
+
+// Owns the single Bluesky <Feed /> RSC tree and modal dialog on the home page
+// so both the desktop and mobile heroes can open it without fetching or
+// serializing the post list twice.
+export const BlueskyFeedProvider = ({
   profile,
   feed,
   children,
 }: {
-  href: string
-  label: string
   profile: string
-  feed: ReactNode
+  feed: ReactNode | null
   children: ReactNode
 }) => {
   const [reading, setReading] = useState(false)
-  const link = useRef<HTMLAnchorElement>(null)
+  const triggerRef = useRef<HTMLAnchorElement | null>(null)
   const returning = useRef(false)
+
+  const openFrom = useCallback((trigger: HTMLAnchorElement | null) => {
+    triggerRef.current = trigger
+    setReading(true)
+  }, [])
 
   // After the dialog has closed: while it is open the page is inert.
   useEffect(() => {
     if (reading || !returning.current) return
     returning.current = false
-    link.current?.focus()
+    triggerRef.current?.focus()
   }, [reading])
+
+  const value = useMemo<FeedContext>(
+    () => ({ hasFeed: feed !== null, openFrom }),
+    [feed, openFrom],
+  )
+
+  return (
+    <BlueskyFeedContext.Provider value={value}>
+      {children}
+      {reading && feed !== null && (
+        <BlueskyFeed
+          profile={profile}
+          onClose={() => {
+            returning.current = true
+            setReading(false)
+          }}
+        >
+          {feed}
+        </BlueskyFeed>
+      )}
+    </BlueskyFeedContext.Provider>
+  )
+}
+
+// The Bluesky icon in the hero socials (components/bluesky-card.tsx). A click,
+// a tap, Enter or Space opens the recent posts in a modal; closing it hands
+// focus back to the icon. Without JavaScript, with no posts, or with a modifier
+// held for a new tab, it stays the link to the profile it always was.
+export const BlueskyFeedTrigger = ({
+  href,
+  label,
+  children,
+}: {
+  href: string
+  label: string
+  children: ReactNode
+}) => {
+  const ctx = useContext(BlueskyFeedContext)
+  const link = useRef<HTMLAnchorElement>(null)
+
+  if (!ctx?.hasFeed) {
+    return (
+      <li>
+        <a href={href} aria-label={label} target="_blank" rel="noreferrer">
+          {children}
+        </a>
+      </li>
+    )
+  }
 
   return (
     <li>
@@ -52,27 +117,16 @@ export const BlueskyFeedLink = ({
           )
             return
           event.preventDefault()
-          setReading(true)
+          ctx.openFrom(link.current)
         }}
         onKeyDown={(event) => {
           if (event.key !== " ") return
           event.preventDefault()
-          setReading(true)
+          ctx.openFrom(link.current)
         }}
       >
         {children}
       </a>
-      {reading && (
-        <BlueskyFeed
-          profile={profile}
-          onClose={() => {
-            returning.current = true
-            setReading(false)
-          }}
-        >
-          {feed}
-        </BlueskyFeed>
-      )}
     </li>
   )
 }

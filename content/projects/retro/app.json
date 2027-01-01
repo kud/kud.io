@@ -44,7 +44,7 @@
   ],
   "flowNote": "Anonymity is enforced on the server rather than hidden in the browser: drafts and votes never reach anyone else's screen, the host's included, and a card's author is deleted at the reveal.",
   "screenshots": [
-    "/apps/retro-shot.png"
+    "/apps/retro-shot.webp"
   ],
   "stack": [
     "Next.js",

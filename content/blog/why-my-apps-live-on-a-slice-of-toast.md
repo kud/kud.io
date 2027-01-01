@@ -44,6 +44,6 @@ Once the brand was a breakfast, a cooking game was hard to resist. In _Short Ord
 
 It isn't finished. You can play it at [beansontoast.app/play](https://beansontoast.app/play/), but it's an early version: the kitchen works, the regulars complain, and plenty is still being tuned.
 
-![Short Order as it stands today: the van's kitchen, with Gran waiting at the hatch for golden toast and beans](/blog/why-my-apps-live-on-a-slice-of-toast/b0b846ab90f3.png)
+![Short Order as it stands today: the van's kitchen, with Gran waiting at the hatch for golden toast and beans](/blog/why-my-apps-live-on-a-slice-of-toast/b0b846ab90f3.webp)
 
 Making it has taught me a surprising amount about a meal I've never eaten. I know how golden the toast should be now, and how many beans is too few. I still don't get the appeal, but I've decided that's part of the fun. One day I might even order it.

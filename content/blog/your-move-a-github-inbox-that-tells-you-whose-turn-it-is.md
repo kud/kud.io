@@ -38,13 +38,13 @@ The board is a matrix: one row per repository, one column per status. A project'
 
 On a wide screen the columns sit side by side and the repository names stay pinned as you scroll. On a phone the same board scroll-snaps in both directions, with a status rail down the side. It isn't a mobile app plus a desktop app; it's one surface that adapts.
 
-![The board: one row per repository, yours on the left, theirs on the right. Sample data.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/979aaac46ea9.png)
+![The board: one row per repository, yours on the left, theirs on the right. Sample data.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/979aaac46ea9.webp)
 
 A few things make it a daily tool rather than a novelty:
 
 - **Filters that combine.** Whose move, repository, status and label. They AND across facets and OR within one, and the whole selection lives in the URL, so a view you like is just a bookmark.
 
-![Filters: whose move, repository, status and label.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/0cce2dda36b7.png)
+![Filters: whose move, repository, status and label.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/0cce2dda36b7.webp)
 
 - **Folding.** A noisy repository collapses to a hatched row that keeps its columns and counts, so you still see that something is there without it shouting.
 
@@ -52,11 +52,11 @@ A few things make it a daily tool rather than a novelty:
 
 - **Find anything.** One search box over every card on the board, with your move first.
 
-![Search across the board, your move first.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/91ae94a6bfe2.png)
+![Search across the board, your move first.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/91ae94a6bfe2.webp)
 
 - **Installable.** It's a proper PWA, with a manifest, a service worker and an offline page. On a phone it sits on the home screen and opens like an app.
 
-![Settings: notifications, where rows open, order, theme, motion, and saved views you can export or share.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/521beccbd448.png)
+![Settings: notifications, where rows open, order, theme, motion, and saved views you can export or share.](/blog/your-move-a-github-inbox-that-tells-you-whose-turn-it-is/521beccbd448.webp)
 
 ## Derive, never mirror
 

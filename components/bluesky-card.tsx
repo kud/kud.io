@@ -2,7 +2,10 @@ import type { ReactNode } from "react"
 import { RelativeDate } from "@/components/relative-date"
 import { getRecentBlueskyPosts, PROFILE_URL } from "@/lib/bluesky"
 import type { BlueskyPost } from "@/lib/bluesky"
-import { BlueskyFeedLink } from "@/components/bluesky-feed"
+import {
+  BlueskyFeedProvider,
+  BlueskyFeedTrigger,
+} from "@/components/bluesky-feed"
 import styles from "./bluesky-card.module.css"
 
 // Erwann's Bluesky on home: the Bluesky icon in the hero socials opens his
@@ -177,9 +180,27 @@ const Feed = ({ posts }: { posts: BlueskyPost[] }) => (
   </ol>
 )
 
+// Fetches Erwann's recent Bluesky posts once and shares one modal + RSC feed
+// tree across both the desktop and mobile hero triggers on the home page.
+export const BlueskyFeedRoot = async ({
+  children,
+}: {
+  children: ReactNode
+}) => {
+  const posts = await getRecentBlueskyPosts(FEED_SIZE)
+  return (
+    <BlueskyFeedProvider
+      profile={PROFILE_URL}
+      feed={posts.length > 0 ? <Feed posts={posts} /> : null}
+    >
+      {children}
+    </BlueskyFeedProvider>
+  )
+}
+
 // The Bluesky item of the hero socials. Without posts it is the plain icon
 // link it always was.
-export const BlueskySocial = async ({
+export const BlueskySocial = ({
   href,
   label,
   children,
@@ -187,24 +208,8 @@ export const BlueskySocial = async ({
   href: string
   label: string
   children: ReactNode
-}) => {
-  const posts = await getRecentBlueskyPosts(FEED_SIZE)
-  if (posts.length === 0)
-    return (
-      <li>
-        <a href={href} aria-label={label} target="_blank" rel="noreferrer">
-          {children}
-        </a>
-      </li>
-    )
-  return (
-    <BlueskyFeedLink
-      href={href}
-      label={label}
-      profile={PROFILE_URL}
-      feed={<Feed posts={posts} />}
-    >
-      {children}
-    </BlueskyFeedLink>
-  )
-}
+}) => (
+  <BlueskyFeedTrigger href={href} label={label}>
+    {children}
+  </BlueskyFeedTrigger>
+)

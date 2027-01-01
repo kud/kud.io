@@ -705,16 +705,21 @@ const ProjectLanding = async ({
   // The record and the README landing both sit on the 1168px sheet, and the
   // footer takes that frame; the app and authored landings keep its default.
   const onSheet = showRecord || (!showAppLanding && !authored)
+  const needsRelease = !showRecord && !showAppLanding && !authored
   // The AppLanding hero shows the app icon itself, so the README icon is hidden
   // there; an app-like project that falls back to the README still gets its icon.
-  const icon =
+  const [{ icon, iconTiled }, family, posts, release] = await Promise.all([
     showAppLanding || showRecord
-      ? null
-      : ((await getIcons())[slug] ?? project.icon ?? null)
-  const iconTiled = await isTiledIcon(icon)
+      ? Promise.resolve({ icon: null as string | null, iconTiled: false })
+      : getIcons().then(async (icons) => {
+          const resolved = icons[slug] ?? project.icon ?? null
+          return { icon: resolved, iconTiled: await isTiledIcon(resolved) }
+        }),
+    getFamily(project),
+    postsAboutProject(slug),
+    needsRelease ? getRelease(project.slug) : Promise.resolve(null),
+  ])
   const cover = coverOf(project)
-  const family = await getFamily(project)
-  const posts = await postsAboutProject(slug)
 
   return (
     <main
@@ -745,7 +750,7 @@ const ProjectLanding = async ({
           project={project}
           icon={icon}
           iconTiled={iconTiled}
-          release={await getRelease(project.slug)}
+          release={release}
         />
       )}
       <ProjectPosts posts={posts} />

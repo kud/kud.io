@@ -44,7 +44,7 @@
   ],
   "flowNote": "Derive, never mirror: GitHub owns the facts, the app owns only the interpretation, worked out fresh on every load.",
   "screenshots": [
-    "/apps/your-move-shot.png"
+    "/apps/your-move-shot.webp"
   ],
   "stack": [
     "Next.js",

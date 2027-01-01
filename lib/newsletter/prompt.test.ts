@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { loadEdition } from "./content.ts"
-import { buildResearchPrompt } from "./prompt.ts"
+import { buildResearchPrompt, toResearchEdition } from "./prompt.ts"
 
 const FIXTURES = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -79,5 +79,15 @@ describe("buildResearchPrompt", () => {
   it("omits the sources line for an item without sources", () => {
     const prompt = buildResearchPrompt(edition, ["08"], "en")
     assert.doesNotMatch(prompt, /Starting sources/)
+  })
+
+  it("produces the same prompt from a slim single-locale ResearchEdition", () => {
+    for (const lang of ["fr", "en"] as const) {
+      const slim = toResearchEdition(edition, lang)
+      assert.equal(
+        buildResearchPrompt(slim, ["01", "02", "08"], lang),
+        buildResearchPrompt(edition, ["01", "02", "08"], lang),
+      )
+    }
   })
 })

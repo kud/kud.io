@@ -32,8 +32,13 @@ const readListed = () => {
     .filter(({ app }) => app.listed === true)
 }
 
-export const getListedApps = (): ListedProject[] =>
-  readListed().map(({ slug, app }) => {
+const isProd = process.env.NODE_ENV === "production"
+let listedAppsCache: ListedProject[] | null = null
+let listedRecordsCache: Project[] | null = null
+
+export const getListedApps = (): ListedProject[] => {
+  if (isProd && listedAppsCache) return listedAppsCache
+  const result = readListed().map(({ slug, app }) => {
     const url = productUrl(app) ?? app.launchUrl ?? ""
     return {
       slug,
@@ -56,11 +61,18 @@ export const getListedApps = (): ListedProject[] =>
       isPrivate: true,
     }
   })
+  if (isProd) listedAppsCache = result
+  return result
+}
 
 // The listed apps that have a kud.io page, as the page reads a project. The
 // repo URL is left empty and `isPrivate` set, so the page renders no source
 // link, release, licence or dates (it has no GitHub record to take them from).
-export const getListedRecords = (): Project[] =>
-  getListedApps()
+export const getListedRecords = (): Project[] => {
+  if (isProd && listedRecordsCache) return listedRecordsCache
+  const result = getListedApps()
     .filter((app) => app.href === undefined)
     .map((app) => ({ ...app, repoUrl: "" }))
+  if (isProd) listedRecordsCache = result
+  return result
+}

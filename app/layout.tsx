@@ -5,7 +5,7 @@ import { RootProvider } from "fumadocs-ui/provider/next"
 import { ViewTransitions } from "next-view-transitions"
 import { ArriveScript, InkTransition } from "@/components/ink-transition"
 import { HashScroll } from "@/components/hash-scroll"
-import { Launcher } from "@/components/launcher/launcher"
+import { Launcher } from "@/components/launcher/lazy-launcher"
 import { LauncherTrigger } from "@/components/launcher/launcher-trigger"
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google"
 
