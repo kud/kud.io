@@ -2,11 +2,10 @@
 
 This document defines the unified flat-SVG icon grammar used across the `kud.io` catalogue (`/projects` and the launcher) so new projects can be generated in the exact same style.
 
-## Two-layer rule: kud.io vs external repos & stores
+## Two-layer rule: kud.io vs external repos, sites & stores
 
-1. **Apps & products (`public/apps/<slug>.png`)** keep their own distinct app icon everywhere (on `/projects`, `/projects/<slug>`, in the launcher, and in stores).
-2. **Tools, libraries, CLIs, MCPs, VS Code & Raycast extensions on `kud.io`** wear `kud.io`'s unified flat-SVG mark (`public/icons/<slug>.svg` + `SHARED_ICONS` in `lib/icons.ts`, resolved via `getIcons()`) across **every** site surface — `/projects`, `/projects/<slug>` hero title & family cards, `/docs`, OpenGraph share cards, and the site launcher — so `/projects` → `/projects/<slug>` transitions stay seamless and the site reads as one cohesive workshop.
-3. **Outside `kud.io` (GitHub repositories, READMEs, VS Code Marketplace, Raycast Store)** each project keeps its own official logo (`assets/icon.*`, `images/icon.png`, store icon) untouched.
+1. **Every project on `kud.io` — apps, products, tools, libraries, CLIs, MCPs, VS Code & Raycast extensions —** wears `kud.io`'s unified flat-SVG mark (`public/icons/<slug>.svg` + `SHARED_ICONS` in `lib/icons.ts`, resolved via `getIcons()`) across **every** site surface (`/projects`, `/projects/<slug>`, `/docs`, OpenGraph share cards, and the site launcher) so the whole catalogue reads as one cohesive workshop (`public/apps/<slug>.png` stays only as a fallback if a new app has no flat SVG yet).
+2. **Outside `kud.io` (each app's own website, GitHub repositories, READMEs, Google Play / F-Droid, VS Code Marketplace, Raycast Store)** each project keeps its own official logo untouched.
 
 ## Visual grammar ("Tutti / Atelier")
 

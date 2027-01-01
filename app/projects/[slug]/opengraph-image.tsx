@@ -25,7 +25,7 @@ const Image = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const project = await getProject(slug)
   const share = project ? projectShare(project) : null
   const iconSrc =
-    share?.appIcon ?? (await getIcons())[slug] ?? project?.icon ?? null
+    (await getIcons())[slug] ?? share?.appIcon ?? project?.icon ?? null
   const [icon, iconBleed, art] = await Promise.all([
     loadImage(iconSrc),
     isTiledIcon(iconSrc),

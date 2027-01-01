@@ -122,16 +122,15 @@ const DocsCta = ({ href }: { href: string }) => (
 // App landing — for `kud-site-app` web apps. Icon-first hero (the squircle morphs
 // in from the launcher tile), a prominent Launch button to the live deployment,
 // and the why/how story plus features pulled from app.json.
-const AppLanding = ({ project }: { project: Project }) => {
+const AppLanding = async ({ project }: { project: Project }) => {
   const app = getApp(project.slug)
   const name = appDisplayName(project.slug, app)
   const launchUrl = app.launchUrl ?? project.homepage
   const launchLabel = app.launchLabel ?? "Launch app"
   const tagline = app.tagline ?? project.description
   const docsHref = projectDocsHref(project)
-  // SVG icons are glyphs — contain them on the tinted glass; raster icons are
-  // full app-icon art, so they fill the squircle edge to edge.
-  const bleed = Boolean(app.icon && !app.icon.endsWith(".svg"))
+  const icon = (await getIcons())[project.slug] ?? app.icon ?? null
+  const bleed = await isTiledIcon(icon)
   const accentStyle = app.accent
     ? ({ "--app-accent": app.accent } as CSSProperties)
     : undefined
@@ -150,7 +149,7 @@ const AppLanding = ({ project }: { project: Project }) => {
           ← Projects
         </MorphLink>
         <div className={styles.appHeroContent}>
-          {app.icon ? (
+          {icon ? (
             <span
               className={styles.appIconLarge}
               style={{ viewTransitionName: `app-icon-${project.slug}` }}
@@ -158,7 +157,7 @@ const AppLanding = ({ project }: { project: Project }) => {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className={styles.appIconImg}
-                src={app.icon}
+                src={icon}
                 alt=""
                 data-bleed={bleed}
               />
@@ -309,10 +308,12 @@ const ProductRecord = async ({ project }: { project: Project }) => {
   const url = productUrl(app)
   const host = productHost(app)
   const docsHref = projectDocsHref(project)
-  const [posts, release] = await Promise.all([
+  const [posts, release, icons] = await Promise.all([
     getAllPosts(),
     project.isPrivate ? null : getRelease(project.slug),
+    getIcons(),
   ])
+  const icon = icons[project.slug] ?? app.icon ?? null
   const writing = app.writing
     .map((slug) => posts.find((post) => post.slug === slug))
     .filter((post) => post !== undefined)
@@ -355,13 +356,13 @@ const ProductRecord = async ({ project }: { project: Project }) => {
             A beansontoast product
           </a>
           <div className={styles.recordTitleRow}>
-            {app.icon ? (
+            {icon ? (
               <span
                 className={styles.recordTitleIcon}
                 style={{ viewTransitionName: `app-icon-${project.slug}` }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={app.icon} alt="" />
+                <img src={icon} alt="" />
               </span>
             ) : null}
             <h1
@@ -669,7 +670,7 @@ const getFamily = async (
       .map(async (other): Promise<FamilyMember> => {
         const app = isAppCategory(other.category) ? getApp(other.slug) : null
         const product = app !== null && isProduct(app)
-        const icon = app?.icon ?? icons[other.slug] ?? other.icon ?? null
+        const icon = icons[other.slug] ?? app?.icon ?? other.icon ?? null
         return {
           slug: other.slug,
           name: app ? appDisplayName(other.slug, app) : other.name,
@@ -679,7 +680,7 @@ const getFamily = async (
           icon,
           tiled: await isTiledIcon(icon),
           morphIcon: Boolean(
-            app?.icon && (product || appHasContent(app)) && icon === app.icon,
+            icon && (product || (app !== null && appHasContent(app))),
           ),
         }
       }),

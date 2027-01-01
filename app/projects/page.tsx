@@ -52,8 +52,9 @@ const AVATAR = "/avatar/erwann-mest-312.webp"
 
 const ProjectsIndex = async () => {
   const [projects, icons] = await Promise.all([getProjects(), getIcons()])
-  // Apps keep their own real app icon (public/apps/*.png); every other project
-  // on /projects uses kud.io's unified flat SVG catalogue mark.
+  // Every project on /projects — apps, products and tools alike — uses kud.io's
+  // unified flat SVG catalogue mark (public/icons/<slug>.svg), falling back to
+  // app.icon only if a new app does not have one yet.
   const overlaid = projects.map((project) => {
     if (isAppCategory(project.category)) {
       const app = getApp(project.slug)
@@ -65,7 +66,7 @@ const ProjectsIndex = async () => {
         category: product ? "product" : project.category,
         description: (product ? app.summary : null) ?? project.description,
         name: appDisplayName(project.slug, app),
-        icon: app.icon ?? icons[project.slug] ?? null,
+        icon: icons[project.slug] ?? app.icon ?? null,
         accent: app.accent ?? null,
       }
     }
@@ -104,7 +105,7 @@ const ProjectsIndex = async () => {
       getListedApps()
         .filter((app) => !projectSlugs.has(app.slug))
         .map(async (app) => {
-          const icon = app.icon ?? icons[app.slug] ?? null
+          const icon = icons[app.slug] ?? app.icon ?? null
           return { ...app, icon, iconTiled: await isTiledIcon(icon) }
         }),
     ),
