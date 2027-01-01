@@ -144,7 +144,21 @@ const config = {
 
   // Hosted demos (content/projects/demos.json) live in their own Vercel
   // projects and are served under /projects/<slug>/demo. See lib/demos.mjs.
-  rewrites: async () => demoRewrites(readDemos()),
+  //
+  // The last two keep the old address of every picture that became a WebP, for
+  // pages elsewhere that link it. A rewrite listed this way is only tried once
+  // no file answers, so a PNG that is still in public/ is served as it is.
+  rewrites: async () => [
+    ...demoRewrites(readDemos()),
+    {
+      source: "/blog/:slug/:hash([0-9a-f]{12}).png",
+      destination: "/blog/:slug/:hash.webp",
+    },
+    {
+      source: "/apps/:app([a-z0-9-]+)-shot.png",
+      destination: "/apps/:app-shot.webp",
+    },
+  ],
 }
 
 const withMDX = createMDX()
