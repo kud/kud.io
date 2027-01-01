@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T18:38:00.000+00:00",
+  "publishedAt": "2026-12-31T18:38:11Z",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "lede": {
+    "fr": "Ce soir, à quelques heures des bonnes résolutions, on se demande ce que l’on fait vraiment quand on se promet quelque chose à soi-même, et ce qu’une étude suédoise dit de nos chances. Dans l’actualité, les Casques bleus quittent le Sud-Liban sans successeur, Washington coupe les envois d’argent vers la Somalie et l’État français rompt 222 000 contrats solaires ; en Corée du Sud, on pourra raccrocher au nez d’une IA, et des chats sauvages sont nés dans le Somerset. Côté technique, une application trop curieuse, des pains pris pour des champignons et un langage qui refuse les versions zéro. Pour finir l’année, un vinyle lu au téléphone, l’informatique à bord d’un voilier et une sorcière boulangère.",
+    "en": "Tonight, a few hours before the resolutions begin, we ask what we are really doing when we promise ourselves something, and what a Swedish study says about our chances. In the news, UN peacekeepers are leaving southern Lebanon with no successor, Washington cuts off money sent to Somalia, and the French state tears up 222,000 solar contracts; in South Korea you will be able to hang up on an AI, and wildcats have been born in Somerset. On the technical side, an overly curious app, loaves mistaken for fungus and a language that refuses version zero. To see the year out: a record played by phone, computing aboard a sailing boat and a witch who bakes."
+  },
+  "readingMinutes": {
+    "fr": 13,
+    "en": 13
+  },
+  "wordCount": {
+    "fr": 2612,
+    "en": 2539
+  },
+  "narrative": {
+    "overview": {
+      "fr": "Ce soir, à quelques heures des bonnes résolutions, on se demande ce que l’on fait vraiment quand on se promet quelque chose à soi-même, et ce qu’une étude suédoise dit de nos chances. Dans l’actualité, les Casques bleus quittent le Sud-Liban sans successeur, Washington coupe les envois d’argent vers la Somalie et l’État français rompt 222 000 contrats solaires ; en Corée du Sud, on pourra raccrocher au nez d’une IA, et des chats sauvages sont nés dans le Somerset. Côté technique, une application trop curieuse, des pains pris pour des champignons et un langage qui refuse les versions zéro. Pour finir l’année, un vinyle lu au téléphone, l’informatique à bord d’un voilier et une sorcière boulangère.",
+      "en": "Tonight, a few hours before the resolutions begin, we ask what we are really doing when we promise ourselves something, and what a Swedish study says about our chances. In the news, UN peacekeepers are leaving southern Lebanon with no successor, Washington cuts off money sent to Somalia, and the French state tears up 222,000 solar contracts; in South Korea you will be able to hang up on an AI, and wildcats have been born in Somerset. On the technical side, an overly curious app, loaves mistaken for fungus and a language that refuses version zero. To see the year out: a record played by phone, computing aboard a sailing boat and a witch who bakes."
+    },
+    "analysis": null,
+    "closing": {
+      "fr": "Merci de nous avoir lus cette année, et très bon réveillon.",
+      "en": "Thank you for reading us this year, and have a very good New Year's Eve."
+    }
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "kind": "narrative",
+      "title": {
+        "fr": "Ce soir",
+        "en": "Tonight"
+      },
+      "items": []
+    },
+    {
+      "key": "depth",
+      "kind": "items",
+      "title": {
+        "fr": "Le sujet du jour",
+        "en": "Today’s focus"
+      },
+      "items": [
+        "01"
+      ]
+    },
+    {
+      "key": "brief",
+      "kind": "items",
+      "title": {
+        "fr": "L’essentiel",
+        "en": "The essentials"
+      },
+      "items": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    {
+      "key": "techsci",
+      "kind": "items",
+      "title": {
+        "fr": "Technologie & science",
+        "en": "Technology & science"
+      },
+      "items": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "key": "inbrief",
+      "kind": "bullets",
+      "title": {
+        "fr": "En bref",
+        "en": "In brief"
+      },
+      "items": []
+    },
+    {
+      "key": "finds",
+      "kind": "items",
+      "title": {
+        "fr": "Ça vaut un clic",
+        "en": "Worth a click"
+      },
+      "items": [
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "key": "watch",
+      "kind": "items",
+      "title": {
+        "fr": "À surveiller",
+        "en": "Watch next"
+      },
+      "items": [
+        "13"
+      ]
+    },
+    {
+      "key": "closing",
+      "kind": "narrative",
+      "title": {
+        "fr": "Pour finir",
+        "en": "To close"
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "section": "depth",
+      "kicker": {
+        "fr": "IDÉES",
+        "en": "IDEAS"
+      },
+      "title": {
+        "fr": "Se promettre quelque chose, est-ce plus que le vouloir ?",
+        "en": "Is promising yourself something more than wanting it?"
+      },
+      "summary": {
+        "fr": "Une bonne résolution est une chose étrange. Celui qui la prend et celui qui devra la tenir sont la même personne, mais pas au même moment : le 31 décembre décide, le 14 février exécute. On en rit volontiers, tant l’échec paraît garanti. Il l’est moins qu’on ne le croit, et la philosophie aide à comprendre ce qui se joue entre les deux dates.",
+        "en": "A New Year's resolution is an odd thing. The person who makes it and the person who has to keep it are the same, only not at the same moment: 31 December decides, 14 February does the work. We like to laugh about it, since failure seems guaranteed. It is less so than we think, and philosophy helps to explain what happens between the two dates."
+      },
+      "sources": [
+        {
+          "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0356164",
+          "label": {
+            "fr": "PLOS One · l’étude suédoise (en anglais)",
+            "en": "PLOS One · the Swedish study"
+          }
+        },
+        {
+          "url": "https://plato.stanford.edu/entries/weakness-will/",
+          "label": {
+            "fr": "Stanford Encyclopedia of Philosophy · la faiblesse de la volonté (en anglais)",
+            "en": "Stanford Encyclopedia of Philosophy · weakness of will"
+          }
+        },
+        {
+          "url": "https://ndpr.nd.edu/reviews/willing-wanting-waiting/",
+          "label": {
+            "fr": "Notre Dame Philosophical Reviews · le livre de Richard Holton (en anglais)",
+            "en": "Notre Dame Philosophical Reviews · Richard Holton's book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "section": "brief",
+      "kicker": {
+        "fr": "LIBAN",
+        "en": "LEBANON"
+      },
+      "title": {
+        "fr": "Les Casques bleus s’en vont, et personne ne les remplace",
+        "en": "The peacekeepers are leaving, and nobody is replacing them"
+      },
+      "summary": {
+        "fr": "Le mandat de la Finul, la force de l’ONU déployée au Sud-Liban depuis 1978, expire ce soir. Ses quelque 7 500 soldats, venus de 45 pays, ont un an pour partir. Leur mission n’a jamais été de faire la guerre : ils observaient la « Ligne bleue », tracée par l’ONU après le retrait israélien de 2000, signalaient les violations et servaient d’intermédiaire entre les armées libanaise et israélienne. C’est ce regard extérieur qui disparaît. Israël salue ce départ et reproche à la force d’avoir laissé le Hezbollah, le mouvement armé chiite, accumuler plus de 150 000 roquettes. Beyrouth redoute un vide et réclame une présence internationale temporaire. Un rapport du secrétaire général de l’ONU, cité par The New Arab, relève plus de 9 000 trajectoires de projectiles tirés par les forces israéliennes entre le 21 juin et le 20 octobre, contre une seule depuis le territoire libanais. Des troupes israéliennes occupent toujours une partie du Sud. Une résolution du 18 décembre autorise la Finul à poursuivre quelques tâches pendant son départ, comme le déminage. L’Union européenne prépare une mission de formation, qui ne patrouillera pas.",
+        "en": "The mandate of UNIFIL, the UN force deployed in southern Lebanon since 1978, expires tonight. Its 7,500 or so soldiers, from 45 countries, have a year to leave. Their job was never to fight: they watched the \"Blue Line\", drawn by the UN after Israel's withdrawal in 2000, reported violations and acted as a go-between for the Lebanese and Israeli armies. It is this outside gaze that is disappearing. Israel welcomes the departure, and blames the force for letting Hezbollah, the Shia armed movement, build up more than 150,000 rockets. Beirut fears a vacuum and is asking for a temporary international presence. A report by the UN secretary-general, cited by The New Arab, records more than 9,000 trajectories of projectiles fired by Israeli forces between 21 June and 20 October, against a single one from Lebanese territory. Israeli troops still occupy part of the south. A resolution of 18 December allows UNIFIL to carry on with a few tasks as it leaves, such as clearing explosives. The European Union is preparing a training mission, which will not patrol."
+      },
+      "sources": [
+        {
+          "url": "https://thedefensepost.com/2026/12/31/un-peacekeepers-withdrawal-lebanon/",
+          "label": {
+            "fr": "The Defense Post (en anglais)",
+            "en": "The Defense Post"
+          }
+        },
+        {
+          "url": "https://www.newarab.com/news/unifil-begin-lebanon-withdrawal-after-nearly-five-decades",
+          "label": {
+            "fr": "The New Arab (en anglais)",
+            "en": "The New Arab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "section": "brief",
+      "kicker": {
+        "fr": "SOMALIE",
+        "en": "SOMALIA"
+      },
+      "title": {
+        "fr": "Washington interdit d’envoyer de l’argent à sa famille",
+        "en": "Washington bans sending money home"
+      },
+      "summary": {
+        "fr": "Donald Trump a signé mercredi un décret qui interdit les transferts d’argent vers la Somalie depuis les États-Unis, ou par un Américain où qu’il se trouve. La Maison Blanche affirme que ces envois familiaux sont « régulièrement interceptés » par Al-Chabab, le groupe djihadiste lié à Al-Qaïda ; selon le Somali Guardian, elle n’a pas rendu publique de preuve reliant l’argent des familles ordinaires à un financement systématique du groupe. L’enjeu est immense. D’après la banque centrale somalienne, citée par le même journal, la diaspora a envoyé 3,13 milliards de dollars en 2025, soit environ 24 % du PIB, tous pays d’origine confondus. Des exceptions existent pour une partie de l’aide humanitaire et du commerce, et le Trésor peut accorder des licences. Le vice-gouverneur de la banque centrale craint l’effet inverse de celui recherché : fermer les canaux agréés pousserait l’argent vers des réseaux informels, plus difficiles à surveiller. Il y a un précédent. Après le 11 septembre 2001, Washington avait fait fermer Al-Barakaat, un grand réseau somalien de transfert. L’équipe de la commission d’enquête sur les attentats a ensuite rapporté que le FBI n’avait trouvé aucune preuve directe qu’il finançait le terrorisme.",
+        "en": "On Wednesday Donald Trump signed an order prohibiting money transfers to Somalia from the United States, or by an American anywhere. The White House says these family payments are \"routinely intercepted\" by al-Shabaab, the jihadist group linked to al-Qaeda; according to the Somali Guardian, it has not made public any evidence tying ordinary families' money to systematic funding of the group. The stakes are huge. Somalia's central bank, cited by the same outlet, says the diaspora sent $3.13bn in 2025, about 24% of GDP, from all countries combined. There are exceptions for some humanitarian aid and trade, and the Treasury can grant licences. The central bank's deputy governor fears the opposite of the intended effect: closing licensed channels could push money into informal networks that are harder to monitor. There is a precedent. After 11 September 2001, Washington had al-Barakaat, a large Somali transfer network, shut down. Staff of the commission that investigated the attacks later reported that the FBI had found no direct evidence that it funded terrorism."
+      },
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-protects-u-s-national-security-by-ending-money-transfers-to-somalia/",
+          "label": {
+            "fr": "Maison Blanche (en anglais)",
+            "en": "The White House"
+          }
+        },
+        {
+          "url": "https://www.somaliguardian.com/news/somalia-news/trump-executive-order-bans-us-money-transfers-somalia-somali-remittance-lifeline/",
+          "label": {
+            "fr": "Somali Guardian (en anglais)",
+            "en": "Somali Guardian"
+          }
+        },
+        {
+          "url": "https://govinfo.library.unt.edu/911/staff_statements/911_TerrFin_Ch5.pdf",
+          "label": {
+            "fr": "Commission du 11-Septembre · étude sur Al-Barakaat (en anglais)",
+            "en": "9/11 Commission · al-Barakaat case study"
+          }
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "section": "brief",
+      "kicker": {
+        "fr": "SOLAIRE",
+        "en": "SOLAR POWER"
+      },
+      "title": {
+        "fr": "Pourquoi l’État peut rompre 222 000 contrats signés",
+        "en": "Why France can tear up 222,000 signed contracts"
+      },
+      "summary": {
+        "fr": "Entre 2006 et 2010, l’État français a encouragé particuliers et agriculteurs à poser des panneaux solaires en garantissant l’achat de leur électricité pendant vingt ans, à un tarif très élevé. Le budget 2027, adopté sans vote grâce à l’article 49.3 de la Constitution, met fin à ces contrats au cours de 2027, en métropole continentale. Mercredi, le Conseil constitutionnel a validé la mesure, et son raisonnement mérite un détour. La France n’avait jamais notifié ces aides à la Commission européenne, comme elle le devait. Elles sont donc illégales, et des contrats fondés sur une aide illégale ne donnent aucun droit à leur maintien, « même de bonne foi ». Autrement dit, l’oubli de l’État joue contre ceux qui lui ont fait confiance. Les petites installations, l’immense majorité, pourront signer un nouveau contrat, plafonné à 100 euros le mégawattheure. Pour un toit de 3 kilowatts, le revenu annuel passerait d’environ 1 900 à 330 euros au mieux, calcule le site spécialisé ECOinfos. Le Sénat avait supprimé l’article par 341 voix contre 0. Une porte reste entrouverte : le Conseil note que rien n’empêche les producteurs de demander réparation à la puissance publique.",
+        "en": "Between 2006 and 2010, the French state encouraged households and farmers to install solar panels by guaranteeing to buy their electricity for twenty years, at a very high price. The 2027 budget, passed without a vote under article 49.3 of the constitution, ends those contracts during 2027, in mainland France. On Wednesday the Constitutional Council, which reviews French laws, upheld the measure, and its reasoning is worth a detour. France had never notified this aid to the European Commission, as it was required to. The aid is therefore unlawful, and contracts based on unlawful aid carry no right to be maintained, \"even in good faith\". In other words, the state's omission counts against those who trusted it. Small installations, the vast majority, will be able to sign a new contract, capped at €100 per megawatt-hour. For a 3-kilowatt roof, annual income would fall from about €1,900 to €330 at best, according to the specialist site ECOinfos. The Senate had struck the article out by 341 votes to 0. One door remains ajar: the Council notes that nothing prevents producers from seeking damages from the public authorities."
+      },
+      "sources": [
+        {
+          "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm",
+          "label": {
+            "fr": "Conseil constitutionnel · décision n° 2026-919 DC",
+            "en": "Constitutional Council · decision no. 2026-919 DC (in French)"
+          }
+        },
+        {
+          "url": "https://www.les-energies-renouvelables.eu/article/actualites/reglementations/budget-2027-adopte-photovoltaique-s06-s10-2982/",
+          "label": {
+            "fr": "ECOinfos",
+            "en": "ECOinfos (in French)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "section": "brief",
+      "kicker": {
+        "fr": "TRAVAIL",
+        "en": "WORK"
+      },
+      "title": {
+        "fr": "En Corée du Sud, le droit de raccrocher au nez d’une IA",
+        "en": "In South Korea, the right to hang up on an AI"
+      },
+      "summary": {
+        "fr": "Que doit un humain à une machine qui insiste ? Des assistants d’IA téléphonent désormais à la place de leurs utilisateurs, et les centres d’appel publics sud-coréens en font les frais. Des consignes d’urgence, rédigées par cinq administrations et applicables d’ici au début de janvier, autorisent les agents à raccrocher si l’IA refuse de dire qu’elle en est une ou pour qui elle appelle. Même chose au troisième appel sur le même dossier, ou en cas d’insultes répétées ; même des soupirs, s’ils persistent, peuvent suffire. Le plus intéressant concerne les salariés. Leur employeur ne peut exiger d’eux ni excuses inutiles ni empathie excessive envers un logiciel, ni les sanctionner pour avoir mis fin à un appel légitimement. Les enregistrements ne doivent pas servir à les surveiller. Deux garde-fous évitent l’excès inverse : les appels liés à une urgence vitale restent acceptés, et les personnes handicapées qui communiquent grâce à une IA doivent être prises en charge. Pour les développeurs, en revanche, ce ne sont que des recommandations. Le gouvernement promet pour 2027 une réponse à la question de fond : qui est responsable de ce que fait un agent d’IA ?",
+        "en": "What does a human owe a machine that will not let go? AI assistants now make phone calls on behalf of their users, and South Korea's public call centres are bearing the brunt. Emergency guidelines, drafted by five government agencies and due to apply by early January, allow staff to hang up if the AI will not say that it is one, or whom it is calling for. The same goes for the third call about the same case, or for repeated abuse; even sighing, if it persists, can be enough. The most interesting part concerns employees. Their employer may not demand needless apologies or excessive empathy towards software, nor penalise them for legitimately ending a call. Recordings must not be used to monitor them. Two safeguards prevent the opposite excess: calls about life-threatening emergencies are still accepted, and disabled people who communicate through an AI must be accommodated. For developers, though, these are only recommendations. The government promises a response in 2027 to the underlying question: who is responsible for what an AI agent does?"
+      },
+      "sources": [
+        {
+          "url": "https://www.koreaherald.com/article/10984488",
+          "label": {
+            "fr": "The Korea Herald (en anglais)",
+            "en": "The Korea Herald"
+          }
+        },
+        {
+          "url": "https://www.koreajoongangdaily.com/korea/korea-crafts-guidelines-to-protect-public-call-center-workers-from-disruptive-ai-callers/13047436",
+          "label": {
+            "fr": "Korea JoongAng Daily (en anglais)",
+            "en": "Korea JoongAng Daily"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "section": "brief",
+      "kicker": {
+        "fr": "VIVANT",
+        "en": "WILDLIFE"
+      },
+      "title": {
+        "fr": "Des chatons sauvages dans les bois du Somerset",
+        "en": "Wild kittens in the Somerset woods"
+      },
+      "summary": {
+        "fr": "Le chat sauvage européen avait disparu d’Angleterre depuis plus d’un siècle, après des générations de primes à l’abattage. Depuis la fin de 2025, des propriétaires terriens en ont relâché 36 dans la forêt de Selwood, dans le sud-ouest du pays, et des caméras ont filmé des petits nés cet été. L’espèce chasse surtout des lapins et des campagnols ; sa réintroduction n’exige aucune autorisation, car elle est toujours considérée comme résidente. Tout n’est pas simple pour autant. Dans une ferme des environs, quelqu’un qui a souhaité rester anonyme dit voir davantage d’oiseaux et d’insectes, mais aussi avoir perdu des poules. Des spécialistes de la conservation redoutent surtout les croisements avec les chats domestiques, qui pourraient diluer l’espèce. Derek Gow, dont l’association à l’origine des lâchers, Keep It Wild, soutient le travail, répond que les chats sauvages préfèrent les bois et en éloignent les autres. C’est l’argument d’une partie prenante ; il faudra des années pour savoir s’il tient dans la campagne anglaise.",
+        "en": "The European wildcat had been gone from England for more than a century, after generations of bounties on its head. Since the end of 2025, landowners have released 36 of them into the Forest of Selwood, in the south-west, and trail cameras have filmed kittens born this summer. The species mostly hunts rabbits and voles; reintroducing it needs no licence, because it is still classed as resident. Not everything is simple, though. One local farmer, who asked to remain anonymous, reports seeing more birds and insects, but also losing chickens. Some conservationists worry above all about interbreeding with domestic cats, which could dilute the species. Derek Gow, whose rewilding work is supported by the non-profit behind the release, Keep It Wild, replies that wildcats prefer woodland and drive the others out of it. That is the argument of an interested party; it will take years to find out whether it holds in the English countryside."
+      },
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/environment/2026/dec/31/wildcats-breed-in-english-countryside-for-first-time-in-more-than-a-century",
+          "label": {
+            "fr": "The Guardian (en anglais)",
+            "en": "The Guardian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "section": "techsci",
+      "kicker": {
+        "fr": "VIE PRIVÉE",
+        "en": "PRIVACY"
+      },
+      "title": {
+        "fr": "ChatGPT sur ordinateur enverrait du code malgré les refus",
+        "en": "ChatGPT's desktop app said to send code despite opt-outs"
+      },
+      "summary": {
+        "fr": "Vous désactivez l’entraînement des modèles et les statistiques d’usage, puis vous écrivez « salut » depuis un dossier de code. Selon l’entreprise Mooth, l’application de bureau ChatGPT, dans sa version 26.1218 pour Mac, envoie alors à OpenAI, à chaque échange, jusqu’à 1 Mio de vos modifications en cours : le code pas encore enregistré dans Git, mais aussi les fichiers nouveaux que Git n’a pas reçu l’ordre d’ignorer, y compris d’éventuelles clés secrètes. L’explication avancée tient à l’architecture. Le moteur de l’application respecte bien le réglage, mais son interface possède son propre circuit d’envoi, qui ne le consulte pas. Un autre utilisateur décrit le même comportement sous Linux, après un test mené séparément. Deux limites importantes : ces captures montrent ce qui part de l’ordinateur, pas ce qu’OpenAI en conserve ni s’il s’en sert. Et les deux signalements n’avaient pas reçu de réponse publique de l’entreprise lorsque nous les avons consultés ce soir. D’après Mooth, l’outil en ligne de commande Codex et les comptes d’entreprise sans conservation des données ne sont pas concernés. En attendant, mieux vaut garder ses secrets hors des dossiers de travail.",
+        "en": "You switch off model training and usage analytics, then type \"hi\" from inside a code folder. According to the firm Mooth, the ChatGPT desktop app, in version 26.1218 for Mac, then sends OpenAI, with each exchange, up to 1 MiB of your work in progress: code not yet committed to Git, but also new files that Git has not been told to ignore, potentially including secret keys. The explanation offered lies in the architecture. The app's engine does respect the setting, but its interface has its own route for sending data, which never checks it. Another user describes the same behaviour on Linux, after a separate test. Two important limits: these captures show what leaves the computer, not what OpenAI keeps or whether it uses it. And neither report had received a public answer from the company when we looked this evening. According to Mooth, the Codex command-line tool and enterprise accounts with zero data retention are not affected. In the meantime, secrets are best kept out of working folders."
+      },
+      "sources": [
+        {
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "label": {
+            "fr": "Mooth (en anglais)",
+            "en": "Mooth"
+          }
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "label": {
+            "fr": "GitHub · signalement sous Linux (en anglais)",
+            "en": "GitHub · the Linux report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "section": "techsci",
+      "kicker": {
+        "fr": "ARCHÉOLOGIE",
+        "en": "ARCHAEOLOGY"
+      },
+      "title": {
+        "fr": "Le champignon était un pain, les habitants le disaient",
+        "en": "The fungus was bread, as the locals had said"
+      },
+      "summary": {
+        "fr": "En Amazonie, on déterre parfois d’étranges boules sombres, pâles et molles à l’intérieur. Les habitants les appellent « pains d’Indien ». Des scientifiques, eux, les avaient classées parmi les champignons : laissés quelques jours dans une boîte de terre, trois échantillons s’étaient couverts de moisissures. Une équipe menée par Laura Pereira Furquim, de l’université de São Paulo, en a examiné 44. Elle y a trouvé de l’amidon en abondance, ce qu’un champignon ne contient pas, et des restes de manioc, de maïs, de piment et de fruits de palmier. Le plus ancien des pains datés remonte à une période comprise entre le XIIIe et le XVe siècle. On les enterrait exprès, sans doute pour les conserver, parfois au bord des sentiers. L’erreur a eu un coût : jugées sans intérêt archéologique, beaucoup de ces boules ont fini en décoration, et certaines à la poubelle. L’archéologue autochtone Carlos Augusto da Silva, coauteur de l’étude, s’est battu pour les faire reconnaître. Laura Furquim en a goûté un morceau : noix du Brésil et pâte fermentée, « avec du potentiel ».",
+        "en": "In the Amazon, people sometimes dig up strange lumps, dark outside, pale and soft within. Locals call them \"indigenous breads\". Scientists, for their part, had filed them under fungi: left for a few days in a box of soil, three samples had sprouted mould. A team led by Laura Pereira Furquim of the University of São Paulo has examined 44 of them. It found starch in abundance, which a fungus does not contain, and traces of manioc, maize, chilli and palm fruit. The oldest of the dated loaves was made some time between the 13th and 15th centuries. They were buried on purpose, probably for storage, sometimes beside trails. The mistake came at a cost: thought to be of no archaeological interest, many of these lumps ended up as ornaments, and some in the bin. The indigenous archaeologist Carlos Augusto da Silva, a co-author of the study, fought to have them recognised. Furquim tasted a piece: Brazil nuts and fermented dough, \"with potential\"."
+      },
+      "sources": [
+        {
+          "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
+          "label": {
+            "fr": "Ars Technica (en anglais)",
+            "en": "Ars Technica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "section": "techsci",
+      "kicker": {
+        "fr": "PROGRAMMATION",
+        "en": "PROGRAMMING"
+      },
+      "title": {
+        "fr": "Gleam ne veut plus de vos versions 0.1",
+        "en": "Gleam no longer wants your version 0.1"
+      },
+      "summary": {
+        "fr": "Un numéro de version est une promesse : en « versionnage sémantique », passer de 1.4 à 2.0 prévient que quelque chose va casser. Encore faut-il que ce soit vrai. Gleam, un langage typé qui s’exécute sur la machine virtuelle d’Erlang ou en JavaScript, publie sa version 1.20, qui vérifie la promesse. Au moment de publier une bibliothèque, l’outil compare ses fonctions publiques à celles de la version précédente et signale un numéro trop rassurant. Plus radical, il refuse désormais les versions commençant par zéro, qui échappent à toute règle : un prototype, estime l’équipe, n’a pas à être publié dans le dépôt commun. L’idée de la vérification vient du langage Elm. Une nouvelle commande, « gleam audit », liste aussi les failles connues dans vos dépendances. On peut trouver la règle sévère, mais elle pose une bonne question : à partir de quand doit-on quelque chose à ceux qui utilisent notre code ?",
+        "en": "A version number is a promise: under \"semantic versioning\", going from 1.4 to 2.0 warns that something will break. It does have to be true, though. Gleam, a typed language that runs on Erlang's virtual machine or as JavaScript, has released version 1.20, which checks the promise. When you publish a library, the tool compares its public functions with those of the previous version and flags a number that is too reassuring. More radically, it now refuses versions that start with zero, which escape every rule: a prototype, the team argues, should not be published to the shared repository at all. The idea of checking comes from the Elm language. A new command, \"gleam audit\", also lists known flaws in your dependencies. You may find the rule harsh, but it raises a good question: at what point do we owe something to the people who use our code?"
+      },
+      "sources": [
+        {
+          "url": "https://gleam.run/news/banning-zerover-and-verifying-semver/",
+          "label": {
+            "fr": "Gleam (en anglais)",
+            "en": "Gleam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Écouter un disque sans le toucher",
+        "en": "Playing a record without touching it"
+      },
+      "summary": {
+        "fr": "Un vinyle est une onde sonore gravée : il suffit donc, en théorie, de bien le regarder. Matt Beton, chercheur en apprentissage automatique, a filmé un disque en rotation avec l’objectif macro de son iPhone, puis reconstruit le son à partir des seules images, avec l’aide d’un modèle d’OpenAI. Il dispose d’environ dix pixels par sillon, et le résultat est reconnaissable plutôt que beau. L’idée n’est pas neuve : la Bibliothèque du Congrès, à Washington, photographie depuis longtemps des enregistrements trop fragiles pour une aiguille. Ici, le plaisir est de voir l’expérience tenir sur un bureau.",
+        "en": "A vinyl record is a sound wave set in a groove, so in theory you only need to look at it closely enough. Matt Beton, a machine-learning researcher, filmed a spinning disc with his iPhone's macro lens, then rebuilt the sound from the images alone, with help from an OpenAI model. He has about ten pixels per groove to work with, and the result is recognisable rather than beautiful. The idea is not new: the Library of Congress in Washington has long photographed recordings too fragile for a needle. The pleasure here is seeing the experiment fit on a desk."
+      },
+      "sources": [
+        {
+          "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/",
+          "label": {
+            "fr": "PetaPixel (en anglais)",
+            "en": "PetaPixel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Ce qu’un voilier apprend à l’informatique",
+        "en": "What a sailing boat can teach computing"
+      },
+      "summary": {
+        "fr": "Le duo Hundred Rabbits vit et travaille sur un voilier de dix mètres, avec deux panneaux solaires de 100 watts pour tout alimenter. Que reste-t-il de nos logiciels quand il n’y a ni réseau permanent ni prise de courant ? Cette conférence de 2025, mise par écrit, présente la « permacomputation » : faire durer les machines, dépenser peu, concevoir des outils que l’on peut démonter et comprendre. Sa première question est la meilleure : où l’ordinateur n’a-t-il rien à faire ? Le ton est militant, et tout le monde ne prendra pas la mer, mais on en sort avec l’envie d’alléger quelque chose.",
+        "en": "The duo Hundred Rabbits live and work on a ten-metre sailing boat, with two 100-watt solar panels to power everything. What is left of our software when there is no constant connection and no mains socket? This 2025 talk, written up as an essay, introduces \"permacomputing\": making machines last, using little, designing tools that people can take apart and understand. Its first question is the best one: where does a computer have no business being? The tone is that of a manifesto, and not everyone will take to the sea, but you come away wanting to make something lighter."
+      },
+      "sources": [
+        {
+          "url": "https://100r.co/site/permacomputing_101.html",
+          "label": {
+            "fr": "Hundred Rabbits (en anglais)",
+            "en": "Hundred Rabbits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "finds",
+      "kicker": null,
+      "title": {
+        "fr": "Des croissants pour cœurs lourds",
+        "en": "Croissants for heavy hearts"
+      },
+      "summary": {
+        "fr": "Dans The Witch’s Bakery, Lunne ouvre une boulangerie à Paris. Elle est aussi sorcière : certaines de ses pâtisseries lui permettent d’entrer dans le cœur de ses clients, où les chagrins deviennent des énigmes à résoudre. Le jour, on pétrit et l’on sert ; le soir, on se promène ou l’on apprend une recette, au risque d’être épuisé le lendemain. La critique d’Indie Games Plus a aimé ses personnages et ses scènes en forme de bande dessinée. Le jeu est sorti le 14 octobre sur Steam. Si vous aimez les défis nerveux, passez votre chemin.",
+        "en": "In The Witch's Bakery, Lunne opens a bakery in Paris. She is also a witch: some of her pastries let her step into her customers' hearts, where sorrows become puzzles to solve. By day you knead and serve; in the evening you wander or learn a recipe, at the risk of being worn out the next morning. The reviewer at Indie Games Plus loved its characters and its comic-book scenes. The game came out on Steam on 14 October. If you like your challenges frantic, this one is not for you."
+      },
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/app/2967950/The_Witchs_Bakery/",
+          "label": {
+            "fr": "Steam",
+            "en": "Steam"
+          }
+        },
+        {
+          "url": "https://indiegamesplus.com/the-witchs-bakery-review/",
+          "label": {
+            "fr": "Indie Games Plus (en anglais)",
+            "en": "Indie Games Plus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "section": "watch",
+      "kicker": {
+        "fr": "UKRAINE",
+        "en": "UKRAINE"
+      },
+      "title": {
+        "fr": "Une dernière trêve, puis peut-être Abou Dhabi",
+        "en": "One last truce, then perhaps Abu Dhabi"
+      },
+      "summary": {
+        "fr": "La trêve du Nouvel An, globalement respectée malgré la mort d’un adolescent à Kharkiv, selon l’Ukraine, s’achève demain soir. Une troisième pause de 48 heures est prévue les 6 et 7 janvier, pour le Noël orthodoxe. Vladimir Poutine et Donald Trump ont évoqué de nouvelles discussions à Abou Dhabi en janvier ; l’article ne donne pas de date.",
+        "en": "The New Year truce, largely holding despite the death of a teenager in Kharkiv, according to Ukraine, ends tomorrow evening. A third 48-hour pause is planned for 6 and 7 January, for Orthodox Christmas. Vladimir Putin and Donald Trump have discussed new talks in Abu Dhabi in January; the article gives no date."
+      },
+      "sources": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+          "label": {
+            "fr": "BBC (en anglais)",
+            "en": "BBC"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [],
+  "inBrief": [
+    {
+      "text": {
+        "fr": "Après le vol possible de données personnelles sur le site des titres d’identité, le ministère français de l’Intérieur ferme tous ses sites publics pendant trois jours pour les vérifier ([franceinfo](https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html)).",
+        "en": "After a possible theft of personal data from its identity-documents site, France's interior ministry is closing all its public websites for three days to check them ([franceinfo (in French)](https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html))."
+      },
+      "urls": [
+        "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Au Cachemire indien, une avalanche a enseveli un village de la vallée de Gurez et tué au moins 65 personnes, selon les autorités indiennes ([France 24 (en anglais)](https://www.france24.com/en/video/20261231-indian-kashmir-protester-demand-evacuation-after-avalanche-kills-65)).",
+        "en": "In Indian-administered Kashmir, an avalanche buried a village in the Gurez valley and killed at least 65 people, according to the Indian authorities ([France 24](https://www.france24.com/en/video/20261231-indian-kashmir-protester-demand-evacuation-after-avalanche-kills-65))."
+      },
+      "urls": [
+        "https://www.france24.com/en/video/20261231-indian-kashmir-protester-demand-evacuation-after-avalanche-kills-65"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Les États-Unis interdisent la vente de voitures chinoises jusqu’en 2042 au moins, une loi que Pékin juge protectionniste ; les droits de douane fermaient déjà presque ce marché ([BBC (en anglais)](https://www.bbc.co.uk/news/articles/cr622xg3x9z9o)).",
+        "en": "The United States is banning sales of Chinese cars until at least 2042, a law Beijing calls protectionist; tariffs had already all but closed the market ([BBC](https://www.bbc.co.uk/news/articles/cr622xg3x9z9o))."
+      },
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o"
+      ]
+    },
+    {
+      "text": {
+        "fr": "Une loi américaine interdit désormais aux plateformes de paris prédictifs les contrats sur la guerre, le terrorisme ou la mort d’une personne, alors que des soupçons d’initiés entourent les paris sur les frappes contre Cuba ([Next](https://next.ink/276487/les-etats-unis-interdisent-les-paris-sur-la-guerre-et-la-mort/)).",
+        "en": "A US law now bars prediction-market platforms from offering contracts on war, terrorism or a person's death, amid suspicions of insider betting on the strikes against Cuba ([Next (in French)](https://next.ink/276487/les-etats-unis-interdisent-les-paris-sur-la-guerre-et-la-mort/))."
+      },
+      "urls": [
+        "https://next.ink/276487/les-etats-unis-interdisent-les-paris-sur-la-guerre-et-la-mort/"
+      ]
+    }
+  ]
+}

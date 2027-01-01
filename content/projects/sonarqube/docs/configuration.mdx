@@ -28,6 +28,8 @@ const config = resolveConfig({ branch: "main" })
 
 The older `SONARQUBE_DASH_*` names are still read as fallbacks. The host is read from `SONARQUBE_HOST`, `SONARQUBE_DASH_HOST`, then `SONAR_HOST_URL`, so the older name wins over `SONAR_HOST_URL`. For the token, project and branch, every name above wins over the older one.
 
+The client applies the configured `branch` to [`getIssueSource`](/projects/sonarqube/docs/client) when the call names no branch or pull request. Other methods take `branch` in their query.
+
 There is no default host. Constructing a client without one throws `MissingHostError`.
 
 ## Config file

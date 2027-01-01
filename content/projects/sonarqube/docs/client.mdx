@@ -40,7 +40,7 @@ const result = await client.getIssues({
 | `getIssues(query)` | Issue search by `project`, `branch`, `pullRequest`, `severities`, `types`, `statuses`, `page`, `limit`, `newCode` |
 | `getIssue(key)` | One issue by key, or `null` |
 | `getIssuesSummary({ project, branch?, pullRequest?, facets? })` | Counts per facet without fetching the list; facets default to `severities,types,statuses` |
-| `getIssueSource(issue, contextLines = 5)` | Source lines around an issue, or `null` when the source cannot be fetched |
+| `getIssueSource(issue, contextLines = 5, { branch?, pullRequest? })` | Source lines around an issue, or `null` when the source cannot be fetched |
 
 Details worth knowing:
 
@@ -48,6 +48,8 @@ Details worth knowing:
 - `limit` defaults to 10 and is capped at 500.
 - With `newCode: true` the client sends `inNewCodePeriod=true`, and retries once with `sinceLeakPeriod=true` if an older server answers 400.
 - `getIssueSource` returns `{ content, snippet, start, end, focus }`. The snippet marks the focus line with `>` and pads line numbers. Without a line it returns the content and a `null` snippet.
+- `getIssueSource` reads the `branch` or `pullRequest` you pass, else the configured `branch`, else the main branch. Pass the same one you gave `getIssues`, so the lines match the issue.
+- When `/api/sources/raw` fails, `getIssueSource` tries `/api/sources/show`, but only when no branch or pull request is named or configured. Otherwise it returns `null` rather than risk lines from the main branch.
 
 ## Hotspots, rules and duplications
 
