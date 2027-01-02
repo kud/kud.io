@@ -12,7 +12,12 @@ export type SiteLink = {
 }
 
 export type ElsewhereKey =
-  "referrals" | "beansontoast" | "github" | "bluesky" | "linkedin"
+  | "referrals"
+  | "beansontoast"
+  | "github"
+  | "bluesky"
+  | "linkedin"
+  | "soundcloud"
 
 export type ElsewhereLink = {
   key: ElsewhereKey
@@ -47,6 +52,11 @@ export const SOCIAL: ElsewhereLink[] = [
     key: "linkedin",
     label: "LinkedIn",
     href: "https://linkedin.kud.io/",
+  },
+  {
+    key: "soundcloud",
+    label: "SoundCloud",
+    href: "https://soundcloud.kud.io/",
   },
 ]
 

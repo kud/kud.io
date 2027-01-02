@@ -3,6 +3,7 @@ import {
   BlueskyIcon,
   GitHubIcon,
   LinkedInIcon,
+  SoundCloudIcon,
 } from "@/components/social-icons"
 import { SITE, SOCIAL } from "@/lib/links"
 import type { ElsewhereKey } from "@/lib/links"
@@ -22,6 +23,7 @@ const MARK: Partial<Record<ElsewhereKey, typeof GitHubIcon>> = {
   github: GitHubIcon,
   bluesky: BlueskyIcon,
   linkedin: LinkedInIcon,
+  soundcloud: SoundCloudIcon,
 }
 
 export const SiteFooter = ({ className }: { className?: string }) => (

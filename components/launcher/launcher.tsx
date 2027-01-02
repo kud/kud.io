@@ -44,6 +44,7 @@ import {
   BlueskyIcon,
   GitHubIcon,
   LinkedInIcon,
+  SoundCloudIcon,
 } from "@/components/social-icons"
 import { CATEGORY_META } from "@/lib/categories"
 import { ELSEWHERE, hostOf } from "@/lib/links"
@@ -159,6 +160,7 @@ const ELSEWHERE_ALIASES: Record<ElsewhereKey, string[]> = {
   github: ["code", "source", "repos"],
   bluesky: ["bsky", "social", "posts"],
   linkedin: ["work", "career", "cv"],
+  soundcloud: ["music", "drums", "audio", "tracks"],
 }
 
 const ELSEWHERE_MARK: Record<ElsewhereKey, Visual> = {
@@ -171,6 +173,7 @@ const ELSEWHERE_MARK: Record<ElsewhereKey, Visual> = {
   github: { kind: "glyph", Icon: GitHubIcon },
   bluesky: { kind: "glyph", Icon: BlueskyIcon },
   linkedin: { kind: "glyph", Icon: LinkedInIcon },
+  soundcloud: { kind: "glyph", Icon: SoundCloudIcon },
 }
 
 // Releases since the visitor was last here earn a dot. The baseline is the
