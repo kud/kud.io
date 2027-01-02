@@ -17,6 +17,7 @@ export const person = {
     "https://linkedin.kud.io/",
     "https://bsky.kud.io/",
     "https://instagram.kud.io/",
+    "https://soundcloud.kud.io/",
   ],
 }
 
