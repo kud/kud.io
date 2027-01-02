@@ -6,6 +6,7 @@ import {
   LinkedInIcon,
   BlueskyIcon,
   InstagramIcon,
+  SoundCloudIcon,
   MailIcon,
 } from "@/components/social-icons"
 import { ExperienceTimeline } from "@/components/experience-timeline"
@@ -28,6 +29,11 @@ const socials = [
     label: "Instagram",
     href: "https://instagram.kud.io/",
     Icon: InstagramIcon,
+  },
+  {
+    label: "SoundCloud",
+    href: "https://soundcloud.kud.io/",
+    Icon: SoundCloudIcon,
   },
   { label: "Email", href: "mailto:m+site@kud.io", Icon: MailIcon },
 ]

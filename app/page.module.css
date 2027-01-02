@@ -678,12 +678,13 @@
   /* On the carte-de-visite slide the socials are a primary action, so give them
      real button presence and a comfortable tap target (≥48px). */
   .cardLinks .socials {
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: clamp(8px, 2.4vw, 12px);
   }
 
   .cardLinks .socials > li > a {
-    width: 54px;
-    height: 54px;
+    width: clamp(46px, 12.2vw, 52px);
+    height: clamp(46px, 12.2vw, 52px);
     border-radius: 15px;
     color: #2d2822;
     background: #fff;
