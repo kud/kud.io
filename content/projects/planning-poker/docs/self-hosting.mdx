@@ -7,11 +7,13 @@ planning-poker is two pieces: a Next.js app for the table, and a [PartyServer](h
 
 ## 🧩 How rooms work
 
-Each room is a Durable Object (the `PokerRoom` class in `party/index.ts`, bound as `Main` in `wrangler.jsonc`). Every participant, host included, connects to it over a WebSocket at `/parties/main/<code>`. The server owns the room state, applies each message, and broadcasts the result to every connection; each vote is masked from everyone but its owner until the reveal.
+Each room is a Durable Object (the `PokerRoom` class in `party/index.ts`, bound as `Main` in `wrangler.jsonc`). Every participant, host included, connects to it over a WebSocket at `/parties/main/<code>`. The server owns the room state, applies each message, and broadcasts the result to every admitted connection; each vote is masked from everyone but its owner until the reveal.
+
+- **Identity.** The browser holds a private token for each room. The server derives the public id everyone else sees from that token and a per-room salt, and never sends the token out.
 
 - **Persistence.** The room state and the host secret are saved to Durable Object storage on every change, so a room survives refreshes, reconnects and the server going to sleep.
 - **Clean-up.** Each connect and disconnect pushes a clean-up alarm 24 hours out. If nobody is connected when it fires, the room is wiped, host included; otherwise it waits another 24 hours.
-- **Limits.** Names and avatars are cut to 120 characters, ids and the host secret to 128, and a client can send at most one reaction every 250 ms.
+- **Limits.** Names and avatars are cut to 120 characters, tokens and the host secret to 128, and a client can send at most one reaction every 250 ms. A room takes 120 open connections and 60 people, seated or waiting; the host is always let back in. A message over 16,384 characters is dropped, and each connection can send 30 state-changing messages in a burst, refilled at 8 a second. The values live in `party/limits.ts`.
 
 ### 💾 What the browser keeps
 
@@ -21,7 +23,8 @@ Nothing is stored server-side about a person beyond the room they are in. The br
 | ---------------------- | --------------------------------------------- |
 | `pp-settings`          | Your name and avatar                          |
 | `pp-preferred-deck`    | The deck to start new rooms with              |
-| `poker-client-<code>`  | Your player id in that room                   |
+| `poker-token-<code>`   | The private token behind your seat there      |
+| `poker-client-<code>`  | Your player id on an older room server        |
 | `poker-host-<code>`    | The host secret, if you created that room     |
 | `poker-seen-<code>`    | When you last visited that room               |
 

@@ -2,7 +2,7 @@
 title: Parity
 ---
 
-Generated from `implementations.json` (spec 0.8.0) by `npm run parity`. Edit the JSON, never this file.
+Generated from `implementations.json` (spec 0.9.0) by `npm run parity`. Edit the JSON, never this file.
 
 Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shared vocabulary waiting for its spec; `kind-specific` is documented but not required of every implementation; `deprecated` should go. Accessibility lists each kit's known gaps against [`foundations/accessibility.md`](https://github.com/kud/cli-design-system/blob/HEAD/foundations/accessibility.md); `not audited` means nobody has checked yet.
 
@@ -80,7 +80,7 @@ Spec status: a version (`v0.2.0`) means a full spec and cases; `planned` is shar
 | Component | Spec | shui | ink-ui | Divergence | Accessibility |
 | --- | --- | --- | --- | --- | --- |
 | spinner | planned | `shui spinner`, `shui loader` | `Spinner` | shui hand-types its frames; ink-ui takes them from a library. | shui: ignores NO_MOTION and has no non-TTY check. |
-| timeline | planned | `shui timeline` | `createTimeline` | Shared fixtures exist; ink-ui lacks secret, plan and pending rows. Moves here next. | shui: its spinner ignores NO_MOTION. |
+| timeline | v0.9.0 | `shui timeline` | `createTimeline` | Both kits implement the full contract (`start`, `step`, `skip`, `plan`, `note`, `raw`, `confirm`, `secret`, `end`, `id:Label`, pending tail) and share all 12 fixtures byte-for-byte. | Spec: every state is a one-cell glyph plus a word, never colour alone, with ASCII and piped fallbacks. shui: its spinner ignores NO_MOTION. |
 | task steps | v0.8.0 | `shui task-start\|task-done`, step counter | `Steps` | Presentational step list with six distinct state shapes (`✓`, spinner, `⚠`, `✗`, `-`, `◌`). | Spec: six distinct shapes read without colour; running step holds a still frame under NO_MOTION. |
 | skeleton rows | planned | missing | `SkeletonBar`, `SkeletonRows` |  | not audited |
 | loading screen | kind-specific | missing | `LoadingScreen` |  | not audited |
