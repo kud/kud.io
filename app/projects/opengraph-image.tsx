@@ -1,5 +1,6 @@
 import { getProjects } from "@/lib/projects"
 import { getApp } from "@/lib/app"
+import { getIcons } from "@/lib/icons"
 import { isAppCategory } from "@/lib/categories"
 import { PROJECTS_COPY } from "@/lib/section-copy"
 import { CARD_SIZE, loadImage, renderCard } from "@/lib/og/card"
@@ -11,10 +12,10 @@ export const size = CARD_SIZE
 export const contentType = "image/png"
 
 const Image = async () => {
-  const projects = await getProjects()
+  const [projects, icons] = await Promise.all([getProjects(), getIcons()])
   const appIcons = projects
     .filter((project) => isAppCategory(project.category))
-    .map((project) => getApp(project.slug).icon)
+    .map((project) => icons[project.slug] ?? getApp(project.slug).icon)
     .filter((icon): icon is string => Boolean(icon))
     .slice(0, 4)
   const strip = (await Promise.all(appIcons.map((icon) => loadImage(icon))))
