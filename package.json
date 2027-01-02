@@ -29,12 +29,12 @@
   "dependencies": {
     "@kud/inkblot": "0.1.0",
     "@react-pdf/renderer": "4.9.2",
-    "@shikijs/rehype": "4.8.2",
+    "@shikijs/rehype": "4.8.3",
     "change-case": "5.4.4",
     "cmdk": "1.1.1",
-    "fumadocs-core": "17.0.7",
+    "fumadocs-core": "17.0.8",
     "fumadocs-mdx": "16.1.7",
-    "fumadocs-ui": "17.0.7",
+    "fumadocs-ui": "17.0.8",
     "hast-util-to-jsx-runtime": "2.3.7",
     "image-size": "2.4.0",
     "lucide-react": "1.96.0",
@@ -50,7 +50,7 @@
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
-    "shiki": "4.8.2",
+    "shiki": "4.8.3",
     "unified": "11.0.5"
   },
   "devDependencies": {
